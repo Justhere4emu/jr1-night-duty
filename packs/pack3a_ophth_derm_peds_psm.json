@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3a_ophth_derm_peds_psm",
-  "packVersion": "1.0.5",
+  "packVersion": "1.0.6",
   "title": "P3a · Ophth, Derm, Peds & IC/EBM",
   "priority": "P3",
   "svgLibrary": {
@@ -113,6 +113,16 @@
               "citation": "DON — StatPearls (NBK564299) & EUGOGO / PMC8930119",
               "badge": "Peer-Reviewed Study",
               "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/blowout_ct.webp",
+              "alt": "Coronal CT scan demonstrating a left orbital floor blowout fracture with teardrop herniation into the maxillary sinus",
+              "sourceName": "User-supplied clinical CT (add original source/credit)",
+              "license": "Confirm source license",
+              "attributionUrl": "",
+              "preserveUncropped": true
             }
           ]
         }
