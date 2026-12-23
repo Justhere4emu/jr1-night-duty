@@ -1,1 +1,2429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1720" />
+  <title>JR1 Night Duty</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <style>
+    /* ==== Theme Tokens (Swap this block to reskin the entire app) ==== */
+    :root {
+      --bg: #0b1117;
+      --bg-elev: #111923;
+      --bg-card: #15202d;
+      --bg-input: #0e151e;
+      --border: #253447;
+      --border-soft: #1d2a3a;
+      --text: #e6edf3;
+      --text-dim: #9db0c4;
+      --text-muted: #708499;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-ink: #04211e;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.13);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --nav-h: 64px;
+      --top-h: 56px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
 
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5; }
+    body { padding-top: var(--top-h); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px); min-height: 100dvh; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    a { color: var(--blue); }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--top-h); z-index: 40;
+      background: rgba(11, 17, 23, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft);
+      border: 1px solid var(--accent); display: grid; place-items: center;
+      color: var(--accent); font-weight: 800; font-size: 12px; flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(20,184,166,0.35);
+      white-space: nowrap;
+    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-dim);
+      border-radius: 9px; height: 34px; min-width: 34px; padding: 0 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.warn { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+
+    /* Container */
+    main { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .hidden { display: none !important; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(11, 17, 23, 0.95); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      background: none; border: 0; color: var(--text-muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 11px; font-weight: 600; position: relative;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-badge {
+      position: absolute; top: 7px; right: 20%; min-width: 17px; height: 17px; padding: 0 5px;
+      border-radius: 99px; background: var(--red); color: #fff; font-size: 10px;
+      font-weight: 800; display: grid; place-items: center;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
+    }
+    .card.tight { padding: 12px; }
+    .hero-card {
+      background: linear-gradient(145deg, #122531 0%, #15202d 65%);
+      border: 1px solid #284556;
+    }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+    .col { display: flex; flex-direction: column; gap: 8px; }
+    .mt-1 { margin-top: 6px; } .mt-2 { margin-top: 12px; } .mt-3 { margin-top: 18px; }
+    .mb-1 { margin-bottom: 6px; } .mb-2 { margin-bottom: 12px; }
+    .muted { color: var(--text-dim); font-size: 13px; }
+    .tiny { color: var(--text-muted); font-size: 12px; }
+    .mono { font-family: var(--mono); }
+    h1, h2, h3, h4 { margin: 0 0 6px; line-height: 1.25; }
+    h2 { font-size: 19px; } h3 { font-size: 16px; } h4 { font-size: 14px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--bg-elev); color: var(--text); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 14px; font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.45); }
+    .btn-red { background: var(--red-soft); color: var(--red); border-color: rgba(239,68,68,0.45); }
+    .btn-green { background: var(--green-soft); color: var(--green); border-color: rgba(16,185,129,0.45); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .pill.p1 { color: var(--red); background: var(--red-soft); border-color: rgba(239,68,68,0.35); }
+    .pill.p2 { color: var(--amber); background: var(--amber-soft); border-color: rgba(245,158,11,0.35); }
+    .pill.p3 { color: var(--blue); background: var(--blue-soft); border-color: rgba(56,189,248,0.35); }
+    .pill.ok { color: var(--green); background: var(--green-soft); border-color: rgba(16,185,129,0.35); }
+    .pill.warn { color: var(--amber); background: var(--amber-soft); border-color: rgba(245,158,11,0.35); }
+    .pill.src { color: #b7e4df; background: rgba(20,184,166,0.1); border-color: rgba(20,184,166,0.3); }
+
+    /* Filter Chips */
+    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-dim);
+      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    /* KPIs & Bars */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .kpi { background: rgba(11,17,23,0.55); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 10px; }
+    .kpi-val { font-size: 20px; font-weight: 800; font-family: var(--mono); }
+    .kpi-lbl { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .bar { height: 7px; border-radius: 99px; background: #0d141c; overflow: hidden; border: 1px solid var(--border-soft); }
+    .bar > i { display: block; height: 100%; background: var(--accent); transition: width 0.3s ease; }
+    .bar.amber > i { background: var(--amber); }
+    .bar.red > i { background: var(--red); }
+    .bar.green > i { background: var(--green); }
+
+    /* Module Grid */
+    .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+    .mod-card { display: flex; flex-direction: column; gap: 8px; margin-bottom: 0; }
+    .stage-dots { display: flex; gap: 6px; font-size: 11px; color: var(--text-muted); align-items: center; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #263445; display: inline-block; }
+    .dot.done { background: var(--green); }
+    .dot.part { background: var(--amber); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; border-bottom: 1px solid var(--border-soft); scrollbar-width: none; }
+    .tab {
+      background: none; border: 1px solid transparent; color: var(--text-muted);
+      padding: 7px 11px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tab.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(20,184,166,0.35); }
+
+    /* Callouts & Tables */
+    .callout { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: 10px 12px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13.5px; margin: 10px 0; }
+    .callout.info { border-left-color: var(--blue); background: var(--blue-soft); }
+    .callout.danger { border-left-color: var(--red); background: var(--red-soft); }
+    .callout.ok { border-left-color: var(--green); background: var(--green-soft); }
+    .table-wrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    th { background: var(--bg-elev); color: var(--text-dim); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+
+    /* SVG & Media */
+    .svg-box { background: #0d151e; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; margin: 10px 0; text-align: center; }
+    .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .media-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; margin: 8px 0; }
+    .media-card img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 6px; }
+    .media-card img.uncropped { object-fit: contain; background: #0a0f14; }
+
+    /* Meters (Cases) */
+    .meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .meter { background: var(--bg-elev); border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px; }
+    .meter-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-bottom: 4px; font-weight: 700; }
+
+    /* Options & Drills */
+    .opt-btn {
+      width: 100%; text-align: left; background: var(--bg-elev); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 12px; border-radius: var(--radius-sm);
+      cursor: pointer; font-size: 14px; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); }
+    .opt-btn.wrong { background: var(--red-soft); border-color: var(--red); }
+    .opt-key { font-family: var(--mono); font-weight: 800; color: var(--text-muted); flex-shrink: 0; }
+    .seq-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px;
+    }
+    .flash-face {
+      min-height: 120px; display: flex; flex-direction: column; justify-content: center;
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 16px; cursor: pointer;
+    }
+
+    /* Inputs */
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 9px 11px; color: var(--text);
+    }
+    textarea { resize: vertical; min-height: 82px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; color: var(--text-dim); font-weight: 700; }
+    .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-size: 13px; font-weight: 600; }
+    .switch input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+    /* Drawer & Modal */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.65);
+      display: flex; justify-content: flex-end; align-items: stretch;
+    }
+    .drawer {
+      width: min(500px, 100%); background: var(--bg-elev); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; height: 100%; box-shadow: var(--shadow);
+    }
+    .drawer-head { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .drawer-body { padding: 14px; overflow-y: auto; flex: 1; }
+    .center-modal { justify-content: center; align-items: center; padding: 16px; }
+    .modal-box { width: min(440px, 100%); background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .chat-msg { padding: 9px 11px; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px; white-space: pre-wrap; word-break: break-word; }
+    .chat-msg.user { background: var(--accent-soft); border: 1px solid rgba(20,184,166,0.3); margin-left: 18px; }
+    .chat-msg.ai { background: var(--bg-card); border: 1px solid var(--border); margin-right: 12px; }
+
+    /* Toast */
+    #toast {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);
+      z-index: 90; background: #1e2d3d; border: 1px solid var(--accent);
+      color: var(--text); padding: 10px 14px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px);
+    }
+    .phrase-native { font-size: 18px; font-weight: 700; color: #f8fafc; margin: 2px 0; }
+    .phrase-rom { font-size: 14px; color: var(--accent); font-weight: 600; }
+    .check-sec { margin-top: 8px; }
+    .check-sec ul, .check-sec ol { margin: 4px 0 0 18px; padding: 0; font-size: 13.5px; }
+    .check-sec li { margin-bottom: 4px; }
+    .sr-line { font-size: 12.5px; color: var(--text-dim); font-style: italic; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">JR1</div>
+      <div class="brand-title">Night Duty</div>
+      <span id="rankPill" class="rank-pill">Intern</span>
+    </div>
+    <div class="top-actions">
+      <button id="backupBadge" class="icon-btn warn hidden" title="Backup due (7+ days since last export)">Backup!</button>
+      <button id="parkQuickBtn" class="icon-btn" title="Parking Lot quick log">Park</button>
+      <button id="soundToggleBtn" class="icon-btn" title="Toggle sound">SFX</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-view="home"><span>Deck</span></button>
+    <button class="nav-btn" data-view="redtag"><span>Red-Tag</span><span id="redTagBadge" class="nav-badge hidden">0</span></button>
+    <button class="nav-btn" data-view="park"><span>Park Lot</span></button>
+    <button class="nav-btn" data-view="settings"><span>Settings</span></button>
+  </nav>
+
+  <!-- AI Discuss Drawer -->
+  <div id="discussBackdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-label="AI Discuss Drawer">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <strong id="discussTitle">Discuss Active Card</strong>
+          <div class="tiny" id="discussSub">Grounded strictly to this card</div>
+        </div>
+        <button id="closeDiscussBtn" class="icon-btn">Close</button>
+      </div>
+      <div class="drawer-body">
+        <div class="callout info" style="margin-top:0">
+          Anti-hallucination guardrails attached: cites only this card, marks gaps as <em>"Not covered in this card"</em>, flags outside knowledge, and parks tangents.
+        </div>
+        <div class="row mb-2">
+          <button id="copyPromptBtn" class="btn btn-primary btn-sm">Copy Grounded Prompt</button>
+          <button id="openGeminiBtn" class="btn btn-sm">Open in Gemini App</button>
+        </div>
+        <details class="card tight" style="margin-bottom:10px">
+          <summary style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text-dim)">Preview Attached Prompt</summary>
+          <pre id="promptPreview" class="tiny mono" style="white-space:pre-wrap;word-break:break-word;margin:8px 0 0;max-height:160px;overflow:auto"></pre>
+        </details>
+
+        <div id="exchangeNudge" class="callout hidden">
+          <div id="exchangeNudgeText">4+ exchanges deep. Park the tangent and get back to drills.</div>
+          <div class="row mt-1">
+            <button id="nudgeParkBtn" class="btn btn-amber btn-sm">Park Last Question</button>
+            <button id="nudgeBackBtn" class="btn btn-sm">Back to Module</button>
+          </div>
+        </div>
+
+        <h4 class="mt-2">Live In-App Chat (Optional Free-Tier API Key)</h4>
+        <div id="liveApiWarning" class="tiny mb-1">Add your free Google AI Studio key in Settings to chat inline. Uses <code>jr1_local_api_key</code> (never exported).</div>
+        <div id="chatLog" style="min-height:80px;max-height:280px;overflow-y:auto;margin:8px 0"></div>
+        <div class="field">
+          <textarea id="chatInput" placeholder="Ask specifically about this card's line, dose, landmark, or trap..."></textarea>
+        </div>
+        <button id="chatSendBtn" class="btn btn-primary btn-full btn-sm">Send Grounded Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal (Import Merge/Replace, Quick Park) -->
+  <div id="modalBackdrop" class="backdrop center-modal hidden" role="dialog" aria-modal="true">
+    <div id="modalBox" class="modal-box"></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ================================================================
+       1. CONSTANTS, KEYS & SAFE HELPERS
+    ================================================================ */
+    const DB_NAME = 'jr1_night_duty_db';
+    const DB_VER = 1;
+    const API_KEY_STORAGE = 'jr1_local_api_key'; // NEVER exported to jr1_save.json
+    const FALLBACK_STATE_KEY = 'jr1_fallback_state';
+    const FALLBACK_PACKS_KEY = 'jr1_fallback_packs';
+    const DAY_MS = 86400000;
+    const REGIONS = ['INDIA', 'UP', 'WB', 'AS', 'BR', 'JH', 'CG'];
+    const REGION_LABELS = {
+      INDIA: 'All India', UP: 'UP', WB: 'West Bengal',
+      AS: 'Assam', BR: 'Bihar', JH: 'Jharkhand', CG: 'Chhattisgarh'
+    };
+    const PASS_PCT = 80;
+    const TEST_SEC_PER_Q = 90;
+
+    const SENIOR_QUIPS = {
+      hit: [
+        'Clean call. Keep moving.',
+        'Solid. You just avoided getting grilled on rounds.',
+        'Textbook. Next one before casualty refills.'
+      ],
+      miss: [
+        'Wrong. Red-Tagged. Learn it before night shift.',
+        'Not quite. Fix that gap now, not at 3 AM.',
+        'Missed. Back in the queue until you nail it twice.'
+      ],
+      pass: [
+        'Cleared. Acceptable for a JR1 — do not get complacent.',
+        'Passed. Keep your Red-Tag board empty.'
+      ],
+      fail: [
+        'Below 80%. Re-read the briefing, clear the misses, retry.',
+        'Not cleared yet. Casualty does not grade on a curve.'
+      ]
+    };
+
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const nowIso = () => new Date().toISOString();
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(u) {
+      if (typeof u !== 'string') return '';
+      const trimmed = u.trim();
+      try {
+        const parsed = new URL(trimmed, window.location.href);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function formatLiteMarkdown(raw) {
+      return esc(raw)
+        .replace(/`([^`]+)`/g, '<code class="mono">$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function sanitizeSvg(svgText) {
+      if (!svgText || typeof svgText !== 'string') return '';
+      try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(svgText, 'image/svg+xml');
+        const svg = doc.querySelector('svg');
+        if (!svg) return '';
+        svg.querySelectorAll('script,foreignObject,iframe,object,embed').forEach((n) => n.remove());
+        svg.querySelectorAll('*').forEach((el) => {
+          [...el.attributes].forEach((attr) => {
+            if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+            if ((attr.name === 'href' || attr.name === 'xlink:href') && !/^#/.test(attr.value.trim())) {
+              el.removeAttribute(attr.name);
+            }
+          });
+        });
+        return new XMLSerializer().serializeToString(svg);
+      } catch {
+        return '';
+      }
+    }
+
+    function compareSemver(a, b) {
+      const pa = String(a || '0.0.0').split('.').map((n) => parseInt(n, 10) || 0);
+      const pb = String(b || '0.0.0').split('.').map((n) => parseInt(n, 10) || 0);
+      for (let i = 0; i < 3; i++) {
+        if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+      }
+      return 0;
+    }
+
+    function defaultState() {
+      return {
+        saveSchemaVersion: '1.0',
+        lastBackupAt: null,
+        firstActivityAt: null,
+        lastActivityAt: null,
+        progress: {},
+        streak: { days: 0, lastActiveDate: null },
+        dailyLog: {},
+        parkingLot: [],
+        settings: {
+          priorityFilter: 'P1',
+          region: 'INDIA',
+          timerEnabled: false,
+          soundEnabled: true,
+          dailyTargetEnabled: true,
+          dailyTargetModules: 1,
+          geminiModel: ''
+        }
+      };
+    }
+
+    function mergeDefaults(loaded) {
+      const base = defaultState();
+      if (!loaded || typeof loaded !== 'object') return base;
+      return {
+        ...base,
+        ...loaded,
+        progress: (loaded.progress && typeof loaded.progress === 'object') ? loaded.progress : {},
+        streak: { ...base.streak, ...(loaded.streak || {}) },
+        dailyLog: (loaded.dailyLog && typeof loaded.dailyLog === 'object') ? loaded.dailyLog : {},
+        parkingLot: Array.isArray(loaded.parkingLot) ? loaded.parkingLot : [],
+        settings: { ...base.settings, ...(loaded.settings || {}) }
+      };
+    }
+
+    /* ================================================================
+       2. WEB AUDIO ENGINE (0 KB assets, unlocked on first gesture)
+    ================================================================ */
+    const AudioFX = (() => {
+      let ctx = null;
+      function unlock() {
+        if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      }
+      function tone(freq, dur, type = 'sine', gainVal = 0.06, delay = 0) {
+        if (!App.state.settings.soundEnabled || !ctx || ctx.state !== 'running') return;
+        const t = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(gainVal, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur);
+      }
+      return {
+        unlock,
+        tap: () => tone(520, 0.04, 'triangle', 0.03),
+        hit: () => { tone(660, 0.09, 'sine', 0.05); tone(880, 0.12, 'sine', 0.05, 0.07); },
+        miss: () => { tone(220, 0.14, 'sawtooth', 0.04); tone(165, 0.18, 'sawtooth', 0.04, 0.09); },
+        clear: () => { tone(523, 0.1, 'triangle', 0.06); tone(659, 0.1, 'triangle', 0.06, 0.09); tone(784, 0.22, 'triangle', 0.06, 0.18); }
+      };
+    })();
+    window.addEventListener('pointerdown', AudioFX.unlock, { once: true });
+    window.addEventListener('keydown', AudioFX.unlock, { once: true });
+
+    /* ================================================================
+       3. INDEXEDDB STORAGE (With localStorage fallback)
+    ================================================================ */
+    const DB = (() => {
+      let dbp = null;
+      let useFallback = false;
+
+      function open() {
+        if (dbp) return dbp;
+        if (!('indexedDB' in window)) {
+          useFallback = true;
+          return Promise.resolve(null);
+        }
+        dbp = new Promise((resolve) => {
+          const req = indexedDB.open(DB_NAME, DB_VER);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('packs')) db.createObjectStore('packs', { keyPath: 'packId' });
+            if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => { useFallback = true; resolve(null); };
+        });
+        return dbp;
+      }
+
+      async function getState() {
+        const db = await open();
+        if (useFallback || !db) {
+          try { return mergeDefaults(JSON.parse(localStorage.getItem(FALLBACK_STATE_KEY) || 'null')); }
+          catch { return defaultState(); }
+        }
+        return new Promise((resolve) => {
+          const tx = db.transaction('meta', 'readonly');
+          const req = tx.objectStore('meta').get('state');
+          req.onsuccess = () => resolve(mergeDefaults(req.result?.value));
+          req.onerror = () => resolve(defaultState());
+        });
+      }
+
+      async function saveState(state) {
+        const db = await open();
+        if (useFallback || !db) {
+          try { localStorage.setItem(FALLBACK_STATE_KEY, JSON.stringify(state)); } catch {}
+          return;
+        }
+        return new Promise((resolve) => {
+          const tx = db.transaction('meta', 'readwrite');
+          tx.objectStore('meta').put({ key: 'state', value: state });
+          tx.oncomplete = resolve;
+          tx.onerror = resolve;
+        });
+      }
+
+      async function getAllPacks() {
+        const db = await open();
+        if (useFallback || !db) {
+          try { return JSON.parse(localStorage.getItem(FALLBACK_PACKS_KEY) || '[]'); }
+          catch { return []; }
+        }
+        return new Promise((resolve) => {
+          const tx = db.transaction('packs', 'readonly');
+          const req = tx.objectStore('packs').getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      }
+
+      async function putPack(pack) {
+        const db = await open();
+        if (useFallback || !db) {
+          const all = await getAllPacks();
+          const idx = all.findIndex((p) => p.packId === pack.packId);
+          if (idx >= 0) all[idx] = pack; else all.push(pack);
+          try { localStorage.setItem(FALLBACK_PACKS_KEY, JSON.stringify(all)); } catch {}
+          return;
+        }
+        return new Promise((resolve) => {
+          const tx = db.transaction('packs', 'readwrite');
+          tx.objectStore('packs').put(pack);
+          tx.oncomplete = resolve;
+          tx.onerror = resolve;
+        });
+      }
+
+      return { getState, saveState, getAllPacks, putPack };
+    })();
+
+    /* ================================================================
+       4. APP STATE & EXTENSION HOOKS
+    ================================================================ */
+    const customModes = new Map();
+    const App = {
+      state: defaultState(),
+      packs: [],
+      registry: { packs: [] },
+      persisted: null,
+      view: 'home',
+      activeModuleId: null,
+      activeTab: 'briefing',
+      caseState: null,
+      drillIdx: 0,
+      drillFilter: 'all',
+      drillReveal: false,
+      seqOrder: [],
+      loadoutVals: {},
+      drillFeedback: null,
+      testSession: null,
+      testTimerId: null,
+      redTagSession: null,
+      discussContext: null,
+      chatHistory: [],
+      exchangeCount: 0,
+      waitingSW: null,
+      availableModels: []
+    };
+
+    // Public hook for future reskins or mini-game modes
+    window.JR1Engine = {
+      registerMode(id, config) { customModes.set(id, config); },
+      getInstalledPacks: () => App.packs.map((p) => ({ packId: p.packId, packVersion: p.packVersion, title: p.title })),
+      getReadiness: () => computeOverallReadiness()
+    };
+
+    /* ================================================================
+       5. TOAST & MODAL HELPERS
+    ================================================================ */
+    let toastTimer = null;
+    function toast(msg, actionLabel, onAction, ms = 3200) {
+      const el = document.getElementById('toast');
+      el.innerHTML = `<span>${esc(msg)}</span>` +
+        (actionLabel ? `<button class="btn btn-primary btn-sm" id="toastActBtn">${esc(actionLabel)}</button>` : '');
+      el.classList.remove('hidden');
+      if (actionLabel && onAction) {
+        document.getElementById('toastActBtn').onclick = () => {
+          el.classList.add('hidden');
+          onAction();
+        };
+      }
+      clearTimeout(toastTimer);
+      if (!actionLabel || ms > 0) {
+        toastTimer = setTimeout(() => el.classList.add('hidden'), actionLabel ? 9000 : ms);
+      }
+    }
+
+    function openModal(html) {
+      document.getElementById('modalBox').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    /* ================================================================
+       6. PACK LOADING, REGISTRY & INDEXING
+    ================================================================ */
+    function allModules() {
+      const list = [];
+      for (const p of App.packs) {
+        for (const m of (p.modules || [])) {
+          if (m.deprecated) continue;
+          list.push({ ...m, _packId: p.packId, _packVersion: p.packVersion, _svgLib: p.svgLibrary || {} });
+        }
+      }
+      return list;
+    }
+
+    function getModule(modId) {
+      return allModules().find((m) => m.id === modId) || null;
+    }
+
+    function findDrillGlobal(drillId) {
+      for (const m of allModules()) {
+        for (const d of (m.drills || [])) {
+          if (d.id === drillId && !d.deprecated) return { drill: d, mod: m };
+        }
+      }
+      return null;
+    }
+
+    function validatePack(p) {
+      return p && typeof p === 'object' && p.packId && p.packVersion && Array.isArray(p.modules);
+    }
+
+    async function loadRegistryAndPacks() {
+      App.packs = await DB.getAllPacks();
+
+      // Load registry (non-blocking)
+      try {
+        const res = await fetch('./packs/registry.json', { cache: 'no-store' });
+        if (res.ok) App.registry = await res.json();
+      } catch {
+        // Offline or file:// — keep empty registry gracefully
+      }
+
+      // Check every registered pack for new/updated versions
+      const entries = Array.isArray(App.registry.packs) ? App.registry.packs : [];
+      for (const entry of entries) {
+        if (!entry.path) continue;
+        try {
+          const res = await fetch(entry.path, { cache: 'no-store' });
+          if (!res.ok) continue; // Pending pack (404) is expected before upload
+          const pack = await res.json();
+          if (!validatePack(pack)) continue;
+          const existing = App.packs.find((x) => x.packId === pack.packId);
+          if (!existing || compareSemver(pack.packVersion, existing.packVersion) > 0) {
+            await DB.putPack(pack);
+            if (existing) toast(`Updated ${pack.packId} to v${pack.packVersion}`);
+          }
+        } catch {
+          // Offline or pending
+        }
+      }
+      App.packs = await DB.getAllPacks();
+    }
+
+    /* ================================================================
+       7. PROGRESS, STREAK, RED-TAG & READINESS LOGIC
+    ================================================================ */
+    async function persist() {
+      await DB.saveState(App.state);
+      updateChrome();
+    }
+
+    function touchActivity(moduleId, moduleCleared = false) {
+      const now = nowIso();
+      const t = todayStr();
+      if (!App.state.firstActivityAt) App.state.firstActivityAt = now;
+      App.state.lastActivityAt = now;
+
+      // Streak
+      const last = App.state.streak.lastActiveDate;
+      if (last !== t) {
+        const yest = new Date(Date.now() - DAY_MS).toISOString().slice(0, 10);
+        App.state.streak.days = (last === yest) ? (App.state.streak.days || 0) + 1 : 1;
+        App.state.streak.lastActiveDate = t;
+      }
+
+      // Daily log
+      if (!App.state.dailyLog[t]) App.state.dailyLog[t] = { actions: 0, modulesTouched: [], modulesCleared: [] };
+      const dl = App.state.dailyLog[t];
+      dl.actions = (dl.actions || 0) + 1;
+      if (moduleId && !dl.modulesTouched.includes(moduleId)) dl.modulesTouched.push(moduleId);
+      if (moduleId && moduleCleared && !dl.modulesCleared.includes(moduleId)) dl.modulesCleared.push(moduleId);
+    }
+
+    function recordDrillResult(itemId, isCorrect, meta = {}, options = {}) {
+      // Practice mode leaves Red-Tag interval untouched
+      if (options.practiceOnly) return;
+
+      const prev = App.state.progress[itemId] || {
+        attempts: 0, correctStreak: 0, redTagged: false, nextReviewAt: null, mastered: false
+      };
+      const now = Date.now();
+      const rec = { ...prev, attempts: (prev.attempts || 0) + 1, lastAttemptAt: nowIso() };
+
+      if (isCorrect) {
+        if (prev.redTagged) {
+          const isDue = !prev.nextReviewAt || new Date(prev.nextReviewAt).getTime() <= now;
+          if (isDue) {
+            rec.correctStreak = (prev.correctStreak || 0) + 1;
+            if (rec.correctStreak >= 2) {
+              rec.redTagged = false;
+              rec.mastered = true;
+              rec.nextReviewAt = new Date(now + 7 * DAY_MS).toISOString();
+            } else {
+              rec.redTagged = true;
+              rec.nextReviewAt = new Date(now + 3 * DAY_MS).toISOString();
+            }
+          }
+        } else {
+          rec.correctStreak = (prev.correctStreak || 0) + 1;
+          if (rec.correctStreak >= 2) rec.mastered = true;
+        }
+        delete rec.lastWrongAnswer;
+      } else {
+        rec.correctStreak = 0;
+        rec.redTagged = true;
+        rec.mastered = false;
+        rec.nextReviewAt = new Date(now + 1 * DAY_MS).toISOString();
+        if (meta.wrongAnswer !== undefined) rec.lastWrongAnswer = meta.wrongAnswer;
+      }
+
+      App.state.progress[itemId] = rec;
+      touchActivity(meta.moduleId || null, false);
+    }
+
+    function getRedTagItems() {
+      const now = Date.now();
+      const items = [];
+      for (const [id, rec] of Object.entries(App.state.progress)) {
+        if (!rec || !rec.redTagged) continue;
+        const found = findDrillGlobal(id);
+        if (!found) continue;
+        const dueMs = rec.nextReviewAt ? new Date(rec.nextReviewAt).getTime() : 0;
+        items.push({ id, rec, drill: found.drill, mod: found.mod, due: dueMs <= now, dueMs });
+      }
+      items.sort((a, b) => a.dueMs - b.dueMs);
+      return items;
+    }
+
+    function getModuleStats(mod) {
+      const bIds = (mod.briefing || []).map((b) => b.id);
+      const bRead = bIds.filter((id) => App.state.progress[id]?.read).length;
+      const bPct = bIds.length ? (bRead / bIds.length) : 1;
+
+      const cIds = (mod.cases || []).map((c) => c.id);
+      const cDone = cIds.filter((id) => App.state.progress[id]?.completed).length;
+      const cPct = cIds.length ? (cDone / cIds.length) : 1;
+
+      const drills = (mod.drills || []).filter((d) => !d.deprecated && !d.testOnly);
+      const dDone = drills.filter((d) => (App.state.progress[d.id]?.attempts || 0) > 0).length;
+      const dPct = drills.length ? (dDone / drills.length) : 1;
+
+      const modRec = App.state.progress[mod.id] || {};
+      const testPassed = !!modRec.testPassed;
+      const tPct = testPassed ? 1 : (modRec.testBestPct ? Math.min(0.75, modRec.testBestPct / 100) : 0);
+
+      const readiness = Math.round((bPct * 20 + cPct * 20 + dPct * 20 + tPct * 40));
+      const touched = bRead > 0 || cDone > 0 || dDone > 0 || (modRec.testAttempts || 0) > 0;
+
+      return {
+        bRead, bTotal: bIds.length,
+        cDone, cTotal: cIds.length,
+        dDone, dTotal: drills.length,
+        testPassed, testBestPct: modRec.testBestPct || 0,
+        readiness, touched, briefingComplete: bIds.length > 0 && bRead >= bIds.length
+      };
+    }
+
+    function computeOverallReadiness() {
+      const mods = allModules();
+      if (!mods.length) return 0;
+      const sum = mods.reduce((acc, m) => acc + getModuleStats(m).readiness, 0);
+      return Math.round(sum / mods.length);
+    }
+
+    function getRank(pct) {
+      if (pct >= 80) return 'Sharp JR1';
+      if (pct >= 40) return 'Casualty Rookie';
+      return 'Intern';
+    }
+
+    function isBackupDue() {
+      const lastAct = App.state.lastActivityAt ? new Date(App.state.lastActivityAt).getTime() : 0;
+      if (!lastAct) return false;
+      const lastBak = App.state.lastBackupAt ? new Date(App.state.lastBackupAt).getTime() : 0;
+      if (lastBak && lastAct <= lastBak) return false;
+      const refTime = lastBak || (App.state.firstActivityAt ? new Date(App.state.firstActivityAt).getTime() : lastAct);
+      return (Date.now() - refTime) >= 7 * DAY_MS;
+    }
+
+    function matchesFilters(mod) {
+      const pf = App.state.settings.priorityFilter || 'P1';
+      const rf = App.state.settings.region || 'INDIA';
+      const priOk = pf === 'ALL' || mod.priority === pf;
+      const tags = Array.isArray(mod.regionTags) ? mod.regionTags : ['INDIA'];
+      // Selecting a state keeps INDIA core modules visible and elevates that state's modules
+      const regOk = rf === 'INDIA' || tags.includes('INDIA') || tags.includes(rf);
+      return priOk && regOk;
+    }
+
+    function getNextShiftTarget() {
+      const due = getRedTagItems().filter((x) => x.due);
+      if (due.length) return { kind: 'redtag', label: `Clear ${due.length} Due Red-Tag${due.length > 1 ? 's' : ''}`, sub: 'Missed items stay flagged until answered right twice in a row.' };
+
+      const pool = allModules().filter(matchesFilters);
+      const inProg = pool.find((m) => { const s = getModuleStats(m); return s.touched && !s.testPassed; });
+      if (inProg) return { kind: 'module', mod: inProg, label: `Resume: ${inProg.title || inProg.id}`, sub: `${getModuleStats(inProg).readiness}% ready · ${inProg.subject}` };
+
+      const unread = pool.find((m) => !getModuleStats(m).testPassed);
+      if (unread) return { kind: 'module', mod: unread, label: `Start: ${unread.title || unread.id}`, sub: `${unread.estMinutes || 15} min · ${unread.priority} · ${unread.subject}` };
+
+      const anyMod = allModules()[0];
+      if (anyMod) return { kind: 'module', mod: anyMod, label: 'All filtered modules cleared', sub: 'Switch priority/region filter or run a refresher.' };
+      return null;
+    }
+
+    function updateChrome() {
+      const pct = computeOverallReadiness();
+      document.getElementById('rankPill').textContent = getRank(pct);
+
+      const dueCount = getRedTagItems().filter((x) => x.due).length;
+      const badge = document.getElementById('redTagBadge');
+      if (dueCount > 0) {
+        badge.textContent = dueCount > 99 ? '99+' : String(dueCount);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      document.getElementById('backupBadge').classList.toggle('hidden', !isBackupDue());
+      const sBtn = document.getElementById('soundToggleBtn');
+      sBtn.textContent = App.state.settings.soundEnabled ? 'SFX' : 'MUTE';
+      sBtn.classList.toggle('warn', !App.state.settings.soundEnabled);
+
+      document.querySelectorAll('.nav-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.view === App.view);
+      });
+    }
+
+    /* ================================================================
+       8. RENDER HELPERS (Citations, Tables, Checklists, SVGs, Media)
+    ================================================================ */
+    function renderSources(sources) {
+      if (!Array.isArray(sources) || !sources.length) return '';
+      return `<div class="row mt-1" style="gap:5px">${sources.map((s) => {
+        const badge = s.badge ? ` · ${esc(s.badge)}` : '';
+        const flag = s.verified === false ? ' (unverified)' : '';
+        return `<span class="pill src">${esc(s.citation)}${badge}${flag}</span>`;
+      }).join('')}</div>`;
+    }
+
+    function renderBriefingCard(b, mod) {
+      const isRead = !!App.state.progress[b.id]?.read;
+      const svgRaw = b.svgId && mod._svgLib[b.svgId] ? sanitizeSvg(mod._svgLib[b.svgId]) : '';
+      const tableHtml = b.table && Array.isArray(b.table.headers) ? `
+        <div class="table-wrap"><table>
+          <thead><tr>${b.table.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${(b.table.rows || []).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>` : '';
+
+      const cl = b.checklist;
+      let checklistHtml = '';
+      if (cl && typeof cl === 'object') {
+        const secs = [
+          ['Indications', cl.indications, 'ul'],
+          ['Contraindications', cl.contraindications, 'ul'],
+          ['Landmarks & Prep', cl.landmarks, 'ul'],
+          ['Steps', cl.steps, 'ol'],
+          ['Complications', cl.complications, 'ul'],
+          ['Post-Op / Monitoring Orders', cl.postOpOrders, 'ul']
+        ];
+        checklistHtml = secs.filter(([, arr]) => Array.isArray(arr) && arr.length).map(([label, arr, tag]) => `
+          <div class="check-sec">
+            <div class="tiny" style="font-weight:700;color:var(--accent)">${esc(label)}</div>
+            <${tag}>${arr.map((it) => `<li>${esc(it)}</li>`).join('')}</${tag}>
+          </div>`).join('');
+      }
+
+      const mediaHtml = (b.media || []).map((m) => {
+        const attrUrl = safeUrl(m.attributionUrl);
+        const imgSrc = m.src && !/^https?:\/\//i.test(m.src) ? `./${m.src.replace(/^\.?\//, '')}` : safeUrl(m.src);
+        return `<div class="media-card">
+          ${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(m.alt || '')}" class="${m.preserveUncropped ? 'uncropped' : ''}" loading="lazy" onerror="this.style.display='none'" />` : ''}
+          <div class="tiny"><strong>${esc(m.alt || 'Clinical Reference')}</strong> · ${esc(m.sourceName || '')} (${esc(m.license || '')})
+          ${attrUrl ? ` · <a href="${esc(attrUrl)}" target="_blank" rel="noopener noreferrer">Source link</a>` : ''}</div>
+        </div>`;
+      }).join('');
+
+      return `<article class="card">
+        <div class="row between">
+          <h3>${esc(b.title)}</h3>
+          <span class="pill ${isRead ? 'ok' : ''}">${isRead ? 'Read' : 'Unread'}</span>
+        </div>
+        <div class="mt-1">${formatLiteMarkdown(b.body || '')}</div>
+        ${svgRaw ? `<div class="svg-box">${svgRaw}</div>` : ''}
+        ${tableHtml}
+        ${checklistHtml}
+        ${mediaHtml}
+        ${b.seniorTrap ? `<div class="callout"><strong>Senior Reg Trap:</strong> ${esc(b.seniorTrap)}</div>` : ''}
+        ${(b.qualifiers && b.qualifiers.length) ? `<div class="tiny mt-1"><strong>Qualifiers:</strong> ${esc(b.qualifiers.join(' · '))}</div>` : ''}
+        ${renderSources(b.sources)}
+        <div class="row mt-2">
+          <button class="btn ${isRead ? 'btn-green' : 'btn-primary'} btn-sm" data-mark-read="${esc(b.id)}">${isRead ? 'Read ✓' : 'Mark Read'}</button>
+          <button class="btn btn-sm" data-discuss-brief="${esc(b.id)}">Discuss Card</button>
+        </div>
+      </article>`;
+    }
+
+    function renderCheatAndPhrases(mod) {
+      const rf = App.state.settings.region || 'INDIA';
+      const phrases = (mod.phrases || []).slice().sort((a, b) => {
+        const aHit = a.region === rf ? -1 : 0;
+        const bHit = b.region === rf ? -1 : 0;
+        return aHit - bHit;
+      });
+      const phraseHtml = phrases.length ? `
+        <div class="card">
+          <h3>Bedside Phrases & Patient-Speak Cues</h3>
+          <div class="tiny mb-2">Native script + English pronunciation side-by-side. Hindi appears only for tricky colloquial patient terms.</div>
+          ${phrases.map((p) => {
+            const langLabel = p.lang || (p.hi ? 'Hindi (patient-speak)' : 'Phrase');
+            const isMatch = p.region && p.region === rf;
+            return `<div class="card tight" style="background:var(--bg-elev);margin-bottom:8px">
+              <div class="row between">
+                <strong style="font-size:13.5px">${esc(p.intent || '')}</strong>
+                <span class="pill ${isMatch ? 'p1' : ''}">${esc(langLabel)}${p.region ? ` · ${esc(p.region)}` : ''}</span>
+              </div>
+              ${p.native ? `<div class="phrase-native">${esc(p.native)}</div>` : ''}
+              ${p.romanized ? `<div class="phrase-rom">${esc(p.romanized)}</div>` : ''}
+              ${p.hi && !p.romanized ? `<div class="phrase-rom">${esc(p.hi)}</div>` : ''}
+              <div class="muted mt-1">${esc(p.en || '')}</div>
+              ${p.cue ? `<div class="tiny mt-1">Cue: ${esc(p.cue)}</div>` : ''}
+            </div>`;
+          }).join('')}
+        </div>` : '';
+
+      const refs = mod.cheatCard?.quickRefs || [];
+      const refHtml = `<div class="card">
+        <h3>Quick Cheat Card</h3>
+        <div class="tiny mb-1">Post-attempt rapid references (external links open online only).</div>
+        ${refs.length ? `<ul style="margin:6px 0 0 18px;padding:0">${refs.map((r) => {
+          if (typeof r === 'string') return `<li class="mb-1">${esc(r)}</li>`;
+          const u = safeUrl(r.url || '');
+          return `<li class="mb-1">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(r.label || u)}</a>` : esc(r.label || '')}</li>`;
+        }).join('')}</ul>` : '<div class="muted">No quick references attached to this module.</div>'}
+      </div>`;
+
+      return refHtml + phraseHtml;
+    }
+
+    /* ================================================================
+       9. MAIN VIEWS (HOME, MODULE, RED-TAG, PARKING LOT, SETTINGS)
+    ================================================================ */
+    function render() {
+      stopTestTimer();
+      updateChrome();
+      const root = document.getElementById('app');
+
+      if (customModes.has(App.view)) {
+        customModes.get(App.view).render(root, { App, esc, toast, persist });
+        return;
+      }
+
+      if (App.view === 'home') return renderHome(root);
+      if (App.view === 'module') return renderModule(root);
+      if (App.view === 'redtag') return renderRedTag(root);
+      if (App.view === 'park') return renderPark(root);
+      if (App.view === 'settings') return renderSettings(root);
+    }
+
+    function renderHome(root) {
+      const mods = allModules();
+      const pct = computeOverallReadiness();
+      const due = getRedTagItems().filter((x) => x.due).length;
+      const next = getNextShiftTarget();
+      const rf = App.state.settings.region || 'INDIA';
+      const pf = App.state.settings.priorityFilter || 'P1';
+      const dtEnabled = App.state.settings.dailyTargetEnabled !== false;
+      const dtGoal = Math.max(1, parseInt(App.state.settings.dailyTargetModules, 10) || 1);
+      const todayCleared = (App.state.dailyLog[todayStr()]?.modulesCleared || []).length;
+      const todayTouched = (App.state.dailyLog[todayStr()]?.modulesTouched || []).length;
+
+      let filtered = mods.filter(matchesFilters);
+      if (rf !== 'INDIA') {
+        filtered.sort((a, b) => {
+          const ah = (a.regionTags || []).includes(rf) ? 0 : 1;
+          const bh = (b.regionTags || []).includes(rf) ? 0 : 1;
+          return ah - bh;
+        });
+      }
+
+      const targetBarHtml = dtEnabled ? `
+        <div class="mt-2">
+          <div class="row between tiny mb-1">
+            <span>Daily target: <strong>${todayCleared} / ${dtGoal}</strong> module${dtGoal > 1 ? 's' : ''} cleared (${todayTouched} touched today)</span>
+            <span>${todayCleared >= dtGoal ? 'Target hit.' : 'Keep pushing.'}</span>
+          </div>
+          <div class="bar ${todayCleared >= dtGoal ? 'green' : ''}"><i style="width:${Math.min(100, (todayCleared / dtGoal) * 100)}%"></i></div>
+        </div>` : '';
+
+      const heroHtml = `<section class="card hero-card">
+        <div class="row between">
+          <div>
+            <h2>${mods.length ? 'Shift Ready?' : 'Engine Ready — Awaiting Content Packs'}</h2>
+            <div class="sr-line">${mods.length ? `${getRank(pct)} · ${App.state.streak.days || 0}-day streak. Casualty does not wait.` : 'Import pack1a_skills_lab.json or upload it to ./packs/ to light up your shift deck.'}</div>
+          </div>
+          <span class="pill ok">${mods.length} module${mods.length === 1 ? '' : 's'}</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-val">${pct}%</div><div class="kpi-lbl">JR1 Readiness</div></div>
+          <div class="kpi"><div class="kpi-val" style="color:${due ? 'var(--red)' : 'var(--green)'}">${due}</div><div class="kpi-lbl">Red-Tag Due</div></div>
+          <div class="kpi"><div class="kpi-val">${App.state.streak.days || 0}d</div><div class="kpi-lbl">Streak</div></div>
+        </div>
+        ${targetBarHtml}
+        ${next ? `<button id="nextShiftBtn" class="btn btn-primary btn-full mt-2">Next Shift: ${esc(next.label)}</button>
+                  <div class="tiny mt-1" style="text-align:center">${esc(next.sub)}</div>`
+               : `<div class="row mt-2">
+                    <button id="homeImportPackBtn" class="btn btn-primary btn-full">Import Pack JSON (.json)</button>
+                  </div>`}
+      </section>`;
+
+      const regStatusHtml = (App.registry.packs || []).length ? `
+        <section class="card tight">
+          <div class="row between mb-1">
+            <strong style="font-size:13px">Pack Registry</strong>
+            <span class="tiny">${App.packs.length} loaded</span>
+          </div>
+          <div class="col" style="gap:6px">
+            ${App.registry.packs.map((rp) => {
+              const inst = App.packs.find((p) => p.packId === rp.packId);
+              return `<div class="row between" style="font-size:12.5px">
+                <span><strong>${esc(rp.title)}</strong> <span class="tiny">(${esc(rp.packId)})</span></span>
+                ${inst ? `<span class="pill ok">Loaded v${esc(inst.packVersion)} · ${(inst.modules || []).length} mod</span>`
+                       : `<span class="pill">Pending</span>`}
+              </div>`;
+            }).join('')}
+          </div>
+        </section>` : '';
+
+      const filterHtml = mods.length ? `
+        <div class="mb-2">
+          <div class="chip-row mb-1">
+            ${[['P1','P1 · Day-1'],['P2','P2 · Wards/OT'],['P3','P3 · Crossover'],['ALL','All Priorities']].map(([k, lbl]) =>
+              `<button class="chip ${pf === k ? 'active' : ''}" data-pf="${k}">${lbl}</button>`
+            ).join('')}
+          </div>
+          <div class="chip-row">
+            ${REGIONS.map((r) =>
+              `<button class="chip ${rf === r ? 'active' : ''}" data-rf="${r}">${esc(REGION_LABELS[r])}</button>`
+            ).join('')}
+          </div>
+        </div>` : '';
+
+      const gridHtml = mods.length ? (filtered.length ? `<div class="mod-grid">${filtered.map((m) => {
+        const st = getModuleStats(m);
+        const pCls = m.priority === 'P1' ? 'p1' : m.priority === 'P2' ? 'p2' : 'p3';
+        const regHighlight = rf !== 'INDIA' && (m.regionTags || []).includes(rf);
+        return `<div class="card mod-card">
+          <div class="row between">
+            <span class="pill ${pCls}">${esc(m.priority || 'P1')}</span>
+            <span class="tiny">${esc(m.estMinutes || 15)} min${regHighlight ? ` · <strong style="color:var(--amber)">${esc(rf)}</strong>` : ''}</span>
+          </div>
+          <div>
+            <h3>${esc(m.title || m.id)}</h3>
+            <div class="tiny">${esc(m.subject || '')}${m.wing ? ` · ${esc(m.wing)}` : ''}</div>
+          </div>
+          <div class="bar ${st.testPassed ? 'green' : st.touched ? 'amber' : ''}"><i style="width:${st.readiness}%"></i></div>
+          <div class="row between stage-dots">
+            <span><i class="dot ${st.briefingComplete ? 'done' : st.bRead ? 'part' : ''}"></i> Brief</span>
+            <span><i class="dot ${st.cDone >= st.cTotal && st.cTotal ? 'done' : st.cDone ? 'part' : ''}"></i> Case</span>
+            <span><i class="dot ${st.dDone >= st.dTotal && st.dTotal ? 'done' : st.dDone ? 'part' : ''}"></i> Drill</span>
+            <span><i class="dot ${st.testPassed ? 'done' : st.testBestPct ? 'part' : ''}"></i> Test ${st.testBestPct ? st.testBestPct + '%' : ''}</span>
+          </div>
+          <div class="row mt-1">
+            <button class="btn btn-primary btn-sm" style="flex:1" data-open-mod="${esc(m.id)}" data-open-tab="briefing">${st.touched ? 'Open' : 'Start'}</button>
+            <button class="btn btn-sm" data-open-mod="${esc(m.id)}" data-open-tab="test">Skip to Quiz</button>
+          </div>
+        </div>`;
+      }).join('')}</div>` : `<div class="card"><div class="muted">No loaded modules match <strong>${esc(pf)}</strong> / <strong>${esc(REGION_LABELS[rf])}</strong> yet. Switch filter or load the next pack.</div></div>`) : '';
+
+      root.innerHTML = heroHtml + regStatusHtml + filterHtml + gridHtml;
+
+      document.getElementById('nextShiftBtn')?.addEventListener('click', () => {
+        AudioFX.tap();
+        if (next.kind === 'redtag') { App.view = 'redtag'; render(); }
+        else openModule(next.mod.id, 'briefing');
+      });
+      document.getElementById('homeImportPackBtn')?.addEventListener('click', triggerPackFilePicker);
+      root.querySelectorAll('[data-pf]').forEach((b) => b.onclick = async () => {
+        AudioFX.tap(); App.state.settings.priorityFilter = b.dataset.pf; await persist(); render();
+      });
+      root.querySelectorAll('[data-rf]').forEach((b) => b.onclick = async () => {
+        AudioFX.tap(); App.state.settings.region = b.dataset.rf; await persist(); render();
+      });
+      root.querySelectorAll('[data-open-mod]').forEach((b) => b.onclick = () => {
+        AudioFX.tap(); openModule(b.dataset.openMod, b.dataset.openTab);
+      });
+    }
+
+    function openModule(modId, tab = 'briefing') {
+      const mod = getModule(modId);
+      if (!mod) return;
+      App.view = 'module';
+      App.activeModuleId = modId;
+      App.activeTab = tab;
+      App.caseState = null;
+      App.drillIdx = 0;
+      App.drillReveal = false;
+      App.drillFeedback = null;
+      App.seqOrder = [];
+      App.loadoutVals = {};
+      if (tab !== 'test') App.testSession = null;
+      render();
+      window.scrollTo({ top: 0 });
+    }
+
+    function renderModule(root) {
+      const mod = getModule(App.activeModuleId);
+      if (!mod) { App.view = 'home'; renderHome(root); return; }
+      const st = getModuleStats(mod);
+
+      const header = `<div class="row between mb-1">
+        <button id="backHomeBtn" class="btn btn-sm">&larr; Deck</button>
+        <div class="row" style="gap:6px">
+          <button id="modDiscussBtn" class="btn btn-sm">Discuss</button>
+        </div>
+      </div>
+      <div class="card tight mb-2">
+        <div class="row between">
+          <div>
+            <h2>${esc(mod.title || mod.id)}</h2>
+            <div class="tiny">${esc(mod.subject || '')} · ${esc(mod.priority || 'P1')} · ${esc(mod.estMinutes || 15)} min · ${st.readiness}% ready</div>
+          </div>
+          ${st.testPassed ? '<span class="pill ok">Cleared</span>' : (!st.briefingComplete && st.testBestPct ? '<span class="pill warn">Briefing Unread</span>' : '')}
+        </div>
+      </div>
+      <div class="tabs">
+        ${[['briefing','1. Briefing'],['case','2. Case'],['drill','3. Drill'],['test','4. Clearance Test'],['cheat','Cheat & Phrases']].map(([k, lbl]) =>
+          `<button class="tab ${App.activeTab === k ? 'active' : ''}" data-tab="${k}">${lbl}</button>`
+        ).join('')}
+      </div>`;
+
+      let body = '';
+      if (App.activeTab === 'briefing') {
+        const cards = (mod.briefing || []).filter((b) => !b.deprecated);
+        body = cards.length ? cards.map((b) => renderBriefingCard(b, mod)).join('') : '<div class="card muted">No briefing cards in this module.</div>';
+        body += `<button class="btn btn-primary btn-full mt-1" id="goCaseBtn">Next Stage: Guided Worked Case &rarr;</button>`;
+      } else if (App.activeTab === 'case') {
+        body = renderCaseHtml(mod);
+      } else if (App.activeTab === 'drill') {
+        body = renderDrillHtml(mod);
+      } else if (App.activeTab === 'test') {
+        body = renderTestHtml(mod);
+      } else if (App.activeTab === 'cheat') {
+        body = renderCheatAndPhrases(mod);
+      }
+
+      root.innerHTML = header + body;
+
+      document.getElementById('backHomeBtn').onclick = () => { AudioFX.tap(); App.view = 'home'; render(); };
+      document.getElementById('modDiscussBtn').onclick = () => openDiscussForModule(mod);
+      root.querySelectorAll('[data-tab]').forEach((t) => t.onclick = () => {
+        AudioFX.tap(); App.activeTab = t.dataset.tab; render();
+      });
+
+      if (App.activeTab === 'briefing') bindBriefingEvents(root, mod);
+      if (App.activeTab === 'case') bindCaseEvents(root, mod);
+      if (App.activeTab === 'drill') bindDrillEvents(root, mod);
+      if (App.activeTab === 'test') bindTestEvents(root, mod);
+    }
+
+    function bindBriefingEvents(root, mod) {
+      root.querySelectorAll('[data-mark-read]').forEach((btn) => {
+        btn.onclick = async () => {
+          const id = btn.dataset.markRead;
+          const prev = App.state.progress[id] || {};
+          App.state.progress[id] = { ...prev, read: true, readAt: nowIso() };
+          touchActivity(mod.id, false);
+          AudioFX.hit();
+          await persist();
+          render();
+        };
+      });
+      root.querySelectorAll('[data-discuss-brief]').forEach((btn) => {
+        btn.onclick = () => {
+          const b = (mod.briefing || []).find((x) => x.id === btn.dataset.discussBrief);
+          if (b) openDiscuss(buildBriefingContext(mod, b), b.title);
+        };
+      });
+      document.getElementById('goCaseBtn')?.addEventListener('click', () => {
+        AudioFX.tap(); App.activeTab = 'case'; render(); window.scrollTo({ top: 0 });
+      });
+    }
+
+    /* ---- Stage 2: Branching Case ---- */
+    function initCase(mod, caseObj) {
+      const start = caseObj.nodes[caseObj.startNode] || {};
+      const m = start.meters || { stability: 65, trust: 50, clockMin: 0 };
+      App.caseState = {
+        caseId: caseObj.id,
+        nodeId: caseObj.startNode,
+        stability: m.stability ?? 65,
+        trust: m.trust ?? 50,
+        clockMin: m.clockMin ?? 0,
+        lastHint: null,
+        log: []
+      };
+    }
+
+    function renderCaseHtml(mod) {
+      const cases = (mod.cases || []).filter((c) => !c.deprecated);
+      if (!cases.length) return `<div class="card muted">No branching cases in this module.</div><button class="btn btn-primary btn-full" data-tab="drill">Jump to Drills &rarr;</button>`;
+      const activeCase = cases.find((c) => c.id === App.caseState?.caseId) || cases[0];
+      if (!App.caseState || App.caseState.caseId !== activeCase.id) initCase(mod, activeCase);
+      const cs = App.caseState;
+      const node = activeCase.nodes[cs.nodeId];
+      if (!node) return '<div class="card muted">Case node missing.</div>';
+
+      const selector = cases.length > 1 ? `<div class="chip-row mb-2">${cases.map((c) =>
+        `<button class="chip ${c.id === activeCase.id ? 'active' : ''}" data-pick-case="${esc(c.id)}">${esc(c.title)}</button>`
+      ).join('')}</div>` : '';
+
+      const meterHtml = `<div class="meters">
+        <div class="meter">
+          <div class="meter-top"><span>Stability</span><span>${cs.stability}%</span></div>
+          <div class="bar ${cs.stability < 40 ? 'red' : cs.stability < 65 ? 'amber' : 'green'}"><i style="width:${Math.max(0, Math.min(100, cs.stability))}%"></i></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>Sr Reg Trust</span><span>${cs.trust}%</span></div>
+          <div class="bar ${cs.trust < 40 ? 'red' : cs.trust < 65 ? 'amber' : 'green'}"><i style="width:${Math.max(0, Math.min(100, cs.trust))}%"></i></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span>Shift Clock</span><span>${cs.clockMin} min</span></div>
+          <div class="tiny">Elapsed</div>
+        </div>
+      </div>`;
+
+      const vitalsHtml = node.vitals ? `<div class="pill mono mb-2">${esc(node.vitals)}</div>` : '';
+      const hintHtml = cs.lastHint ? `<div class="callout ${cs.lastHint.good ? 'ok' : ''}"><strong>Teaching Hint:</strong> ${esc(cs.lastHint.text)}</div>` : '';
+
+      const endHtml = node.endState ? `
+        <div class="callout ${node.endState === 'cleared' ? 'ok' : 'danger'}">
+          <strong>Case ${esc(node.endState.toUpperCase())}:</strong> ${esc(node.debrief || (node.endState === 'cleared' ? 'Patient stabilized. Log it and move to drills.' : 'Restart and catch where management drifted.'))}
+        </div>
+        <div class="row mt-2">
+          <button class="btn btn-sm" id="restartCaseBtn">Replay Case</button>
+          <button class="btn btn-primary btn-sm" id="caseToDrillBtn">Next Stage: Drills &rarr;</button>
+          <button class="btn btn-sm" id="discussCaseBtn">Discuss Case</button>
+        </div>` : `
+        <div class="col mt-2">
+          ${(node.choices || []).map((ch, i) => `
+            <button class="opt-btn" data-case-choice="${i}">
+              <span class="opt-key">${String.fromCharCode(65 + i)}</span>
+              <span>${esc(ch.label)}</span>
+            </button>`).join('')}
+        </div>
+        <div class="row mt-2">
+          <button class="btn btn-sm" id="restartCaseBtn">Reset</button>
+          <button class="btn btn-sm" id="discussCaseBtn">Discuss Step</button>
+        </div>`;
+
+      return selector + `<div class="card">
+        <div class="row between mb-1">
+          <h3>${esc(activeCase.title)}</h3>
+          ${App.state.progress[activeCase.id]?.completed ? '<span class="pill ok">Done</span>' : ''}
+        </div>
+        ${meterHtml}
+        ${vitalsHtml}
+        <p style="margin:6px 0">${esc(node.prompt)}</p>
+        ${hintHtml}
+        ${endHtml}
+        ${renderSources(node.sources || activeCase.sources)}
+      </div>`;
+    }
+
+    function bindCaseEvents(root, mod) {
+      const cases = (mod.cases || []).filter((c) => !c.deprecated);
+      const activeCase = cases.find((c) => c.id === App.caseState?.caseId) || cases[0];
+      if (!activeCase) return;
+
+      root.querySelectorAll('[data-pick-case]').forEach((b) => b.onclick = () => {
+        const c = cases.find((x) => x.id === b.dataset.pickCase);
+        if (c) { initCase(mod, c); render(); }
+      });
+
+      root.querySelectorAll('[data-case-choice]').forEach((btn) => btn.onclick = async () => {
+        const idx = parseInt(btn.dataset.caseChoice, 10);
+        const node = activeCase.nodes[App.caseState.nodeId];
+        const ch = node?.choices?.[idx];
+        if (!ch) return;
+        const d = ch.delta || {};
+        App.caseState.stability = Math.max(0, Math.min(100, App.caseState.stability + (d.stability || 0)));
+        App.caseState.trust = Math.max(0, Math.min(100, App.caseState.trust + (d.trust || 0)));
+        App.caseState.clockMin = Math.max(0, App.caseState.clockMin + (d.clockMin || 0));
+        const good = (d.stability || 0) >= 0 && (d.trust || 0) >= 0;
+        App.caseState.lastHint = ch.hint ? { text: ch.hint, good } : null;
+        App.caseState.nodeId = ch.nextNode;
+        if (good) AudioFX.hit(); else AudioFX.miss();
+
+        const nextNode = activeCase.nodes[ch.nextNode];
+        if (nextNode && nextNode.endState === 'cleared') {
+          App.state.progress[activeCase.id] = {
+            completed: true,
+            bestStability: Math.max(App.state.progress[activeCase.id]?.bestStability || 0, App.caseState.stability),
+            bestTrust: Math.max(App.state.progress[activeCase.id]?.bestTrust || 0, App.caseState.trust),
+            attempts: (App.state.progress[activeCase.id]?.attempts || 0) + 1
+          };
+          touchActivity(mod.id, false);
+          AudioFX.clear();
+          await persist();
+        }
+        render();
+      });
+
+      document.getElementById('restartCaseBtn')?.addEventListener('click', () => { initCase(mod, activeCase); render(); });
+      document.getElementById('caseToDrillBtn')?.addEventListener('click', () => { App.activeTab = 'drill'; render(); window.scrollTo({ top: 0 }); });
+      document.getElementById('discussCaseBtn')?.addEventListener('click', () => {
+        const node = activeCase.nodes[App.caseState.nodeId] || {};
+        openDiscuss({
+          kind: 'case', moduleTitle: mod.title, title: `${activeCase.title}`,
+          body: `Current case step: ${node.prompt}\nVitals: ${node.vitals || 'N/A'}\nMeters: Stability ${App.caseState.stability}%, Trust ${App.caseState.trust}%, Clock ${App.caseState.clockMin}m`,
+          sources: node.sources || activeCase.sources || []
+        }, activeCase.title);
+      });
+    }
+
+    /* ---- Stage 3: Active Recall Drills ---- */
+    function getDrillPool(mod) {
+      const all = (mod.drills || []).filter((d) => !d.deprecated && !d.testOnly);
+      if (App.drillFilter === 'all') return all;
+      return all.filter((d) => d.type === App.drillFilter);
+    }
+
+    function renderDrillHtml(mod) {
+      const base = (mod.drills || []).filter((d) => !d.deprecated && !d.testOnly);
+      if (!base.length) return `<div class="card muted">No drill items in this module.</div><button class="btn btn-primary btn-full" id="dToTest">Go to Clearance Test &rarr;</button>`;
+      const pool = getDrillPool(mod);
+      if (App.drillIdx >= pool.length) App.drillIdx = 0;
+      const d = pool[App.drillIdx];
+
+      const types = ['all', 'flashcard', 'sequence', 'loadout', 'mcq'].filter((t) => t === 'all' || base.some((x) => x.type === t));
+      const filterBar = `<div class="chip-row mb-2">${types.map((t) =>
+        `<button class="chip ${App.drillFilter === t ? 'active' : ''}" data-dfilter="${t}">${t === 'all' ? 'All (' + base.length + ')' : t.toUpperCase()}</button>`
+      ).join('')}</div>`;
+
+      if (!d) return filterBar + '<div class="card muted">No items of this drill type.</div>';
+
+      const rec = App.state.progress[d.id];
+      const statusPill = rec?.redTagged ? '<span class="pill p1">Red-Tagged</span>' : rec?.mastered ? '<span class="pill ok">Mastered</span>' : '<span class="pill">' + esc(d.type) + '</span>';
+
+      let body = '';
+      if (d.type === 'flashcard') {
+        body = `<div class="flash-face" id="flashFlipBox">
+          <div class="tiny mb-1">${App.drillReveal ? 'ANSWER' : 'PROMPT (tap to reveal)'}</div>
+          <div style="font-size:15.5px;font-weight:${App.drillReveal ? '500' : '700'}">${formatLiteMarkdown(App.drillReveal ? d.back : d.front)}</div>
+        </div>
+        ${App.drillReveal ? `<div class="row mt-2">
+          <button class="btn btn-red" style="flex:1" id="fcMissBtn">Missed (Red-Tag)</button>
+          <button class="btn btn-green" style="flex:1" id="fcHitBtn">Got It</button>
+        </div>` : `<button class="btn btn-primary btn-full mt-2" id="fcRevealBtn">Reveal Answer</button>`}`;
+      } else if (d.type === 'sequence') {
+        if (!App.seqOrder.length || App.seqOrder._id !== d.id) {
+          const copy = [...(d.orderedItems || [])];
+          // deterministic shuffle avoiding already-sorted order when len > 1
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          if (copy.length > 1 && copy.every((v, i) => v === d.orderedItems[i])) [copy[0], copy[1]] = [copy[1], copy[0]];
+          App.seqOrder = copy;
+          App.seqOrder._id = d.id;
+        }
+        body = `<p><strong>${esc(d.prompt)}</strong></p>
+        <div class="tiny mb-1">Tap Up/Down to set the exact order.</div>
+        <div class="col">${App.seqOrder.map((it, i) => `
+          <div class="seq-item">
+            <span><strong class="mono">${i + 1}.</strong> ${esc(it)}</span>
+            <div class="row" style="gap:4px;flex-shrink:0">
+              <button class="icon-btn" data-seq-move="${i}:-1" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
+              <button class="icon-btn" data-seq-move="${i}:1" ${i === App.seqOrder.length - 1 ? 'disabled' : ''}>&darr;</button>
+            </div>
+          </div>`).join('')}
+        </div>
+        <button class="btn btn-primary btn-full mt-2" id="seqCheckBtn">Check Order</button>`;
+      } else if (d.type === 'loadout') {
+        const slots = d.slots || [];
+        body = `<p><strong>${esc(d.scenario || d.prompt || 'Select the right loadout:')}</strong></p>
+        <div class="col">${slots.map((sl) => `
+          <div class="field" style="margin-bottom:4px">
+            <label>${esc(sl.label)}</label>
+            <select data-loadout-slot="${esc(sl.key)}">
+              <option value="">-- Select --</option>
+              ${(sl.options || []).map((o) => `<option value="${esc(o)}" ${App.loadoutVals[sl.key] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+            </select>
+          </div>`).join('')}
+        </div>
+        <button class="btn btn-primary btn-full mt-2" id="loadoutCheckBtn">Verify Loadout</button>`;
+      } else {
+        // MCQ
+        const fb = App.drillFeedback && App.drillFeedback.id === d.id ? App.drillFeedback : null;
+        body = `<p><strong>${esc(d.prompt)}</strong></p>
+        <div class="col">${(d.options || []).map((op, i) => {
+          let cls = '';
+          if (fb) {
+            if (i === d.answerIndex) cls = 'correct';
+            else if (i === fb.picked && i !== d.answerIndex) cls = 'wrong';
+          }
+          return `<button class="opt-btn ${cls}" data-dmcq="${i}" ${fb ? 'disabled' : ''}>
+            <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${esc(op)}</span>
+          </button>`;
+        }).join('')}</div>`;
+      }
+
+      const fbHtml = App.drillFeedback && App.drillFeedback.id === d.id ? `
+        <div class="callout ${App.drillFeedback.ok ? 'ok' : 'danger'} mt-2">
+          <strong>${App.drillFeedback.ok ? pick(SENIOR_QUIPS.hit) : pick(SENIOR_QUIPS.miss)}</strong>
+          ${App.drillFeedback.msg ? `<div class="mt-1">${esc(App.drillFeedback.msg)}</div>` : ''}
+        </div>` : '';
+
+      return filterBar + `<div class="card">
+        <div class="row between mb-1">
+          <span class="tiny">Drill ${App.drillIdx + 1} / ${pool.length}</span>
+          ${statusPill}
+        </div>
+        ${body}
+        ${fbHtml}
+        ${(d.qualifiers && d.qualifiers.length) ? `<div class="tiny mt-1"><strong>Qualifiers:</strong> ${esc(d.qualifiers.join(' · '))}</div>` : ''}
+        ${renderSources(d.sources)}
+        <div class="row between mt-2">
+          <button class="btn btn-sm" id="drillPrevBtn">&larr; Prev</button>
+          <button class="btn btn-sm" id="drillDiscussBtn">Discuss</button>
+          <button class="btn btn-sm" id="drillNextBtn">Next &rarr;</button>
+        </div>
+      </div>
+      <button class="btn btn-amber btn-full" id="dToTest">Ready for Clearance Test (12 Qs, 80% pass) &rarr;</button>`;
+    }
+
+    function bindDrillEvents(root, mod) {
+      const pool = getDrillPool(mod);
+      const d = pool[App.drillIdx];
+
+      root.querySelectorAll('[data-dfilter]').forEach((b) => b.onclick = () => {
+        App.drillFilter = b.dataset.dfilter; App.drillIdx = 0; App.drillReveal = false; App.drillFeedback = null; App.loadoutVals = {}; render();
+      });
+      document.getElementById('dToTest')?.addEventListener('click', () => { App.activeTab = 'test'; render(); window.scrollTo({ top: 0 }); });
+      if (!d) return;
+
+      document.getElementById('drillPrevBtn')?.addEventListener('click', () => {
+        App.drillIdx = (App.drillIdx - 1 + pool.length) % pool.length; App.drillReveal = false; App.drillFeedback = null; App.loadoutVals = {}; render();
+      });
+      document.getElementById('drillNextBtn')?.addEventListener('click', () => {
+        App.drillIdx = (App.drillIdx + 1) % pool.length; App.drillReveal = false; App.drillFeedback = null; App.loadoutVals = {}; render();
+      });
+      document.getElementById('drillDiscussBtn')?.addEventListener('click', () => openDiscussForDrill(mod, d, App.drillFeedback?.picked));
+
+      // Flashcard
+      document.getElementById('flashFlipBox')?.addEventListener('click', () => { App.drillReveal = !App.drillReveal; render(); });
+      document.getElementById('fcRevealBtn')?.addEventListener('click', () => { App.drillReveal = true; render(); });
+      document.getElementById('fcHitBtn')?.addEventListener('click', async () => {
+        recordDrillResult(d.id, true, { moduleId: mod.id }); AudioFX.hit(); await persist();
+        App.drillIdx = (App.drillIdx + 1) % pool.length; App.drillReveal = false; render();
+      });
+      document.getElementById('fcMissBtn')?.addEventListener('click', async () => {
+        recordDrillResult(d.id, false, { moduleId: mod.id }); AudioFX.miss(); await persist();
+        toast('Sent to Red-Tag Queue (Day 1 → 3 → 7)');
+        App.drillIdx = (App.drillIdx + 1) % pool.length; App.drillReveal = false; render();
+      });
+
+      // Sequence
+      root.querySelectorAll('[data-seq-move]').forEach((b) => b.onclick = () => {
+        const [idxS, dirS] = b.dataset.seqMove.split(':');
+        const idx = parseInt(idxS, 10), dir = parseInt(dirS, 10);
+        const swap = idx + dir;
+        if (swap < 0 || swap >= App.seqOrder.length) return;
+        const idTag = App.seqOrder._id;
+        [App.seqOrder[idx], App.seqOrder[swap]] = [App.seqOrder[swap], App.seqOrder[idx]];
+        App.seqOrder._id = idTag;
+        AudioFX.tap(); render();
+      });
+      document.getElementById('seqCheckBtn')?.addEventListener('click', async () => {
+        const ok = App.seqOrder.every((v, i) => v === d.orderedItems[i]);
+        recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: App.seqOrder.join(' → ') });
+        if (ok) AudioFX.hit(); else AudioFX.miss();
+        App.drillFeedback = { id: d.id, ok, msg: ok ? (d.rationale || 'Correct order.') : `Correct order: ${d.orderedItems.join(' → ')}` };
+        await persist(); render();
+      });
+
+      // Loadout
+      root.querySelectorAll('[data-loadout-slot]').forEach((sel) => sel.onchange = () => {
+        App.loadoutVals[sel.dataset.loadoutSlot] = sel.value;
+      });
+      document.getElementById('loadoutCheckBtn')?.addEventListener('click', async () => {
+        const am = d.answerMap || {};
+        const keys = Object.keys(am);
+        const wrong = keys.filter((k) => App.loadoutVals[k] !== am[k]);
+        const ok = keys.length > 0 && wrong.length === 0;
+        recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: JSON.stringify(App.loadoutVals) });
+        if (ok) AudioFX.hit(); else AudioFX.miss();
+        const ansSummary = keys.map((k) => `${k}: ${am[k]}`).join(' | ');
+        App.drillFeedback = { id: d.id, ok, msg: ok ? (d.rationale || 'Exact kit.') : `Correct loadout — ${ansSummary}. ${d.rationale || ''}` };
+        await persist(); render();
+      });
+
+      // MCQ
+      root.querySelectorAll('[data-dmcq]').forEach((b) => b.onclick = async () => {
+        const picked = parseInt(b.dataset.dmcq, 10);
+        const ok = picked === d.answerIndex;
+        recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: d.options?.[picked] });
+        if (ok) AudioFX.hit(); else AudioFX.miss();
+        App.drillFeedback = { id: d.id, ok, picked, msg: d.rationale || '' };
+        await persist(); render();
+      });
+    }
+
+    /* ---- Stage 4: Clearance Test (Untimed default, 90s/Q optional) ---- */
+    function stopTestTimer() {
+      if (App.testTimerId) { clearInterval(App.testTimerId); App.testTimerId = null; }
+    }
+
+    function getTestPool(mod) {
+      const drillsById = new Map((mod.drills || []).filter((d) => !d.deprecated).map((d) => [d.id, d]));
+      const ids = Array.isArray(mod.testPoolIds) ? mod.testPoolIds : [];
+      const resolved = ids.map((id) => drillsById.get(id)).filter((x) => x && x.type === 'mcq');
+      if (resolved.length) return resolved;
+      return (mod.drills || []).filter((d) => !d.deprecated && d.type === 'mcq');
+    }
+
+    function renderTestHtml(mod) {
+      const pool = getTestPool(mod);
+      if (!pool.length) return '<div class="card muted">No MCQ items available for Clearance Test.</div>';
+
+      const sess = App.testSession && App.testSession.modId === mod.id ? App.testSession : null;
+      if (!sess) {
+        const st = getModuleStats(mod);
+        return `<div class="card">
+          <h3>Clearance Test — ${esc(mod.title || mod.id)}</h3>
+          <p class="muted">${pool.length} clinical-vignette question${pool.length > 1 ? 's' : ''}. Pass threshold: <strong>${PASS_PCT}%</strong>. Missed questions enter your Red-Tag Queue automatically.</p>
+          ${!st.briefingComplete ? '<div class="callout info">Skip-to-Quiz note: Briefing is still marked unread. You can still take the test — unread status stays flagged on the card.</div>' : ''}
+          <label class="switch mt-1 mb-2">
+            <input type="checkbox" id="testTimerChk" ${App.state.settings.timerEnabled ? 'checked' : ''} />
+            Enable optional timer (${TEST_SEC_PER_Q} sec per question)
+          </label>
+          <button class="btn btn-primary btn-full" id="startTestBtn">Start Clearance Test</button>
+        </div>`;
+      }
+
+      if (sess.finished) {
+        const total = sess.questions.length;
+        const right = sess.answers.filter((a) => a.ok).length;
+        const pct = Math.round((right / total) * 100);
+        const passed = pct >= PASS_PCT;
+        return `<div class="card">
+          <div class="row between">
+            <h3>Test Result: ${right} / ${total} (${pct}%)</h3>
+            <span class="pill ${passed ? 'ok' : 'p1'}">${passed ? 'CLEARED' : 'NOT CLEARED'}</span>
+          </div>
+          <div class="callout ${passed ? 'ok' : 'danger'} mt-1">${passed ? pick(SENIOR_QUIPS.pass) : pick(SENIOR_QUIPS.fail)}</div>
+          <div class="row mt-2">
+            <button class="btn btn-primary btn-sm" id="testCheatBtn">Open Quick Cheat Card</button>
+            <button class="btn btn-sm" id="retryTestBtn">Retake Test</button>
+            <button class="btn btn-sm" id="testRedTagBtn">View Red-Tag Queue</button>
+          </div>
+        </div>
+        <h4 class="mt-2">Review & Rationales</h4>
+        ${sess.questions.map((q, i) => {
+          const a = sess.answers[i] || {};
+          return `<div class="card tight">
+            <div class="row between mb-1">
+              <strong style="font-size:13.5px">Q${i + 1}. ${esc(q.prompt)}</strong>
+              <span class="pill ${a.ok ? 'ok' : 'p1'}">${a.ok ? 'Right' : (a.timedOut ? 'Timeout' : 'Missed')}</span>
+            </div>
+            <div class="tiny">Your answer: <strong>${esc(a.timedOut ? '(Time expired)' : (q.options?.[a.picked] ?? '—'))}</strong></div>
+            <div class="tiny" style="color:var(--green)">Correct: <strong>${esc(q.options?.[q.answerIndex] ?? '')}</strong></div>
+            <div class="muted mt-1">${esc(q.rationale || '')}</div>
+            ${renderSources(q.sources)}
+            <button class="btn btn-sm mt-1" data-discuss-test="${i}">Discuss Q${i + 1}</button>
+          </div>`;
+        }).join('')}`;
+      }
+
+      const q = sess.questions[sess.idx];
+      const timerTxt = sess.timed ? `<span class="pill ${sess.secLeft <= 15 ? 'p1' : 'warn'} mono" id="timerPill">${sess.secLeft}s</span>` : '<span class="pill">Untimed</span>';
+      return `<div class="card">
+        <div class="row between mb-1">
+          <span class="tiny">Question ${sess.idx + 1} / ${sess.questions.length}</span>
+          ${timerTxt}
+        </div>
+        <div class="bar mb-2"><i style="width:${((sess.idx) / sess.questions.length) * 100}%"></i></div>
+        <p style="font-size:15px"><strong>${esc(q.prompt)}</strong></p>
+        <div class="col">${(q.options || []).map((op, i) => `
+          <button class="opt-btn" data-tchoice="${i}">
+            <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${esc(op)}</span>
+          </button>`).join('')}
+        </div>
+        <div class="row between mt-2">
+          <button class="btn btn-sm" id="abortTestBtn">Exit Test</button>
+          <button class="btn btn-sm" id="discussCurTestBtn">Discuss (After Answer)</button>
+        </div>
+      </div>`;
+    }
+
+    function startTestTimer(mod) {
+      stopTestTimer();
+      const sess = App.testSession;
+      if (!sess || sess.finished || !sess.timed) return;
+      App.testTimerId = setInterval(async () => {
+        if (!App.testSession || App.testSession.finished || App.view !== 'module' || App.activeTab !== 'test') {
+          stopTestTimer(); return;
+        }
+        App.testSession.secLeft -= 1;
+        const pill = document.getElementById('timerPill');
+        if (pill) {
+          pill.textContent = `${Math.max(0, App.testSession.secLeft)}s`;
+          if (App.testSession.secLeft <= 15) pill.classList.add('p1');
+        }
+        if (App.testSession.secLeft <= 0) {
+          stopTestTimer();
+          await submitTestAnswer(mod, -1, true);
+        }
+      }, 1000);
+    }
+
+    async function submitTestAnswer(mod, picked, timedOut = false) {
+      const sess = App.testSession;
+      const q = sess.questions[sess.idx];
+      const ok = !timedOut && picked === q.answerIndex;
+      sess.answers.push({ id: q.id, picked, ok, timedOut });
+      recordDrillResult(q.id, ok, { moduleId: mod.id, wrongAnswer: timedOut ? 'Timed out' : q.options?.[picked] });
+      if (ok) AudioFX.hit(); else AudioFX.miss();
+
+      if (sess.idx + 1 >= sess.questions.length) {
+        sess.finished = true;
+        stopTestTimer();
+        const right = sess.answers.filter((a) => a.ok).length;
+        const pct = Math.round((right / sess.questions.length) * 100);
+        const passed = pct >= PASS_PCT;
+        const prev = App.state.progress[mod.id] || {};
+        App.state.progress[mod.id] = {
+          ...prev,
+          testAttempts: (prev.testAttempts || 0) + 1,
+          testBestPct: Math.max(prev.testBestPct || 0, pct),
+          testPassed: prev.testPassed || passed,
+          clearedAt: (prev.testPassed || passed) ? (prev.clearedAt || nowIso()) : null
+        };
+        touchActivity(mod.id, passed && !prev.testPassed);
+        if (passed) AudioFX.clear();
+        await persist();
+      } else {
+        sess.idx += 1;
+        sess.secLeft = TEST_SEC_PER_Q;
+        await persist();
+      }
+      render();
+      if (!sess.finished && sess.timed) startTestTimer(mod);
+    }
+
+    function bindTestEvents(root, mod) {
+      document.getElementById('testTimerChk')?.addEventListener('change', async (e) => {
+        App.state.settings.timerEnabled = e.target.checked;
+        await persist();
+      });
+      document.getElementById('startTestBtn')?.addEventListener('click', () => {
+        AudioFX.tap();
+        const qs = getTestPool(mod);
+        App.testSession = {
+          modId: mod.id, questions: qs, idx: 0, answers: [],
+          timed: !!App.state.settings.timerEnabled, secLeft: TEST_SEC_PER_Q, finished: false
+        };
+        render();
+        if (App.testSession.timed) startTestTimer(mod);
+      });
+      root.querySelectorAll('[data-tchoice]').forEach((b) => b.onclick = () => {
+        stopTestTimer();
+        submitTestAnswer(mod, parseInt(b.dataset.tchoice, 10), false);
+      });
+      document.getElementById('abortTestBtn')?.addEventListener('click', () => {
+        stopTestTimer(); App.testSession = null; render();
+      });
+      document.getElementById('discussCurTestBtn')?.addEventListener('click', () => {
+        toast('Answer first so the prompt stays spoiler-free.');
+      });
+      document.getElementById('testCheatBtn')?.addEventListener('click', () => {
+        App.activeTab = 'cheat'; render(); window.scrollTo({ top: 0 });
+      });
+      document.getElementById('retryTestBtn')?.addEventListener('click', () => {
+        App.testSession = null; render();
+      });
+      document.getElementById('testRedTagBtn')?.addEventListener('click', () => {
+        App.view = 'redtag'; render();
+      });
+      root.querySelectorAll('[data-discuss-test]').forEach((b) => b.onclick = () => {
+        const i = parseInt(b.dataset.discussTest, 10);
+        const q = App.testSession.questions[i];
+        const a = App.testSession.answers[i];
+        openDiscussForDrill(mod, q, a?.timedOut ? undefined : a?.picked, a?.timedOut);
+      });
+      if (App.testSession && !App.testSession.finished && App.testSession.timed) {
+        startTestTimer(mod);
+      }
+    }
+
+    /* ---- RED-TAG SPACED QUEUE ---- */
+    function renderRedTag(root) {
+      if (App.redTagSession) {
+        const s = App.redTagSession;
+        const cur = s.items[s.idx];
+        if (!cur) { App.redTagSession = null; renderRedTag(root); return; }
+        const d = cur.drill;
+        const fb = s.feedback;
+        let inner = '';
+        if (d.type === 'flashcard') {
+          inner = `<div class="flash-face" id="rtFlipBox">
+            <div class="tiny mb-1">${s.reveal ? 'ANSWER' : 'PROMPT (tap to reveal)'}</div>
+            <div>${formatLiteMarkdown(s.reveal ? d.back : d.front)}</div>
+          </div>
+          ${s.reveal ? `<div class="row mt-2">
+            <button class="btn btn-red" style="flex:1" id="rtMiss">Still Missed</button>
+            <button class="btn btn-green" style="flex:1" id="rtHit">Got It</button>
+          </div>` : `<button class="btn btn-primary btn-full mt-2" id="rtReveal">Reveal</button>`}`;
+        } else if (d.type === 'mcq') {
+          inner = `<p><strong>${esc(d.prompt)}</strong></p>
+          <div class="col">${(d.options || []).map((op, i) => {
+            let cls = '';
+            if (fb) {
+              if (i === d.answerIndex) cls = 'correct';
+              else if (i === fb.picked) cls = 'wrong';
+            }
+            return `<button class="opt-btn ${cls}" data-rtmcq="${i}" ${fb ? 'disabled' : ''}>
+              <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${esc(op)}</span>
+            </button>`;
+          }).join('')}</div>`;
+        } else {
+          // Sequence or loadout concise recall
+          const target = d.type === 'sequence' ? (d.orderedItems || []).join(' → ') : Object.entries(d.answerMap || {}).map(([k, v]) => `${k}: ${v}`).join(' | ');
+          inner = `<div class="flash-face" id="rtFlipBox">
+            <div class="tiny mb-1">${s.reveal ? 'EXPECTED ANSWER' : esc(d.type.toUpperCase() + ' RECALL (tap to reveal)')}</div>
+            <div>${esc(s.reveal ? target : (d.prompt || d.scenario || ''))}</div>
+          </div>
+          ${s.reveal ? `<div class="row mt-2">
+            <button class="btn btn-red" style="flex:1" id="rtMiss">Missed</button>
+            <button class="btn btn-green" style="flex:1" id="rtHit">Recalled Correctly</button>
+          </div>` : `<button class="btn btn-primary btn-full mt-2" id="rtReveal">Reveal</button>`}`;
+        }
+
+        root.innerHTML = `<div class="row between mb-1">
+          <button class="btn btn-sm" id="rtExitBtn">&larr; Back to Queue</button>
+          <span class="pill ${s.practiceOnly ? 'warn' : 'p1'}">${s.practiceOnly ? 'Practice (interval unchanged)' : 'Spaced Review'}</span>
+        </div>
+        <div class="card">
+          <div class="row between mb-1">
+            <span class="tiny">${s.idx + 1} / ${s.items.length} · ${esc(cur.mod.title || cur.mod.id)}</span>
+            <span class="tiny mono">Streak ${cur.rec.correctStreak || 0}/2</span>
+          </div>
+          ${inner}
+          ${fb ? `<div class="callout ${fb.ok ? 'ok' : 'danger'} mt-2">
+            <strong>${fb.ok ? 'Hit.' : 'Missed — reset to Day 1.'}</strong>
+            <div class="mt-1">${esc(d.rationale || '')}</div>
+          </div>
+          <div class="row mt-2">
+            <button class="btn btn-primary btn-sm" id="rtNextBtn">${s.idx + 1 < s.items.length ? 'Next Red-Tag →' : 'Finish Review'}</button>
+            <button class="btn btn-sm" id="rtDiscussBtn">Discuss</button>
+          </div>` : ''}
+        </div>`;
+
+        document.getElementById('rtExitBtn').onclick = () => { App.redTagSession = null; render(); };
+        document.getElementById('rtFlipBox')?.addEventListener('click', () => { s.reveal = !s.reveal; render(); });
+        document.getElementById('rtReveal')?.addEventListener('click', () => { s.reveal = true; render(); });
+        const finishItem = async (ok, picked) => {
+          recordDrillResult(cur.id, ok, { moduleId: cur.mod.id, wrongAnswer: d.options?.[picked] }, { practiceOnly: s.practiceOnly });
+          if (ok) AudioFX.hit(); else AudioFX.miss();
+          await persist();
+          if (d.type === 'mcq') { s.feedback = { ok, picked }; render(); }
+          else { advanceRT(); }
+        };
+        const advanceRT = () => {
+          s.reveal = false; s.feedback = null;
+          if (s.idx + 1 >= s.items.length) { App.redTagSession = null; toast('Red-Tag batch done.'); }
+          else s.idx += 1;
+          render();
+        };
+        document.getElementById('rtHit')?.addEventListener('click', () => finishItem(true));
+        document.getElementById('rtMiss')?.addEventListener('click', () => finishItem(false));
+        root.querySelectorAll('[data-rtmcq]').forEach((b) => b.onclick = () => finishItem(parseInt(b.dataset.rtmcq, 10) === d.answerIndex, parseInt(b.dataset.rtmcq, 10)));
+        document.getElementById('rtNextBtn')?.addEventListener('click', advanceRT);
+        document.getElementById('rtDiscussBtn')?.addEventListener('click', () => openDiscussForDrill(cur.mod, d, fb?.picked));
+        return;
+      }
+
+      const all = getRedTagItems();
+      const due = all.filter((x) => x.due);
+      const later = all.filter((x) => !x.due);
+
+      root.innerHTML = `<section class="card hero-card">
+        <h2>Red-Tag Spaced Queue</h2>
+        <div class="sr-line">Missed items resurface Day 1 → Day 3 → Day 7 until answered right twice in a row.</div>
+        <div class="row mt-2">
+          <button class="btn btn-primary" id="startDueRT" ${due.length ? '' : 'disabled'}>Review Due (${due.length})</button>
+          <button class="btn btn-sm" id="practiceAllRT" ${later.length ? '' : 'disabled'}>Practice Upcoming (No Interval Change)</button>
+        </div>
+      </section>
+      ${!all.length ? '<div class="card muted">Queue is clean. Keep it that way.</div>' : ''}
+      ${due.length ? `<h3>Due Now</h3>${due.map((it) => rtRow(it, true)).join('')}` : ''}
+      ${later.length ? `<h3 class="mt-2">Scheduled</h3>${later.map((it) => rtRow(it, false)).join('')}` : ''}`;
+
+      document.getElementById('startDueRT')?.addEventListener('click', () => {
+        App.redTagSession = { items: due, idx: 0, reveal: false, feedback: null, practiceOnly: false }; render();
+      });
+      document.getElementById('practiceAllRT')?.addEventListener('click', () => {
+        App.redTagSession = { items: later, idx: 0, reveal: false, feedback: null, practiceOnly: true }; render();
+      });
+    }
+
+    function rtRow(it, isDue) {
+      const dueStr = it.rec.nextReviewAt ? new Date(it.rec.nextReviewAt).toLocaleDateString() : 'Now';
+      return `<div class="card tight">
+        <div class="row between">
+          <span class="pill ${isDue ? 'p1' : 'warn'}">${isDue ? 'Due Now' : 'Due ' + esc(dueStr)}</span>
+          <span class="tiny mono">Streak ${it.rec.correctStreak || 0}/2</span>
+        </div>
+        <div class="mt-1" style="font-weight:600;font-size:13.5px">${esc(it.drill.prompt || it.drill.front || it.drill.scenario || it.id)}</div>
+        <div class="tiny">${esc(it.mod.title || it.mod.id)} · ${esc(it.drill.type)}</div>
+      </div>`;
+    }
+
+    /* ---- PARKING LOT ---- */
+    function renderPark(root) {
+      const list = App.state.parkingLot || [];
+      root.innerHTML = `<section class="card">
+        <h2>Parking Lot</h2>
+        <div class="sr-line mb-2">Dump random ward tangents here and stay on the active card. Check them after your shift.</div>
+        <div class="row" style="align-items:stretch">
+          <input type="text" id="parkInput" placeholder="e.g. Check Allen test sensitivity" style="flex:1" />
+          <button class="btn btn-primary" id="parkAddBtn">Park</button>
+        </div>
+      </section>
+      <div class="col">${list.length ? list.map((item, i) => {
+        const txt = typeof item === 'string' ? item : (item.text || JSON.stringify(item));
+        return `<div class="card tight row between" style="margin-bottom:0">
+          <span style="flex:1;word-break:break-word">${esc(txt)}</span>
+          <button class="btn btn-sm" data-del-park="${i}">Clear</button>
+        </div>`;
+      }).join('') : '<div class="card muted">Nothing parked yet. Good discipline.</div>'}</div>`;
+
+      const add = async () => {
+        const inp = document.getElementById('parkInput');
+        const v = inp.value.trim();
+        if (!v) return;
+        App.state.parkingLot.unshift(v);
+        inp.value = '';
+        AudioFX.tap();
+        await persist();
+        render();
+      };
+      document.getElementById('parkAddBtn').onclick = add;
+      document.getElementById('parkInput').onkeydown = (e) => { if (e.key === 'Enter') add(); };
+      root.querySelectorAll('[data-del-park]').forEach((b) => b.onclick = async () => {
+        App.state.parkingLot.splice(parseInt(b.dataset.delPark, 10), 1);
+        await persist(); render();
+      });
+    }
+
+    /* ---- SETTINGS, BACKUP, PACKS & API KEY ---- */
+    function renderSettings(root) {
+      const s = App.state.settings;
+      const savedKey = localStorage.getItem(API_KEY_STORAGE) || '';
+      const lastBak = App.state.lastBackupAt ? new Date(App.state.lastBackupAt).toLocaleString() : 'Never';
+      const persistLabel = App.persisted === true ? 'Granted (browser will try not to evict)' : (App.persisted === false ? 'Best-effort (install PWA over HTTPS)' : 'Checking...');
+
+      root.innerHTML = `<section class="card">
+        <h2>Settings & Shift Controls</h2>
+        <div class="col mt-1">
+          <label class="switch"><input type="checkbox" id="setSound" ${s.soundEnabled ? 'checked' : ''} /> Sound Effects (Web Audio)</label>
+          <label class="switch"><input type="checkbox" id="setTimer" ${s.timerEnabled ? 'checked' : ''} /> Clearance Test Timer (${TEST_SEC_PER_Q}s/Q)</label>
+          <label class="switch"><input type="checkbox" id="setTargetOn" ${s.dailyTargetEnabled !== false ? 'checked' : ''} /> Enable Daily Module Target</label>
+          <div class="field" id="targetQtyWrap" style="${s.dailyTargetEnabled === false ? 'opacity:0.45' : ''}">
+            <label>Daily Target (modules cleared/day)</label>
+            <input type="number" id="setTargetQty" min="1" max="10" value="${s.dailyTargetModules || 1}" ${s.dailyTargetEnabled === false ? 'disabled' : ''} />
+          </div>
+          <div class="tiny">Storage persistence: <strong>${esc(persistLabel)}</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Content Packs</h3>
+        <div class="tiny mb-2">Importing a newer pack version updates card text/citations without resetting your mastery progress.</div>
+        <div class="col" style="gap:6px;margin-bottom:10px">
+          ${(App.packs.length ? App.packs.map((p) =>
+            `<div class="row between" style="font-size:13px"><span><strong>${esc(p.title || p.packId)}</strong> <span class="tiny mono">v${esc(p.packVersion)}</span></span><span class="pill ok">${(p.modules || []).length} mod</span></div>`
+          ).join('') : '<div class="muted">No packs installed in IndexedDB yet.</div>')}
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" id="setImportPackBtn">Import Pack JSON</button>
+          <button class="btn btn-sm" id="setRescanBtn">Rescan ./packs/</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Save Backup (<code>jr1_save.json</code>)</h3>
+        <div class="tiny mb-2">Last backup: <strong>${esc(lastBak)}</strong>${isBackupDue() ? ' · <span style="color:var(--amber)">7+ days overdue</span>' : ''}<br>Your API key is <strong>excluded</strong> from backups so uploading to Google Drive stays safe.</div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" id="exportSaveBtn">1-Tap Export JSON</button>
+          <button class="btn btn-sm" id="importSaveBtn">Import Backup JSON</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Optional In-App Gemini API Chat</h3>
+        <div class="tiny mb-2">Stored solely in <code>localStorage</code> under <code>${API_KEY_STORAGE}</code> (never committed or exported). Use a free-tier Google AI Studio key with no billing linked. ${window.location.protocol === 'file:' ? '<strong>Note:</strong> CORS blocks some requests on <code>file://</code>; use the HTTPS GitHub Pages PWA.' : ''}</div>
+        <div class="field">
+          <label>Google AI Studio API Key</label>
+          <input type="password" id="apiKeyInput" value="${esc(savedKey)}" placeholder="AIza..." autocomplete="off" />
+        </div>
+        <div class="row mb-2">
+          <button class="btn btn-primary btn-sm" id="saveKeyBtn">Save Key Locally</button>
+          <button class="btn btn-red btn-sm" id="clearKeyBtn">Clear Key</button>
+          <button class="btn btn-sm" id="fetchModelsBtn">Fetch Models</button>
+        </div>
+        <div class="field">
+          <label>Model Selector (avoids 404s when IDs rotate)</label>
+          <select id="modelSelect">
+            <option value="${esc(s.geminiModel || '')}">${esc(s.geminiModel || '— Click "Fetch Models" or type below —')}</option>
+            ${App.availableModels.map((m) => `<option value="${esc(m)}" ${s.geminiModel === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Or paste exact model ID</label>
+          <input type="text" id="modelManual" value="${esc(s.geminiModel || '')}" placeholder="e.g. gemini-2.5-flash" />
+        </div>
+        <button class="btn btn-sm" id="saveModelBtn">Save Model Choice</button>
+      </section>`;
+
+      document.getElementById('setSound').onchange = async (e) => { App.state.settings.soundEnabled = e.target.checked; await persist(); };
+      document.getElementById('setTimer').onchange = async (e) => { App.state.settings.timerEnabled = e.target.checked; await persist(); };
+      document.getElementById('setTargetOn').onchange = async (e) => {
+        App.state.settings.dailyTargetEnabled = e.target.checked; await persist(); render();
+      };
+      document.getElementById('setTargetQty').onchange = async (e) => {
+        App.state.settings.dailyTargetModules = Math.max(1, Math.min(10, parseInt(e.target.value, 10) || 1));
+        await persist();
+      };
+      document.getElementById('setImportPackBtn').onclick = triggerPackFilePicker;
+      document.getElementById('setRescanBtn').onclick = async () => {
+        await loadRegistryAndPacks(); toast('Pack registry rescanned.'); render();
+      };
+      document.getElementById('exportSaveBtn').onclick = exportSaveJson;
+      document.getElementById('importSaveBtn').onclick = triggerSaveImportPicker;
+
+      document.getElementById('saveKeyBtn').onclick = () => {
+        const val = document.getElementById('apiKeyInput').value.trim();
+        if (val) { localStorage.setItem(API_KEY_STORAGE, val); toast('API key saved locally (excluded from backups).'); }
+        else toast('Key field is empty.');
+      };
+      document.getElementById('clearKeyBtn').onclick = () => {
+        localStorage.removeItem(API_KEY_STORAGE); document.getElementById('apiKeyInput').value = ''; toast('API key removed.');
+      };
+      document.getElementById('fetchModelsBtn').onclick = fetchGeminiModels;
+      document.getElementById('modelSelect').onchange = (e) => {
+        document.getElementById('modelManual').value = e.target.value;
+      };
+      document.getElementById('saveModelBtn').onclick = async () => {
+        const m = document.getElementById('modelManual').value.trim().replace(/^models\//, '');
+        App.state.settings.geminiModel = m;
+        await persist();
+        toast(m ? `Saved model: ${m}` : 'Model cleared.');
+      };
+    }
+
+    /* ================================================================
+       10. PACK IMPORT & SAVE EXPORT/IMPORT (MERGE VS REPLACE)
+    ================================================================ */
+    function triggerPackFilePicker() {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.json,application/json';
+      inp.onchange = async () => {
+        const f = inp.files?.[0]; if (!f) return;
+        try {
+          const pack = JSON.parse(await f.text());
+          if (!validatePack(pack)) { toast('Invalid pack schema (needs packId, packVersion, modules[]).'); return; }
+          await DB.putPack(pack);
+          App.packs = await DB.getAllPacks();
+          toast(`Loaded ${pack.packId} v${pack.packVersion}. Progress preserved.`);
+          render();
+        } catch (err) {
+          toast('Failed to parse pack JSON.');
+        }
+      };
+      inp.click();
+    }
+
+    async function exportSaveJson() {
+      App.state.lastBackupAt = nowIso();
+      await persist();
+      const installedPacks = {};
+      for (const p of App.packs) installedPacks[p.packId] = p.packVersion;
+      const payload = {
+        saveSchemaVersion: '1.0',
+        lastBackupAt: App.state.lastBackupAt,
+        firstActivityAt: App.state.firstActivityAt,
+        lastActivityAt: App.state.lastActivityAt,
+        installedPacks,
+        progress: App.state.progress,
+        streak: App.state.streak,
+        dailyLog: App.state.dailyLog,
+        parkingLot: App.state.parkingLot,
+        settings: App.state.settings
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jr1_save.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      toast('Exported jr1_save.json (API key excluded).');
+    }
+
+    function triggerSaveImportPicker() {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.json,application/json';
+      inp.onchange = async () => {
+        const f = inp.files?.[0]; if (!f) return;
+        try {
+          const data = JSON.parse(await f.text());
+          if (!data || !data.progress) { toast('Invalid jr1_save.json file.'); return; }
+          openModal(`<h3>Import Backup</h3>
+            <p class="muted">Found <strong>${Object.keys(data.progress).length}</strong> saved item records and <strong>${(data.parkingLot || []).length}</strong> parked items. Your local API key stays untouched.</p>
+            <div class="col mt-2">
+              <button class="btn btn-primary" id="impMergeBtn">Merge (Keep Latest / Highest Attempts)</button>
+              <button class="btn btn-amber" id="impReplaceBtn">Replace Local Save Completely</button>
+              <button class="btn" id="impCancelBtn">Cancel</button>
+            </div>`);
+          document.getElementById('impCancelBtn').onclick = closeModal;
+          document.getElementById('impReplaceBtn').onclick = async () => {
+            App.state = mergeDefaults(data);
+            await persist(); closeModal(); toast('Backup replaced local save.'); render();
+          };
+          document.getElementById('impMergeBtn').onclick = async () => {
+            const incoming = mergeDefaults(data);
+            const mergedProg = { ...App.state.progress };
+            for (const [k, v] of Object.entries(incoming.progress)) {
+              const cur = mergedProg[k];
+              if (!cur) { mergedProg[k] = v; continue; }
+              mergedProg[k] = (v.attempts || 0) >= (cur.attempts || 0) || (v.read && !cur.read) || (v.testBestPct || 0) > (cur.testBestPct || 0)
+                ? { ...cur, ...v, read: cur.read || v.read, testPassed: cur.testPassed || v.testPassed, testBestPct: Math.max(cur.testBestPct || 0, v.testBestPct || 0) }
+                : cur;
+            }
+            const parkSet = new Set([...App.state.parkingLot, ...incoming.parkingLot].map((x) => typeof x === 'string' ? x : JSON.stringify(x)));
+            App.state = {
+              ...App.state,
+              progress: mergedProg,
+              parkingLot: [...parkSet],
+              streak: (incoming.streak.days || 0) > (App.state.streak.days || 0) ? incoming.streak : App.state.streak,
+              lastBackupAt: incoming.lastBackupAt || App.state.lastBackupAt
+            };
+            await persist(); closeModal(); toast('Backup merged safely.'); render();
+          };
+        } catch {
+          toast('Could not parse backup JSON.');
+        }
+      };
+      inp.click();
+    }
+
+    /* ================================================================
+       11. UNIVERSAL AI "DISCUSS" DRAWER (3 Options + Fetch Models)
+    ================================================================ */
+    function buildBriefingContext(mod, b) {
+      const parts = [b.body || ''];
+      if (b.table) parts.push('Table: ' + b.table.headers.join(' | ') + '\n' + (b.table.rows || []).map((r) => r.join(' | ')).join('\n'));
+      if (b.checklist) parts.push('Checklist: ' + JSON.stringify(b.checklist));
+      if (b.seniorTrap) parts.push('Senior Reg Trap: ' + b.seniorTrap);
+      if (b.qualifiers?.length) parts.push('Qualifiers: ' + b.qualifiers.join('; '));
+      return { kind: 'briefing', moduleTitle: mod.title, title: b.title, body: parts.join('\n'), sources: b.sources || [] };
+    }
+
+    function openDiscussForModule(mod) {
+      const b = (mod.briefing || [])[0];
+      if (b) openDiscuss(buildBriefingContext(mod, b), b.title);
+      else openDiscuss({ kind: 'module', moduleTitle: mod.title, title: mod.title, body: `Module: ${mod.title} (${mod.subject})`, sources: [] }, mod.title);
+    }
+
+    function openDiscussForDrill(mod, d, pickedIdx, timedOut = false) {
+      const userAns = timedOut ? 'Time expired (no answer)' : (pickedIdx !== undefined && d.options ? d.options[pickedIdx] : 'Not recorded');
+      const lines = [
+        `Type: ${d.type}`,
+        `Prompt: ${d.prompt || d.front || d.scenario || ''}`,
+        d.options ? `Options: ${d.options.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join(' | ')}` : '',
+        d.answerIndex !== undefined && d.options ? `Correct Answer: ${d.options[d.answerIndex]}` : '',
+        d.back ? `Back: ${d.back}` : '',
+        d.orderedItems ? `Correct Order: ${d.orderedItems.join(' -> ')}` : '',
+        d.answerMap ? `Correct Loadout: ${JSON.stringify(d.answerMap)}` : '',
+        pickedIdx !== undefined || timedOut ? `User Answer: ${userAns}` : '',
+        d.rationale ? `Rationale: ${d.rationale}` : '',
+        d.qualifiers?.length ? `Qualifiers: ${d.qualifiers.join('; ')}` : ''
+      ].filter(Boolean).join('\n');
+      openDiscuss({ kind: 'drill', moduleTitle: mod.title, title: `${mod.title} — ${d.type.toUpperCase()}`, body: lines, sources: d.sources || [] }, d.id);
+    }
+
+    function buildGroundedPrompt(ctx, userQuestion = '') {
+      const citeText = (ctx.sources || []).map((s) => `- ${s.citation} [${s.badge || 'Source'}${s.verified === false ? ', unverified' : ''}]`).join('\n') || '- None listed';
+      return [
+        'SYSTEM RULES (Strict Anti-Hallucination — Sharp Senior Reg Tutor):',
+        '1. Use ONLY the active card text and citations below as verified facts.',
+        '2. Preserve all qualifiers exactly (adult vs. pediatric, stable vs. unstable, weight/renal/hepatic).',
+        '3. Cite lines from this card. If asked something absent here, state explicitly: "Not covered in this card." Do NOT fabricate doses, laws, or citations.',
+        '4. If adding helpful clinical context outside the card, clearly label it [OUTSIDE CARD — confirm against SOP / UpToDate].',
+        '5. If the question drifts off-topic, suggest adding it to the Parking Lot and returning to the drill.',
+        '',
+        `ACTIVE CARD: ${ctx.title} (Module: ${ctx.moduleTitle || ''})`,
+        ctx.body,
+        '',
+        'CITATIONS:',
+        citeText,
+        userQuestion ? `\nJR1 QUESTION: ${userQuestion}` : '\nJR1 QUESTION: [Type your specific question about this card here]'
+      ].join('\n');
+    }
+
+    function openDiscuss(ctx, label) {
+      App.discussContext = ctx;
+      App.chatHistory = [];
+      App.exchangeCount = 0;
+      document.getElementById('discussTitle').textContent = `Discuss: ${label}`;
+      document.getElementById('discussSub').textContent = `Only active card text + citations attached`;
+      document.getElementById('promptPreview').textContent = buildGroundedPrompt(ctx);
+      document.getElementById('chatLog').innerHTML = '';
+      document.getElementById('chatInput').value = '';
+      document.getElementById('exchangeNudge').classList.add('hidden');
+      const hasKey = !!localStorage.getItem(API_KEY_STORAGE);
+      document.getElementById('liveApiWarning').innerHTML = hasKey
+        ? `Live key loaded (${esc(App.state.settings.geminiModel || 'no model set — Fetch Models in Settings')}).`
+        : 'Add your free Google AI Studio key in Settings to chat inline. Use Copy Prompt / Open in Gemini above anytime.';
+      document.getElementById('discussBackdrop').classList.remove('hidden');
+    }
+
+    function closeDiscuss() {
+      document.getElementById('discussBackdrop').classList.add('hidden');
+    }
+
+    async function copyText(str) {
+      try {
+        await navigator.clipboard.writeText(str);
+        return true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        ta.remove();
+        return ok;
+      }
+    }
+
+    async function fetchGeminiModels() {
+      const key = document.getElementById('apiKeyInput').value.trim() || localStorage.getItem(API_KEY_STORAGE) || '';
+      if (!key) { toast('Paste your Google AI Studio API key first.'); return; }
+      toast('Fetching available models...');
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          headers: { 'x-goog-api-key': key }
+        });
+        if (!res.ok) {
+          toast(res.status === 400 || res.status === 403 ? 'Invalid or restricted API key.' : `Model list failed (HTTP ${res.status}).`);
+          return;
+        }
+        const json = await res.json();
+        const models = (json.models || [])
+          .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+          .map((m) => String(m.name || '').replace(/^models\//, ''))
+          .filter((id) => id.includes('gemini'));
+        App.availableModels = models;
+        if (!App.state.settings.geminiModel && models.length) {
+          App.state.settings.geminiModel = models.find((x) => x.includes('flash')) || models[0];
+          await persist();
+        }
+        toast(`Loaded ${models.length} Gemini models.`);
+        render();
+      } catch {
+        toast('Network/CORS error fetching models. Use HTTPS PWA or Copy Prompt.');
+      }
+    }
+
+    async function sendLiveChat() {
+      if (!App.discussContext) return;
+      const q = document.getElementById('chatInput').value.trim();
+      if (!q) return;
+      const key = localStorage.getItem(API_KEY_STORAGE) || '';
+      const model = (App.state.settings.geminiModel || '').trim();
+      if (!key) { toast('No API key saved. Use Copy Prompt or add key in Settings.'); return; }
+      if (!model) { toast('Select a model in Settings (Fetch Models) first.'); return; }
+
+      const log = document.getElementById('chatLog');
+      log.innerHTML += `<div class="chat-msg user">${esc(q)}</div>`;
+      document.getElementById('chatInput').value = '';
+      App.lastDiscussQuestion = q;
+      const sendBtn = document.getElementById('chatSendBtn');
+      sendBtn.disabled = true;
+
+      const contents = [];
+      if (!App.chatHistory.length) {
+        contents.push({ role: 'user', parts: [{ text: buildGroundedPrompt(App.discussContext, q) }] });
+      } else {
+        for (const msg of App.chatHistory) contents.push(msg);
+        contents.push({ role: 'user', parts: [{ text: q }] });
+      }
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({ contents })
+        });
+        if (!res.ok) {
+          let errMsg = `HTTP ${res.status}. `;
+          if (res.status === 429) errMsg += 'Free-tier quota/rate limit hit — use Copy Prompt or retry shortly.';
+          else if (res.status === 404) errMsg += 'Model ID not found/rotated — tap Fetch Models in Settings.';
+          else if (res.status === 400 || res.status === 403) errMsg += 'Check your API key in Settings.';
+          log.innerHTML += `<div class="chat-msg ai">${esc(errMsg)}</div>`;
+        } else {
+          const data = await res.json();
+          const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || 'No reply text returned.';
+          if (!App.chatHistory.length) {
+            App.chatHistory.push({ role: 'user', parts: [{ text: buildGroundedPrompt(App.discussContext, q) }] });
+          } else {
+            App.chatHistory.push({ role: 'user', parts: [{ text: q }] });
+          }
+          App.chatHistory.push({ role: 'model', parts: [{ text }] });
+          App.exchangeCount += 1;
+          log.innerHTML += `<div class="chat-msg ai">${formatLiteMarkdown(text)}</div>`;
+          if (App.exchangeCount >= 4) {
+            document.getElementById('exchangeNudge').classList.remove('hidden');
+            document.getElementById('exchangeNudgeText').textContent = `${App.exchangeCount} exchanges deep. Park any tangent and return to drills.`;
+          }
+        }
+      } catch {
+        log.innerHTML += `<div class="chat-msg ai">Offline or CORS blocked. Use Copy Grounded Prompt above.</div>`;
+      } finally {
+        sendBtn.disabled = false;
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+
+    /* ================================================================
+       12. GLOBAL WIRE-UP, SERVICE WORKER & BOOT
+    ================================================================ */
+    function bindShell() {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.onclick = () => {
+          AudioFX.tap();
+          App.view = btn.dataset.view;
+          render();
+          window.scrollTo({ top: 0 });
+        };
+      });
+
+      document.getElementById('soundToggleBtn').onclick = async () => {
+        App.state.settings.soundEnabled = !App.state.settings.soundEnabled;
+        await persist();
+      };
+      document.getElementById('backupBadge').onclick = () => { App.view = 'settings'; render(); };
+      document.getElementById('parkQuickBtn').onclick = () => {
+        openModal(`<h3>Quick Park Tangent</h3>
+          <div class="field"><label>Log it and get back to the shift</label><input id="qParkIn" type="text" placeholder="Question to look up later..." /></div>
+          <div class="row"><button class="btn btn-primary" id="qParkSave">Save to Parking Lot</button><button class="btn" id="qParkCancel">Cancel</button></div>`);
+        document.getElementById('qParkCancel').onclick = closeModal;
+        document.getElementById('qParkSave').onclick = async () => {
+          const v = document.getElementById('qParkIn').value.trim();
+          if (v) { App.state.parkingLot.unshift(v); await persist(); toast('Parked.'); }
+          closeModal(); if (App.view === 'park') render();
+        };
+        setTimeout(() => document.getElementById('qParkIn')?.focus(), 40);
+      };
+
+      // Discuss drawer controls
+      document.getElementById('closeDiscussBtn').onclick = closeDiscuss;
+      document.getElementById('discussBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'discussBackdrop') closeDiscuss();
+      });
+      document.getElementById('copyPromptBtn').onclick = async () => {
+        if (!App.discussContext) return;
+        const ok = await copyText(buildGroundedPrompt(App.discussContext));
+        toast(ok ? 'Grounded prompt copied — paste in any AI.' : 'Copy failed — expand preview and copy manually.');
+      };
+      document.getElementById('openGeminiBtn').onclick = async () => {
+        if (!App.discussContext) return;
+        await copyText(buildGroundedPrompt(App.discussContext));
+        toast('Prompt copied — paste inside Gemini.');
+        window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      };
+      document.getElementById('chatSendBtn').onclick = sendLiveChat;
+      document.getElementById('nudgeParkBtn').onclick = async () => {
+        const txt = App.lastDiscussQuestion || `Follow up on: ${App.discussContext?.title || 'card'}`;
+        App.state.parkingLot.unshift(txt); await persist(); toast('Sent to Parking Lot.');
+      };
+      document.getElementById('nudgeBackBtn').onclick = closeDiscuss;
+    }
+
+    async function registerSW() {
+      if (!('serviceWorker' in navigator) || (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')) return;
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        const promptReload = (worker) => {
+          App.waitingSW = worker;
+          toast('New version available — tap to reload.', 'Reload', () => {
+            worker.postMessage({ type: 'SKIP_WAITING' });
+          }, 0);
+        };
+        if (reg.waiting) promptReload(reg.waiting);
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) promptReload(nw);
+          });
+        });
+        let refreshed = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshed) { refreshed = true; window.location.reload(); }
+        });
+      } catch {}
+    }
+
+    async function boot() {
+      bindShell();
+      App.state = await DB.getState();
+      if (navigator.storage && navigator.storage.persist) {
+        try { App.persisted = await navigator.storage.persist(); } catch { App.persisted = false; }
+      }
+      await loadRegistryAndPacks();
+      render();
+      registerSW();
+    }
+
+    boot();
+  })();
+  </script>
+</body>
+</html>
