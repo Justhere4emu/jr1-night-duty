@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "pack3b_basic_sciences",
+  "packVersion": "1.0.0",
+  "title": "P3b · Basic Surgical Sciences",
+  "priority": "P3",
+  "svgLibrary": {
+    "svg-teg-coag": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>TEG Tracing Anatomy &amp; Targeted Blood Products</text><line x1='24' y1='102' x2='336' y2='102' stroke='#47607a' stroke-width='1.5' stroke-dasharray='4 3'/><path d='M28,102 L78,102 C102,102 124,62 178,60 C235,60 278,66 330,72' fill='none' stroke='#14b8a6' stroke-width='2.5'/><path d='M28,102 L78,102 C102,102 124,142 178,144 C235,144 278,138 330,132' fill='none' stroke='#14b8a6' stroke-width='2.5'/><line x1='78' y1='42' x2='78' y2='156' stroke='#38bdf8' stroke-width='1.2'/><text x='53' y='40' fill='#7dd3fc' font-size='8' font-weight='bold' text-anchor='middle' font-family='sans-serif'>R (5-10m)</text><text x='53' y='50' fill='#cbd5e1' font-size='7.2' text-anchor='middle' font-family='sans-serif'>Factors → FFP</text><line x1='112' y1='42' x2='112' y2='156' stroke='#f59e0b' stroke-width='1.2'/><text x='116' y='40' fill='#fde68a' font-size='8' font-weight='bold' text-anchor='start' font-family='sans-serif'>K / α-angle</text><text x='116' y='50' fill='#cbd5e1' font-size='7.2' text-anchor='start' font-family='sans-serif'>Fibrin → Cryo</text><line x1='182' y1='60' x2='182' y2='144' stroke='#10b981' stroke-width='1.5'/><text x='190' y='84' fill='#6ee7b7' font-size='8.3' font-weight='bold' font-family='sans-serif'>MA (50-70mm)</text><text x='190' y='95' fill='#cbd5e1' font-size='7.2' font-family='sans-serif'>80% Plt → Plt/DDAVP</text><text x='295' y='53' fill='#fca5a5' font-size='8' font-weight='bold' text-anchor='middle' font-family='sans-serif'>LY30 (&gt;8%)</text><text x='295' y='63' fill='#cbd5e1' font-size='7.2' text-anchor='middle' font-family='sans-serif'>Lysis → TXA</text><rect x='14' y='160' width='332' height='24' rx='6' fill='#15202d' stroke='#47607a'/><text x='180' y='175' fill='#cbd5e1' font-size='8' text-anchor='middle' font-family='sans-serif'>ROTEM equivalents: CT = R  •  CFT/α = K/α  •  MCF = MA  •  ML/CL = LY30</text></svg>",
+    "svg-biochem-aki-refeed": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Refeeding Syndrome &amp; KDIGO AKI Staging</text><rect x='14' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#ef4444'/><text x='95' y='46' fill='#fca5a5' font-size='9.5' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Refeeding (ASPEN/NICE)</text><text x='23' y='62' fill='#e6edf3' font-size='8.1' font-family='sans-serif'>• Insulin surge → shifts inside:</text><text x='23' y='74' fill='#fde68a' font-size='8.3' font-weight='bold' font-family='sans-serif'>  ↓ PO4³⁻  •  ↓ K⁺  •  ↓ Mg²⁺</text><text x='23' y='87' fill='#fca5a5' font-size='8.1' font-weight='bold' font-family='sans-serif'>• Thiamine 100 mg BEFORE</text><text x='23' y='98' fill='#e6edf3' font-size='8.1' font-family='sans-serif'>  dextrose / calories!</text><text x='23' y='111' fill='#cbd5e1' font-size='7.8' font-family='sans-serif'>• Manifests within 5 days</text><text x='23' y='123' fill='#cbd5e1' font-size='7.8' font-family='sans-serif'>• Start slow kcal + electrolytes</text><rect x='184' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#14b8a6'/><text x='265' y='46' fill='#5eead4' font-size='9.5' font-weight='bold' text-anchor='middle' font-family='sans-serif'>KDIGO AKI (Higher Wins)</text><text x='193' y='62' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>St 1: ≥0.3/48h or 1.5–1.9×;</text><text x='193' y='72' fill='#9db0c4' font-size='7.5' font-family='sans-serif'>      UOP &lt;0.5 mL/kg/h × 6–12h</text><text x='193' y='85' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>St 2: 2.0–2.9×; UOP &lt;0.5 ≥12h</text><text x='193' y='98' fill='#fca5a5' font-size='7.9' font-weight='bold' font-family='sans-serif'>St 3: ≥3× or ≥4.0 or RRT;</text><text x='193' y='108' fill='#9db0c4' font-size='7.5' font-family='sans-serif'>      UOP &lt;0.3 ≥24h / anuria ≥12h</text><text x='193' y='122' fill='#5eead4' font-size='7.7' font-family='sans-serif'>FENa &lt;1% | Diuretics: FEUrea &lt;35%</text><rect x='14' y='154' width='332' height='28' rx='6' fill='#15202d' stroke='#47607a'/><text x='180' y='171' fill='#cbd5e1' font-size='8.1' text-anchor='middle' font-family='sans-serif'>Child-Pugh: A (5–6) • B (7–9) • C (10–15)  |  CA 19-9: 5–10% Lewis-neg = 0</text></svg>",
+    "svg-anat-triangles": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Laparoscopic Groin Triangles &amp; Strasberg CVS</text><rect x='14' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#ef4444'/><text x='95' y='46' fill='#fca5a5' font-size='9.5' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Groin Danger Zones (TEP/TAPP)</text><text x='23' y='62' fill='#fca5a5' font-size='8.1' font-weight='bold' font-family='sans-serif'>• Triangle of Doom:</text><text x='23' y='73' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>  Vas + gonadal → Ext. iliac v.</text><text x='23' y='87' fill='#fde68a' font-size='8.1' font-weight='bold' font-family='sans-serif'>• Triangle of Pain:</text><text x='23' y='98' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>  Gonadal + iliopubic → LFCN/GFN</text><text x='23' y='112' fill='#38bdf8' font-size='8.1' font-weight='bold' font-family='sans-serif'>• Corona Mortis (Cooper's):</text><text x='23' y='123' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>  Inf. epigastric ↔ obturator</text><rect x='184' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#14b8a6'/><text x='265' y='46' fill='#5eead4' font-size='9.5' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Strasberg CVS (All 3!)</text><text x='193' y='63' fill='#e6edf3' font-size='8.1' font-family='sans-serif'>1. Hepatocystic triangle cleared</text><text x='193' y='74' fill='#cbd5e1' font-size='7.4' font-family='sans-serif'>   of fat &amp; fibrous tissue</text><text x='193' y='88' fill='#e6edf3' font-size='8.1' font-family='sans-serif'>2. Lower 1/3 GB off cystic plate</text><text x='193' y='99' fill='#fca5a5' font-size='7.4' font-family='sans-serif'>   (&quot;2 windows&quot; alone ≠ CVS!)</text><text x='193' y='113' fill='#e6edf3' font-size='8.1' font-family='sans-serif'>3. ONLY 2 structures enter GB</text><text x='193' y='124' fill='#cbd5e1' font-size='7.4' font-family='sans-serif'>   (cystic duct + cystic artery)</text><rect x='14' y='154' width='332' height='28' rx='6' fill='#15202d' stroke='#47607a'/><text x='180' y='171' fill='#cbd5e1' font-size='8.1' text-anchor='middle' font-family='sans-serif'>Thyroid: RLN lies under/medial to Zuckerkandl tubercle (~91%) • Arcuate line: no post. sheath</text></svg>",
+    "svg-path-healing-fes": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Wound Tensile Strength &amp; Fat Embolism (Gurd)</text><rect x='14' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#14b8a6'/><text x='95' y='46' fill='#5eead4' font-size='9.5' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Wound Healing Curve</text><text x='23' y='63' fill='#e6edf3' font-size='8.1' font-family='sans-serif'>• Week 1: ~3% strength</text><text x='23' y='76' fill='#fde68a' font-size='8.1' font-weight='bold' text-anchor='middle' dx='54'>• Week 3: ~20% strength</text><text x='23' y='89' fill='#e6edf3' font-size='8.1' font-family='sans-serif'>• Peak (~3+ mo): ~70–80%</text><text x='23' y='101' fill='#fca5a5' font-size='7.8' font-weight='bold' font-family='sans-serif'>  (NEVER reaches 100%!)</text><text x='23' y='115' fill='#cbd5e1' font-size='7.7' font-family='sans-serif'>• Type III → Type I collagen</text><text x='23' y='127' fill='#cbd5e1' font-size='7.7' font-family='sans-serif'>• Macrophage = key orchestrator</text><rect x='184' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#f59e0b'/><text x='265' y='46' fill='#fde68a' font-size='9.5' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Fat Embolism (Gurd)</text><text x='193' y='63' fill='#fca5a5' font-size='8.1' font-weight='bold' font-family='sans-serif'>Major Criteria:</text><text x='193' y='75' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• Hypoxemia (PaO2 &lt;60 mmHg)</text><text x='193' y='87' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• CNS depression / confusion</text><text x='193' y='99' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• Axillary/conjunctival petechiae</text><text x='193' y='111' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• Pulmonary edema</text><text x='193' y='125' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>Minor: HR&gt;110, fever, retinal</text><rect x='14' y='154' width='332' height='28' rx='6' fill='#15202d' stroke='#47607a'/><text x='180' y='171' fill='#cbd5e1' font-size='8.1' text-anchor='middle' font-family='sans-serif'>Frozen section = fresh unfixed tissue (NO formalin!) • Routine biopsy = 10% NBF</text></svg>"
+  },
+  "modules": [
+    {
+      "id": "phys-surgical-homeostasis",
+      "title": "Surgical Physiology & Viscoelastic Coag",
+      "subject": "Physiology",
+      "wing": "Tier 1",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 22,
+      "briefing": [
+        {
+          "id": "phys-surgical-homeostasis-b01",
+          "title": "Cell-Based Coagulation & TEG / ROTEM Interpretation",
+          "body": "Modern hemostasis runs on cell surfaces (**Initiation → Amplification → Propagation → Fibrinolysis**), not merely two isolated test-tube cascades. Standard PT/INR and aPTT miss hyperfibrinolysis and platelet dysfunction — **TEG / ROTEM** maps each phase directly to targeted blood components.",
+          "svgId": "svg-teg-coag",
+          "table": {
+            "headers": ["TEG (ROTEM) Parameter", "Normal Reference*", "What It Reflects", "Targeted Intervention"],
+            "rows": [
+              ["**R time** (CT)", "~5–10 min (kaolin ~4–8)", "Enzymatic clotting factors (initiation / thrombin generation)", "**FFP** (`10–15 mL/kg`; reverse warfarin/heparin)"],
+              ["**K time** (CFT) & **α-angle**", "K: ~1–3 min | α: ~53–72°", "Fibrin polymerization & cross-linking rate (amplification)", "**Cryoprecipitate** (or fibrinogen concentrate)"],
+              ["**Maximum Amplitude — MA** (MCF)", "~50–70 mm (55–73)", "Max clot strength (**~80% platelets**, ~20% fibrin)", "**Platelet transfusion** (and/or **DDAVP `0.3 µg/kg`** for dysfunction)"],
+              ["**LY30** (ML / CL)", "**0%–8%** (RapidTEG ≥3%–7.5%)", "Clot lysis 30 min after MA (**hyperfibrinolysis**)", "**Tranexamic acid (`1 g` IV)**"]
+            ]
+          },
+          "qualifiers": ["*Reference ranges vary by activator (kaolin vs RapidTEG tissue factor vs native whole blood) and device — always read your machine's printed normal range and hospital MTP/TEG SOP."],
+          "seniorTrap": "Transfusing **FFP** automatically into a stable cirrhotic patient with an isolated INR `2.1` when **TEG parameters are completely normal** ('rebalanced hemostasis') adds volume overload and TRALI risk without stopping bleeding.",
+          "sources": [
+            {"citation": "Thromboelastography Review (PMC10725099) & LITFL / RadCall TEG Reference", "badge": "Peer-Reviewed Study", "verified": true}
+          ]
+        },
+        {
+          "id": "phys-surgical-homeostasis-b02",
+          "title": "Fluid Shifts, Stress Response, FRC & Post-Op Ileus",
+          "body": "Surgery and sepsis damage the **endothelial glycocalyx**, increasing capillary permeability so crystalloids leak rapidly into interstitium rather than obeying textbook intravascular ratios.",
+          "checklist": {
+            "steps": ["**Surgical Stress Response:** Afferent pain/tissue injury triggers **ACTH/cortisol**, **catecholamines**, **glucagon**, **ADH (SIADH-like free-water retention)**, and **RAAS (aldosterone Na⁺ retention, K⁺/H⁺ excretion)** → stress hyperglycemia, catabolism, and **early post-op oliguria (`<0.5 mL/kg/hr` can reflect ADH/stress rather than pure dehydration — assess volume before blind fluid boluses!)**.", "**Oxyhemoglobin Dissociation Curve:** Right shift (**CADET face Right:** **C**O₂, **A**cid/↓pH, **2,3-DPG**, **E**xercise, **T**emperature ↑) **unloads O₂ to tissues**; left shift (alkalosis, hypothermia, low 2,3-DPG in banked blood, CO/metHb) **holds O₂ tightly**.", "**Respiratory Mechanics:** Supine posture & upper-abdominal pain slash **Functional Residual Capacity (FRC)** below closing capacity → dependent airway closure, **V/Q mismatch**, and hypoxemia.", "**Post-Op Ileus vs Mechanical SBO:** Ileus stems from **sympathetic overactivity + enteric mast-cell/macrophage inflammation + opioids + electrolyte deficits (`K⁺, Mg²⁺`)** → pan-intestinal quiet distension (treat w/ multimodal opioid-sparing analgesia, early ambulation, electrolyte fix, gum chewing — **no blind prokinetics/neostigmine** until mechanical obstruction is excluded!)."]
+          },
+          "qualifiers": ["Epidural thoracic analgesia blunts sympathetic-driven ileus and stress hyperglycemia in major open abdominal cases per unit anesthesia protocol."],
+          "seniorTrap": "Chasing **POD 1 stress-induced ADH oliguria** (`25 mL/hr` with normal BP/HR/JVP) with **3 liters of hypotonic D5W** precipitates acute **postoperative hyponatremia**.",
+          "sources": [
+            {"citation": "Ganong / Sabiston Surgical Physiology Principles", "badge": "Textbook", "verified": false}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "phys-surgical-homeostasis-c01",
+          "title": "Post-Trauma TEG & POD 1 Oliguria Trap",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "34M post-damage-control laparotomy | Oozing diffusely | TEG: R 6 min, K 5.4 min, α 36°, MA 58 mm, LY30 14%",
+              "prompt": "Patient has diffuse microvascular ooze after massive resuscitation. Intern wants to give 6 units of FFP alone because 'all bleeding needs FFP'.",
+              "meters": {"stability": 55, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Target the actual TEG defects: Cryoprecipitate (prolonged K / low α = low fibrinogen) + IV Tranexamic Acid (LY30 14% = hyperfibrinolysis)", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "R time (6 min) is normal! K/α points to fibrinogen deficiency and LY30 >8% flags hyperfibrinolysis."},
+                {"label": "Give 6 units FFP alone and skip cryoprecipitate and TXA", "nextNode": "n1_bad", "delta": {"stability": -25, "trust": -25, "clockMin": 10}, "hint": "FFP has low fibrinogen concentration and fails to halt plasmin-driven clot lysis!"}
+              ]
+            },
+            "n1_bad": {
+              "prompt": "Bleeding persists — hematology/trauma senior points out normal R time with low α-angle and elevated LY30.",
+              "choices": [
+                {"label": "Administer Cryoprecipitate + IV TXA 1 g per TEG protocol", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 4}, "hint": "Match each TEG segment to its exact defect."}
+              ]
+            },
+            "n2": {
+              "vitals": "Next morning (POD 1): 48F | BP 122/78 | HR 78 | Warm hands | UOP 22 mL/hr × 3 hr | Na 134",
+              "prompt": "Normotensive, well-perfused post-op patient has low urine output from surgical **ADH/aldosterone stress surge**. Intern orders `2 L of 5% Dextrose` fast.",
+              "choices": [
+                {"label": "Assess volume status clinically first (avoid blind hypotonic D5W flood -> dilutional hyponatremia!); use judicious isotonic fluid only if truly hypovolemic", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Post-op ADH prevents free-water excretion — hypotonic fluids rapidly drop serum Na+!"},
+                {"label": "Infuse 2 L D5W wide open over 2 hours", "nextNode": "n3_warn", "delta": {"stability": -20, "trust": -20, "clockMin": 10}, "hint": "Causes acute symptomatic postoperative hyponatremia!"}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Sodium drops to 124 mEq/L with nausea — switch to isotonic maintenance and check volume status.",
+              "endState": "cleared",
+              "debrief": "TEG: K/α -> Cryo, LY30 -> TXA | Post-op ADH oliguria: never flood hypotonic D5W."
+            },
+            "n3": {
+              "prompt": "Coagulopathy reversed with targeted Cryo + TXA; post-op ADH oliguria handled without hyponatremia.",
+              "endState": "cleared",
+              "debrief": "Normal R = skip blind FFP; K/α = Cryo; LY30 = TXA | Respect post-op ADH water retention."
+            }
+          },
+          "sources": [{"citation": "PMC10725099 TEG & Surgical Physiology", "badge": "Peer-Reviewed Study", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "phys-surgical-homeostasis-f01", "type": "flashcard", "front": "Map the **4 core TEG parameters** (`R`, `K/α`, `MA`, `LY30`) to their **ROTEM equivalents** and **blood treatments**.", "back": "• **R (CT):** clotting factors → **FFP**\n• **K / α-angle (CFT / α):** fibrinogen → **Cryoprecipitate**\n• **MA (MCF):** platelets (~80%) / fibrin (~20%) → **Platelets / DDAVP**\n• **LY30 (ML/CL):** fibrinolysis → **Tranexamic acid**.", "sources": [{"citation": "LITFL / RadCall TEG Guide", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "phys-surgical-homeostasis-f02", "type": "flashcard", "front": "List the **6 triggers** that shift the **oxyhemoglobin dissociation curve to the RIGHT** (unloading O₂ to tissues).", "back": "**CADET, face Right:** ↑ **C**O₂ · **A**cidosis (↓ pH) · ↑ 2,3-**D**PG · **E**xercise · ↑ **T**emperature *(plus fetal-to-adult HbA shift)*.", "sources": [{"citation": "Respiratory Physiology", "badge": "Textbook", "verified": false}]},
+        {"id": "phys-surgical-homeostasis-s01", "type": "sequence", "prompt": "Order the **4 sequential phases** of the **cell-based model of hemostasis** mirrored by a TEG tracing.", "orderedItems": ["Initiation (Tissue Factor + Factor VIIa → small thrombin spark; TEG R time)", "Amplification (platelets & cofactors V, VIII, XI activated on platelet surface)", "Propagation (thrombin burst & fibrin cross-linking; TEG K, α-angle → MA)", "Fibrinolysis (plasmin-mediated clot remodeling/dissolution; TEG LY30)", "Targeted component replacement based on defective segment"], "sources": [{"citation": "LITFL TEG / Cell-Based Coagulation", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "phys-surgical-homeostasis-l01", "type": "loadout", "scenario": "Bleeding trauma patient with TEG: R 16 min, K 1.8 min, α 66°, MA 34 mm, LY30 1%.", "slots": [{"key": "r", "label": "Prolonged R Time (16 min)", "options": ["FFP (10–15 mL/kg)", "Tranexamic acid only", "No action"]}, {"key": "ma", "label": "Low MA (34 mm)", "options": ["Platelet transfusion", "Heparin drip", "Oral iron"]}, {"key": "ly", "label": "Normal LY30 (1%)", "options": ["No hyperfibrinolysis on TEG", "Massive fibrinolysis", "Artefact — ignore MA"]}], "answerMap": {"r": "FFP (10–15 mL/kg)", "ma": "Platelet transfusion", "ly": "No hyperfibrinolysis on TEG"}, "rationale": "R >10–15 min = factor deficiency (FFP); MA <40–50 mm = platelet deficit/dysfunction (platelets); LY30 0–8% = normal.", "sources": [{"citation": "PMC10725099 / RadCall TEG Guide", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "phys-surgical-homeostasis-q01", "type": "mcq", "testOnly": false, "prompt": "On a **TEG tracing**, a **prolonged K time and decreased α-angle** primarily indicate deficiency/dysfunction of which component (and what is the treatment)?", "options": ["Fibrinogen → Cryoprecipitate", "Factor VIII → DDAVP alone", "Plasminogen → Heparin", "Antithrombin III → Warfarin"], "answerIndex": 0, "rationale": "K time (time from 2 mm to 20 mm clot strength) and α-angle reflect fibrin polymerization and cross-linking.", "sources": [{"citation": "PMC10725099 / RadCall TEG Guide", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "phys-surgical-homeostasis-q02", "type": "mcq", "testOnly": false, "prompt": "Approximately what percentage of **Maximum Amplitude (MA)** on TEG is contributed by **platelets** vs **fibrin**?", "options": ["10% platelets / 90% fibrin", "~80% platelets / ~20% fibrin", "50% RBCs / 50% albumin", "100% calcium"], "answerIndex": 1, "rationale": "Low MA reflects thrombocytopenia or platelet dysfunction (e.g., aspirin, uremia) → platelets and/or DDAVP 0.3 µg/kg.", "sources": [{"citation": "LITFL / RadCall TEG Guide", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "phys-surgical-homeostasis-q03", "type": "mcq", "testOnly": false, "prompt": "An elevated **TEG LY30 (> 8%)** indicates which acute coagulopathy — and which drug reverses it?", "options": ["Factor V Leiden → Warfarin", "Thrombocytosis → Aspirin", "Hyperfibrinolysis → Tranexamic acid (e.g., 1 g IV)", "Vitamin K excess → Protamine"], "answerIndex": 2, "rationale": "LY30 measures percentage clot amplitude lost 30 min after MA due to plasmin-driven fibrinolysis.", "sources": [{"citation": "RadCall TEG Interpretation", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "phys-surgical-homeostasis-q04", "type": "mcq", "testOnly": true, "prompt": "Which **ROTEM** parameter corresponds directly to **TEG Maximum Amplitude (MA)**?", "options": ["CT (Clotting Time)", "CFT (Clot Formation Time)", "ML (Maximum Lysis)", "MCF (Maximum Clot Firmness)"], "answerIndex": 3, "rationale": "ROTEM CT = TEG R; CFT/α = K/α; MCF = MA; ML/CL = LY30.", "sources": [{"citation": "LITFL Thromboelastogram", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "phys-surgical-homeostasis-q05", "type": "mcq", "testOnly": true, "prompt": "A stable cirrhotic patient awaiting TIPS has **INR 2.2** and platelets 62,000, but a **completely normal TEG tracing**. Best interpretation?", "options": ["Functionally balanced hemostasis — routine prophylactic FFP is NOT required", "Imminent fatal hemorrhage — give 8 units FFP", "Laboratory impossibility", "Start warfarin"], "answerIndex": 0, "rationale": "In cirrhosis, procoagulant and anticoagulant factors fall together; normal TEG confirms balanced hemostasis.", "sources": [{"citation": "RadCall TEG Clinical Patterns", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "phys-surgical-homeostasis-q06", "type": "mcq", "testOnly": true, "prompt": "Which combination shifts the **oxyhemoglobin dissociation curve to the RIGHT**, enhancing oxygen unloading to ischemic surgical tissues?", "options": ["Hypothermia, alkalosis, low 2,3-DPG", "Fever, acidosis (low pH), elevated PaCO2, elevated 2,3-DPG", "Carbon monoxide poisoning", "Methemoglobinemia"], "answerIndex": 1, "rationale": "Right shift increases P50, releasing more O2 at a given tissue PO2.", "sources": [{"citation": "Respiratory Physiology", "badge": "Textbook", "verified": false}]},
+        {"id": "phys-surgical-homeostasis-q07", "type": "mcq", "testOnly": true, "prompt": "Why does **banked stored red blood cells** initially deliver oxygen less efficiently right after massive transfusion?", "options": ["Excess hemoglobin A2", "High pH 8.5", "Depleted 2,3-DPG shifts the oxyhemoglobin curve LEFT (tighter O2 binding)", "Zero iron content"], "answerIndex": 2, "rationale": "2,3-DPG takes hours to regenerate in vivo after transfusion.", "sources": [{"citation": "Transfusion & Blood Physiology", "badge": "Textbook", "verified": false}]},
+        {"id": "phys-surgical-homeostasis-q08", "type": "mcq", "testOnly": true, "prompt": "Why do **upper abdominal incisions** and supine bedrest predispose patients to postoperative hypoxemia?", "options": ["FRC increases by 200%", "Dead space drops to zero", "Pulmonary artery dilates massively", "Pain/splinting & supine posture drop Functional Residual Capacity (FRC) below closing capacity → V/Q mismatch"], "answerIndex": 3, "rationale": "Incentive spirometry, upright posture, and multimodal analgesia help restore FRC.", "sources": [{"citation": "Perioperative Pulmonary Physiology", "badge": "Textbook", "verified": false}]},
+        {"id": "phys-surgical-homeostasis-q09", "type": "mcq", "testOnly": true, "prompt": "Which hormonal surge explains why a normotensive, well-perfused POD 1 patient often has **low urine output (`~20–25 mL/hr`)** despite normal volume status?", "options": ["Surgical stress-induced ADH (vasopressin) & aldosterone release", "Excess ANP secretion", "Diabetes insipidus", "Complete bilateral ureteric ligation always"], "answerIndex": 0, "rationale": "Assess hemodynamic/volume status before giving fluid boluses, and avoid hypotonic D5W overload.", "sources": [{"citation": "Sabiston Surgical Stress Response", "badge": "Textbook", "verified": false}]},
+        {"id": "phys-surgical-homeostasis-q10", "type": "mcq", "testOnly": true, "prompt": "Primary physiological drivers of **postoperative paralytic ileus** after bowel handling?", "options": ["Excess parasympathetic vagal tone alone", "Sympathetic hyperactivity, enteric neuro-immune inflammation, opioids & hypokalemia/hypomagnesemia", "Hypercalcemia always", "Excess motilin"], "answerIndex": 1, "rationale": "Opioid-sparing analgesia, electrolyte repletion, early mobilization, and gum chewing shorten ileus.", "sources": [{"citation": "GI Surgical Physiology", "badge": "Textbook", "verified": false}]},
+        {"id": "phys-surgical-homeostasis-q11", "type": "mcq", "testOnly": true, "prompt": "In **Starling's revised capillary model**, why do large IV crystalloid boluses leak rapidly into the interstitium during **septic shock or major surgery**?", "options": ["Venous valves reverse permanently", "Lymphatics pump backward", "Inflammation degrades the endothelial glycocalyx, raising capillary permeability", "Albumin turns into glucose"], "answerIndex": 2, "rationale": "Glycocalyx shedding drives third-space edema when excessive crystalloid is infused.", "sources": [{"citation": "Microvascular Fluid Physiology", "badge": "Textbook", "verified": false}]},
+        {"id": "phys-surgical-homeostasis-q12", "type": "mcq", "testOnly": true, "prompt": "Standard **DDAVP (desmopressin)** IV dose used to improve **uremic or antiplatelet-induced platelet dysfunction** (when TEG shows low MA)?", "options": ["30 mg/kg IV", "3 g oral", "0.001 µg/kg", "0.3 µg/kg IV"], "answerIndex": 3, "rationale": "Releases von Willebrand factor multimers from endothelial Weibel-Palade bodies.", "sources": [{"citation": "RadCall TEG Clinical Patterns", "badge": "Peer-Reviewed Study", "verified": true}]}
+      ],
+      "testPoolIds": ["phys-surgical-homeostasis-q01","phys-surgical-homeostasis-q02","phys-surgical-homeostasis-q03","phys-surgical-homeostasis-q04","phys-surgical-homeostasis-q05","phys-surgical-homeostasis-q06","phys-surgical-homeostasis-q07","phys-surgical-homeostasis-q08","phys-surgical-homeostasis-q09","phys-surgical-homeostasis-q10","phys-surgical-homeostasis-q11","phys-surgical-homeostasis-q12"],
+      "phrases": [],
+      "cheatCard": {"quickRefs": ["TEG: R→FFP | K/α→Cryo | MA→Plt/DDAVP (0.3 µg/kg) | LY30 (>8%)→TXA 1 g", "Right shift (CADET): CO2, Acid, 2,3-DPG, Exercise, Temp | Post-op ADH ≠ dehydration"]}
+    },
+    {
+      "id": "biochem-nutrition-markers",
+      "title": "Refeeding, LFT/RFT & Tumor Markers",
+      "subject": "Biochemistry",
+      "wing": "Tier 1",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 24,
+      "briefing": [
+        {
+          "id": "biochem-nutrition-markers-b01",
+          "title": "Refeeding Syndrome (ASPEN/NICE) & KDIGO AKI Staging",
+          "body": "**Refeeding syndrome (RS)** occurs within **5 days** of reintroducing calories in starved/catabolic patients (low BMI, major weight loss, >5–10 days poor intake, alcohol use, oncology/GI fistula). Insulin surge drives **phosphate (`PO4³⁻`), potassium (`K⁺`), and magnesium (`Mg²⁺`)** intracellularly while depleting **thiamine** → arrhythmias, respiratory muscle failure, heart failure, and Wernicke encephalopathy.",
+          "svgId": "svg-biochem-aki-refeed",
+          "table": {
+            "headers": ["System / Guideline", "Verified Criteria & Action"],
+            "rows": [
+              ["Refeeding Prevention (ASPEN / NICE)", "**Thiamine `100 mg` BEFORE dextrose/feeding** (NICE: ≥30 min prior & BID × 7–10 d); start calories low & advance slowly; replace **PO4³⁻, K⁺, Mg²⁺** concurrently; restrict excess Na⁺/fluid; check lytes daily."],
+              ["KDIGO AKI Stage 1", "SCr **1.5–1.9× baseline** OR **≥ `0.3 mg/dL` (`26.5 µmol/L`) rise within 48 hr**; OR **UOP `< 0.5 mL/kg/hr` for `6–12 hr`**."],
+              ["KDIGO AKI Stage 2", "SCr **2.0–2.9× baseline**; OR **UOP `< 0.5 mL/kg/hr` for `≥ 12 hr`** *(higher stage wins when SCr & UOP differ)*."],
+              ["KDIGO AKI Stage 3", "SCr **≥ 3.0× baseline** OR **SCr ≥ `4.0 mg/dL` (`353.6 µmol/L`)** OR **RRT initiation**; OR **UOP `< 0.3 mL/kg/hr` for `≥ 24 hr`** OR **anuria `≥ 12 hr`**."],
+              ["Prerenal vs ATN Indices", "**`FENa < 1%`** suggests prerenal (`> 2–3%` ATN). **On diuretics, FENa is unreliable → use `FEUrea < 35%`** (prerenal) vs `> 50%` (intrinsic)."]
+            ]
+          },
+          "qualifiers": ["Nearly 50% of GFR must be lost before SCr rises, and SCr lags 24–48 hr — track hourly urine output alongside SCr. Confirm local phosphate IV infusion rates per ICU SOP."],
+          "seniorTrap": "Starting full **2,200 kcal/day TPN or high-dextrose fluids** on Day 1 in a starved GI-obstruction patient **without thiamine or phosphate/K⁺/Mg²⁺ checks** causes fatal hypophosphatemic respiratory arrest on Day 2–3.",
+          "sources": [
+            {"citation": "ASPEN Consensus & StatPearls: Refeeding Syndrome (NBK564513, Oct 28, 2026)", "badge": "Guideline / Law", "verified": true},
+            {"citation": "KDIGO AKI Staging & 2026 Update Summary (FIZE Med Dec 2026)", "badge": "Guideline / Law", "verified": true},
+            {"citation": "FENa vs FEUrea Calculator & Literature (PMC10371370 / iatroX Apr 2026)", "badge": "Peer-Reviewed Study", "verified": true}
+          ]
+        },
+        {
+          "id": "biochem-nutrition-markers-b02",
+          "title": "LFT Patterns, Child-Pugh & Surgical Tumor Markers",
+          "body": "**Tumor markers are for post-treatment SURVEILLANCE and staging/prognosis — NEVER standalone population screening!**",
+          "table": {
+            "headers": ["Score / Marker", "Verified Cutoff / Surgical Pitfall"],
+            "rows": [
+              ["Child-Pugh (5–15 pts)", "**5 items (1–3 pts each):** Bilirubin (`<2 / 2–3 / >3`), Albumin (`>3.5 / 2.8–3.5 / <2.8`), INR (`<1.7 / 1.7–2.2(2.3) / >2.2(2.3)`), Ascites (`None / Mild / Mod-Sev`), Encephalopathy (`None / Gr 1–2 / Gr 3–4`). **Class A: 5–6 · B: 7–9 · C: 10–15.**"],
+              ["**CEA**", "Colorectal cancer **post-resection surveillance** (pre-op baseline; rising trend signals recurrence). Falsely elevated in **smokers**, IBD, cirrhosis, pancreatitis."],
+              ["**CA 19-9** (`< 37 U/mL`)", "Pancreatic, cholangiocarcinoma & GBC monitoring. **2 major traps:** (1) **5%–10% of people are Lewis-antigen negative** (`Le a-b-`) and **cannot synthesize CA 19-9 at all**; (2) **benign obstructive jaundice / cholangitis** spikes CA 19-9 sharply (recheck after biliary drainage!)."],
+              ["**AFP**", "HCC surveillance (with USG in cirrhosis) & non-seminomatous germ cell tumors. Also rises in pregnancy, acute/chronic hepatitis, regenerating liver."],
+              ["**Calcitonin** (& CEA)", "Medullary thyroid carcinoma (MTC) diagnosis & post-thyroidectomy residual/recurrence monitoring."]
+            ]
+          },
+          "qualifiers": ["**Cholestatic vs Hepatocellular LFTs:** Disproportionate **ALP + GGT** elevation (GGT confirms hepatic origin over bone/placenta) points to biliary obstruction/cholestasis; high **AST/ALT** (`>1,000` in ischemia/viral/acetaminophen) points to hepatocellular injury."],
+          "seniorTrap": "Telling a deeply jaundiced CBD-stone patient they have 'incurable pancreatic cancer' based on an isolated **CA 19-9 of 950 U/mL** before relieving biliary obstruction is a classic surgical blunder.",
+          "sources": [
+            {"citation": "Child-Pugh Score — StatPearls (NBK542308) & MDCalc", "badge": "Guideline / Law", "verified": true},
+            {"citation": "Surgical Tumor Markers — CEA, CA 19-9, AFP Clinical Reviews (Nov 2026)", "badge": "Peer-Reviewed Study", "verified": true}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "biochem-nutrition-markers-c01",
+          "title": "Starved Enterocutaneous Fistula & Diuretic AKI",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "45M | BMI 15.8 | 12 days minimal intake | K+ 3.3, PO4 2.3, Mg 1.4 | Starting enteral/PN feeds",
+              "prompt": "Malnourished surgical patient is cleared to start nutrition support. Intern writes 'Start 2,400 kcal/day TPN immediately with zero extra vitamins or phosphate'.",
+              "meters": {"stability": 65, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Give Thiamine 100 mg BEFORE calories, start low-calorie gradual ramp, replace PO4³⁻, K⁺ & Mg²⁺ concurrently, monitor lytes daily", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "Exact ASPEN/NICE refeeding prevention bundle — prevents hypophosphatemic arrhythmia & Wernicke's!"},
+                {"label": "Infuse full 2,400 kcal TPN tonight without thiamine or electrolyte supplementation", "nextNode": "n1_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 48}, "hint": "Triggers severe refeeding hypophosphatemia (0.7 mg/dL), respiratory muscle paralysis, and heart failure!"}
+              ]
+            },
+            "n1_fail": {
+              "prompt": "48 hr later PO4 drops to 0.7 mg/dL and patient requires intubation! Always start slow + thiamine + lytes.",
+              "endState": "failed",
+              "debrief": "Refeeding risk: Thiamine 100 mg BEFORE dextrose/feeds + low initial kcal + PO4/K/Mg replacement."
+            },
+            "n2": {
+              "vitals": "Next bed: 66M post-op on IV furosemide | SCr jumped 1.0 → 2.3 mg/dL in 36 hr | FENa = 2.4% | FEUrea = 26%",
+              "prompt": "Stage this AKI under **KDIGO** and determine whether it is **prerenal** or **ATN**.",
+              "choices": [
+                {"label": "KDIGO Stage 2 (2.3× baseline) & Prerenal (FEUrea 26% < 35% — diuretics falsely raised FENa > 1%!)", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Nailed both KDIGO staging AND the diuretic FENa trap!"},
+                {"label": "KDIGO Stage 1 & Intrinsic ATN (because FENa > 2%)", "nextNode": "n3_warn", "delta": {"stability": -10, "trust": -20, "clockMin": 4}, "hint": "2.3× baseline is Stage 2, and loop diuretics force urinary Na+ excretion, invalidating FENa!"}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Nephrology notes 2.3× baseline = Stage 2 and FEUrea <35% confirms volume-responsive prerenal AKI despite diuretics.",
+              "endState": "cleared",
+              "debrief": "KDIGO 2.0–2.9× = Stage 2 | On diuretics, trust FEUrea (<35% prerenal) over FENa."
+            },
+            "n3": {
+              "prompt": "Refeeding syndrome prevented cleanly; diuretic-masked prerenal Stage 2 AKI resuscitated early.",
+              "endState": "cleared",
+              "debrief": "Thiamine 100 mg before feeds + PO4/K/Mg | KDIGO staging | FEUrea <35% on diuretics."
+            }
+          },
+          "sources": [{"citation": "ASPEN/NICE Refeeding & KDIGO / FEUrea Literature", "badge": "Guideline / Law", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "biochem-nutrition-markers-f01", "type": "flashcard", "front": "State the **3 hallmark electrolyte drops** + **key vitamin** in **Refeeding Syndrome** (and timing window).", "back": "Insulin surge drives **↓ Phosphate (`PO4³⁻`)**, **↓ Potassium (`K⁺`)**, and **↓ Magnesium (`Mg²⁺`)** intracellularly within **5 days** of reintroducing calories.\nGive **Thiamine `100 mg` BEFORE** dextrose/feeding.", "sources": [{"citation": "ASPEN Consensus / StatPearls NBK564513 (Oct 2026)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "biochem-nutrition-markers-f02", "type": "flashcard", "front": "Why can a patient with **advanced pancreatic adenocarcinoma** have a completely **normal (`0 U/mL`) CA 19-9**?", "back": "Approximately **5%–10% of the population lacks the Lewis blood-group antigen (`Le a-b-`)** and **cannot synthesize CA 19-9 at all** *(and benign obstructive jaundice falsely elevates it)*.", "sources": [{"citation": "CA 19-9 Clinical Review (Nov 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "biochem-nutrition-markers-s01", "type": "sequence", "prompt": "Order the safe initiation of nutrition in a **severely malnourished surgical patient** at high risk of **refeeding syndrome**.", "orderedItems": ["Check baseline PO4³⁻, K⁺, Mg²⁺, Na⁺, glucose & volume status", "Administer Thiamine 100 mg (≥30 min before dextrose/calories) + multivitamin", "Initiate low-calorie feeding cautiously (avoid full caloric load Day 1)", "Supplement PO4³⁻, K⁺ & Mg²⁺ concurrently and avoid sodium/fluid overload", "Monitor serum electrolytes & vitals closely during days 1–5"], "sources": [{"citation": "ASPEN / NICE Refeeding Guidelines", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "biochem-nutrition-markers-l01", "type": "loadout", "scenario": "Oliguric post-op patient taking IV furosemide; SCr rose 0.9 → 1.4 mg/dL in 24 hr.", "slots": [{"key": "stage", "label": "KDIGO AKI Stage", "options": ["Stage 1 (≥0.3 rise / 1.5–1.9×)", "Stage 2 (2.0–2.9×)", "Stage 3 (≥3.0×)"]}, {"key": "index", "label": "Preferred Fractional Excretion Index (on diuretic)", "options": ["FEUrea (<35% prerenal)", "FENa alone", "Serum amylase"]}, {"key": "action", "label": "If FEUrea = 24% & Volume Depleted", "options": ["Stop nephrotoxins + cautious isotonic resuscitation", "Add NSAID + aminoglycoside", "Restrict all fluids"]}], "answerMap": {"stage": "Stage 1 (≥0.3 rise / 1.5–1.9×)", "index": "FEUrea (<35% prerenal)", "action": "Stop nephrotoxins + cautious isotonic resuscitation"}, "rationale": "+0.5 mg/dL within 48 hr = KDIGO Stage 1; FEUrea remains valid despite loop diuretics.", "sources": [{"citation": "KDIGO AKI & PMC10371370", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q01", "type": "mcq", "testOnly": false, "prompt": "Which electrolyte drop is the **principal biochemical hallmark** driving respiratory failure, arrhythmia, and rhabdomyolysis in **Refeeding Syndrome**?", "options": ["Severe hypophosphatemia (alongside hypokalemia and hypomagnesemia)", "Hypernatremia", "Hypercalcemia", "Hyperchloremia"], "answerIndex": 0, "rationale": "Insulin-driven intracellular phosphate shift depletes ATP and 2,3-DPG across myocardium and diaphragm.", "sources": [{"citation": "ASPEN Consensus / StatPearls NBK564513", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q02", "type": "mcq", "testOnly": false, "prompt": "An oliguric surgical patient on **IV furosemide** has `FENa = 2.6%` and `FEUrea = 25%`. Most likely etiology of AKI?", "options": ["Intrinsic ATN (because FENa > 2%)", "Prerenal azotemia (diuretics falsely elevate FENa; FEUrea < 35% reflects intact proximal urea reabsorption)", "Post-renal prostatic obstruction always", "Rhabdomyolysis"], "answerIndex": 1, "rationale": "Loop/thiazide diuretics block distal sodium reabsorption, making FEUrea (<35% prerenal, >50% intrinsic) far more reliable.", "sources": [{"citation": "PMC10371370 / iatroX FENa Guide (Apr 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q03", "type": "mcq", "testOnly": false, "prompt": "A patient with benign **choledocholithiasis and obstructive jaundice** (`bilirubin 9.5 mg/dL`) has **CA 19-9 = 640 U/mL**. Best interpretation?", "options": ["100% proves metastatic pancreatic cancer", "Indicates HCC", "Biliary obstruction & cholangitis frequently cause false-positive CA 19-9 spikes — recheck after biliary decompression", "Proves Lewis-negative phenotype"], "answerIndex": 2, "rationale": "Biliary epithelial irritation and impaired biliary clearance raise CA 19-9 markedly without malignancy.", "sources": [{"citation": "CA 19-9 Clinical Review (Nov 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q04", "type": "mcq", "testOnly": true, "prompt": "Which **Child-Pugh score** range defines **Child-Pugh Class B** cirrhosis?", "options": ["3–4 points", "5–6 points", "12–15 points", "7–9 points (Class A: 5–6; Class C: 10–15)"], "answerIndex": 3, "rationale": "5 parameters (bilirubin, albumin, INR, ascites, encephalopathy) scored 1–3 each (range 5–15).", "sources": [{"citation": "StatPearls: Child-Pugh Score (NBK542308)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q05", "type": "mcq", "testOnly": true, "prompt": "Under **KDIGO AKI criteria**, a patient whose serum creatinine rises from **1.0 to 2.4 mg/dL** (`2.4×` baseline) with urine output `0.4 mL/kg/hr` for `8 hr` is assigned which overall stage?", "options": ["Stage 2 (higher stage governs when SCr and UOP criteria disagree)", "Stage 1 (because UOP <12 hr)", "Stage 3", "No AKI"], "answerIndex": 0, "rationale": "SCr 2.0–2.9× = Stage 2; UOP <0.5 for 6–12 hr = Stage 1; KDIGO assigns the higher stage.", "sources": [{"citation": "KDIGO AKI Staging (FIZE Med Dec 2026)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q06", "type": "mcq", "testOnly": true, "prompt": "What minimum **acute serum creatinine rise within 48 hours** meets **KDIGO Stage 1 AKI** (even before reaching 1.5× baseline)?", "options": ["≥ 0.1 mg/dL", "≥ 0.3 mg/dL (≥ 26.5 µmol/L)", "≥ 1.5 mg/dL", "≥ 4.0 mg/dL"], "answerIndex": 1, "rationale": "Small acute rises (≥0.3 mg/dL in 48 hr) carry significant surgical mortality.", "sources": [{"citation": "KDIGO AKI Staging", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q07", "type": "mcq", "testOnly": true, "prompt": "Recommended **ASPEN / NICE thiamine dose** before initiating dextrose or nutrition in a patient at risk of **refeeding syndrome**?", "options": ["1 mg oral once", "10 mg weekly", "100 mg before dextrose/feeding (NICE: ≥30 min prior & BID × 7–10 days)", "2,000 mg IV push"], "answerIndex": 2, "rationale": "Glucose metabolism rapidly consumes thiamine pyrophosphate, risking Wernicke's and lactic acidosis.", "sources": [{"citation": "ASPEN / StatPearls NBK564513 (Oct 2026)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q08", "type": "mcq", "testOnly": true, "prompt": "Primary evidence-based clinical use of **serum CEA** in colorectal cancer surgery?", "options": ["Mass screening of healthy 25-year-olds", "Replacing colonoscopy for initial tissue diagnosis", "Differentiating hemorrhoids from fissures", "Pre-op baseline & post-resection surveillance for recurrence (watch smoking false positives)"], "answerIndex": 3, "rationale": "Rising serial post-op CEA prompts restaging imaging for occult recurrence.", "sources": [{"citation": "Tumor Markers Review (Nov 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q09", "type": "mcq", "testOnly": true, "prompt": "Why is **serum lipase** generally preferred over **serum amylase** for diagnosing acute pancreatitis (especially if presentation is delayed 48–72 hr)?", "options": ["Lipase has higher pancreatic specificity and remains elevated longer (up to ~7–14 days vs ~3–5 days for amylase)", "Amylase never rises in pancreatitis", "Lipase predicts exact necrosis percentage", "Amylase is only found in kidney"], "answerIndex": 0, "rationale": "Amylase also rises in salivary disease, bowel perforation/ischemia, ectopic pregnancy, and macroamylasemia.", "sources": [{"citation": "Surgical Biochemistry Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "biochem-nutrition-markers-q10", "type": "mcq", "testOnly": true, "prompt": "Which enzyme helps confirm that an isolated elevated **alkaline phosphatase (ALP)** comes from the **hepatobiliary tract** rather than bone or pregnancy?", "options": ["CPK-MB", "Gamma-glutamyl transferase (GGT)", "Serum lipase", "Troponin I"], "answerIndex": 1, "rationale": "GGT rises alongside ALP in hepatobiliary disease but stays normal in isolated bone turnover.", "sources": [{"citation": "Hepatobiliary Biochemistry", "badge": "Textbook", "verified": false}]},
+        {"id": "biochem-nutrition-markers-q11", "type": "mcq", "testOnly": true, "prompt": "What percentage of the population is **Lewis blood-group negative (`Le a-b-`)** and therefore unable to produce **CA 19-9** even in metastatic pancreatic cancer?", "options": ["0%", "0.1%", "5%–10%", "75%"], "answerIndex": 2, "rationale": "A normal CA 19-9 never excludes pancreatic or biliary malignancy.", "sources": [{"citation": "CA 19-9 Clinical Review (Nov 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "biochem-nutrition-markers-q12", "type": "mcq", "testOnly": true, "prompt": "Within what timeframe after reintroducing calories do classic **refeeding syndrome** electrolyte shifts typically manifest (ASPEN)?", "options": ["Within 5 minutes", "After 6 months", "Only after 30 days", "Within 5 days of reintroducing calories"], "answerIndex": 3, "rationale": "Daily monitoring during the first 5 days catches hypophosphatemia and hypokalemia early.", "sources": [{"citation": "ASPEN Consensus Recommendations", "badge": "Guideline / Law", "verified": true}]}
+      ],
+      "testPoolIds": ["biochem-nutrition-markers-q01","biochem-nutrition-markers-q02","biochem-nutrition-markers-q03","biochem-nutrition-markers-q04","biochem-nutrition-markers-q05","biochem-nutrition-markers-q06","biochem-nutrition-markers-q07","biochem-nutrition-markers-q08","biochem-nutrition-markers-q09","biochem-nutrition-markers-q10","biochem-nutrition-markers-q11","biochem-nutrition-markers-q12"],
+      "phrases": [],
+      "cheatCard": {"quickRefs": ["Refeeding (≤5d): Thiamine 100 mg BEFORE dextrose/feeds + PO4/K/Mg + slow kcal", "KDIGO: ≥0.3/48h or 1.5× | Diuretics → FEUrea <35% | CA 19-9: 5-10% Lewis-neg = 0"]}
+    },
+    {
+      "id": "anat-surgical-triangles",
+      "title": "High-Yield Surgical Anatomy Triangles",
+      "subject": "Anatomy",
+      "wing": "Tier 1",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 24,
+      "briefing": [
+        {
+          "id": "anat-surgical-triangles-b01",
+          "title": "Strasberg Critical View of Safety & Laparoscopic Groin",
+          "body": "Bile duct injury in laparoscopic cholecystectomy drops sharply when surgeons achieve **all 3 criteria of Strasberg's Critical View of Safety (CVS)** before clipping or cutting anything.",
+          "svgId": "svg-anat-triangles",
+          "table": {
+            "headers": ["Landmark / Zone", "Exact Boundaries & Danger Contents"],
+            "rows": [
+              ["Strasberg CVS (ALL 3 required)", "(1) **Hepatocystic triangle** cleared of fat & fibrous tissue; (2) **Lower 1/3 of gallbladder dissected off the cystic plate** (liver bed); (3) **Two and ONLY two structures** seen entering gallbladder. *Creating '2 windows' alone does NOT fulfill CVS!*"],
+              ["Hepatocystic vs Calot's Triangle", "**Hepatocystic:** cystic duct, common hepatic duct, **inferior surface of liver**. (**Calot's original 1891:** superior border was the **cystic artery**.)"],
+              ["Hesselbach's Triangle", "Medial: **rectus abdominis** lateral border · Lateral: **inferior epigastric vessels** · Inferior: **inguinal ligament** (direct hernia = medial to IEA; indirect = lateral)."],
+              ["**Triangle of Doom** (Lap Groin)", "Medial: **vas deferens** · Lateral: **gonadal (spermatic) vessels** · Base: peritoneal fold. Contains **external iliac artery & vein** (plus deep circumflex iliac v., femoral n. deep) → **NO tacks/staples!**"],
+              ["**Triangle of Pain** (Lap Groin)", "Medial: **gonadal vessels** · Superior-lateral: **iliopubic tract**. Contains **lateral femoral cutaneous nerve** & **femoral branch of genitofemoral nerve** → tacking causes chronic neuralgia!"],
+              ["**Corona Mortis** ('Circle of Death')", "Anastomosis between **inferior epigastric / external iliac** and **obturator** vessels crossing **Cooper's (pectineal) ligament** → severe bleeding if torn!"]
+            ]
+          },
+          "qualifiers": ["If severe inflammation obscures Strasberg CVS, pivot to bailout strategies (subtotal cholecystectomy, fundus-first, or cholecystostomy) rather than clipping unverified ducts."],
+          "seniorTrap": "Thinking **two cleared windows** between cystic duct, cystic artery, and liver equals **Critical View of Safety** — without lifting the **lower third of the gallbladder off the cystic plate**, a tented **common bile duct** can still mimic the cystic duct.",
+          "sources": [
+            {"citation": "Strasberg & Brunt — Rationale and Use of the Critical View of Safety", "badge": "Guideline / Law", "verified": true},
+            {"citation": "Laparoscopic Inguinal Hernia Anatomy (Yang ATM / Dr. R.K. Mishra)", "badge": "Textbook", "verified": true}
+          ]
+        },
+        {
+          "id": "anat-surgical-triangles-b02",
+          "title": "Thyroid / Neck Landmarks, Arcuate Line & Anal Canal",
+          "body": "Four classic OT and viva landmarks every surgical JR1 gets grilled on at the scrub sink:",
+          "checklist": {
+            "steps": ["**Tubercle of Zuckerkandl (ZT) & RLN:** Lateral posterior projection of thyroid lobe (~73% of lobectomies); in **~90.6%**, the **recurrent laryngeal nerve (RLN)** runs directly **beneath/medial** to ZT just before entering the larynx at Berry's ligament. *Unilateral RLN injury → paramedian hoarseness; bilateral → acute airway stridor!* ", "**External Branch of Superior Laryngeal Nerve (EBSLN):** Runs close to the **superior thyroid artery** at the superior pole (Cernea classification) → ligate superior pole vessels **individually right on the thyroid capsule** to protect high-pitched voice.", "**Parathyroid Blood Supply:** Both superior and inferior parathyroid glands are predominantly supplied by branches of the **inferior thyroid artery** → preserve posterior capsule branches during total thyroidectomy.", "**Rectus Sheath & Arcuate Line (of Douglas):** ~1/3–1/2 way from umbilicus to pubis — **below the arcuate line**, ALL aponeuroses (EO, IO, TA) pass **anterior** to rectus abdominis, leaving only **transversalis fascia** posteriorly (explains inferior epigastric hematomas & Spigelian hernia near semilunar line!).", "**Anal Canal Dentate (Pectinate) Line:** **Above:** columnar epithelium, **visceral autonomic** (painless internal hemorrhoids!), superior rectal v. → **portal**, internal iliac/para-aortic nodes. **Below:** stratified squamous, **somatic inferior rectal nerve** (exquisitely painful thrombosed external piles / fissure!), inferior rectal v. → **systemic IVC**, superficial inguinal nodes."]
+          },
+          "qualifiers": ["Non-recurrent laryngeal nerve occurs in <1% on the right side (associated with aberrant retroesophageal right subclavian artery — arteria lusoria)."],
+          "seniorTrap": "Mass-ligating the **superior thyroid pedicle** high away from the capsule injures the **EBSLN**, and mass-ligating the **inferior thyroid artery trunk** laterally devascularizes the **parathyroid glands**.",
+          "sources": [
+            {"citation": "Zuckerkandl Tubercle & RLN Study (PMC4840449)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Gray's / Bailey & Love's Surgical Anatomy", "badge": "Textbook", "verified": false}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "anat-surgical-triangles-c01",
+          "title": "Lap Chole Window Trap & TEP Mesh Tacking",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "Laparoscopic cholecystectomy | Two small windows cleared | Gallbladder still attached to liver bed",
+              "prompt": "Junior resident clears one window between two structures and a second window above the upper structure, then picks up the clip applier saying 'Critical View of Safety achieved!'",
+              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "STOP clipping — dissect lower 1/3 of gallbladder off the cystic plate & clear hepatocystic triangle fully until all 3 Strasberg CVS criteria are met", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 4}, "hint": "Strasberg explicitly warns that creating '2 windows' alone does NOT fulfill CVS — CBD can still be tented up!"},
+                {"label": "Clip and divide the lower duct immediately", "nextNode": "n1_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 5}, "hint": "Classic Strasberg Type E common bile duct transection!"}
+              ]
+            },
+            "n1_fail": {
+              "prompt": "Bile pours from a transected common hepatic/bile duct! Never clip before dissecting the cystic plate.",
+              "endState": "failed",
+              "debrief": "2 windows alone ≠ CVS. Clear hepatocystic triangle + lift lower 1/3 GB off cystic plate + only 2 structures."
+            },
+            "n2": {
+              "prompt": "Next OT case: Laparoscopic TEP inguinal hernia repair. Where must you NEVER place metallic mesh tacks?",
+              "choices": [
+                {"label": "Avoid Triangle of Doom (external iliac vessels), Triangle of Pain (lateral femoral cutaneous / genitofemoral nerves), and Corona Mortis over Cooper's ligament", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Protects external iliac vessels, femoral/LFCN nerves, and aberrant obturator anastomosis!"},
+                {"label": "Place tacks deep between vas deferens and gonadal vessels and lateral below iliopubic tract", "nextNode": "n3_warn", "delta": {"stability": -30, "trust": -30, "clockMin": 4}, "hint": "Tacking inside Triangle of Doom lacerates external iliac vessels; Triangle of Pain causes disabling meralgia paresthetica!"}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Senior stops the tacker before hitting external iliac vein and lateral femoral cutaneous nerve.",
+              "endState": "cleared",
+              "debrief": "Doom = external iliac vessels | Pain = LFCN/genitofemoral | Corona mortis = aberrant obturator."
+            },
+            "n3": {
+              "prompt": "True Strasberg CVS obtained with zero bile duct injury; TEP mesh secured safely.",
+              "endState": "cleared",
+              "debrief": "3 CVS criteria + cystic plate | Groin Doom/Pain/Corona mortis spared."
+            }
+          },
+          "sources": [{"citation": "Strasberg CVS & Laparoscopic Groin Anatomy", "badge": "Guideline / Law", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "anat-surgical-triangles-f01", "type": "flashcard", "front": "State all **3 mandatory criteria** of **Strasberg's Critical View of Safety (CVS)**.", "back": "1. **Hepatocystic triangle** cleared of fat & fibrous tissue\n2. **Lower 1/3 of gallbladder** dissected off the **cystic plate** (liver bed)\n3. **Two and ONLY two structures** seen entering the gallbladder *(creating 2 windows alone is NOT enough!)*.", "sources": [{"citation": "Strasberg & Brunt CVS Paper", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "anat-surgical-triangles-f02", "type": "flashcard", "front": "Compare the **anal canal above vs below the dentate (pectinate) line** on innervation, venous drainage, and lymphatics.", "back": "**Above:** autonomic/visceral (**painless**), superior rectal v. → **portal**, internal iliac/para-aortic nodes.\n**Below:** somatic inferior rectal n. (**painful**), inferior rectal v. → **systemic IVC**, superficial inguinal nodes.", "sources": [{"citation": "Surgical Anatomy", "badge": "Textbook", "verified": false}]},
+        {"id": "anat-surgical-triangles-s01", "type": "sequence", "prompt": "Order the safe anatomical steps to achieve **Strasberg's Critical View of Safety** during laparoscopic cholecystectomy.", "orderedItems": ["Retract fundus cephalad & infundibulum inferolaterally to open hepatocystic triangle", "Clear fat & fibrous tissue from hepatocystic triangle (front and back)", "Dissect lower third of gallbladder off the whitish cystic plate", "Confirm ONLY two structures enter the gallbladder (check anterior & posterior)", "Apply clips and divide cystic duct and cystic artery"], "sources": [{"citation": "Strasberg & Brunt CVS Paper", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "anat-surgical-triangles-l01", "type": "loadout", "scenario": "Identify the anatomical hazard behind each laparoscopic groin landmark.", "slots": [{"key": "doom", "label": "Triangle of Doom (vas + gonadal)", "options": ["External iliac artery & vein", "Ureter", "Inferior vena cava"]}, {"key": "pain", "label": "Triangle of Pain (lateral to gonadal, below iliopubic tract)", "options": ["Lateral femoral cutaneous & genitofemoral nerves", "Sciatic nerve", "Obturator nerve only"]}, {"key": "cm", "label": "Corona Mortis (over Cooper's ligament)", "options": ["Inferior epigastric ↔ obturator arterial/venous anastomosis", "Portal-caval shunt", "Internal pudendal artery"]}], "answerMap": {"doom": "External iliac artery & vein", "pain": "Lateral femoral cutaneous & genitofemoral nerves", "cm": "Inferior epigastric ↔ obturator arterial/venous anastomosis"}, "rationale": "Core laparoscopic TEP/TAPP danger zones.", "sources": [{"citation": "Laparoscopic Inguinal Hernia Anatomy", "badge": "Textbook", "verified": true}]},
+        {"id": "anat-surgical-triangles-q01", "type": "mcq", "testOnly": false, "prompt": "Why does creating **'two windows'** alone during laparoscopic cholecystectomy **FAIL** to satisfy **Strasberg's Critical View of Safety**?", "options": ["The cystic plate (lower 1/3 of gallbladder bed) has NOT been exposed, so a tented common bile duct can still be mistaken for the cystic duct", "Windows require 4 clips", "Strasberg banned windows", "Only applies to open surgery"], "answerIndex": 0, "rationale": "Exposing the whitish cystic plate proves the structures entering the gallbladder cannot be the CBD/CHD.", "sources": [{"citation": "Strasberg & Brunt CVS Paper", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "anat-surgical-triangles-q02", "type": "mcq", "testOnly": false, "prompt": "Which major vessels lie directly inside the **Triangle of Doom** (bounded medially by vas deferens and laterally by spermatic/gonadal vessels)?", "options": ["Internal pudendal vessels", "External iliac artery and vein", "Superior mesenteric vessels", "Inferior epigastric vessels"], "answerIndex": 1, "rationale": "Placing tacks or cautery in the Triangle of Doom risks life-threatening external iliac hemorrhage.", "sources": [{"citation": "Laparoscopic Inguinal Hernia Anatomy", "badge": "Textbook", "verified": true}]},
+        {"id": "anat-surgical-triangles-q03", "type": "mcq", "testOnly": false, "prompt": "What is the **Corona Mortis ('Circle of Death')** encountered over Cooper's (pectineal) ligament during groin hernia or pelvic surgery?", "options": ["Thrombosed saphenous varix", "Lymph node of Cloquet", "Vascular anastomosis between the inferior epigastric / external iliac and obturator systems", "Ilioinguinal nerve"], "answerIndex": 2, "rationale": "Both ends bleed briskly if injured because both connect to major arterial/venous trunks.", "sources": [{"citation": "Laparoscopic Inguinal Hernia Anatomy", "badge": "Textbook", "verified": true}]},
+        {"id": "anat-surgical-triangles-q04", "type": "mcq", "testOnly": true, "prompt": "In **~90.6%** of thyroid lobectomies where a **Tubercle of Zuckerkandl (ZT)** is present (PMC4840449), where does the **recurrent laryngeal nerve (RLN)** lie relative to ZT?", "options": ["Superficial on anterior thyroid skin", "Inside the carotid sheath", "Lateral to strap muscles", "Directly beneath/medial to ZT as it ascends toward the cricothyroid junction"], "answerIndex": 3, "rationale": "ZT acts as a reliable pointer guiding careful bloodless dissection to the RLN.", "sources": [{"citation": "Zuckerkandl Tubercle Study (PMC4840449)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "anat-surgical-triangles-q05", "type": "mcq", "testOnly": true, "prompt": "How is the **external branch of the superior laryngeal nerve (EBSLN)** best protected during thyroidectomy?", "options": ["Ligate superior thyroid artery branches individually right on the superior pole capsule", "Mass-clamp the entire superior pedicle high above the pole", "Cut the cricothyroid muscle", "Ligate the internal carotid"], "answerIndex": 0, "rationale": "EBSLN innervates cricothyroid (vocal pitch tension) and often crosses close to the superior thyroid pedicle.", "sources": [{"citation": "Thyroid Surgical Anatomy", "badge": "Textbook", "verified": false}]},
+        {"id": "anat-surgical-triangles-q06", "type": "mcq", "testOnly": true, "prompt": "Which artery supplies the **majority of both superior and inferior parathyroid glands**?", "options": ["Superior thyroid artery exclusively", "Inferior thyroid artery", "Lingual artery", "Internal thoracic artery"], "answerIndex": 1, "rationale": "Ligate terminal branches close to the thyroid capsule rather than the main inferior thyroid artery trunk.", "sources": [{"citation": "Thyroid/Parathyroid Anatomy", "badge": "Textbook", "verified": false}]},
+        {"id": "anat-surgical-triangles-q07", "type": "mcq", "testOnly": true, "prompt": "What happens to the **posterior rectus sheath** below the **arcuate line (of Douglas)**?", "options": ["Becomes 3× thicker", "Turns into peritoneum only", "All three lateral abdominal aponeuroses pass anterior to rectus abdominis, leaving only transversalis fascia posteriorly", "Contains the spleen"], "answerIndex": 2, "rationale": "Explains why inferior epigastric vessel rupture creates large rectus sheath hematomas tracking into the pelvis.", "sources": [{"citation": "Abdominal Wall Anatomy", "badge": "Textbook", "verified": false}]},
+        {"id": "anat-surgical-triangles-q08", "type": "mcq", "testOnly": true, "prompt": "Which **3 structures** form the boundaries of **Hesselbach's (inguinal) triangle**?", "options": ["Inguinal ligament, sartorius, adductor longus", "Pectineus, Cooper's ligament, femoral vein", "External oblique, internal oblique, transversus", "Lateral border of rectus abdominis, inferior epigastric vessels, inguinal ligament"], "answerIndex": 3, "rationale": "Direct inguinal hernias protrude through Hesselbach's triangle (medial to inferior epigastric vessels).", "sources": [{"citation": "Inguinal Canal Anatomy", "badge": "Textbook", "verified": true}]},
+        {"id": "anat-surgical-triangles-q09", "type": "mcq", "testOnly": true, "prompt": "Which nerves are at highest risk of entrapment neuralgia if tacks are placed inside the **Triangle of Pain** (lateral to gonadal vessels, inferior to iliopubic tract)?", "options": ["Lateral femoral cutaneous nerve & femoral branch of genitofemoral nerve", "Vagus & phrenic nerves", "Pudendal & sciatic nerves", "Hypoglossal nerve"], "answerIndex": 0, "rationale": "Causes burning anterolateral thigh pain (meralgia paresthetica) or groin neuralgia.", "sources": [{"citation": "Laparoscopic Inguinal Hernia Anatomy", "badge": "Textbook", "verified": true}]},
+        {"id": "anat-surgical-triangles-q10", "type": "mcq", "testOnly": true, "prompt": "Why is an uncomplicated **internal hemorrhoid** (above the dentate line) typically **painless**, whereas a **thrombosed external hemorrhoid** (below) is excruciating?", "options": ["Internal piles lack blood vessels", "Above dentate line has visceral autonomic innervation; below has somatic inferior rectal nerve pain fibers", "External piles touch bone", "Dentate line blocks all sensation"], "answerIndex": 1, "rationale": "Also explains why rubber-band ligation must be placed well proximal to the dentate line.", "sources": [{"citation": "Anorectal Surgical Anatomy", "badge": "Textbook", "verified": false}]},
+        {"id": "anat-surgical-triangles-q11", "type": "mcq", "testOnly": true, "prompt": "What defines the **superior border** of the modern **hepatocystic triangle** (as distinct from Calot's original 1891 description)?", "options": ["Transverse colon", "Duodenum", "Inferior surface of the liver (Calot's original superior border was the cystic artery)", "Right renal vein"], "answerIndex": 2, "rationale": "Modern laparoscopic surgery clears the entire hepatocystic triangle up to the liver edge.", "sources": [{"citation": "Strasberg & Brunt CVS Paper", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "anat-surgical-triangles-q12", "type": "mcq", "testOnly": true, "prompt": "To which primary lymph node group do **squamous cell carcinomas of the anal margin / canal BELOW the dentate line** metastasize first?", "options": ["Mesenteric nodes", "Celiac nodes", "Mediastinal nodes", "Superficial inguinal lymph nodes"], "answerIndex": 3, "rationale": "Above dentate line drains to internal iliac / inferior mesenteric nodes; below drains to superficial inguinal nodes.", "sources": [{"citation": "Anorectal Surgical Anatomy", "badge": "Textbook", "verified": false}]}
+      ],
+      "testPoolIds": ["anat-surgical-triangles-q01","anat-surgical-triangles-q02","anat-surgical-triangles-q03","anat-surgical-triangles-q04","anat-surgical-triangles-q05","anat-surgical-triangles-q06","anat-surgical-triangles-q07","anat-surgical-triangles-q08","anat-surgical-triangles-q09","anat-surgical-triangles-q10","anat-surgical-triangles-q11","anat-surgical-triangles-q12"],
+      "phrases": [],
+      "cheatCard": {"quickRefs": ["Strasberg CVS: Hepatocystic triangle + lower 1/3 GB off cystic plate + ONLY 2 structures (2 windows ≠ CVS)", "Doom = ext iliac | Pain = LFCN/GFN | Corona mortis = inf epigastric↔obturator | Dentate line"]}
+    },
+    {
+      "id": "path-wound-embolism-staging",
+      "title": "Wound Healing, Fat Embolism & Frozen Section",
+      "subject": "Pathology",
+      "wing": "Tier 1",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 22,
+      "briefing": [
+        {
+          "id": "path-wound-embolism-staging-b01",
+          "title": "Wound Healing Phases, Tensile Strength & Failure Factors",
+          "body": "Wounds heal through **4 overlapping phases**: **(1) Hemostasis** (minutes — platelet plug + fibrin), **(2) Inflammation** (days 1–6 — neutrophils first, then **macrophages** as the central orchestrator), **(3) Proliferation** (day ~4 to week 3 — angiogenesis, **myofibroblast** contraction, granulation with **Type III collagen**, epithelialization), and **(4) Remodeling / Maturation** (week 3 to 12+ mo — **Type III replaced by stronger Type I collagen**).",
+          "svgId": "svg-path-healing-fes",
+          "table": {
+            "headers": ["Timepoint / Factor", "Verified Strength / Pathologic Mechanism"],
+            "rows": [
+              ["**Week 1** tensile strength", "**~3%** of original intact skin strength (closure relies almost entirely on sutures/fascial repair!)."],
+              ["**Week 3** tensile strength", "**~20%** of original intact skin strength (even though skin edges look healed!)."],
+              ["**Peak (≥ 3+ months)**", "**~70%–80%** maximum — **a healed scar NEVER regains 100% of unwounded skin strength**."],
+              ["Key Impairment Factors", "**Local:** ischemia/hypoxia, infection, foreign body, hematoma/seroma, tension, prior radiation. **Systemic:** malnutrition/protein loss, **Vitamin C** (proline/lysine hydroxylation), **Zinc** (DNA/RNA polymerase & MMP cofactor), uncontrolled diabetes, steroids, smoking."]
+            ]
+          },
+          "qualifiers": ["Healing timelines vary by tissue (e.g., GI mucosa/submucosa regains strength faster than skin/linea alba) and patient comorbidity."],
+          "seniorTrap": "Removing abdominal retention sutures or clearing heavy lifting at **2–3 weeks** because 'the skin scar looks nicely closed' ignores that fascial/dermal tensile strength is still only **~20%**.",
+          "sources": [
+            {"citation": "Wound Healing Review (PMC8432991) & Surgical Wound Staging (Sep 2026)", "badge": "Peer-Reviewed Study", "verified": true}
+          ]
+        },
+        {
+          "id": "path-wound-embolism-staging-b02",
+          "title": "Fat Embolism Syndrome (Gurd) & Frozen Section Rules",
+          "body": "**Fat Embolism Syndrome (FES)** typically develops **24–72 hours** after long-bone (femur/tibia) or pelvic fractures (occasionally pancreatitis/liposuction). Free fatty acids trigger endothelial/alveolar injury + marrow fat microemboli.",
+          "table": {
+            "headers": ["Topic", "Verified Criteria / Pathology Rule"],
+            "rows": [
+              ["**Gurd's Major Criteria**", "**Hypoxemia (`PaO2 < 60 mmHg`)** · **CNS depression / altered mental status** · **Petechial rash** (axillae, anterior neck/chest, subconjunctival — pathognomonic when present, ~20–50%) · **Pulmonary edema**."],
+              ["**Gurd's Minor Criteria**", "Tachycardia (`>110–120`), pyrexia (`>38.5°C`), **retinal emboli** (Purtscher-like), fat macroglobulinemia, unexplained anemia/thrombocytopenia, oliguria/anuria, high ESR."],
+              ["FES Treatment & Prevention", "Mainstay = **supportive respiratory/hemodynamic care** (O2, lung-protective ventilation; routine high-dose steroids/heparin not established standard). **Early operative fracture stabilization** prevents FES!"],
+              ["**Intraoperative Frozen Section**", "Send tissue **FRESH & UNFIXED** (moistened lightly w/ sterile saline or dry sterile container — **NEVER put frozen-section tissue in formalin!**). Use only when result changes **immediate intra-op management** (margin status, sentinel node, benign vs malignant)."],
+              ["Routine Formalin Fixation", "**10% neutral buffered formalin (NBF)** at **~10:1 fixative-to-tissue volume ratio**; orient margins with sutures/ink and minimize warm ischemia time."]
+            ]
+          },
+          "qualifiers": ["Do NOT request frozen section on tiny diagnostic biopsies (destroys tissue architecture via freezing artifact) or heavily calcified bone without decalcification."],
+          "seniorTrap": "Dropping an **intraoperative frozen-section margin** into a **formalin jar** freezes poorly with ice-crystal distortion and ruins the rapid cryostat read.",
+          "sources": [
+            {"citation": "Fat Embolism Syndrome — Orthobullets (Updated Sep 2, 2026)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Robbins Pathology / Surgical Pathology Specimen Handling", "badge": "Textbook", "verified": false}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "path-wound-embolism-staging-c01",
+          "title": "Post-Femur Fracture Petechiae & Frozen Margin Blunder",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "23M | 36 hr post-femur shaft fracture | Temp 38.9°C | HR 128 | SpO2 84% (PaO2 52) | Confused | Axillary petechiae",
+              "prompt": "Young man awaiting femur fixation becomes agitated/drowsy and hypoxic with non-blanching petechiae over his axillae and conjunctiva. Intern orders 'urgent CT pulmonary angiogram for PE and full-dose therapeutic heparin'.",
+              "meters": {"stability": 55, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Diagnose Fat Embolism Syndrome (Gurd major criteria: hypoxemia + CNS + petechiae) -> high-flow O2 / respiratory support + early fracture fixation (NO routine therapeutic heparin!)", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "Axillary/conjunctival petechiae + hypoxemia + CNS change 24–72 hr post-femur fracture = classic FES!"},
+                {"label": "Start therapeutic IV heparin drip + high-dose steroids for presumed PE", "nextNode": "n1_bad", "delta": {"stability": -25, "trust": -25, "clockMin": 10}, "hint": "Heparin activates lipoprotein lipase (releasing MORE toxic free fatty acids!) and worsens fracture-site bleeding!"}
+              ]
+            },
+            "n1_bad": {
+              "prompt": "Ortho/ICU senior halts heparin — supports oxygenation and schedules prompt femur stabilization.",
+              "choices": [
+                {"label": "Provide high-flow O2 / ventilatory support and expedite internal fixation", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 4}, "hint": "Supportive O2 + early fracture immobilization is the cornerstone of FES care."}
+              ]
+            },
+            "n2": {
+              "prompt": "Next day in OT: Surgeon excises a breast/pancreatic margin for **intraoperative frozen section**. Scrub nurse asks whether to drop it in **10% formalin** before sending to pathology.",
+              "choices": [
+                {"label": "Send FRESH & UNFIXED immediately (NEVER formalin!) with suture orientation; use 10% NBF only for permanent specimens", "nextNode": "n3", "delta": {"stability": 15, "trust": 25, "clockMin": 2}, "hint": "Formol-fixed tissue creates severe freeze-artifact and delays rapid cryostat diagnosis!"},
+                {"label": "Submerge frozen-section specimen in 10% formalin first", "nextNode": "n3_warn", "delta": {"stability": -10, "trust": -25, "clockMin": 3}, "hint": "Pathologist rejects formalin-soaked frozen section specimen!"}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Pathology calls OT — never put frozen section tissue in formalin.",
+              "endState": "cleared",
+              "debrief": "FES = supportive O2 + early fracture fixation | Frozen section = FRESH unfixed tissue."
+            },
+            "n3": {
+              "prompt": "FES recognized early without harmful heparin; frozen margin sent fresh and oriented.",
+              "endState": "cleared",
+              "debrief": "Gurd FES (hypoxemia + CNS + petechiae) | Frozen section = NO formalin."
+            }
+          },
+          "sources": [{"citation": "Orthobullets FES (Sep 2026) & Surgical Pathology Standards", "badge": "Peer-Reviewed Study", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "path-wound-embolism-staging-f01", "type": "flashcard", "front": "State surgical **wound tensile strength** at **Week 1**, **Week 3**, and **maximum peak**.", "back": "• **Week 1:** `~3%`\n• **Week 3:** `~20%`\n• **Peak (≥ 3+ months):** `~70%–80%` — **never reaches 100%** of unwounded skin.", "sources": [{"citation": "Wound Healing Review (PMC8432991)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "path-wound-embolism-staging-f02", "type": "flashcard", "front": "List **Gurd's Major Criteria** for **Fat Embolism Syndrome (FES)**.", "back": "1. **Hypoxemia (`PaO2 < 60 mmHg`)**\n2. **CNS depression / mental status change**\n3. **Petechial rash** (axillae, neck, anterior chest, conjunctiva)\n4. **Pulmonary edema**.", "sources": [{"citation": "Orthobullets Fat Embolism Syndrome (Sep 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "path-wound-embolism-staging-s01", "type": "sequence", "prompt": "Order the **4 overlapping biological phases** of cutaneous/surgical wound healing.", "orderedItems": ["Hemostasis (minutes: vasoconstriction, platelet plug, fibrin clot)", "Inflammation (days 1–6: neutrophils clear debris; macrophages orchestrate)", "Proliferation (day ~4 to week 3: angiogenesis, Type III collagen, myofibroblasts)", "Remodeling / Maturation (week 3 to 12+ mo: Type III → Type I collagen, ~80% max strength)"], "sources": [{"citation": "PMC8432991 & Surgical Wound Healing Review (Sep 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "path-wound-embolism-staging-l01", "type": "loadout", "scenario": "Handle two OT pathology specimens: (a) urgent bile-duct margin for intra-op frozen section, (b) excised colon cancer specimen for permanent staging.", "slots": [{"key": "frozen", "label": "Intra-Op Frozen Section Container", "options": ["Fresh, unfixed (sterile container; NO formalin!)", "10% formalin overnight", "70% alcohol"]}, {"key": "perm", "label": "Permanent Resection Fixative", "options": ["10% neutral buffered formalin (~10:1 vol)", "Tap water", "Dry gauze for 3 days"]}, {"key": "use", "label": "Valid Indication for Frozen Section", "options": ["Changes immediate intra-op decision (margin/node)", "Tiny diagnostic punch biopsy", "Decalcified cortical bone"]}], "answerMap": {"frozen": "Fresh, unfixed (sterile container; NO formalin!)", "perm": "10% neutral buffered formalin (~10:1 vol)", "use": "Changes immediate intra-op decision (margin/node)"}, "rationale": "Frozen sections require fresh unfixed tissue and should only be ordered when they guide immediate operative steps.", "sources": [{"citation": "Surgical Pathology Specimen Standards", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q01", "type": "mcq", "testOnly": false, "prompt": "Approximately what percentage of normal unwounded skin **tensile strength** has a surgical incision regained at **1 week** and **3 weeks** (PMC8432991)?", "options": ["~3% at 1 week and ~20% at 3 weeks (peaking ~70–80%, never 100%)", "50% at 1 week and 100% at 3 weeks", "80% at 1 week and 120% at 3 weeks", "0% until 6 months"], "answerIndex": 0, "rationale": "Explains why abdominal fascial closures require slowly absorbing/permanent sutures and lifting restrictions past skin suture removal.", "sources": [{"citation": "Wound Healing Review (PMC8432991)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "path-wound-embolism-staging-q02", "type": "mcq", "testOnly": false, "prompt": "Which **collagen switch** occurs during the **remodeling / maturation phase** of wound healing to boost tensile strength?", "options": ["Type IV replaced by Type II", "Type III collagen replaced by stronger, cross-linked Type I collagen", "Type I replaced by elastin", "Keratin replaced by fibrin"], "answerIndex": 1, "rationale": "Granulation tissue lays down disorganized Type III collagen first, which is remodeled into Type I collagen.", "sources": [{"citation": "Robbins Basic Pathology / PMC8432991", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q03", "type": "mcq", "testOnly": false, "prompt": "How MUST tissue destined for **intraoperative frozen section** be sent from the OT to pathology?", "options": ["Submerged in 10% formalin", "Boiled in saline", "Fresh and unfixed in a clean/sterile container (NEVER in formalin)", "Frozen in liquid nitrogen inside a glass bottle"], "answerIndex": 2, "rationale": "Formalin fixation alters freezing properties and degrades rapid cryostat morphology.", "sources": [{"citation": "Surgical Pathology Standards", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q04", "type": "mcq", "testOnly": true, "prompt": "Which **4 clinical findings** make up **Gurd's Major Criteria** for **Fat Embolism Syndrome** (Orthobullets Sep 2026)?", "options": ["Hematuria, hypertension, bradycardia, rash", "Jaundice, ascites, asterixis, splenomegaly", "Calf pain, Homan's sign, fever, cough", "Hypoxemia (PaO2 < 60 mmHg), CNS depression, petechial rash, pulmonary edema"], "answerIndex": 3, "rationale": "Minor criteria include tachycardia, pyrexia, retinal emboli, fat macroglobulinemia, unexplained anemia/thrombocytopenia, oliguria, and high ESR.", "sources": [{"citation": "Orthobullets Fat Embolism Syndrome (Sep 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "path-wound-embolism-staging-q05", "type": "mcq", "testOnly": true, "prompt": "Which **cell type** serves as the **indispensable central orchestrator** transitioning a wound from inflammation into granulation and repair?", "options": ["Macrophage (releasing PDGF, TGF-β, VEGF)", "Eosinophil", "Basophil", "Mature erythrocyte"], "answerIndex": 0, "rationale": "Neutrophils clear initial bacteria/debris, but macrophage depletion severely impairs wound healing.", "sources": [{"citation": "Robbins Pathology / PMC8432991", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q06", "type": "mcq", "testOnly": true, "prompt": "Why does **Vitamin C (ascorbic acid) deficiency** cause surgical wound dehiscence (scurvy)?", "options": ["Blocks platelet aggregation", "Required cofactor for prolyl & lysyl hydroxylase to cross-link stable collagen triple helices", "Destroys neutrophils", "Causes hypercalcemia"], "answerIndex": 1, "rationale": "Under-hydroxylated collagen chains remain unstable and weak.", "sources": [{"citation": "Biochemistry / Surgical Nutrition", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q07", "type": "mcq", "testOnly": true, "prompt": "Which **contractile cell** pulls wound edges together during secondary-intention wound contraction?", "options": ["Osteoclast", "Schwann cell", "Myofibroblast (expressing α-smooth muscle actin)", "Mast cell"], "answerIndex": 2, "rationale": "Excessive myofibroblast activity across joints drives disabling burn contractures.", "sources": [{"citation": "Robbins Basic Pathology", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q08", "type": "mcq", "testOnly": true, "prompt": "What are the **3 classic components of Virchow's triad** driving postoperative venous thromboembolism (DVT/PE)?", "options": ["Hypoxia, hypothermia, acidosis", "Fever, leukocytosis, hypotension", "Anemia, jaundice, ascites", "Venous stasis, endothelial injury, and hypercoagulability"], "answerIndex": 3, "rationale": "Immobility, operative vessel trauma, and cancer/surgical procoagulant state hit all three limbs simultaneously.", "sources": [{"citation": "Robbins Basic Pathology", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q09", "type": "mcq", "testOnly": true, "prompt": "Most effective **prophylactic orthopedic measure** to reduce the incidence of **Fat Embolism Syndrome** after a femur shaft fracture?", "options": ["Early operative fracture stabilization / internal fixation", "Prolonged 3-week skeletal traction without fixation", "Routine therapeutic heparin infusion", "High-dose aspirin"], "answerIndex": 0, "rationale": "Stabilizing unstable long-bone ends halts ongoing intramedullary fat intravasation.", "sources": [{"citation": "Orthobullets Fat Embolism Syndrome (Sep 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "path-wound-embolism-staging-q10", "type": "mcq", "testOnly": true, "prompt": "In **TNM cancer staging**, what does the prefix **'ypT2N0M0'** indicate?", "options": ["Clinical staging before any therapy", "Pathologic staging performed AFTER neoadjuvant therapy (e.g., chemo/radiation)", "Autopsy staging only", "Recurrent tumor staging"], "answerIndex": 1, "rationale": "cTNM = clinical; pTNM = pathologic; ypTNM = post-neoadjuvant pathologic; rTNM = recurrent.", "sources": [{"citation": "AJCC TNM Staging Conventions", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q11", "type": "mcq", "testOnly": true, "prompt": "Why should **intraoperative frozen section** generally be **AVOIDED** on a tiny, irreplaceable diagnostic lesion (e.g., small pigmented skin lesion)?", "options": ["Freezing takes 3 weeks", "Formalin dissolves small tumors", "Cryostat ice-crystal artifact distorts architecture and wastes tissue needed for accurate permanent diagnosis", "Frozen sections are illegal"], "answerIndex": 2, "rationale": "Reserve frozen section for decisions that immediately alter the ongoing operation.", "sources": [{"citation": "Surgical Pathology Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "path-wound-embolism-staging-q12", "type": "mcq", "testOnly": true, "prompt": "Which micronutrient deficiency impairs **DNA/RNA polymerases and matrix metalloproteinases**, stalling epithelialization and fibroblast proliferation?", "options": ["Vitamin B12 excess", "Selenium toxicity", "Fluoride", "Zinc deficiency"], "answerIndex": 3, "rationale": "Common in chronic high-output GI fistulas and burns.", "sources": [{"citation": "Surgical Nutrition & Wound Healing", "badge": "Textbook", "verified": false}]}
+      ],
+      "testPoolIds": ["path-wound-embolism-staging-q01","path-wound-embolism-staging-q02","path-wound-embolism-staging-q03","path-wound-embolism-staging-q04","path-wound-embolism-staging-q05","path-wound-embolism-staging-q06","path-wound-embolism-staging-q07","path-wound-embolism-staging-q08","path-wound-embolism-staging-q09","path-wound-embolism-staging-q10","path-wound-embolism-staging-q11","path-wound-embolism-staging-q12"],
+      "phrases": [],
+      "cheatCard": {"quickRefs": ["Tensile strength: Wk 1 ~3% | Wk 3 ~20% | Max ~70–80% (never 100%) | Type III → Type I", "FES (Gurd): PaO2 <60 + CNS + axillary/conjunctival petechiae + pulm edema | Frozen = NO formalin"]}
+    }
+  ]
+}
