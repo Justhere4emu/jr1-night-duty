@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1a_skills_lab",
-  "packVersion": "1.0.2",
+  "packVersion": "1.0.3",
   "title": "P1a · Day-1 Skills Lab",
   "priority": "P1",
   "svgLibrary": {
@@ -304,9 +304,9 @@
           "back": "(a) Excess liquid heparin **dilutes sample** → falsely lowers PaCO2 & HCO3-.\n(b) Air bubbles → PaO2 shifts toward ambient (~150 mmHg), PaCO2 drops.",
           "sources": [
             {
-              "citation": "Clinical Lab Pre-analytical Standards",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "CLSI C46-A2 — Blood Gas & pH Pre-analytical Standards",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         },
@@ -476,9 +476,9 @@
           "rationale": "Excess liquid heparin dilutes the sample, depressing PaCO2 and HCO3-.",
           "sources": [
             {
-              "citation": "Pre-analytical Blood Gas Standards",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "CLSI C46-A2 — Blood Gas & pH Pre-analytical Standards",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         },
@@ -518,9 +518,9 @@
           "rationale": "Room air PO2 (~150 mmHg) and negligible PCO2 pull dissolved gases toward ambient equilibration.",
           "sources": [
             {
-              "citation": "Pre-analytical Blood Gas Standards",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "CLSI C46-A2 — Blood Gas & pH Pre-analytical Standards",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         },
@@ -581,9 +581,9 @@
           "rationale": "Continuing cellular metabolism consumes O2 and produces CO2 and lactate.",
           "sources": [
             {
-              "citation": "Pre-analytical Blood Gas Standards",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "CLSI C46-A2 — Blood Gas & pH Pre-analytical Standards",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         },
@@ -3100,6 +3100,16 @@
               "citation": "SRB's / Bailey & Love's Instruments Guide",
               "badge": "Textbook",
               "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/mayo_scissors.webp",
+              "alt": "Mayo surgical scissors used for heavy tissue and suture cutting",
+              "sourceName": "Wikimedia Commons (Saltanat ebli)",
+              "license": "CC0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Mayo_scissors.jpg",
+              "preserveUncropped": true
             }
           ]
         },

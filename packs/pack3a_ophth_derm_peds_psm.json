@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3a_ophth_derm_peds_psm",
-  "packVersion": "1.0.4",
+  "packVersion": "1.0.5",
   "title": "P3a · Ophth, Derm, Peds & IC/EBM",
   "priority": "P3",
   "svgLibrary": {
@@ -2269,9 +2269,9 @@
           "rationale": "Few false negatives when sensitivity is high (SpPin = high Specificity + Positive rules IN).",
           "sources": [
             {
-              "citation": "Park's PSM / EBM Basics",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "Standard Biostatistics / Park's PSM (Sensitivity, Specificity, SnNout)",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         },

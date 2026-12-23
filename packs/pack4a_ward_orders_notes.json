@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack4a_ward_orders_notes",
-  "packVersion": "1.0.0",
-  "title": "P4a · Ward Orders, Handover, Consent & MCCD",
+  "packVersion": "1.1.0",
+  "title": "P4a · Ward Orders, Handover, Consent, MCCD & Blood Checks",
   "priority": "P4",
   "modules": [
     {
@@ -40,16 +40,8 @@
           "seniorTrap": "Never call a senior at 3 AM with only 'Sir, Bed 4 looks sick.' Bring current vitals, trend, urine output, and what you need them to do.",
           "qualifiers": ["Use for shift handover, inter-ward transfers, and acute deterioration calls", "Confirm local hospital rapid-response escalation numbers/SOP"],
           "sources": [
-            {
-              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
-              "badge": "Guideline / Law",
-              "verified": true
-            },
-            {
-              "citation": "AHRQ SBAR Communication Tool",
-              "badge": "Guideline / Law",
-              "verified": true
-            }
+            { "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true },
+            { "citation": "AHRQ SBAR Communication Tool", "badge": "Guideline / Law", "verified": true }
           ]
         }
       ],
@@ -58,13 +50,7 @@
           "id": "prep-ward-handover-isbar-c01",
           "title": "3 AM Escalation Call — Post-Op Desaturation",
           "startNode": "n1",
-          "sources": [
-            {
-              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
-              "badge": "Guideline / Law",
-              "verified": true
-            }
-          ],
+          "sources": [{ "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true }],
           "nodes": {
             "n1": {
               "prompt": "Bed 7 (POD 2 exploratory laparotomy) drops SpO2 to 89% on room air, HR 118, BP 96/62, RR 28. You need to call your Senior Registrar.",
@@ -197,13 +183,7 @@
           },
           "seniorTrap": "Performing a different or broader elective surgery without consent is treated as **assault/battery** even if done skillfully and with good outcome.",
           "qualifiers": ["Adults with capacity consent for themselves; exceptions: minors, legal incapacity, or unconscious life-threatening emergency (BNS Sec 30)", "Confirm hospital consent form SOP"],
-          "sources": [
-            {
-              "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1",
-              "badge": "Guideline / Law",
-              "verified": true
-            }
-          ]
+          "sources": [{ "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1", "badge": "Guideline / Law", "verified": true }]
         },
         {
           "id": "prep-consent-mccd-b02",
@@ -219,13 +199,7 @@
             ]
           },
           "qualifiers": ["Pregnancy status must be checked for females of childbearing age", "MLC/unnatural deaths follow police/post-mortem workflow — confirm hospital SOP"],
-          "sources": [
-            {
-              "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)",
-              "badge": "Guideline / Law",
-              "verified": true
-            }
-          ]
+          "sources": [{ "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)", "badge": "Guideline / Law", "verified": true }]
         }
       ],
       "drills": [
@@ -284,6 +258,130 @@
         "quickRefs": [
           "Samira Kohli: Capacity + Voluntariness + Adequate Info (nature, alternatives, material risks, refusal risk).",
           "MCCD: Form 4 = hospital | Form 4A = home | Never write 'cardiac arrest' alone as underlying cause."
+        ]
+      }
+    },
+    {
+      "id": "prep-blood-transfusion-orders",
+      "title": "Bedside Blood Checks & ABO Compatibility",
+      "subject": "Ward Operations & Transfusion",
+      "wing": "JR1 Prep",
+      "priority": "P4",
+      "regionTags": ["INDIA"],
+      "estMinutes": 10,
+      "briefing": [
+        {
+          "id": "prep-blood-transfusion-orders-b01",
+          "title": "Two-Person Bedside Check & Universal RBC vs Plasma Rules",
+          "body": "Most fatal **acute hemolytic transfusion reactions (AHTR)** are caused by **clerical / bedside ID errors** — wrong blood to wrong patient. Always perform an independent **two-person bedside check** cross-matching patient wristband (≥3 identifiers: full name, DOB, hospital ID), compatibility form, and blood bag label (**donation number, component, ABO/Rh, expiry date**) before hanging a single drop.",
+          "table": {
+            "headers": ["Component", "Universal Donor", "Universal Recipient", "Why?"],
+            "rows": [
+              ["**Red Blood Cells (RBCs)**", "**O Negative (O−)** (O+ emergency for Rh+)", "**AB Positive (AB+)**", "RBCs carry **antigens** (A, B, RhD); O− carries none"],
+              ["**Plasma (FFP)**", "**AB Plasma**", "**Group O** (safe with A/B/AB/O plasma rules — AB plasma fits all!)", "Plasma carries **antibodies** (anti-A, anti-B); AB plasma carries none"]
+            ]
+          },
+          "checklist": {
+            "steps": [
+              "Confirm valid written transfusion consent and baseline vitals (T, HR, BP, RR, SpO2).",
+              "Two authorized staff independently verify wristband (name, DOB/age, IP number) vs compatibility form vs bag label.",
+              "Check component type, ABO/Rh group, unit donation number, expiry date, and inspect bag for clots/leakage/discoloration.",
+              "Both staff sign before starting transfusion; monitor closely during the first 15 min per hospital SOP."
+            ]
+          },
+          "seniorTrap": "**Plasma rules are the exact REVERSE of RBC rules!** Never hang **Group O plasma** for an **AB patient** — Group O plasma holds anti-A and anti-B antibodies.",
+          "qualifiers": ["Confirm exact monitoring intervals (e.g. baseline, 15 min, hourly) against local blood bank SOP"],
+          "sources": [
+            { "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "prep-blood-transfusion-orders-c01",
+          "title": "Pre-Transfusion Check — Catching the Clerical Trap",
+          "startNode": "n1",
+          "sources": [{ "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }],
+          "nodes": {
+            "n1": {
+              "prompt": "A nurse brings 1 unit of PRBC labeled for 'R. Sharma, IP 22014'. Your patient in Bed 9 is 'R. Sharma, IP 22041'. He is Hb 6.2 g/dL, BP 102/68, stable.",
+              "vitals": "Hb 6.2 | BP 102/68 | HR 96",
+              "meters": { "stability": 75, "trust": 60, "clockMin": 0 },
+              "choices": [
+                {
+                  "label": "STOP immediately — do not spike the bag. Quarantine unit, notify blood bank, and re-verify both patients' wristbands and orders.",
+                  "delta": { "stability": 15, "trust": 30, "clockMin": 3 },
+                  "hint": "Catching a 1-digit IP mismatch prevents a potentially fatal AHTR.",
+                  "nextNode": "end_ok"
+                },
+                {
+                  "label": "Hang it anyway because the names match and he's waiting.",
+                  "delta": { "stability": -60, "trust": -60, "clockMin": 5 },
+                  "hint": "Same-name patients are a classic lethal wrong-blood-in-tube / bedside error.",
+                  "nextNode": "end_fail"
+                }
+              ]
+            },
+            "end_ok": {
+              "endState": "cleared",
+              "prompt": "Blood bank confirms the wrong bag was picked up; correct cross-matched unit arrives safely.",
+              "debrief": "Never skip all 3 identifiers on the wristband + compatibility form + bag label."
+            },
+            "end_fail": {
+              "endState": "failed",
+              "prompt": "Patient develops fever, rigors, back pain, and hypotension within 10 minutes — suspected acute hemolytic transfusion reaction.",
+              "debrief": "Always STOP on ANY discrepancy — even a single digit in hospital ID."
+            }
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-blood-transfusion-orders-l01",
+          "type": "loadout",
+          "scenario": "Emergency massive bleed before cross-match is back — pick the **universal** donor products:",
+          "slots": [
+            { "key": "rbc", "label": "Universal RBC (unknown blood group)", "options": ["O Negative", "AB Positive", "AB Negative", "A Positive"] },
+            { "key": "ffp", "label": "Universal Plasma (FFP)", "options": ["O Negative", "AB Plasma", "A Plasma", "B Plasma"] }
+          ],
+          "answerMap": { "rbc": "O Negative", "ffp": "AB Plasma" },
+          "rationale": "O− red cells lack A, B, and RhD antigens; AB plasma lacks anti-A and anti-B antibodies.",
+          "sources": [{ "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-blood-transfusion-orders-q01",
+          "type": "mcq",
+          "prompt": "Why is **AB plasma** (NOT Group O plasma) the universal plasma donor?",
+          "options": [
+            "AB plasma contains both anti-A and anti-B antibodies",
+            "AB plasma contains no anti-A or anti-B antibodies",
+            "AB plasma carries no RBC antigens",
+            "AB plasma is always Rh-negative"
+          ],
+          "answerIndex": 1,
+          "rationale": "Plasma carries antibodies; AB individuals produce neither anti-A nor anti-B, so AB plasma will not hemolyze recipient RBCs of any ABO group.",
+          "sources": [{ "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-blood-transfusion-orders-q02",
+          "type": "mcq",
+          "prompt": "Which three documents/items must be cross-checked by **two authorized staff** at the patient's bedside before starting a transfusion?",
+          "options": [
+            "Only the nurse's handover sheet and the doctor's memory",
+            "Patient wristband, blood compatibility report/form, and the blood bag label",
+            "Ward register, billing receipt, and family ID",
+            "Lab CBC printout, discharge summary, and bag color"
+          ],
+          "answerIndex": 1,
+          "rationale": "Two-person independent verification of wristband (≥3 identifiers), compatibility report, and bag label prevents fatal clerical AHTR.",
+          "sources": [{ "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-blood-transfusion-orders-q01", "prep-blood-transfusion-orders-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "Universal RBC = O− | Universal Plasma = AB.",
+          "Two-person check: Wristband + Compatibility Form + Bag Label (stop on ANY mismatch)."
         ]
       }
     }

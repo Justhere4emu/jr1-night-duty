@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack5a_specialty_prep",
-  "packVersion": "1.0.0",
-  "title": "P5a · Specialty Prep — Burns & Acute Limb Ischemia",
+  "packVersion": "1.1.0",
+  "title": "P5a · Specialty Prep — Burns, Vascular, Urology & Neuro TBI",
   "priority": "P5",
   "modules": [
     {
@@ -12,7 +12,7 @@
       "wing": "JR1 Prep",
       "priority": "P5",
       "regionTags": ["INDIA"],
-      "estMinutes": 10,
+      "estMinutes": 12,
       "briefing": [
         {
           "id": "prep-burns-resus-b01",
@@ -26,15 +26,53 @@
               ["**High-voltage electrical** (all ages)", "**4 mL × kg × %TBSA**", "1–1.5 mL/kg/hr (adults) until gross myoglobinuria clears"]
             ]
           },
+          "media": [
+            {
+              "src": "./images/rule_of_nines_burns.webp",
+              "alt": "Wallace Rule of Nines diagram for estimating adult burn total body surface area (%TBSA)",
+              "sourceName": "Wikimedia Commons (OpenStax College)",
+              "license": "CC BY 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:513_Degree_of_burns.jpg",
+              "preserveUncropped": true
+            }
+          ],
           "seniorTrap": "Counting the first 8 hours from **ED arrival** instead of **time of burn injury** severely under-resuscitates delayed transfers.",
           "qualifiers": ["Count only partial- and full-thickness burns (exclude superficial erythema)", "Titrate to urine output; confirm hospital burn-unit SOP"],
-          "sources": [
-            {
-              "citation": "ATLS / ABA ABLS Burn Resuscitation Consensus (2/3/4 mL/kg/%TBSA)",
-              "badge": "Guideline / Law",
-              "verified": true
+          "sources": [{ "citation": "ATLS / ABA ABLS Burn Resuscitation Consensus (2/3/4 mL/kg/%TBSA)", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "cases": [
+        {
+          "id": "prep-burns-resus-c01",
+          "title": "Delayed Transfer — 30% TBSA Flame Burn",
+          "startNode": "n1",
+          "sources": [{ "citation": "ATLS / ABA ABLS Burn Resuscitation Consensus (2/3/4 mL/kg/%TBSA)", "badge": "Guideline / Law", "verified": true }],
+          "nodes": {
+            "n1": {
+              "prompt": "A 70 kg adult arrives **3 hours after** a 30% TBSA deep partial-thickness flame burn (0 mL fluid given en route). HR 116, BP 102/66.",
+              "vitals": "HR 116 | BP 102/66 | 30% TBSA | +3 hr post-injury",
+              "meters": { "stability": 65, "trust": 50, "clockMin": 0 },
+              "choices": [
+                {
+                  "label": "Use 2 mL/kg/%TBSA (4,200 mL total): give first 2,100 mL over remaining **5 hours** (420 mL/hr LR), place Foley, and titrate hourly to UOP 0.5–1 mL/kg/hr.",
+                  "delta": { "stability": 20, "trust": 25, "clockMin": 5 },
+                  "hint": "Exact math from **injury time**, not arrival time, plus Foley titration.",
+                  "nextNode": "end_ok"
+                },
+                {
+                  "label": "Start 2,100 mL over **8 hours** from hospital arrival (~263 mL/hr).",
+                  "delta": { "stability": -20, "trust": -20, "clockMin": 5 },
+                  "hint": "Clock starts at time of burn — delaying catch-up worsens shock.",
+                  "nextNode": "end_ok"
+                }
+              ]
+            },
+            "end_ok": {
+              "endState": "cleared",
+              "prompt": "Foley is in place and hourly LR rate is titrated cleanly to urine output.",
+              "debrief": "Always calculate the first 8 hr FROM INJURY TIME and adjust to urine output."
             }
-          ]
+          }
         }
       ],
       "drills": [
@@ -42,12 +80,7 @@
           "id": "prep-burns-resus-q01",
           "type": "mcq",
           "prompt": "A **70 kg adult** sustains **30% TBSA** deep partial-thickness flame burns 2 hours before arrival. Using the **ATLS/ABLS 2 mL/kg/%TBSA** starting formula, how much Lactated Ringer's should remain over the **next 6 hours** (assuming 0 mL given pre-hospital)?",
-          "options": [
-            "4,200 mL over 6 hours",
-            "2,100 mL over 6 hours (~350 mL/hr)",
-            "1,050 mL over 6 hours",
-            "2,100 mL over 8 hours"
-          ],
+          "options": ["4,200 mL over 6 hours", "2,100 mL over 6 hours (~350 mL/hr)", "1,050 mL over 6 hours", "2,100 mL over 8 hours"],
           "answerIndex": 1,
           "rationale": "24-hr total = 2 × 70 × 30 = 4,200 mL. First half = 2,100 mL over the first 8 hr FROM INJURY; since 2 hr elapsed, 2,100 mL goes over the remaining 6 hr (~350 mL/hr), then titrate to urine output.",
           "qualifiers": ["Adult thermal burn ≥20% TBSA", "Titrate hourly to UOP 0.5–1 mL/kg/hr"],
@@ -57,14 +90,16 @@
           "id": "prep-burns-resus-q02",
           "type": "mcq",
           "prompt": "Which burn injury starts at **4 mL/kg/%TBSA** and targets a higher adult urine output (**1–1.5 mL/kg/hr**) until dark urine clears?",
-          "options": [
-            "Routine adult hot-water scald",
-            "High-voltage electrical injury",
-            "Isolated facial sunburn",
-            "Adult 12% TBSA forearm flame burn"
-          ],
+          "options": ["Routine adult hot-water scald", "High-voltage electrical injury", "Isolated facial sunburn", "Adult 12% TBSA forearm flame burn"],
           "answerIndex": 1,
           "rationale": "High-voltage electrical burns cause hidden deep muscle necrosis and myoglobinuria risking acute tubular necrosis.",
+          "sources": [{ "citation": "ATLS / ABA ABLS Burn Resuscitation Consensus (2/3/4 mL/kg/%TBSA)", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-burns-resus-f01",
+          "type": "flashcard",
+          "front": "Which extra fluid must children (<30 kg) receive alongside **3 mL/kg/%TBSA** burn resuscitation?",
+          "back": "**Dextrose-containing maintenance fluids** (e.g. D5 LR / D5 NS via a separate line) because young children have limited glycogen stores and risk hypoglycemia.",
           "sources": [{ "citation": "ATLS / ABA ABLS Burn Resuscitation Consensus (2/3/4 mL/kg/%TBSA)", "badge": "Guideline / Law", "verified": true }]
         }
       ],
@@ -100,13 +135,7 @@
           },
           "seniorTrap": "Watch for **reperfusion syndrome** (hyperkalemia, myoglobinuria, acidosis) and **post-revascularization compartment syndrome** — keep a low threshold for 4-compartment fasciotomy after prolonged (>6 hr) IIb ischemia.",
           "qualifiers": ["Administer IV UFH immediately unless active major bleeding/contraindication", "Confirm local vascular/OT escalation SOP"],
-          "sources": [
-            {
-              "citation": "ESVS 2020 Clinical Practice Guidelines on Acute Limb Ischaemia",
-              "badge": "Guideline / Law",
-              "verified": true
-            }
-          ]
+          "sources": [{ "citation": "ESVS 2020 Clinical Practice Guidelines on Acute Limb Ischaemia", "badge": "Guideline / Law", "verified": true }]
         }
       ],
       "drills": [
@@ -114,12 +143,7 @@
           "id": "prep-ali-rutherford-q01",
           "type": "mcq",
           "prompt": "A 68-year-old man with atrial fibrillation presents with sudden cold, pale right leg, **sensory loss up to mid-calf**, **weak ankle dorsiflexion**, **inaudible arterial Doppler**, and **audible venous Doppler**. What is the **Rutherford stage** and immediate step?",
-          "options": [
-            "Rutherford I — discharge on oral aspirin",
-            "Rutherford IIa — schedule elective outpatient CTA next week",
-            "Rutherford IIb — immediate IV UFH + urgent surgical revascularization",
-            "Rutherford III — immediate primary above-knee amputation"
-          ],
+          "options": ["Rutherford I — discharge on oral aspirin", "Rutherford IIa — schedule elective outpatient CTA next week", "Rutherford IIb — immediate IV UFH + urgent surgical revascularization", "Rutherford III — immediate primary above-knee amputation"],
           "answerIndex": 2,
           "rationale": "Sensory loss beyond toes + mild-to-moderate motor weakness with audible venous Doppler = IIb (immediately threatened). Start IV UFH and move directly to rapid revascularization without waiting for lengthy thrombolysis.",
           "sources": [{ "citation": "ESVS 2020 Clinical Practice Guidelines on Acute Limb Ischaemia", "badge": "Guideline / Law", "verified": true }]
@@ -128,12 +152,7 @@
           "id": "prep-ali-rutherford-q02",
           "type": "mcq",
           "prompt": "Which Doppler pair defines **Rutherford Class III (irreversible)** acute limb ischemia?",
-          "options": [
-            "Arterial audible, venous audible",
-            "Arterial inaudible, venous audible",
-            "Arterial audible, venous inaudible",
-            "Arterial inaudible, venous inaudible"
-          ],
+          "options": ["Arterial audible, venous audible", "Arterial inaudible, venous audible", "Arterial audible, venous inaudible", "Arterial inaudible, venous inaudible"],
           "answerIndex": 3,
           "rationale": "Both arterial and venous Doppler signals are lost in Class III alongside profound anesthesia and rigor/paralysis; revascularization risks lethal reperfusion syndrome.",
           "sources": [{ "citation": "ESVS 2020 Clinical Practice Guidelines on Acute Limb Ischaemia", "badge": "Guideline / Law", "verified": true }]
@@ -144,6 +163,159 @@
         "quickRefs": [
           "6 Ps: Pain, Pallor, Pulselessness, Polar, Paresthesia, Paralysis.",
           "IV UFH immediately unless contraindicated; IIb = immediate revascularization; III = both Dopplers absent."
+        ]
+      }
+    },
+    {
+      "id": "prep-urology-emergencies",
+      "title": "Testicular Torsion — TWIST Score & 6-Hour Window",
+      "subject": "Urology",
+      "wing": "JR1 Prep",
+      "priority": "P5",
+      "regionTags": ["INDIA"],
+      "estMinutes": 10,
+      "briefing": [
+        {
+          "id": "prep-urology-emergencies-b01",
+          "title": "Acute Scrotum — TWIST Risk Stratification & Golden Window",
+          "body": "Testicular salvage is acutely time-dependent — **optimal detorsion is within 6 hours** of pain onset. Structure evaluation with the **TWIST score** (max 7 points): high-risk scores proceed **straight to emergency scrotal exploration** with **bilateral orchidopexy** (if viable) or orchiectomy (if necrotic) — **do NOT delay OT for Doppler ultrasound**.",
+          "table": {
+            "headers": ["TWIST Criterion", "Points", "Risk Tier & Action"],
+            "rows": [
+              ["Testicular **swelling**", "2", "**0–2 (Low):** torsion unlikely; evaluate alternatives ± selective USG"],
+              ["**Hard** testis", "2", "**3–4 (Intermediate):** urgent Doppler USG if NO undue delay"],
+              ["**Absent** cremasteric reflex", "1", "**5–7 (High):** straight to **emergency surgical exploration** (no imaging delay!)"],
+              ["**Nausea / vomiting**", "1", "—"],
+              ["**High-riding** testis", "1", "—"]
+            ]
+          },
+          "media": [
+            {
+              "src": "./images/testicular_torsion_usg.webp",
+              "alt": "Scrotal color Doppler ultrasound demonstrating reduced/absent blood flow in testicular torsion",
+              "sourceName": "Wikimedia Commons (Chee-Wai Mak and Wen-Sheng Tzeng)",
+              "license": "CC BY 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Scrotal_ultrasonography_of_testicular_torsion.jpg",
+              "preserveUncropped": true
+            }
+          ],
+          "seniorTrap": "Never cancel emergency exploration just because >6–12 hr elapsed or a Doppler shows 'partial flow' — incomplete torsion or intermittent detorsion can still threaten viability.",
+          "qualifiers": ["Fix the **contralateral** healthy testis (bilateral orchidopexy) during exploration", "Confirm local urology/pediatric surgery escalation SOP"],
+          "sources": [{ "citation": "EAU Paediatric Urology Guidelines (Acute Scrotum) & TWIST Score", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-urology-emergencies-q01",
+          "type": "mcq",
+          "prompt": "A 15-year-old boy presents 3 hours after sudden severe left scrotal pain with **nausea (+1)**, **swollen (+2)**, **hard (+2)**, **high-riding (+1)** left testis and **absent cremasteric reflex (+1)** (TWIST = 7). Best next step?",
+          "options": [
+            "Wait 3 hours for an outpatient Doppler ultrasound",
+            "Start oral ciprofloxacin and discharge with analgesia",
+            "Immediate surgical exploration for detorsion + bilateral orchidopexy (do not delay for USG)",
+            "Warm compresses and repeat exam tomorrow"
+          ],
+          "answerIndex": 2,
+          "rationale": "TWIST 5–7 = high risk for testicular torsion. Proceeding straight to emergency OT preserves the 6-hour salvage window.",
+          "sources": [{ "citation": "EAU Paediatric Urology Guidelines (Acute Scrotum) & TWIST Score", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-urology-emergencies-q02",
+          "type": "mcq",
+          "prompt": "During surgical exploration for confirmed viable **left testicular torsion**, what must be done to the **right (healthy)** testis?",
+          "options": [
+            "Leave it untouched",
+            "Perform right-sided orchidopexy (bilateral fixation)",
+            "Perform right-sided testicular biopsy",
+            "Schedule prophylactic right orchiectomy"
+          ],
+          "answerIndex": 1,
+          "rationale": "The underlying bell-clapper deformity is typically bilateral — always fix the contralateral testis to prevent future torsion.",
+          "sources": [{ "citation": "EAU Paediatric Urology Guidelines (Acute Scrotum) & TWIST Score", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-urology-emergencies-q01", "prep-urology-emergencies-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "TWIST: Swelling (2), Hard (2), Absent cremasteric (1), N/V (1), High-riding (1).",
+          "Score 5–7 -> straight to OT (<6 hr golden window) + bilateral orchidopexy."
+        ]
+      }
+    },
+    {
+      "id": "prep-neuro-tbi-gcs",
+      "title": "Severe TBI (GCS ≤8, ICP >22 mmHg) & EDH vs SDH CT",
+      "subject": "Neurosurgery & Trauma",
+      "wing": "JR1 Prep",
+      "priority": "P5",
+      "regionTags": ["INDIA"],
+      "estMinutes": 10,
+      "briefing": [
+        {
+          "id": "prep-neuro-tbi-gcs-b01",
+          "title": "BTF 4th Ed. ICP Threshold (22 mmHg) & Classic CT Shapes",
+          "body": "Post-resuscitation **GCS 3–8** defines **severe TBI**. Per **Brain Trauma Foundation (BTF) 4th Edition** guidelines (Level IIB), initiate treatment when **ICP > 22 mmHg** (updated from older 20 mmHg cutoff) to reduce mortality, keeping typical **CPP targets 60–70 mmHg**.",
+          "table": {
+            "headers": ["Feature", "Epidural Hematoma (EDH)", "Subdural Hematoma (SDH)"],
+            "rows": [
+              ["**CT Shape**", "**Biconvex / lentiform** (lens-shaped)", "**Crescentic / concave** along cortex"],
+              ["**Suture Lines**", "Does **NOT** cross suture lines", "**Crosses** suture lines (respects falx/tentorium)"],
+              ["**Classic Vessel**", "Middle meningeal artery (often skull fracture)", "Bridging cortical veins"]
+            ]
+          },
+          "media": [
+            {
+              "src": "./images/edh_biconvex_ct_sharp.webp",
+              "alt": "Non-contrast CT head showing acute lentiform (biconvex) epidural hematoma (left) and underlying skull fracture window (right)",
+              "sourceName": "Wikimedia Commons (Hellerhoff)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Epidurale_Blutung_-_CT_-_WT-KF.jpg",
+              "preserveUncropped": true
+            },
+            {
+              "src": "./images/sdh_crescent_ct.webp",
+              "alt": "Non-contrast CT head demonstrating a large crescent-shaped subdural hematoma with midline shift",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Intracranial_bleed_with_significant_midline_shift.png",
+              "preserveUncropped": true
+            }
+          ],
+          "seniorTrap": "Remember the **'lucid interval'** of EDH can be missed if you discharge a post-RTA patient too quickly without warning signs or CT when indicated.",
+          "qualifiers": ["GCS ≤8 warrants airway assessment/intubation consideration", "Confirm neurosurgery transfer & ICP protocol against hospital SOP"],
+          "sources": [{ "citation": "Brain Trauma Foundation (BTF) 4th Edition Guidelines — Severe TBI (ICP > 22 mmHg)", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-neuro-tbi-gcs-q01",
+          "type": "mcq",
+          "prompt": "Per **BTF 4th Edition** guidelines for severe traumatic brain injury (GCS 3–8), above which **ICP threshold** is active treatment recommended?",
+          "options": ["ICP > 10 mmHg", "ICP > 15 mmHg", "ICP > 22 mmHg", "ICP > 35 mmHg"],
+          "answerIndex": 2,
+          "rationale": "BTF 4th Edition (Level IIB) updated the treatment threshold from 20 mmHg to **>22 mmHg** because higher values correlate with increased mortality.",
+          "sources": [{ "citation": "Brain Trauma Foundation (BTF) 4th Edition Guidelines — Severe TBI (ICP > 22 mmHg)", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-neuro-tbi-gcs-q02",
+          "type": "mcq",
+          "prompt": "Which non-contrast CT pattern classically characterizes an **acute epidural hematoma (EDH)**?",
+          "options": [
+            "Crescentic hyperdensity crossing suture lines",
+            "Biconvex (lentiform) hyperdensity limited by suture lines",
+            "Diffuse blood solely inside the basal cisterns",
+            "Symmetric hypodensity around both lateral ventricles"
+          ],
+          "answerIndex": 1,
+          "rationale": "Periosteal dura is tightly adherent to sutures, creating a lens-shaped (biconvex) hematoma — unlike SDH, which spreads freely as a crescent.",
+          "sources": [{ "citation": "Brain Trauma Foundation (BTF) 4th Edition Guidelines — Severe TBI (ICP > 22 mmHg)", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-neuro-tbi-gcs-q01", "prep-neuro-tbi-gcs-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "Severe TBI = GCS 3–8 | BTF 4e treat ICP >22 mmHg | CPP 60–70 mmHg.",
+          "EDH = lentiform, stops at sutures | SDH = crescent, crosses sutures."
         ]
       }
     }

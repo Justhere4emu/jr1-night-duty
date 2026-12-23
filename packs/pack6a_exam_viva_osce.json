@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack6a_exam_viva_osce",
-  "packVersion": "1.0.0",
-  "title": "P6a · Viva & OSCE Prep — Breast Triple Assessment",
+  "packVersion": "1.1.0",
+  "title": "P6a · Viva & OSCE Prep — Breast, Thyroid, Hernia & Jaundice",
   "priority": "P6",
   "modules": [
     {
@@ -28,13 +28,7 @@
           },
           "seniorTrap": "Never discharge a patient with a **clinically suspicious (P4/P5)** breast lump just because a biopsy returned 'benign' — **discordance mandates repeat sampling / MDT review**.",
           "qualifiers": ["NICE NG12 uses age ≥30 yr for urgent suspected cancer referral of unexplained breast lump (confirm local Indian clinic pathway/SOP)"],
-          "sources": [
-            {
-              "citation": "NICE NG12 (Suspected Cancer Referral) & Standard Breast Triple Assessment",
-              "badge": "Guideline / Law",
-              "verified": true
-            }
-          ]
+          "sources": [{ "citation": "NICE NG12 (Suspected Cancer Referral) & Standard Breast Triple Assessment", "badge": "Guideline / Law", "verified": true }]
         }
       ],
       "drills": [
@@ -42,12 +36,7 @@
           "id": "prep-breast-triple-q01",
           "type": "mcq",
           "prompt": "Why is **Core Needle Biopsy (CNB)** preferred over FNAC in the pathology pillar of **triple assessment** for a solid breast mass?",
-          "options": [
-            "CNB requires no local anesthesia",
-            "CNB preserves tissue architecture (invasion vs in-situ) and permits ER/PR/HER2 testing",
-            "CNB replaces the need for breast imaging",
-            "FNAC cannot aspirate cysts"
-          ],
+          "options": ["CNB requires no local anesthesia", "CNB preserves tissue architecture (invasion vs in-situ) and permits ER/PR/HER2 testing", "CNB replaces the need for breast imaging", "FNAC cannot aspirate cysts"],
           "answerIndex": 1,
           "rationale": "FNAC provides cytology only; CNB gives histology confirming invasion vs DCIS and enables ER/PR/HER2 receptor assays.",
           "sources": [{ "citation": "NICE NG12 (Suspected Cancer Referral) & Standard Breast Triple Assessment", "badge": "Guideline / Law", "verified": true }]
@@ -56,12 +45,7 @@
           "id": "prep-breast-triple-q02",
           "type": "mcq",
           "prompt": "A 52-year-old woman has a hard, tethered breast mass (**P5**), spiculated mammogram (**R5**), and a core biopsy showing benign fibroglandular tissue (**B1**). Best next step?",
-          "options": [
-            "Reassure and discharge — pathology always overrides clinical exam",
-            "Treat as discordant: MDT review and repeat core/excision biopsy",
-            "Repeat ultrasound in 12 months",
-            "Give a 2-week course of oral antibiotics"
-          ],
+          "options": ["Reassure and discharge — pathology always overrides clinical exam", "Treat as discordant: MDT review and repeat core/excision biopsy", "Repeat ultrasound in 12 months", "Give a 2-week course of oral antibiotics"],
           "answerIndex": 1,
           "rationale": "A benign biopsy does NOT exclude malignancy when exam/imaging are strongly suspicious — discordant triple assessment mandates repeat tissue sampling.",
           "sources": [{ "citation": "NICE NG12 (Suspected Cancer Referral) & Standard Breast Triple Assessment", "badge": "Guideline / Law", "verified": true }]
@@ -72,6 +56,135 @@
         "quickRefs": [
           "Triple Assessment: Clinical (P1–P5) + Imaging (US <35 / Mammo ≥35–40, R1–R5) + CNB Pathology (B1–B5).",
           "Any discordance -> MDT review & repeat/surgical biopsy."
+        ]
+      }
+    },
+    {
+      "id": "prep-thyroid-bethesda",
+      "title": "Thyroid Cytopathology — Bethesda 2023 (3rd Edition)",
+      "subject": "Endocrine Surgery Viva/OSCE",
+      "wing": "JR1 Prep",
+      "priority": "P6",
+      "regionTags": ["INDIA"],
+      "estMinutes": 8,
+      "briefing": [
+        {
+          "id": "prep-thyroid-bethesda-b01",
+          "title": "TBSRTC 2023 Categories I–VI (Single Names & Mean ROM)",
+          "body": "The **2023 Third Edition** of **The Bethesda System for Reporting Thyroid Cytopathology (TBSRTC)** eliminated dual/hyphenated category names (e.g. `AUS/FLUS` is now just **`AUS`**) and added an **average Risk of Malignancy (ROM)** beside each range.",
+          "table": {
+            "headers": ["Category", "2023 Name", "Mean ROM", "Range"],
+            "rows": [
+              ["**I**", "Nondiagnostic", "**13%**", "5–20%"],
+              ["**II**", "Benign", "**4%**", "2–7%"],
+              ["**III**", "Atypia of Undetermined Significance (AUS)", "**22%**", "13–30%"],
+              ["**IV**", "Follicular Neoplasm", "**30%**", "23–34%"],
+              ["**V**", "Suspicious for Malignancy", "**74%**", "67–83%"],
+              ["**VI**", "Malignant", "**97%**", "97–100%"]
+            ]
+          },
+          "qualifiers": ["Category III is subcategorized into AUS—nuclear atypia vs AUS—other", "ROM incorporates updated WHO 2022 / NIFTP alignment"],
+          "sources": [{ "citation": "The Bethesda System for Reporting Thyroid Cytopathology (TBSRTC), 3rd Ed. (2023)", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-thyroid-bethesda-q01",
+          "type": "mcq",
+          "prompt": "Under **Bethesda 2023 (3rd Ed.)**, what is the mean **Risk of Malignancy (ROM)** for Category **III (AUS)** and Category **IV (Follicular Neoplasm)**?",
+          "options": ["4% and 13%", "22% and 30%", "50% and 74%", "74% and 97%"],
+          "answerIndex": 1,
+          "rationale": "Mean ROM in TBSRTC 2023: I = 13%, II = 4%, III (AUS) = 22%, IV (Follicular Neoplasm) = 30%, V = 74%, VI = 97%.",
+          "sources": [{ "citation": "The Bethesda System for Reporting Thyroid Cytopathology (TBSRTC), 3rd Ed. (2023)", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-thyroid-bethesda-q02",
+          "type": "mcq",
+          "prompt": "Which nomenclature change occurred in **Bethesda 2023 (3rd Ed.)** for **Category III**?",
+          "options": [
+            "Merged with Benign (Category II)",
+            "Simplified from AUS/FLUS to a single name: Atypia of Undetermined Significance (AUS)",
+            "Renamed 'Indeterminate Cancer'",
+            "Removed entirely from thyroid reporting"
+          ],
+          "answerIndex": 1,
+          "rationale": "TBSRTC 2023 replaced dual names (AUS/FLUS) with single definitive names and subcategorized AUS into nuclear atypia vs other.",
+          "sources": [{ "citation": "The Bethesda System for Reporting Thyroid Cytopathology (TBSRTC), 3rd Ed. (2023)", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-thyroid-bethesda-q01", "prep-thyroid-bethesda-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "TBSRTC 2023 mean ROM: I 13% | II 4% | III (AUS) 22% | IV (FN) 30% | V 74% | VI 97%."
+        ]
+      }
+    },
+    {
+      "id": "prep-hernia-jaundice-viva",
+      "title": "EHS Groin Hernia & Obstructive Jaundice Signs",
+      "subject": "General Surgery Viva/OSCE",
+      "wing": "JR1 Prep",
+      "priority": "P6",
+      "regionTags": ["INDIA"],
+      "estMinutes": 10,
+      "briefing": [
+        {
+          "id": "prep-hernia-jaundice-viva-b01",
+          "title": "European Hernia Society (EHS) Classification + Classic Biliary Signs",
+          "body": "Use the **EHS groin hernia grid** (`P/R` + `L/M/F` + `1/2/3`) to describe every groin hernia on rounds. For obstructive jaundice vivas, keep **Courvoisier's law**, **Charcot's triad**, and **Reynolds' pentad** razor sharp.",
+          "table": {
+            "headers": ["EHS Code / Sign", "Meaning", "Bedside / Viva Key"],
+            "rows": [
+              ["**P / R**", "Primary / Recurrent", "First-time vs previously repaired"],
+              ["**L / M / F**", "Lateral (indirect) / Medial (direct) / Femoral", "Lateral vs medial to inferior epigastric vessels; F = femoral canal"],
+              ["**1 / 2 / 3**", "Small ≤1 finger (≤1.5–2 cm) / Medium 1–2 / Large ≥3", "e.g. **P-L2** = primary medium indirect inguinal hernia"],
+              ["**Courvoisier's Law**", "Painless jaundice + palpable distended gallbladder", "Unlikely gallstones (stone-scarred gallbladder is fibrotic); suspect periampullary/pancreatic head malignancy"],
+              ["**Charcot's Triad**", "RUQ pain + Fever/rigors + Jaundice", "Acute ascending cholangitis"],
+              ["**Reynolds' Pentad**", "Charcot's triad + **Hypotension** + **Altered mental status**", "Severe suppurative cholangitis in septic shock — urgent decompression!"]
+            ]
+          },
+          "qualifiers": ["Exceptions to Courvoisier's law exist (e.g. double impaction, Oriental cholangiohepatitis); correlate clinically & on imaging"],
+          "sources": [
+            { "citation": "European Hernia Society (EHS) Groin Hernia Classification (HerniaSurge)", "badge": "Guideline / Law", "verified": true },
+            { "citation": "Standard Hepatobiliary Viva Teaching (Courvoisier / Charcot / Reynolds)", "badge": "Textbook", "verified": true }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-hernia-jaundice-viva-q01",
+          "type": "mcq",
+          "prompt": "Using the **EHS groin hernia classification**, what does **`R-M3`** describe?",
+          "options": [
+            "Primary small indirect inguinal hernia",
+            "Recurrent large medial (direct) inguinal hernia (≥3 finger breadths)",
+            "Right-sided femoral hernia",
+            "Recurrent medium lateral inguinal hernia"
+          ],
+          "answerIndex": 1,
+          "rationale": "R = Recurrent, M = Medial (direct, medial to inferior epigastric vessels), 3 = Large (≥3 finger breadths / >3 cm).",
+          "sources": [{ "citation": "European Hernia Society (EHS) Groin Hernia Classification (HerniaSurge)", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-hernia-jaundice-viva-q02",
+          "type": "mcq",
+          "prompt": "Which **two extra features** convert **Charcot's triad** into **Reynolds' pentad**?",
+          "options": [
+            "Hematemesis and melena",
+            "Hypotension (shock) and altered mental status",
+            "Vomiting and diarrhea",
+            "Weight loss and pruritus"
+          ],
+          "answerIndex": 1,
+          "rationale": "Reynolds' pentad (RUQ pain + fever + jaundice + hypotension + confusion) signals septic shock in severe acute ascending cholangitis.",
+          "sources": [{ "citation": "Standard Hepatobiliary Viva Teaching (Courvoisier / Charcot / Reynolds)", "badge": "Textbook", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-hernia-jaundice-viva-q01", "prep-hernia-jaundice-viva-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "EHS: P/R (primary/recurrent) + L/M/F (indirect/direct/femoral) + 1/2/3 (size).",
+          "Reynolds' pentad = Charcot's triad + hypotension + altered mental status."
         ]
       }
     }

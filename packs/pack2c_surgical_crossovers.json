@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2c_surgical_crossovers",
-  "packVersion": "1.0.1",
+  "packVersion": "1.0.2",
   "title": "P2c · High-Yield Ward Crossovers",
   "priority": "P2",
   "svgLibrary": {
@@ -687,6 +687,16 @@
               "citation": "Dhingra / ENT Emergency Airway Principles",
               "badge": "Textbook",
               "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/button_battery_vs_coin.webp",
+              "alt": "AP chest radiograph comparing esophageal coin (homogeneous) vs button battery (double-ring / halo sign)",
+              "sourceName": "User-supplied clinical radiograph (add original source/credit)",
+              "license": "Confirm source license",
+              "attributionUrl": "",
+              "preserveUncropped": true
             }
           ]
         }
