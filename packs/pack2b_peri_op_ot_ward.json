@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2b_peri_op_ot_ward",
-  "packVersion": "1.0.1",
+  "packVersion": "1.0.2",
   "title": "P2b · OT, Post-Op, Imaging & Infection",
   "priority": "P2",
   "svgLibrary": {
@@ -710,6 +710,16 @@
               "citation": "StatPearls: Difficult Airway (updated Mar 25, 2026, NBK470224) & Medmastery LEMON",
               "badge": "Peer-Reviewed Study",
               "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/mallampati_classes.webp",
+              "alt": "Modified Mallampati classification (Classes I–IV) for pre-operative airway assessment",
+              "sourceName": "Wikimedia Commons (Jmarchn)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Mallampati.svg",
+              "preserveUncropped": true
             }
           ]
         }

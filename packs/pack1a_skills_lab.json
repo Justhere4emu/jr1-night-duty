@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1a_skills_lab",
-  "packVersion": "1.0.3",
+  "packVersion": "1.0.4",
   "title": "P1a · Day-1 Skills Lab",
   "priority": "P1",
   "svgLibrary": {
@@ -770,6 +770,16 @@
               "badge": "Peer-Reviewed Study",
               "verified": true
             }
+          ],
+          "media": [
+            {
+              "src": "./images/foley_catheter_diagram.webp",
+              "alt": "3-way Foley catheter diagram showing balloon inflated inside the bladder with irrigation and drainage ports",
+              "sourceName": "Wikimedia Commons (National Kidney and Urologic Diseases Information Clearinghouse)",
+              "license": "Public domain",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Foley_catheter_in_place.png",
+              "preserveUncropped": true
+            }
           ]
         }
       ],
@@ -1378,6 +1388,16 @@
               "citation": "BTS Pleural Procedures / ATLS Thoracic Trauma Principles",
               "badge": "Textbook",
               "verified": false
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/chest_tube_uws_diagram.webp",
+              "alt": "Labelled diagram of an intercostal chest tube connected to an underwater seal drainage system",
+              "sourceName": "Wikimedia Commons (British Columbia Institute of Technology / BCIT)",
+              "license": "CC BY-SA 4.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Labelled_chest_tube_drainage_system.png",
+              "preserveUncropped": true
             }
           ]
         }
@@ -3110,6 +3130,14 @@
               "license": "CC0",
               "attributionUrl": "https://commons.wikimedia.org/wiki/File:Mayo_scissors.jpg",
               "preserveUncropped": true
+            },
+            {
+              "src": "./images/needle_holder.webp",
+              "alt": "Surgical needle holder showing short cross-serrated jaws and ratcheted locking handle",
+              "sourceName": "Wikimedia Commons (دماوندی)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Needle_Holder.jpg",
+              "preserveUncropped": true
             }
           ]
         },
@@ -3166,6 +3194,16 @@
               "citation": "Ethicon Suture Chart (Johnson & Johnson MedTech IFU)",
               "badge": "Guideline / Law",
               "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/suture_packet.webp",
+              "alt": "Opened surgical suture card showing a swaged curved needle attached to absorbable plain gut suture",
+              "sourceName": "Wikimedia Commons (Saltanat ebli)",
+              "license": "CC0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Sterilized_surgical_suture.PLAIN_01.JPG",
+              "preserveUncropped": true
             }
           ]
         }

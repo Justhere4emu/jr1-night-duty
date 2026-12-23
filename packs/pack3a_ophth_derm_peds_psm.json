@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3a_ophth_derm_peds_psm",
-  "packVersion": "1.0.7",
+  "packVersion": "1.0.8",
   "title": "P3a · Ophth, Derm, Peds & IC/EBM",
   "priority": "P3",
   "svgLibrary": {
@@ -678,6 +678,14 @@
               "sourceName": "Wikimedia Commons (Jonathan Moore)",
               "license": "CC BY 3.0",
               "attributionUrl": "https://commons.wikimedia.org/wiki/File:Venous_ulcer_dorsal_leg.jpg",
+              "preserveUncropped": true
+            },
+            {
+              "src": "./images/diabetic_foot_ulcer.webp",
+              "alt": "Diabetic neuropathic heel ulcer (contrast with venous gaiter ulcer)",
+              "sourceName": "Wikimedia Commons (Jonathan Moore)",
+              "license": "CC BY 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Neuropathic_heel_ulcer_diabetic.jpg",
               "preserveUncropped": true
             }
           ]

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1b_trauma_critcare",
-  "packVersion": "1.0.2",
+  "packVersion": "1.0.3",
   "title": "P1b · Trauma, Shock & ABG",
   "priority": "P1",
   "svgLibrary": {
@@ -1913,6 +1913,14 @@
               "sourceName": "Wikimedia Commons (Dr. Michael-Joseph F. Agbayani and Dr. Eddieson Gonzales (Manila, Philippines))",
               "license": "CC BY 4.0",
               "attributionUrl": "https://commons.wikimedia.org/wiki/File:Hyperkalemia_ECG.jpg",
+              "preserveUncropped": true
+            },
+            {
+              "src": "./images/hypokalemia_ecg.webp",
+              "alt": "ECG demonstrating hypokalemia with flattened/inverted T waves, ST depression, and prominent U waves",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:LowKECG.JPG",
               "preserveUncropped": true
             }
           ]
