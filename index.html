@@ -87,16 +87,17 @@
       padding-bottom: env(safe-area-inset-bottom);
       background: rgba(11, 17, 23, 0.95); backdrop-filter: blur(10px);
       border-top: 1px solid var(--border-soft);
-      display: grid; grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
     }
     .nav-btn {
       background: none; border: 0; color: var(--text-muted); cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; font-size: 11px; font-weight: 600; position: relative;
+      gap: 2px; font-size: 11px; font-weight: 600; position: relative; padding: 0 2px;
+      white-space: nowrap;
     }
     .nav-btn.active { color: var(--accent); }
     .nav-badge {
-      position: absolute; top: 7px; right: 20%; min-width: 17px; height: 17px; padding: 0 5px;
+      position: absolute; top: 7px; right: calc(50% - 28px); min-width: 17px; height: 17px; padding: 0 5px;
       border-radius: 99px; background: var(--red); color: #fff; font-size: 10px;
       font-weight: 800; display: grid; place-items: center;
     }
@@ -148,6 +149,9 @@
     .pill.p1 { color: var(--red); background: var(--red-soft); border-color: rgba(239,68,68,0.35); }
     .pill.p2 { color: var(--amber); background: var(--amber-soft); border-color: rgba(245,158,11,0.35); }
     .pill.p3 { color: var(--blue); background: var(--blue-soft); border-color: rgba(56,189,248,0.35); }
+    .pill.p4 { color: #a78bfa; background: rgba(167,139,250,0.14); border-color: rgba(167,139,250,0.35); }
+    .pill.p5 { color: #f472b6; background: rgba(244,114,182,0.14); border-color: rgba(244,114,182,0.35); }
+    .pill.p6 { color: #94a3b8; background: rgba(148,163,184,0.14); border-color: rgba(148,163,184,0.35); }
     .pill.ok { color: var(--green); background: var(--green-soft); border-color: rgba(16,185,129,0.35); }
     .pill.warn { color: var(--amber); background: var(--amber-soft); border-color: rgba(245,158,11,0.35); }
     .pill.src { color: #b7e4df; background: rgba(20,184,166,0.1); border-color: rgba(20,184,166,0.3); }
@@ -294,7 +298,8 @@
   <main id="app"></main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="nav-btn active" data-view="home"><span>Deck</span></button>
+    <button class="nav-btn active" data-view="home"><span>Night Duty</span></button>
+    <button class="nav-btn" data-view="prep"><span>JR1 Prep</span></button>
     <button class="nav-btn" data-view="redtag"><span>Red-Tag</span><span id="redTagBadge" class="nav-badge hidden">0</span></button>
     <button class="nav-btn" data-view="park"><span>Park Lot</span></button>
     <button class="nav-btn" data-view="settings"><span>Settings</span></button>
@@ -369,6 +374,14 @@
     };
     const PASS_PCT = 80;
     const TEST_SEC_PER_Q = 90;
+    const NIGHT_DUTY_PRIORITIES = ['P1', 'P2', 'P3'];
+    const PREP_PRIORITIES = ['P4', 'P5', 'P6'];
+    const isPrepPriority = (p) => PREP_PRIORITIES.includes(String(p || '').toUpperCase());
+    const isNightDutyPriority = (p) => !isPrepPriority(p);
+    const priorityClass = (p) => {
+      const k = String(p || 'P1').toLowerCase();
+      return ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].includes(k) ? k : 'p1';
+    };
 
     const SENIOR_QUIPS = {
       hit: [
@@ -465,6 +478,7 @@
         parkingLot: [],
         settings: {
           priorityFilter: 'P1',
+          prepPriorityFilter: 'P4',
           region: 'INDIA',
           timerEnabled: false,
           soundEnabled: true,
@@ -623,6 +637,7 @@
       registry: { packs: [] },
       persisted: null,
       view: 'home',
+      activeDeck: 'home',
       activeModuleId: null,
       activeTab: 'briefing',
       caseState: null,
@@ -689,10 +704,17 @@
       for (const p of App.packs) {
         for (const m of (p.modules || [])) {
           if (m.deprecated) continue;
-          list.push({ ...m, _packId: p.packId, _packVersion: p.packVersion, _svgLib: p.svgLibrary || {} });
+          list.push({ ...m, _packId: p.packId, _packVersion: p.packVersion, _packPriority: p.priority || '', _svgLib: p.svgLibrary || {} });
         }
       }
       return list;
+    }
+
+    function deckModules(deck = 'home') {
+      return allModules().filter((m) => {
+        const pri = m.priority || m._packPriority || 'P1';
+        return deck === 'prep' ? isPrepPriority(pri) : isNightDutyPriority(pri);
+      });
     }
 
     function getModule(modId) {
@@ -858,11 +880,14 @@
       };
     }
 
-    function computeOverallReadiness() {
-      const mods = allModules();
+    function computeDeckReadiness(mods) {
       if (!mods.length) return 0;
       const sum = mods.reduce((acc, m) => acc + getModuleStats(m).readiness, 0);
       return Math.round(sum / mods.length);
+    }
+
+    function computeOverallReadiness() {
+      return computeDeckReadiness(allModules());
     }
 
     function getRank(pct) {
@@ -880,28 +905,38 @@
       return (Date.now() - refTime) >= 7 * DAY_MS;
     }
 
-    function matchesFilters(mod) {
-      const pf = App.state.settings.priorityFilter || 'P1';
+    function matchesFilters(mod, deck = 'home') {
+      const modPri = String(mod.priority || mod._packPriority || 'P1').toUpperCase();
+      if (deck === 'prep' && !isPrepPriority(modPri)) return false;
+      if (deck === 'home' && !isNightDutyPriority(modPri)) return false;
+      const pf = deck === 'prep'
+        ? (App.state.settings.prepPriorityFilter || 'P4')
+        : (App.state.settings.priorityFilter || 'P1');
       const rf = App.state.settings.region || 'INDIA';
-      const priOk = pf === 'ALL' || mod.priority === pf;
+      const priOk = pf === 'ALL' || modPri === pf;
       const tags = Array.isArray(mod.regionTags) ? mod.regionTags : ['INDIA'];
       // Selecting a state keeps INDIA core modules visible and elevates that state's modules
       const regOk = rf === 'INDIA' || tags.includes('INDIA') || tags.includes(rf);
       return priOk && regOk;
     }
 
-    function getNextShiftTarget() {
-      const due = getRedTagItems().filter((x) => x.due);
+    function getNextShiftTarget(deck = 'home') {
+      const due = getRedTagItems().filter((x) => {
+        if (!x.due) return false;
+        const pri = x.mod.priority || x.mod._packPriority || 'P1';
+        return deck === 'prep' ? isPrepPriority(pri) : isNightDutyPriority(pri);
+      });
       if (due.length) return { kind: 'redtag', label: `Clear ${due.length} Due Red-Tag${due.length > 1 ? 's' : ''}`, sub: 'Missed items stay flagged until answered right twice in a row.' };
 
-      const pool = allModules().filter(matchesFilters);
+      const scoped = deckModules(deck);
+      const pool = scoped.filter((m) => matchesFilters(m, deck));
       const inProg = pool.find((m) => { const s = getModuleStats(m); return s.touched && !s.testPassed; });
       if (inProg) return { kind: 'module', mod: inProg, label: `Resume: ${inProg.title || inProg.id}`, sub: `${getModuleStats(inProg).readiness}% ready · ${inProg.subject}` };
 
       const unread = pool.find((m) => !getModuleStats(m).testPassed);
-      if (unread) return { kind: 'module', mod: unread, label: `Start: ${unread.title || unread.id}`, sub: `${unread.estMinutes || 15} min · ${unread.priority} · ${unread.subject}` };
+      if (unread) return { kind: 'module', mod: unread, label: `Start: ${unread.title || unread.id}`, sub: `${unread.estMinutes || 15} min · ${unread.priority || unread._packPriority || 'P1'} · ${unread.subject}` };
 
-      const anyMod = allModules()[0];
+      const anyMod = scoped[0];
       if (anyMod) return { kind: 'module', mod: anyMod, label: 'All filtered modules cleared', sub: 'Switch priority/region filter or run a refresher.' };
       return null;
     }
@@ -925,7 +960,8 @@
       sBtn.classList.toggle('warn', !App.state.settings.soundEnabled);
 
       document.querySelectorAll('.nav-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.view === App.view);
+        const isActive = b.dataset.view === App.view || (App.view === 'module' && b.dataset.view === (App.activeDeck || 'home'));
+        b.classList.toggle('active', isActive);
       });
     }
 
@@ -1054,6 +1090,7 @@
       }
 
       if (App.view === 'home') return renderHome(root);
+      if (App.view === 'prep') return renderPrep(root);
       if (App.view === 'module') return renderModule(root);
       if (App.view === 'redtag') return renderRedTag(root);
       if (App.view === 'park') return renderPark(root);
@@ -1061,18 +1098,32 @@
     }
 
     function renderHome(root) {
-      const mods = allModules();
-      const pct = computeOverallReadiness();
+      App.activeDeck = 'home';
+      renderDeckView(root, 'home');
+    }
+
+    function renderPrep(root) {
+      App.activeDeck = 'prep';
+      renderDeckView(root, 'prep');
+    }
+
+    function renderDeckView(root, deck) {
+      const isPrep = deck === 'prep';
+      const mods = deckModules(deck);
+      const pct = computeDeckReadiness(mods);
+      const overallPct = computeOverallReadiness();
       const due = getRedTagItems().filter((x) => x.due).length;
-      const next = getNextShiftTarget();
+      const next = getNextShiftTarget(deck);
       const rf = App.state.settings.region || 'INDIA';
-      const pf = App.state.settings.priorityFilter || 'P1';
+      const pf = isPrep
+        ? (App.state.settings.prepPriorityFilter || 'P4')
+        : (App.state.settings.priorityFilter || 'P1');
       const dtEnabled = App.state.settings.dailyTargetEnabled !== false;
       const dtGoal = Math.max(1, parseInt(App.state.settings.dailyTargetModules, 10) || 1);
       const todayCleared = (App.state.dailyLog[todayStr()]?.modulesCleared || []).length;
       const todayTouched = (App.state.dailyLog[todayStr()]?.modulesTouched || []).length;
 
-      let filtered = mods.filter(matchesFilters);
+      let filtered = mods.filter((m) => matchesFilters(m, deck));
       if (rf !== 'INDIA') {
         filtered.sort((a, b) => {
           const ah = (a.regionTags || []).includes(rf) ? 0 : 1;
@@ -1090,35 +1141,56 @@
           <div class="bar ${todayCleared >= dtGoal ? 'green' : ''}"><i style="width:${Math.min(100, (todayCleared / dtGoal) * 100)}%"></i></div>
         </div>` : '';
 
+      const heroTitle = isPrep
+        ? (mods.length ? 'JR1 Prep Deck' : 'JR1 Prep — Ready for P4–P6 Packs')
+        : (mods.length ? 'Shift Ready?' : 'Engine Ready — Awaiting Content Packs');
+      const heroSub = isPrep
+        ? (mods.length
+            ? `${getRank(overallPct)} · P4–P6 long-term prep sharing Red-Tag, Park Lot & mastery tracking.`
+            : 'No P4–P6 packs loaded yet. Register them in ./packs/registry.json or import a pack JSON — Red-Tag, Park Lot & mastery are shared with Night Duty.')
+        : (mods.length
+            ? `${getRank(overallPct)} · ${App.state.streak.days || 0}-day streak. Casualty does not wait.`
+            : 'Import pack1a_skills_lab.json or upload it to ./packs/ to light up your shift deck.');
+
       const heroHtml = `<section class="card hero-card">
         <div class="row between">
           <div>
-            <h2>${mods.length ? 'Shift Ready?' : 'Engine Ready — Awaiting Content Packs'}</h2>
-            <div class="sr-line">${mods.length ? `${getRank(pct)} · ${App.state.streak.days || 0}-day streak. Casualty does not wait.` : 'Import pack1a_skills_lab.json or upload it to ./packs/ to light up your shift deck.'}</div>
+            <h2>${heroTitle}</h2>
+            <div class="sr-line">${heroSub}</div>
           </div>
           <span class="pill ok">${mods.length} module${mods.length === 1 ? '' : 's'}</span>
         </div>
         <div class="kpi-grid">
-          <div class="kpi"><div class="kpi-val">${pct}%</div><div class="kpi-lbl">JR1 Readiness</div></div>
+          <div class="kpi"><div class="kpi-val">${pct}%</div><div class="kpi-lbl">${isPrep ? 'Prep Readiness' : 'JR1 Readiness'}</div></div>
           <div class="kpi"><div class="kpi-val" style="color:${due ? 'var(--red)' : 'var(--green)'}">${due}</div><div class="kpi-lbl">Red-Tag Due</div></div>
           <div class="kpi"><div class="kpi-val">${App.state.streak.days || 0}d</div><div class="kpi-lbl">Streak</div></div>
         </div>
         ${targetBarHtml}
-        ${next ? `<button id="nextShiftBtn" class="btn btn-primary btn-full mt-2">Next Shift: ${esc(next.label)}</button>
+        ${next ? `<button id="nextShiftBtn" class="btn btn-primary btn-full mt-2">${isPrep ? 'Next Prep' : 'Next Shift'}: ${esc(next.label)}</button>
                   <div class="tiny mt-1" style="text-align:center">${esc(next.sub)}</div>`
                : `<div class="row mt-2">
                     <button id="homeImportPackBtn" class="btn btn-primary btn-full">Import Pack JSON (.json)</button>
+                    ${isPrep ? `<button id="prepRescanBtn" class="btn btn-full">Rescan ./packs/</button>` : ''}
                   </div>`}
       </section>`;
 
-      const regStatusHtml = (App.registry.packs || []).length ? `
+      const regEntries = (App.registry.packs || []).filter((rp) => {
+        const pri = rp.priority || '';
+        return isPrep ? isPrepPriority(pri) : isNightDutyPriority(pri);
+      });
+      const deckPackCount = App.packs.filter((p) => {
+        const pri = p.priority || (p.modules?.[0]?.priority) || 'P1';
+        return isPrep ? isPrepPriority(pri) : isNightDutyPriority(pri);
+      }).length;
+
+      const regStatusHtml = regEntries.length ? `
         <section class="card tight">
           <div class="row between mb-1">
-            <strong style="font-size:13px">Pack Registry</strong>
-            <span class="tiny">${App.packs.length} loaded</span>
+            <strong style="font-size:13px">${isPrep ? 'JR1 Prep Pack Registry (P4–P6)' : 'Pack Registry (P1–P3)'}</strong>
+            <span class="tiny">${deckPackCount} loaded</span>
           </div>
           <div class="col" style="gap:6px">
-            ${App.registry.packs.map((rp) => {
+            ${regEntries.map((rp) => {
               const inst = App.packs.find((p) => p.packId === rp.packId);
               return `<div class="row between" style="font-size:12.5px">
                 <span><strong>${esc(rp.title)}</strong> <span class="tiny">(${esc(rp.packId)})</span></span>
@@ -1129,10 +1201,14 @@
           </div>
         </section>` : '';
 
+      const priChips = isPrep
+        ? [['P4','P4 · Core Prep'],['P5','P5 · Deep Dive'],['P6','P6 · Advanced'],['ALL','All P4–P6']]
+        : [['P1','P1 · Day-1'],['P2','P2 · Wards/OT'],['P3','P3 · Crossover'],['ALL','All P1–P3']];
+
       const filterHtml = mods.length ? `
         <div class="mb-2">
           <div class="chip-row mb-1">
-            ${[['P1','P1 · Day-1'],['P2','P2 · Wards/OT'],['P3','P3 · Crossover'],['ALL','All Priorities']].map(([k, lbl]) =>
+            ${priChips.map(([k, lbl]) =>
               `<button class="chip ${pf === k ? 'active' : ''}" data-pf="${k}">${lbl}</button>`
             ).join('')}
           </div>
@@ -1145,11 +1221,12 @@
 
       const gridHtml = mods.length ? (filtered.length ? `<div class="mod-grid">${filtered.map((m) => {
         const st = getModuleStats(m);
-        const pCls = m.priority === 'P1' ? 'p1' : m.priority === 'P2' ? 'p2' : 'p3';
+        const mPri = m.priority || m._packPriority || (isPrep ? 'P4' : 'P1');
+        const pCls = priorityClass(mPri);
         const regHighlight = rf !== 'INDIA' && (m.regionTags || []).includes(rf);
         return `<div class="card mod-card">
           <div class="row between">
-            <span class="pill ${pCls}">${esc(m.priority || 'P1')}</span>
+            <span class="pill ${pCls}">${esc(mPri)}</span>
             <span class="tiny">${esc(m.estMinutes || 15)} min${regHighlight ? ` · <strong style="color:var(--amber)">${esc(rf)}</strong>` : ''}</span>
           </div>
           <div>
@@ -1168,7 +1245,7 @@
             <button class="btn btn-sm" data-open-mod="${esc(m.id)}" data-open-tab="test">Skip to Quiz</button>
           </div>
         </div>`;
-      }).join('')}</div>` : `<div class="card"><div class="muted">No loaded modules match <strong>${esc(pf)}</strong> / <strong>${esc(REGION_LABELS[rf])}</strong> yet. Switch filter or load the next pack.</div></div>`) : '';
+      }).join('')}</div>` : `<div class="card"><div class="muted">No loaded ${isPrep ? 'P4–P6' : 'P1–P3'} modules match <strong>${esc(pf)}</strong> / <strong>${esc(REGION_LABELS[rf])}</strong> yet. Switch filter or load the next pack.</div></div>`) : '';
 
       root.innerHTML = heroHtml + regStatusHtml + filterHtml + gridHtml;
 
@@ -1178,8 +1255,14 @@
         else openModule(next.mod.id, 'briefing');
       });
       document.getElementById('homeImportPackBtn')?.addEventListener('click', triggerPackFilePicker);
+      document.getElementById('prepRescanBtn')?.addEventListener('click', async () => {
+        await loadRegistryAndPacks(); toast('Pack registry rescanned.'); render();
+      });
       root.querySelectorAll('[data-pf]').forEach((b) => b.onclick = async () => {
-        AudioFX.tap(); App.state.settings.priorityFilter = b.dataset.pf; await persist(); render();
+        AudioFX.tap();
+        if (isPrep) App.state.settings.prepPriorityFilter = b.dataset.pf;
+        else App.state.settings.priorityFilter = b.dataset.pf;
+        await persist(); render();
       });
       root.querySelectorAll('[data-rf]').forEach((b) => b.onclick = async () => {
         AudioFX.tap(); App.state.settings.region = b.dataset.rf; await persist(); render();
@@ -1192,6 +1275,8 @@
     function openModule(modId, tab = 'briefing') {
       const mod = getModule(modId);
       if (!mod) return;
+      const modPri = mod.priority || mod._packPriority || 'P1';
+      App.activeDeck = isPrepPriority(modPri) ? 'prep' : 'home';
       App.view = 'module';
       App.activeModuleId = modId;
       App.activeTab = tab;
@@ -1211,8 +1296,9 @@
       if (!mod) { App.view = 'home'; renderHome(root); return; }
       const st = getModuleStats(mod);
 
+      const backLabel = App.activeDeck === 'prep' ? '&larr; JR1 Prep' : '&larr; Night Duty';
       const header = `<div class="row between mb-1">
-        <button id="backHomeBtn" class="btn btn-sm">&larr; Deck</button>
+        <button id="backHomeBtn" class="btn btn-sm">${backLabel}</button>
         <div class="row" style="gap:6px">
           <button id="modDiscussBtn" class="btn btn-sm">Discuss</button>
         </div>
@@ -1249,7 +1335,7 @@
 
       root.innerHTML = header + body;
 
-      document.getElementById('backHomeBtn').onclick = () => { AudioFX.tap(); App.view = 'home'; render(); };
+      document.getElementById('backHomeBtn').onclick = () => { AudioFX.tap(); App.view = App.activeDeck || 'home'; render(); };
       document.getElementById('modDiscussBtn').onclick = () => openDiscussForModule(mod);
       root.querySelectorAll('[data-tab]').forEach((t) => t.onclick = () => {
         AudioFX.tap(); App.activeTab = t.dataset.tab; render();
@@ -1976,9 +2062,11 @@
         <h3>Content Packs</h3>
         <div class="tiny mb-2">Importing a newer pack version updates card text/citations without resetting your mastery progress.</div>
         <div class="col" style="gap:6px;margin-bottom:10px">
-          ${(App.packs.length ? App.packs.map((p) =>
-            `<div class="row between" style="font-size:13px"><span><strong>${esc(p.title || p.packId)}</strong> <span class="tiny mono">v${esc(p.packVersion)}</span></span><span class="pill ok">${(p.modules || []).length} mod</span></div>`
-          ).join('') : '<div class="muted">No packs installed in IndexedDB yet.</div>')}
+          ${(App.packs.length ? App.packs.map((p) => {
+            const pPri = p.priority || (p.modules?.[0]?.priority) || 'P1';
+            const deckTag = isPrepPriority(pPri) ? 'JR1 Prep' : 'Night Duty';
+            return `<div class="row between" style="font-size:13px"><span><strong>${esc(p.title || p.packId)}</strong> <span class="tiny mono">v${esc(p.packVersion)}</span></span><span class="pill ok">${esc(deckTag)} · ${(p.modules || []).length} mod</span></div>`;
+          }).join('') : '<div class="muted">No packs installed in IndexedDB yet.</div>')}
         </div>
         <div class="row">
           <button class="btn btn-primary btn-sm" id="setImportPackBtn">Import Pack JSON</button>
@@ -1988,11 +2076,13 @@
 
       <section class="card">
         <h3>Save Backup (<code>jr1_save.json</code>)</h3>
-        <div class="tiny mb-2">Last backup: <strong>${esc(lastBak)}</strong>${isBackupDue() ? ' · <span style="color:var(--amber)">7+ days overdue</span>' : ''}<br>Your API key is <strong>excluded</strong> from backups so uploading to Google Drive stays safe.</div>
+        <div class="tiny mb-2">Last backup: <strong>${esc(lastBak)}</strong>${isBackupDue() ? ' · <span style="color:var(--amber)">7+ days overdue</span>' : ''}<br>Your API key is <strong>excluded</strong> from backups so sharing via Google Drive or WhatsApp stays safe.</div>
         <div class="row">
           <button class="btn btn-primary btn-sm" id="exportSaveBtn">1-Tap Export JSON</button>
+          <button class="btn btn-green btn-sm" id="shareSaveWaBtn">Share via WhatsApp</button>
           <button class="btn btn-sm" id="importSaveBtn">Import Backup JSON</button>
         </div>
+        <div class="tiny mt-1">On phone, <strong>Share via WhatsApp</strong> attaches <code>jr1_save.json</code> via the share menu. On PC, it downloads the file and opens WhatsApp so you can attach it.</div>
       </section>
 
       <section class="card">
@@ -2035,6 +2125,7 @@
         await loadRegistryAndPacks(); toast('Pack registry rescanned.'); render();
       };
       document.getElementById('exportSaveBtn').onclick = exportSaveJson;
+      document.getElementById('shareSaveWaBtn').onclick = shareSaveWhatsApp;
       document.getElementById('importSaveBtn').onclick = triggerSaveImportPicker;
 
       document.getElementById('saveKeyBtn').onclick = () => {
@@ -2079,14 +2170,12 @@
       inp.click();
     }
 
-    async function exportSaveJson() {
-      App.state.lastBackupAt = nowIso();
-      await persist();
+    function buildSavePayload(backupTs) {
       const installedPacks = {};
       for (const p of App.packs) installedPacks[p.packId] = p.packVersion;
-      const payload = {
+      return {
         saveSchemaVersion: '1.0',
-        lastBackupAt: App.state.lastBackupAt,
+        lastBackupAt: backupTs,
         firstActivityAt: App.state.firstActivityAt,
         lastActivityAt: App.state.lastActivityAt,
         installedPacks,
@@ -2096,13 +2185,65 @@
         parkingLot: App.state.parkingLot,
         settings: App.state.settings
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    }
+
+    function downloadBlob(blob, filename) {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'jr1_save.json';
+      a.download = filename;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    async function exportSaveJson() {
+      const ts = nowIso();
+      App.state.lastBackupAt = ts;
+      await persist();
+      const payload = buildSavePayload(ts);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      downloadBlob(blob, 'jr1_save.json');
       toast('Exported jr1_save.json (API key excluded).');
+    }
+
+    async function shareSaveWhatsApp() {
+      const ts = nowIso();
+      const payload = buildSavePayload(ts);
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const itemCount = Object.keys(payload.progress || {}).length;
+      const streakDays = payload.streak?.days || 0;
+      const note = `JR1 Night Duty backup (jr1_save.json) — ${todayStr()} (${itemCount} saved items, ${streakDays}d streak). API key excluded.`;
+
+      // Mobile / supported browsers: invoke native share sheet directly while user gesture is active
+      if (typeof File !== 'undefined' && navigator.share) {
+        const file = new File([jsonStr], 'jr1_save.json', { type: 'application/json' });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'JR1 Night Duty Backup',
+              text: note
+            });
+            App.state.lastBackupAt = ts;
+            await persist();
+            toast('Backup shared (API key excluded).');
+            if (App.view === 'settings') render();
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return; // User cancelled share sheet
+            // Otherwise fall through to download + WhatsApp fallback
+          }
+        }
+      }
+
+      // Fallback (desktop browsers without file sharing): download file + open WhatsApp to attach it
+      App.state.lastBackupAt = ts;
+      await persist();
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      downloadBlob(blob, 'jr1_save.json');
+      const waText = `${note}\n\nAttach the downloaded jr1_save.json file to save or transfer it to another device.`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
+      toast('Downloaded jr1_save.json — attach it in WhatsApp (API key excluded).');
+      if (App.view === 'settings') render();
     }
 
     function triggerSaveImportPicker() {
@@ -2447,7 +2588,7 @@ function _hasOverlay() {
          !document.getElementById('discussBackdrop').classList.contains('hidden');
 }
 function _wantDepth() {
-  if (App.view === 'home') return 0;
+  if (App.view === 'home' || App.view === 'prep') return 0;
   if (App.view === 'redtag' && App.redTagSession) return 2;
   if (App.view === 'module' && App.testSession && !App.testSession.finished) return 2;
   return 1;
@@ -2509,8 +2650,12 @@ window.addEventListener('popstate', () => {
     if (App.view === 'module' && App.testSession && !App.testSession.finished) {
       stopTestTimer(); App.testSession = null; _origRender(); return;
     }
-    if (App.view !== 'home') {
-      stopTestTimer(); App.view = 'home'; App.activeModuleId = null;
+    if (App.view === 'module') {
+      stopTestTimer(); App.view = App.activeDeck || 'home'; App.activeModuleId = null;
+      App.testSession = null; App.redTagSession = null; _origRender(); return;
+    }
+    if (App.view !== 'home' && App.view !== 'prep') {
+      stopTestTimer(); App.view = App.activeDeck || 'home'; App.activeModuleId = null;
       App.testSession = null; App.redTagSession = null; _origRender();
     }
   } finally {
