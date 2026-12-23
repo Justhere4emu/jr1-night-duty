@@ -2082,14 +2082,11 @@
 
       <section class="card">
         <h3>Save Backup (<code>jr1_save.json</code>)</h3>
-        <div class="tiny mb-2">Last backup: <strong>${esc(lastBak)}</strong>${isBackupDue() ? ' · <span style="color:var(--amber)">7+ days overdue</span>' : ''}<br>Your API key is <strong>excluded</strong> from backups so sharing via Google Drive or WhatsApp stays safe.</div>
+        <div class="tiny mb-2">Last backup: <strong>${esc(lastBak)}</strong>${isBackupDue() ? ' · <span style="color:var(--amber)">7+ days overdue</span>' : ''}<br>Your API key is <strong>excluded</strong> from backups so uploading or sharing stays safe.</div>
         <div class="row">
           <button class="btn btn-primary btn-sm" id="exportSaveBtn">1-Tap Export JSON</button>
-          <button class="btn btn-green btn-sm" id="shareSaveWaBtn">Share via WhatsApp</button>
-          <button class="btn btn-sm" id="importSaveBtn">Import File</button>
-          <button class="btn btn-sm" id="pasteSaveBtn">Paste Text</button>
+          <button class="btn btn-sm" id="importSaveBtn">Import Backup JSON</button>
         </div>
-        <div class="tiny mt-1">No file attachment support in your browser (e.g. Firefox)? <strong>Share via WhatsApp</strong> lets you send the compact backup <em>text</em> straight into WhatsApp in 1 tap — then copy it and hit <strong>Paste Text</strong> on your other device.</div>
       </section>
 
       <section class="card">
@@ -2132,9 +2129,7 @@
         await loadRegistryAndPacks(); toast('Pack registry rescanned.'); render();
       };
       document.getElementById('exportSaveBtn').onclick = exportSaveJson;
-      document.getElementById('shareSaveWaBtn').onclick = shareSaveWhatsApp;
       document.getElementById('importSaveBtn').onclick = triggerSaveImportPicker;
-      document.getElementById('pasteSaveBtn').onclick = openPasteImportModal;
 
       document.getElementById('saveKeyBtn').onclick = () => {
         const val = document.getElementById('apiKeyInput').value.trim();
@@ -2213,93 +2208,6 @@
       toast('Exported jr1_save.json (API key excluded).');
     }
 
-    async function shareSaveWhatsApp() {
-      const ts = nowIso();
-      const payload = buildSavePayload(ts);
-      const jsonPretty = JSON.stringify(payload, null, 2);
-      const jsonCompact = JSON.stringify(payload);
-      const itemCount = Object.keys(payload.progress || {}).length;
-      const streakDays = payload.streak?.days || 0;
-      const header = `JR1_SAVE ${todayStr()} (${itemCount} items, ${streakDays}d streak)`;
-
-      // 1. Try native OS file share first (works in Android Chrome/Edge, iOS Safari).
-      // Must run synchronously inside user gesture before any await persist().
-      if (typeof File !== 'undefined' && navigator.share) {
-        const candidates = [
-          new File([jsonPretty], 'jr1_save.json', { type: 'application/json' }),
-          new File([jsonPretty], 'jr1_save.txt', { type: 'text/plain' })
-        ];
-        const shareFile = navigator.canShare
-          ? candidates.find((f) => { try { return navigator.canShare({ files: [f] }); } catch { return false; } })
-          : null;
-        if (shareFile) {
-          for (const sharePayload of [
-            { files: [shareFile], title: 'JR1 Night Duty Backup', text: header },
-            { files: [shareFile] }
-          ]) {
-            try {
-              await navigator.share(sharePayload);
-              App.state.lastBackupAt = ts;
-              await persist();
-              toast(`Backup file shared (${shareFile.name}).`);
-              if (App.view === 'settings') render();
-              return;
-            } catch (err) {
-              if (err && err.name === 'AbortError') return; // User cancelled share sheet
-            }
-          }
-        }
-      }
-
-      // 2. Fallback when browser blocks direct file sharing (e.g., Firefox Android / desktop).
-      // Offer 1-tap full compact backup TEXT inside WhatsApp (zero attaching needed!) or downloaded file.
-      const waBackupMsg = `${header}\n${jsonCompact}`;
-      const fitsUrl = encodeURIComponent(waBackupMsg).length <= 14000;
-      const fitsWaMsg = waBackupMsg.length <= 60000;
-
-      openModal(`<h3>Share Backup via WhatsApp</h3>
-        <p class="muted">This browser won't let websites attach files straight to WhatsApp. Pick the easiest option (API key is excluded):</p>
-        <div class="col mt-2">
-          ${fitsWaMsg ? `<button class="btn btn-green" id="waSendTextBtn">${fitsUrl ? 'Send Backup Inside WhatsApp (No File Needed)' : 'Copy Backup & Open WhatsApp (Paste to Send)'}</button>` : ''}
-          <button class="btn btn-primary" id="waDlAndOpenBtn">Download jr1_save.json &amp; Open WhatsApp</button>
-          <button class="btn" id="waCopyOnlyBtn">Copy Backup Text Only</button>
-          <button class="btn" id="waCancelBtn">Cancel</button>
-        </div>
-        <div class="tiny mt-1">Size: ${(jsonCompact.length / 1024).toFixed(1)} KB compact. On your other device, tap <strong>Settings → Paste Text</strong> (or <strong>Import File</strong>).</div>`);
-
-      document.getElementById('waCancelBtn').onclick = closeModal;
-      document.getElementById('waCopyOnlyBtn').onclick = async () => {
-        const ok = await copyText(waBackupMsg);
-        if (ok) { App.state.lastBackupAt = ts; await persist(); toast('Backup text copied — paste into WhatsApp.'); }
-        else toast('Copy failed — use Download jr1_save.json instead.');
-        closeModal();
-        if (App.view === 'settings') render();
-      };
-      document.getElementById('waSendTextBtn')?.addEventListener('click', async () => {
-        App.state.lastBackupAt = ts;
-        await persist();
-        if (fitsUrl) {
-          window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(waBackupMsg)}`, '_blank', 'noopener,noreferrer');
-          toast('Opened WhatsApp with your full backup text.');
-        } else {
-          await copyText(waBackupMsg);
-          window.open('https://api.whatsapp.com/send', '_blank', 'noopener,noreferrer');
-          toast('Backup copied — paste into your WhatsApp chat.');
-        }
-        closeModal();
-        if (App.view === 'settings') render();
-      });
-      document.getElementById('waDlAndOpenBtn').onclick = async () => {
-        App.state.lastBackupAt = ts;
-        await persist();
-        downloadBlob(new Blob([jsonPretty], { type: 'application/json' }), 'jr1_save.json');
-        window.open('https://api.whatsapp.com/send', '_blank', 'noopener,noreferrer');
-        toast('Downloaded jr1_save.json — tap 📎 Document in WhatsApp to attach it.');
-        closeModal();
-        if (App.view === 'settings') render();
-      };
-    }
-
     function openImportBackupModal(data) {
       if (!data || !data.progress) { toast('Invalid backup data (missing progress).'); return; }
       openModal(`<h3>Import Backup</h3>
@@ -2333,29 +2241,6 @@
           lastBackupAt: incoming.lastBackupAt || App.state.lastBackupAt
         };
         await persist(); closeModal(); toast('Backup merged safely.'); render();
-      };
-    }
-
-    function openPasteImportModal() {
-      openModal(`<h3>Paste Backup Text</h3>
-        <p class="tiny">Paste the backup message copied from WhatsApp (extra header line is fine).</p>
-        <div class="field"><textarea id="pasteBackupIn" placeholder="Paste JR1_SAVE message or JSON here..." style="min-height:140px;font-family:var(--mono);font-size:12px"></textarea></div>
-        <div class="row">
-          <button class="btn btn-primary" id="pasteBackupLoadBtn">Load Backup</button>
-          <button class="btn" id="pasteBackupCancelBtn">Cancel</button>
-        </div>`);
-      document.getElementById('pasteBackupCancelBtn').onclick = closeModal;
-      document.getElementById('pasteBackupLoadBtn').onclick = () => {
-        const raw = document.getElementById('pasteBackupIn').value.trim();
-        const start = raw.indexOf('{');
-        const end = raw.lastIndexOf('}');
-        if (start < 0 || end <= start) { toast('No JSON backup found in pasted text.'); return; }
-        try {
-          const data = JSON.parse(raw.slice(start, end + 1));
-          openImportBackupModal(data);
-        } catch {
-          toast('Could not parse pasted backup text.');
-        }
       };
     }
 
