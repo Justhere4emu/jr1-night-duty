@@ -1,1 +1,32 @@
-
+{
+  "name": "JR1 Night Duty — Offline Residency Prep",
+  "short_name": "JR1 Duty",
+  "description": "Offline-first General Surgery JR1 residency trainer with verified citations, branching ward cases, active recall drills, and Red-Tag spaced repetition.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1117",
+  "theme_color": "#0f1720",
+  "categories": ["education", "medical"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
