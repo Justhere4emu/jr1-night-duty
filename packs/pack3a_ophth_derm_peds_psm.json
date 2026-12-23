@@ -1,0 +1,484 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "pack3a_ophth_derm_peds_psm",
+  "packVersion": "1.0.1",
+  "title": "P3a · Ophth, Derm, Peds & IC/EBM",
+  "priority": "P3",
+  "svgLibrary": {
+    "svg-ophth-emergencies": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Ophthalmology Casualty Red Flags</text><rect x='14' y='30' width='162' height='74' rx='8' fill='#3b1219' stroke='#ef4444' stroke-width='1.5'/><text x='95' y='46' fill='#fca5a5' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Chemical Burn (Alkali &gt; Acid)</text><text x='23' y='61' fill='#e6edf3' font-size='8' font-family='sans-serif'>• Irrigate FIRST (before VA/hx)</text><text x='23' y='73' fill='#e6edf3' font-size='8' font-family='sans-serif'>• NS/RL/water until pH ~7</text><text x='23' y='85' fill='#fde68a' font-size='8' font-family='sans-serif'>• Evert lids + sweep lime/chuna</text><text x='23' y='97' fill='#9db0c4' font-size='7.4' font-family='sans-serif'>Recheck pH at intervals post-stop</text><rect x='184' y='30' width='162' height='74' rx='8' fill='#15202d' stroke='#f59e0b' stroke-width='1.5'/><text x='265' y='46' fill='#fde68a' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Open Globe Injury</text><text x='193' y='61' fill='#e6edf3' font-size='8' font-family='sans-serif'>• Teardrop pupil / shallow AC</text><text x='193' y='73' fill='#fca5a5' font-size='8' font-family='sans-serif'>• NO tonometry / lid eversion / US</text><text x='193' y='85' fill='#5eead4' font-size='8' font-weight='bold' text-anchor='middle' dx='62'>Fox shield / cup (no pressure)</text><text x='193' y='97' fill='#9db0c4' font-size='7.4' font-family='sans-serif'>NPO • antiemetic • abx • ophth stat</text><rect x='14' y='112' width='162' height='70' rx='8' fill='#15202d' stroke='#14b8a6'/><text x='95' y='128' fill='#5eead4' font-size='9.2' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Retrobulbar Hemorrhage</text><text x='23' y='143' fill='#e6edf3' font-size='8' font-family='sans-serif'>• Proptosis + RAPD + IOP ≥40</text><text x='23' y='155' fill='#fca5a5' font-size='8' font-weight='bold' font-family='sans-serif'>• LOCC immediately (&lt;2 hr!)</text><text x='23' y='167' fill='#9db0c4' font-size='7.4' font-family='sans-serif'>Don't delay for CT • 44-52% blind</text><rect x='184' y='112' width='162' height='70' rx='8' fill='#15202d' stroke='#38bdf8'/><text x='265' y='128' fill='#7dd3fc' font-size='9.2' font-weight='bold' text-anchor='middle' font-family='sans-serif'>AACG (Abdomen Mimic)</text><text x='193' y='143' fill='#e6edf3' font-size='8' font-family='sans-serif'>• N/V + headache + hazy cornea</text><text x='193' y='155' fill='#e6edf3' font-size='8' font-family='sans-serif'>• Acetazol. 500mg + Timolol/Aprac</text><text x='193' y='167' fill='#fde68a' font-size='7.6' font-family='sans-serif'>Pilocarpine 1-2% if IOP &lt;40 mmHg</text></svg>",
+    "svg-derm-ulcers-sjs": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Leg Ulcers (ABPI) &amp; SJS/TEN Scale</text><rect x='14' y='30' width='106' height='92' rx='7' fill='#15202d' stroke='#14b8a6'/><text x='67' y='46' fill='#5eead4' font-size='9' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Venous Ulcer</text><text x='22' y='61' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Gaiter / med. mall.</text><text x='22' y='73' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Shallow, sloping</text><text x='22' y='85' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Hemosiderosis, edema</text><text x='22' y='97' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>• ABPI 0.8–1.3: full</text><text x='22' y='111' fill='#6ee7b7' font-size='7.4' font-weight='bold' font-family='sans-serif'>0.5–0.8: modify wrap</text><rect x='127' y='30' width='106' height='92' rx='7' fill='#15202d' stroke='#ef4444'/><text x='180' y='46' fill='#fca5a5' font-size='9' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Arterial Ulcer</text><text x='135' y='61' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Toes / lat. mall.</text><text x='135' y='73' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Punched-out, pale</text><text x='135' y='85' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Worse on elevation</text><text x='135' y='97' fill='#fca5a5' font-size='7.5' font-family='sans-serif'>• ABPI &lt;0.5: CONTRA-</text><text x='135' y='111' fill='#fca5a5' font-size='7.4' font-weight='bold' font-family='sans-serif'>  INDICATED (+ HF)</text><rect x='240' y='30' width='106' height='92' rx='7' fill='#15202d' stroke='#f59e0b'/><text x='293' y='46' fill='#fde68a' font-size='9' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Neuropathic / DM</text><text x='248' y='61' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Plantar pressure</text><text x='248' y='73' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Callus rim, painless</text><text x='248' y='85' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• ABPI &gt;1.3: calcified</text><text x='248' y='97' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>• Check TBI (&gt;0.6 ok)</text><text x='248' y='111' fill='#fde68a' font-size='7.4' font-weight='bold' font-family='sans-serif'>Offload + probe-bone</text><rect x='14' y='130' width='332' height='52' rx='8' fill='#15202d' stroke='#38bdf8'/><text x='180' y='146' fill='#7dd3fc' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>SJS / TEN Epidermal Detachment (% BSA)</text><rect x='28' y='153' width='80' height='20' rx='4' fill='#3b320d' stroke='#f59e0b'/><text x='68' y='166' fill='#fde68a' font-size='8' font-weight='bold' text-anchor='middle' font-family='sans-serif'>SJS: &lt; 10%</text><rect x='116' y='153' width='112' height='20' rx='4' fill='#43210b' stroke='#f97316'/><text x='172' y='166' fill='#fdba74' font-size='8' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Overlap: 10% – 30%</text><rect x='236' y='153' width='96' height='20' rx='4' fill='#3b1219' stroke='#ef4444'/><text x='284' y='166' fill='#fca5a5' font-size='8' font-weight='bold' text-anchor='middle' font-family='sans-serif'>TEN: &gt; 30%</text></svg>",
+    "svg-peds-abdo-fluids": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Pediatric Surgical Emergencies &amp; 4-2-1 Rule</text><rect x='14' y='30' width='106' height='88' rx='7' fill='#15202d' stroke='#ef4444'/><text x='67' y='45' fill='#fca5a5' font-size='8.8' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Malrotation/Volvulus</text><text x='22' y='60' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• BILIOUS vomit</text><text x='22' y='72' fill='#fca5a5' font-size='7.8' font-weight='bold' font-family='sans-serif'>• Whirlpool / SMV left</text><text x='22' y='84' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Corkscrew UGI</text><text x='22' y='96' fill='#cbd5e1' font-size='7.6' font-family='sans-serif'>• Emergent Ladd's</text><text x='22' y='108' fill='#9db0c4' font-size='7.2' font-family='sans-serif'>2–8% recur post-op</text><rect x='127' y='30' width='106' height='88' rx='7' fill='#15202d' stroke='#f59e0b'/><text x='180' y='45' fill='#fde68a' font-size='8.8' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Pyloric Stenosis</text><text x='135' y='60' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Non-bilious proj.</text><text x='135' y='72' fill='#fde68a' font-size='7.8' font-weight='bold' font-family='sans-serif'>• ≥3 mm | ≥15 mm L</text><text x='135' y='84' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• HypoCl/K met alk</text><text x='135' y='96' fill='#6ee7b7' font-size='7.6' font-weight='bold' font-family='sans-serif'>• Resuscitate FIRST</text><text x='135' y='108' fill='#9db0c4' font-size='7.2' font-family='sans-serif'>Then Ramstedt op</text><rect x='240' y='30' width='106' height='88' rx='7' fill='#15202d' stroke='#14b8a6'/><text x='293' y='45' fill='#5eead4' font-size='8.8' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Intussusception</text><text x='248' y='60' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• ~6–36 mo peak</text><text x='248' y='72' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• Doughnut / sandwich</text><text x='248' y='84' fill='#5eead4' font-size='7.8' font-weight='bold' font-family='sans-serif'>• &gt;80% enema fix</text><text x='248' y='96' fill='#cbd5e1' font-size='7.6' font-family='sans-serif'>• ~10% lead point</text><text x='248' y='108' fill='#fca5a5' font-size='7.2' font-family='sans-serif'>No air enema in adults</text><rect x='14' y='126' width='332' height='56' rx='8' fill='#15202d' stroke='#38bdf8'/><text x='180' y='142' fill='#7dd3fc' font-size='9.2' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Holliday-Segar 4-2-1 &amp; Infant Lund-Browder Head</text><text x='180' y='157' fill='#e6edf3' font-size='8.2' text-anchor='middle' font-family='sans-serif'>4 mL/kg/hr (1st 10) • +2 (11–20) • +1 (&gt;20)  |  16 kg = 52 mL/hr</text><text x='180' y='171' fill='#fde68a' font-size='7.8' text-anchor='middle' font-family='sans-serif'>Head: 0y 19% • 1y 17% • 5y 13% • 10y 11% • 15y/Adult 9% | UOP &lt;30kg: 0.9–1.1</text></svg>",
+    "svg-psm-spaulding-ebm": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Spaulding Reprocessing, Tetanus &amp; Biostats</text><rect x='14' y='30' width='162' height='100' rx='8' fill='#15202d' stroke='#14b8a6'/><text x='95' y='46' fill='#5eead4' font-size='9.5' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Spaulding (CDC 2008/2024)</text><text x='23' y='63' fill='#fca5a5' font-size='8.1' font-weight='bold' font-family='sans-serif'>Critical (sterile tissue/blood)</text><text x='23' y='74' fill='#cbd5e1' font-size='7.4' font-family='sans-serif'>Steam / EtO / H2O2 / ≥2.4% Glut.</text><text x='23' y='89' fill='#fde68a' font-size='8.1' font-weight='bold' font-family='sans-serif'>Semi-critical (mucosa)</text><text x='23' y='100' fill='#cbd5e1' font-size='7.4' font-family='sans-serif'>Scope / blade → HLD min.</text><text x='23' y='115' fill='#6ee7b7' font-size='8.1' font-weight='bold' font-family='sans-serif'>Non-critical (intact skin)</text><text x='23' y='125' fill='#cbd5e1' font-size='7.4' font-family='sans-serif'>BP cuff / steth → Low/int. disinf.</text><rect x='184' y='30' width='162' height='100' rx='8' fill='#15202d' stroke='#f59e0b'/><text x='265' y='46' fill='#fde68a' font-size='9.5' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Tetanus (CDC Sep 2026)</text><text x='193' y='63' fill='#6ee7b7' font-size='7.9' font-family='sans-serif'>• &lt;5 yr &amp; full series → NONE</text><text x='193' y='76' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• Clean minor: vax ≥10y (NO TIG)</text><text x='193' y='89' fill='#fca5a5' font-size='7.9' font-family='sans-serif'>• Dirty/major: vax ≥5y</text><text x='193' y='101' fill='#fde68a' font-size='7.8' font-family='sans-serif'>• TIG 250 IU: dirty + &lt;3/unk/HIV</text><text x='193' y='116' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>No abx prophylaxis for tetanus</text><rect x='14' y='138' width='332' height='44' rx='8' fill='#15202d' stroke='#38bdf8'/><text x='180' y='154' fill='#7dd3fc' font-size='8.9' font-weight='bold' text-anchor='middle' font-family='sans-serif'>WHO 5 Moments  •  NNT = 1 / ARR  •  SnNout / SpPin</text><text x='180' y='169' fill='#e6edf3' font-size='7.8' text-anchor='middle' font-family='sans-serif'>1. Before touch • 2. Before aseptic • 3. After fluid/gloves • 4. After touch • 5. Surroundings</text></svg>"
+  },
+  "modules": [
+    {
+      "id": "ophth-surgical-emergencies",
+      "title": "Ophthalmology Surgical Emergencies",
+      "subject": "Ophthalmology",
+      "wing": "Tier 3",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 20,
+      "briefing": [
+        {
+          "id": "ophth-surgical-emergencies-b01",
+          "title": "Chemical Burns, Open Globe & Retrobulbar Hemorrhage",
+          "body": "Chemical injuries represent roughly **11.5%–22.1%** of ocular trauma. **Alkali** burns occur more frequently and are usually more severe than **acid** burns — potent alkalis (ammonia, lye) can perforate the cornea in **under 15 seconds**.",
+          "svgId": "svg-ophth-emergencies",
+          "checklist": {
+            "steps": ["**Chemical Eye Burn:** Start **copious immediate irrigation** using **0.9% NS, RL, or clean water** (before visual acuity or full history!) until ocular surface **pH is close to 7**. **Evert eyelids** to remove retained particulate lime/*chuna* and **recheck pH at regular intervals** after stopping to confirm stability (a pH shift flags hidden retained particles). Avoid acid-base neutralizing agents.", "**Open-Globe Injury:** Suspect with teardrop/irregular pupil, flat/shallow AC, uveal/vitreous prolapse, or pain/vision loss post-trauma. **Apply NO pressure to the globe** — avoid **tonometry, eyelid eversion, and routine ocular ultrasound** during initial assessment. Place a **Fox shield, cup, or rigid protective device**, keep **NPO**, consult ophthalmology urgently, and give systemic antibiotics per institutional/ID spectrum (add fungal coverage if history warrants).", "**Retrobulbar Hemorrhage (Orbital Compartment Syndrome):** Tense proptosis, severe pain, vision drop, optic-nerve ischemia signs, and **IOP ≥ 40 mmHg** — **do NOT delay for CT**! Elevated IOP for **60–100 min** can cause permanent vision loss (traumatic RBH with acute vision loss carries **44%–52%** permanent blindness risk). Perform **emergent lateral orbital canthotomy & inferior cantholysis (LOCC)** — aim **within 2 hr of presentation** (cut inferior crus anteroposteriorly until lower lid is completely mobile)."]
+          },
+          "qualifiers": ["Specific IV/topical antibiotic choices for open globe and credentialing for bedside LOCC vary — confirm against hospital ophthalmology/ED SOP."],
+          "seniorTrap": "Checking a Snellen chart or ordering CT **before** irrigating a lime/*chuna* splash — or pressing a tonometer / ultrasound probe onto a teardrop pupil — causes preventable permanent blindness.",
+          "sources": [
+            {"citation": "Chemical Injuries of the Eye — CMAJ / PMC6751045", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Globe Rupture — StatPearls (NBK551637)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Retrobulbar Hematoma — StatPearls (NBK576417)", "badge": "Peer-Reviewed Study", "verified": true}
+          ]
+        },
+        {
+          "id": "ophth-surgical-emergencies-b02",
+          "title": "AACG Mimic, Orbital Blowout & Graves Ophthalmopathy",
+          "body": "Eye conditions frequently present to **General Surgery** or **Medicine** triage first via vomiting, facial trauma, or thyroid clinic visits.",
+          "table": {
+            "headers": ["Condition", "Key Recognition Clue", "Verified Ward / Acute Rule"],
+            "rows": [
+              ["Acute Angle-Closure Glaucoma (AACG)", "**Severe N/V + headache/eye pain**, rainbow halos, **hazy/cloudy cornea**, engorged conjunctiva, **fixed mid-dilated pupil**", "**Acetazolamide `500 mg` PO/IV**, **IV mannitol `1–2 g/kg`**, **timolol `0.5%`** (1 drop), **apraclonidine `1%`** (1 drop); **pilocarpine `1%–2%`** (1 drop q15m × 2) **once IOP `< 40 mmHg`**. Avoid dim light/mydriatics. Definitive: **LPI**."],
+              ["Orbital Floor Blowout Fracture", "Diplopia & **limited upward gaze**, infraorbital rim step-off/anesthesia, maxillary sinus teardrop / fluid level, orbital emphysema. **Pediatric trapdoor ('white-eyed blowout'):** minimal external signs!", "**NO nose blowing / Valsalva**. Prophylactic oral-flora antibiotics + steroids/edema control & early ophthalmology/orbital consult (uncomplicated nondisplaced observed up to ~2 wk)."],
+              ["Graves / Dysthyroid Optic Neuropathy (DON)", "5%–8.6% of Graves orbitopathy. **EUGOGO:** impaired color vision **77%**, VA `<20/40` **73%**, VF defect **71%**, disc swelling **56%**, **RAPD 45%**", "**50%–70%** of confirmed DON still have **VA ≥ 20/40**, and ~76% are bilateral/symmetric! Test color vision & **RAPD** early; timely intervention yields full recovery in ~70%."]
+            ]
+          },
+          "qualifiers": ["Check contraindications before acetazolamide/mannitol/timolol (sulfa allergy, CKD, asthma, HF) and pediatric trapdoor urgency (oculocardiac reflex/entrapment) per hospital ophthalmology SOP."],
+          "seniorTrap": "Assuming **20/25 visual acuity** rules out **dysthyroid optic neuropathy (DON)** or giving antispasmodic/mydriatic drugs in an elderly vomiting patient with a **steamy cornea** misses sight-threatening disease.",
+          "sources": [
+            {"citation": "Acute Angle-Closure Glaucoma — StatPearls (NBK430857, Jan 2026) & AAO PPP 2025", "badge": "Guideline / Law", "verified": true},
+            {"citation": "Orbital Floor Fracture — StatPearls (NBK534825)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "DON — StatPearls (NBK564299) & EUGOGO / PMC8930119", "badge": "Peer-Reviewed Study", "verified": true}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "ophth-surgical-emergencies-c01",
+          "title": "Lime Splash & Projectile Penetrating Trauma",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "32M construction worker | Bilateral lime (chuna) splash 15 min ago | Severe pain & blepharospasm",
+              "prompt": "Patient arrives clutching both eyes after slaked lime splashed off a trowel. Intern reaches for the visual-acuity chart and a dilute vinegar bottle first.",
+              "meters": {"stability": 65, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Start copious NS/RL irrigation NOW, evert lids to clear lime particles, target pH close to 7 & recheck at intervals", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 2}, "hint": "Irrigate immediately before formal VA; hidden particulates under upper lid keep shifting pH upward!"},
+                {"label": "Hold irrigation to record Snellen acuity and prepare dilute vinegar rinse", "nextNode": "n1_bad", "delta": {"stability": -35, "trust": -30, "clockMin": 12}, "hint": "Delay destroys cornea, and neutralizing acids/alkalis risks exothermic burn!"}
+              ]
+            },
+            "n1_bad": {
+              "prompt": "Senior stops the vinegar and starts a 1 L saline bag directly into both eyes.",
+              "choices": [
+                {"label": "Irrigate continuously, evert lids to sweep fornices, recheck pH after stopping", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 5}, "hint": "Use neutral NS, RL, or clean water only."}
+              ]
+            },
+            "n2": {
+              "vitals": "Next bay: 24M | Metal splinter hit right eye | Teardrop pupil + uveal prolapse at limbus",
+              "prompt": "Suspected open-globe injury. Nurse hands you a soft cotton pressure pad and offers to run bedside ocular ultrasound + tonometry.",
+              "choices": [
+                {"label": "Place a Fox shield / rigid cup (NO pressure, NO tonometry, NO lid eversion, NO ocular US), NPO + ophth stat + IV abx", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "StatPearls explicitly flags tonometry, lid eversion, and probe pressure (US) as contraindicated/avoided!"},
+                {"label": "Press cotton pad firmly over eye and perform ocular ultrasound + tonometry", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 4}, "hint": "Extrudes intraocular contents and causes irreversible blindness!"}
+              ]
+            },
+            "n3_fail": {
+              "prompt": "Vitreous and uveal tissue extrude under pressure! Never press, evert lids, or run tonometry on a suspected open globe.",
+              "endState": "failed",
+              "debrief": "Open globe = Fox shield/cup, zero pressure (no tonometry/lid eversion/US), NPO, urgent ophth & systemic abx."
+            },
+            "n3": {
+              "prompt": "Lime irrigated to stable neutral pH with clean fornices; open globe shielded cleanly for OT repair.",
+              "endState": "cleared",
+              "debrief": "Alkali = irrigate FIRST + evert lids + recheck pH | Open globe = Fox shield, zero pressure."
+            }
+          },
+          "sources": [{"citation": "PMC6751045 & StatPearls NBK551637", "badge": "Peer-Reviewed Study", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "ophth-surgical-emergencies-f01", "type": "flashcard", "front": "How fast can potent **alkalis** (e.g., ammonia, lye) perforate the cornea, and what % of ocular trauma are **chemical injuries**?", "back": "Potent alkalis can perforate the cornea in **less than 15 seconds**. Chemical injuries represent **11.5%–22.1%** of ocular trauma.", "sources": [{"citation": "CMAJ / PMC6751045", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-f02", "type": "flashcard", "front": "State the **IOP threshold** and **treatment window** for emergent **LOCC** in **retrobulbar hematoma** with optic nerve ischemia.", "back": "**IOP ≥ 40 mmHg** (do NOT delay for CT!). Elevated IOP for **60–100 min** risks permanent loss; aim to perform **LOCC within 2 hours of presentation** (traumatic blindness risk **44%–52%**).", "sources": [{"citation": "StatPearls: Retrobulbar Hematoma (NBK576417)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-s01", "type": "sequence", "prompt": "Order the casualty management of an **acute slaked-lime (*chuna*) chemical eye splash**.", "orderedItems": ["Start immediate copious NS/RL/clean water irrigation BEFORE formal VA", "Evert eyelids and sweep fornices to remove retained solid particulates", "Continue irrigating until ocular surface pH approaches ~7", "Pause irrigation and recheck pH at regular intervals to confirm stability", "Refer severe injuries urgently for ophthalmology (glaucoma / LSCD follow-up)"], "sources": [{"citation": "CMAJ / PMC6751045", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-l01", "type": "loadout", "scenario": "Adult casualty patient with suspected **open-globe injury** (teardrop pupil, uveal prolapse).", "slots": [{"key": "cover", "label": "Eye Protection", "options": ["Fox shield / rigid protective cup", "Firm soft pressure patch", "Ice bag pressed tight"]}, {"key": "avoid", "label": "Avoid During Initial Exam", "options": ["Tonometry, lid eversion & direct ocular US", "Visual inspection without touching", "Documenting pupil shape"]}, {"key": "med", "label": "Supportive Casualty Prep", "options": ["NPO + urgent ophth + systemic abx (fungal if indicated)", "Discharge w/ OTC steroid drops", "Rub eye to clear debris"]}], "answerMap": {"cover": "Fox shield / rigid protective cup", "avoid": "Tonometry, lid eversion & direct ocular US", "med": "NPO + urgent ophth + systemic abx (fungal if indicated)"}, "rationale": "Exact StatPearls NBK551637 globe rupture precautions.", "sources": [{"citation": "StatPearls: Globe Rupture (NBK551637)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q01", "type": "mcq", "testOnly": false, "prompt": "Potent **alkali chemical agents** (such as ammonia or lye) can perforate the human cornea in as little as:", "options": ["Less than 15 seconds", "30 minutes", "6 hours", "48 hours"], "answerIndex": 0, "rationale": "Alkalis cause more frequent and typically more severe ocular injury than acids, justifying immediate washout.", "sources": [{"citation": "CMAJ / PMC6751045", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q02", "type": "mcq", "testOnly": false, "prompt": "Most appropriate **immediate eye protection** for a suspected **open-globe injury** (teardrop pupil, uveal prolapse)?", "options": ["Firm double pressure pad", "Fox shield or rigid cup (zero pressure on globe)", "Tight gauze directly on cornea", "Immediate ocular ultrasound probe"], "answerIndex": 1, "rationale": "Tonometry, lid eversion, and direct US pressure risk extruding intraocular contents.", "sources": [{"citation": "StatPearls: Globe Rupture (NBK551637)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q03", "type": "mcq", "testOnly": false, "prompt": "Post-blepharoplasty or blunt-trauma patient develops **proptosis, severe pain, optic-nerve ischemia signs, and IOP 48 mmHg** (retrobulbar hematoma). Emergent sight-saving intervention?", "options": ["Wait for orbital CT scan", "Apply soft compression bandage", "Immediate lateral orbital canthotomy and inferior cantholysis (LOCC, <2 hr)", "Lubricant drops only"], "answerIndex": 2, "rationale": "Do NOT delay for imaging when signs of optic nerve ischemia + IOP ≥ 40 mmHg are present.", "sources": [{"citation": "StatPearls: Retrobulbar Hematoma (NBK576417)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q04", "type": "mcq", "testOnly": true, "prompt": "What **ocular surface pH endpoint** guides stopping initial continuous irrigation in a chemical eye burn?", "options": ["Strictly pH 3.0", "Strictly pH 10.5", "Stop after 50 mL regardless of pH", "Close to pH 7, rechecked at regular intervals after irrigation"], "answerIndex": 3, "rationale": "Rechecking confirms stability and catches retained particulate matter.", "sources": [{"citation": "CMAJ / PMC6751045", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q05", "type": "mcq", "testOnly": true, "prompt": "A rising pH reading **after** apparently successful irrigation of a lime eye burn most strongly signals:", "options": ["Retained particulate chemical under the eyelids (needs eyelid eversion)", "Normal healing reflex", "Resolved cataract", "Hyperglycemia"], "answerIndex": 0, "rationale": "Evert both lids and inspect fornices thoroughly.", "sources": [{"citation": "CMAJ / PMC6751045", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q06", "type": "mcq", "testOnly": true, "prompt": "Which eye emergency commonly presents to **surgical casualty as an 'acute abdomen / migraine' mimic**?", "options": ["Dry eye syndrome", "Acute angle-closure glaucoma (N/V, headache, hazy cornea, fixed mid-dilated pupil)", "Pinguecula", "Chalazion"], "answerIndex": 1, "rationale": "Severe headache, nausea, and vomiting frequently mask the eye cause.", "sources": [{"citation": "StatPearls: AACG (NBK430857, Jan 2026)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q07", "type": "mcq", "testOnly": true, "prompt": "In **acute angle-closure glaucoma (AACG)**, when is topical **pilocarpine (`1%–2%`, 1 drop q15m × 2)** typically administered per StatPearls (Jan 2026)?", "options": ["Before acetazolamide at IOP 75 mmHg", "Never used in AACG", "Once IOP has been lowered below 40 mmHg", "As IV bolus only"], "answerIndex": 2, "rationale": "Give acetazolamide 500 mg PO/IV, timolol 0.5%, apraclonidine 1%, and mannitol 1–2 g/kg IV as needed first; at high IOP the sphincter is often ischemic.", "sources": [{"citation": "StatPearls: AACG (NBK430857, Jan 2026)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q08", "type": "mcq", "testOnly": true, "prompt": "Pediatric orbital floor **trapdoor fracture** is famously termed a **'white-eyed blowout'** because:", "options": ["Cornea turns bright white immediately", "Retina detaches universally", "It affects only the optic chiasm", "Minimal or absent external signs of trauma mask entrapped inferior rectus muscle"], "answerIndex": 3, "rationale": "Contrasts sharply with adult blowout fractures showing marked ecchymosis/edema.", "sources": [{"citation": "StatPearls: Orbital Floor Fracture (NBK534825)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q09", "type": "mcq", "testOnly": true, "prompt": "Key bedside instruction given to patients with an **orbital floor blowout fracture** to avoid worsening **orbital emphysema**?", "options": ["Avoid blowing the nose or performing Valsalva maneuver", "Blow nose forcefully hourly", "Press cheek into socket", "Skip oral-flora antibiotic prophylaxis"], "answerIndex": 0, "rationale": "Sinus air forces into the orbit during nose-blowing.", "sources": [{"citation": "StatPearls: Orbital Floor Fracture (NBK534825)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q10", "type": "mcq", "testOnly": true, "prompt": "Per **EUGOGO / PMC8930119**, what is the **commonest clinical feature** of **dysthyroid optic neuropathy (DON)** — and does **VA ≥ 20/40** exclude DON?", "options": ["Ptosis; normal VA 100% excludes DON", "Impaired color vision (77%); NO — 50%–70% of confirmed DON still have VA ≥ 20/40", "Diplopia alone; VA always NLP", "Cataract; bilateral excluded"], "answerIndex": 1, "rationale": "RAPD (45%) is highly specific in asymmetric cases; good visual acuity does NOT exclude DON.", "sources": [{"citation": "EUGOGO / PMC8930119", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q11", "type": "mcq", "testOnly": true, "prompt": "Which initial diagnostic test is **relatively contraindicated** during bedside evaluation of a suspected **open globe** due to extrusion risk?", "options": ["Gentle visual inspection", "Orbital CT (non-contact)", "Direct ocular ultrasound (probe pressure on globe)", "Checking opposite pupil"], "answerIndex": 2, "rationale": "Direct mechanical pressure from ultrasound probes, tonometry, or lid eversion extrudes intraocular contents.", "sources": [{"citation": "StatPearls: Globe Rupture (NBK551637)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "ophth-surgical-emergencies-q12", "type": "mcq", "testOnly": true, "prompt": "During irrigation of a mason's lime splash, which **eyelid step** ensures retained solid calcium hydroxide is not left behind?", "options": ["Tape lids shut", "Leave lids untouched", "Rub dry cotton directly on cornea", "Evert eyelids and sweep the fornices to remove trapped particulates"], "answerIndex": 3, "rationale": "Essential whenever particulate alkalis (lime, cement, plaster) enter the eye.", "sources": [{"citation": "CMAJ / PMC6751045", "badge": "Peer-Reviewed Study", "verified": true}]}
+      ],
+      "testPoolIds": ["ophth-surgical-emergencies-q01","ophth-surgical-emergencies-q02","ophth-surgical-emergencies-q03","ophth-surgical-emergencies-q04","ophth-surgical-emergencies-q05","ophth-surgical-emergencies-q06","ophth-surgical-emergencies-q07","ophth-surgical-emergencies-q08","ophth-surgical-emergencies-q09","ophth-surgical-emergencies-q10","ophth-surgical-emergencies-q11","ophth-surgical-emergencies-q12"],
+      "phrases": [
+        {"intent": "Ask what chemical got into the eye", "lang": "Bengali", "native": "চোখে কী পড়েছে? চুন না অ্যাসিড?", "romanized": "Chokhe ki porechhe? Chun na acid?", "en": "What entered your eye — lime (chuna) or acid?", "region": "WB"},
+        {"intent": "Tell patient not to rub eye while washing", "lang": "Assamese", "native": "চকু নঘঁহিব, আমি পানীৰে ধুই আছোঁ।", "romanized": "Soku noghohibo, ami panire dhui asu.", "en": "Do not rub your eye; we are washing it with water.", "region": "AS"}
+      ],
+      "cheatCard": {"quickRefs": ["Alkali (<15s cornea risk): irrigate NS/RL/water FIRST + evert lids + pH ~7 + recheck", "Open globe: Fox shield, NO tonometry/US/eversion | RBH IOP ≥40 -> LOCC <2 hr"]}
+    },
+    {
+      "id": "derm-surgical-slices",
+      "title": "Dermatology Surgical Slices (Ulcers & SJS/TEN)",
+      "subject": "Dermatology",
+      "wing": "Tier 3",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 20,
+      "briefing": [
+        {
+          "id": "derm-surgical-slices-b01",
+          "title": "Chronic Leg Ulcers, ABPI/TBI Cutoffs & Marjolin's Ulcer",
+          "body": "Leg ulcers are **not** interchangeable dressings — wrapping tight compression over critical ischemia causes necrosis. Palpate pulses and measure **ABPI** (adding **toe pressure / TBI** in diabetes) before compressing.",
+          "svgId": "svg-derm-ulcers-sjs",
+          "table": {
+            "headers": ["Ulcer Type", "Site & Appearance", "Core Rule / Verified Threshold"],
+            "rows": [
+              ["Venous (VLU)", "Gaiter zone (medial malleolus); shallow sloping edges, edema, hemosiderosis, atrophie blanche", "Simple VLU **ABPI `0.8–1.3`** → multilayer compression (modified compression for **`0.5–0.8`**)."],
+              ["Arterial (ischemic)", "Toes, lateral malleolus; punched-out pale/necrotic base, cool hairless limb, worse on elevation", "**ABPI `< 0.5`** (severe PAD/critical ischemia) & **heart failure** = **absolute contraindication** to compression (20-guideline review!). **ABPI `> 1.3`** = suspect **arterial calcification** → check **TBI** (`>0.6` / toe pressure `>80 mmHg` no relevant PAD; `<0.2` / `<30 mmHg` high ischemia risk)."],
+              ["Neuropathic (DM / leprosy)", "Plantar metatarsal heads / heel; thick callus rim, often painless", "Offloading, callus debridement, **probe-to-bone** screen for osteomyelitis + monofilament + ABPI/TBI."],
+              ["Marjolin's Ulcer", "Non-healing / changing chronic burn scar, venous ulcer, or osteomyelitis sinus tract", "Usually aggressive **SCC** → biopsy stubborn or heaped-up ulcer edges!"]
+            ]
+          },
+          "qualifiers": ["**ABCDE Melanoma screen:** **A**symmetry · **B**order · **C**olor · **D**iameter (~>6 mm) · **E**volving (strongest bedside cue). Guidelines for ABPI modified compression cutoffs vary slightly (some start vascular referral at ABPI `< 0.9`); confirm local vascular SOP."],
+          "seniorTrap": "Treating a **10-year-old burn-scar ulcer** with endless betadine dressings instead of a **wedge/punch biopsy** misses **Marjolin's SCC** until nodal metastasis occurs.",
+          "sources": [
+            {"citation": "Venous Leg Ulcers Guideline Review (PMC8573799)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Wound & Dermatology Textbooks (Marjolin's / ABCDE)", "badge": "Textbook", "verified": false}
+          ]
+        },
+        {
+          "id": "derm-surgical-slices-b02",
+          "title": "SJS/TEN vs Burns, Hidradenitis, Scars & Tape Allergy",
+          "body": "Cutaneous reactions on surgical wards range from geometric tape allergy to lethal epidermal necrolysis — **know when to put the scalpel down**.",
+          "table": {
+            "headers": ["Entity", "Key Diagnostic Feature", "Surgical / Ward Action"],
+            "rows": [
+              ["SJS / TEN", "Drug-triggered (anticonvulsants, sulfonamides, allopurinol, beta-lactams, NSAIDs, nevirapine); painful dusky skin, **+Nikolsky**, mucosal erosions", "Detachment **% BSA**: **SJS `< 10%`**, **Overlap `10%–30%`**, **TEN `> 30%`**. STOP culprit drug, burn/ICU supportive care (non-adherent dressings), early ophthalmology consult."],
+              ["Hidradenitis Suppurativa", "Recurrent painful deep nodules, abscesses, sinus tracts, rope scars (axilla/groin/perianal)", "Acute fluctuant abscess → targeted I&D for relief (recurs frequently); chronic tracts → derm/medical + wide surgical excision."],
+              ["Hypertrophic vs Keloid", "**Hypertrophic:** stays **within** wound border, may regress. **Keloid:** spreads **beyond** border, rare spontaneous regression", "Avoid standalone excision of keloids (high recurrence — pair w/ intralesional steroid / silicone / adjuvant therapy per plastic surgery SOP)."],
+              ["Tape / Prep Contact Allergy", "Sharply **geometric / rectangular pruritic rash** matching Elastoplast, CHG, or iodine", "No fever/pus/spreading warmth (vs SSI). Switch to hypoallergenic silicone/paper tape."]
+            ]
+          },
+          "qualifiers": ["Use SCORTEN for SJS/TEN prognosis; confirm systemic immunomodulation & wound-care protocol against ICU/dermatology SOP. *(See `skill-id-debride` for NSTI/Fournier's red flags.)*"],
+          "seniorTrap": "Writing **'wound infection — start IV vancomycin'** for a rectangular itchy vesicular outline strictly matching **adhesive Elastoplast tape** treats allergy with unnecessary antibiotics.",
+          "sources": [
+            {"citation": "Stevens-Johnson Syndrome & TEN (PMC7121137)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Dermatology / Plastic Surgery Standard Texts", "badge": "Textbook", "verified": false}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "derm-surgical-slices-c01",
+          "title": "Diabetic Ulcer Compression Error & Mucocutaneous Red Flag",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "64M diabetic | Pale punched-out ulcer on lateral malleolus | Cool foot | ABPI reads 1.45",
+              "prompt": "Patient has severe foot pain when lying flat (relieved hanging leg off bed). Intern sees 'ABPI 1.45 = awesome flow!' and orders tight 4-layer venous compression.",
+              "meters": {"stability": 70, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Flag calcified non-compressible vessels (ABPI >1.3!) -> HOLD compression, obtain toe pressure / TBI & arterial Doppler", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 4}, "hint": "Rest pain relieved by dangling + lateral punched-out ulcer points to ischemia despite calcified ABPI >1.3!"},
+                {"label": "Wrap tight 4-layer compression stocking and discharge", "nextNode": "n1_bad", "delta": {"stability": -30, "trust": -30, "clockMin": 20}, "hint": "Tight compression on ischemic diabetic arteries precipitates forefoot gangrene!"}
+              ]
+            },
+            "n1_bad": {
+              "prompt": "Toes turn mottled white and painful within 20 min! Senior removes the wrap immediately and orders toe pressure/TBI.",
+              "choices": [
+                {"label": "Leave wrap off, obtain toe pressure / TBI & Doppler, escalate vascular review", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 5}, "hint": "ABPI >1.3 in diabetes = possible medial arterial calcification, NOT healthy perfusion."}
+              ]
+            },
+            "n2": {
+              "vitals": "Next bed: 31M started phenytoin 2 wk ago | Fever, dusky peeling skin 18% BSA, painful oral & eye erosions, +Nikolsky",
+              "prompt": "Classify and initiate emergency care for this mucocutaneous reaction.",
+              "choices": [
+                {"label": "SJS/TEN overlap (10%–30% BSA): STOP phenytoin NOW, ICU/burn supportive care, non-adherent dressings, early ophthalmology", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Prompt drug withdrawal + ocular protection lower mortality and corneal scarring."},
+                {"label": "Continue phenytoin, perform aggressive blade debridement in casualty, skip ophthalmology", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 15}, "hint": "Ongoing culprit exposure and missed eye involvement drive severe morbidity and blindness."}
+              ]
+            },
+            "n3_fail": {
+              "prompt": "Progression to severe TEN & blinding conjunctival adhesions!",
+              "endState": "failed",
+              "debrief": "SJS <10%, overlap 10–30%, TEN >30%: stop culprit drug immediately + burn/ICU + early ophthalmology."
+            },
+            "n3": {
+              "prompt": "Avoided ischemic compression injury AND initiated clean SJS/TEN overlap care.",
+              "endState": "cleared",
+              "debrief": "ABPI >1.3 in DM = calcified (check TBI) | SJS/TEN overlap = stop drug + ICU/burn + early eye consult."
+            }
+          },
+          "sources": [{"citation": "PMC8573799 & PMC7121137", "badge": "Peer-Reviewed Study", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "derm-surgical-slices-f01", "type": "flashcard", "front": "Distinguish **keloid** from **hypertrophic scar** clinically.", "back": "**Hypertrophic:** stays **within** original wound margins, may gradually flatten.\n**Keloid:** invades **beyond** original wound margins, rarely regresses, high recurrence after standalone excision.", "sources": [{"citation": "Surgical Scar Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-f02", "type": "flashcard", "front": "State the **detachment % BSA** bands separating **SJS**, **SJS/TEN overlap**, and **TEN**.", "back": "**SJS:** `< 10%` BSA\n**SJS–TEN Overlap:** `10%–30%` BSA\n**TEN:** `> 30%` BSA.", "sources": [{"citation": "PMC7121137", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "derm-surgical-slices-s01", "type": "sequence", "prompt": "Order the immediate ward response to suspected **SJS/TEN** (mucosal erosions + positive Nikolsky sign).", "orderedItems": ["Identify and STOP the suspected culprit drug immediately", "Estimate % BSA epidermal detachment & calculate SCORTEN", "Arrange ICU or burn-unit transfer w/ fluids & thermoregulation", "Apply gentle non-adherent dressings (avoid harsh debridement)", "Request early ophthalmology consult to prevent ocular adhesions"], "sources": [{"citation": "PMC7121137 / Burn Care Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-l01", "type": "loadout", "scenario": "Diabetic man with painless plantar ulcer over 1st metatarsal head surrounded by thick callus.", "slots": [{"key": "exam", "label": "Bedside Osteomyelitis Screen", "options": ["Probe-to-bone test (+ imaging)", "Patch allergy test", "Nikolsky rub"]}, {"key": "vasc", "label": "Vascular Assessment (calcified DM)", "options": ["ABPI + toe pressure / TBI (if ABPI >1.3)", "Assume normal flow visually", "Immediate tight venous wrap"]}, {"key": "rx", "label": "Mechanical Cornerstone", "options": ["Offloading + sharp callus debridement", "Daily wet-to-dry tight tape", "Keep walking barefoot"]}], "answerMap": {"exam": "Probe-to-bone test (+ imaging)", "vasc": "ABPI + toe pressure / TBI (if ABPI >1.3)", "rx": "Offloading + sharp callus debridement"}, "rationale": "Diabetic plantar ulcers require offloading, callus debridement, osteomyelitis screening, and TBI when vessels are calcified.", "sources": [{"citation": "PMC8573799 Diabetic Ulcer Criteria", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "derm-surgical-slices-q01", "type": "mcq", "testOnly": false, "prompt": "Classic location and **ABPI range** supporting standard **multilayer compression** in a simple **venous leg ulcer (VLU)**?", "options": ["Toes; compress blindly without ABPI", "Gaiter zone (medial malleolus); ABPI 0.8–1.3 (modify 0.5–0.8)", "Plantar heel; give systemic steroids", "Mid-back; check Nikolsky sign"], "answerIndex": 1, "rationale": "Review of 20 guidelines agrees ABPI <0.5, severe arterial occlusive disease, and heart failure are absolute contraindications.", "sources": [{"citation": "PMC8573799", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "derm-surgical-slices-q02", "type": "mcq", "testOnly": false, "prompt": "A diabetic patient with ischemic rest pain has an **ABPI of 1.48**. Best interpretation and next test?", "options": ["Ideal supranormal blood flow", "Guaranteed venous ulcer", "Possible arterial calcification (>1.3) — check toe pressure / TBI", "Diagnostic of DVT"], "answerIndex": 2, "rationale": "PMC8573799: ABPI >0.8 / toe pressure >80 mmHg / TBI >0.6 indicates no relevant arterial disease; toe pressure <30 / TBI <0.2 = high ischemia risk.", "sources": [{"citation": "PMC8573799", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "derm-surgical-slices-q03", "type": "mcq", "testOnly": false, "prompt": "An aggressive **squamous cell carcinoma (SCC)** arising inside a **chronic burn scar** or long-standing non-healing ulcer is called a:", "options": ["Marjolin's ulcer", "Rodent ulcer (BCC)", "Aphthous ulcer", "Cushing ulcer"], "answerIndex": 0, "rationale": "Biopsy any chronic non-healing, heaped-up, or changing ulcer edge.", "sources": [{"citation": "Bailey & Love's Skin/Ulcers", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-q04", "type": "mcq", "testOnly": true, "prompt": "Which **epidermal detachment % BSA** thresholds distinguish **SJS**, **SJS–TEN overlap**, and **TEN** (PMC7121137)?", "options": ["<50%, 50–75%, >75%", "<1%, 1–5%, >5%", "<30%, 30–60%, >60%", "SJS <10%, overlap 10–30%, TEN >30%"], "answerIndex": 3, "rationale": "Exact international consensus cutoff by body surface area involvement.", "sources": [{"citation": "PMC7121137", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "derm-surgical-slices-q05", "type": "mcq", "testOnly": true, "prompt": "Patient 10 days after starting allopurinol develops fever, painful oral/ocular erosions, and +Nikolsky skin sloughing (35% BSA). First highest-impact step?", "options": ["Add prophylactic NSAID", "STOP culprit drug immediately + ICU/burn unit care + early ophthalmology", "Give double allopurinol dose", "Discharge w/ oral antihistamine"], "answerIndex": 1, "rationale": "Early drug withdrawal, burn-style supportive care, and ocular protection save sight and life.", "sources": [{"citation": "PMC7121137 / Burn Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-q06", "type": "mcq", "testOnly": true, "prompt": "Defining clinical difference separating a **keloid** from a **hypertrophic scar**?", "options": ["Hypertrophic never itches", "Keloids resolve spontaneously in 2 weeks", "Keloid extends beyond the original wound borders (hypertrophic stays within)", "Keloids occur only on palms"], "answerIndex": 2, "rationale": "Explains why simple standalone excision often recurs worse in keloids.", "sources": [{"citation": "Plastic Surgery Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-q07", "type": "mcq", "testOnly": true, "prompt": "Best casualty surgical step for a painful **acute fluctuant hidradenitis suppurativa (HS)** axillary abscess?", "options": ["Targeted I&D for symptomatic relief (counsel on recurrence & chronic derm follow-up)", "Leave sealed forever without relief", "Immediate bilateral radical mastectomy", "Radiotherapy"], "answerIndex": 0, "rationale": "Relieves acute pain; refractory sinus tracts need chronic medical/surgical planning.", "sources": [{"citation": "Dermatologic Surgery Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-q08", "type": "mcq", "testOnly": true, "prompt": "In **ABCDE melanoma screening**, what does **'E'** denote (often the strongest clinical warning)?", "options": ["Erythema", "Eczema", "Exudate", "Evolving (changing size, shape, color, elevation, or symptoms)"], "answerIndex": 3, "rationale": "Any progressively changing pigmented lesion warrants dermatologic/excisional biopsy assessment.", "sources": [{"citation": "Skin Oncology Screening Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-q09", "type": "mcq", "testOnly": true, "prompt": "Core management triad for a classic **plantar neuropathic ulcer** (diabetic or leprosy)?", "options": ["Tight compression stockings alone", "Offloading, callus debridement, probe-to-bone osteomyelitis check (+ ABPI/TBI)", "Daily acid cautery", "Walk barefoot to toughen skin"], "answerIndex": 1, "rationale": "Relieving repetitive mechanical pressure is essential for healing.", "sources": [{"citation": "PMC8573799 / Wound Care Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-q10", "type": "mcq", "testOnly": true, "prompt": "POD 3 clean hernia patient has a **sharply rectangular, itchy, blistering rash** matching the exact outline of adhesive tape, no fever, no pus. Likely cause?", "options": ["Fournier's gangrene", "Deep anastomotic leak", "Allergic contact dermatitis to adhesive tape (switch to silicone/paper tape)", "Marjolin's ulcer"], "answerIndex": 2, "rationale": "Geometric borders & itch without systemic toxicity point to contact dermatitis rather than SSI.", "sources": [{"citation": "Post-Op Wound Dermatology", "badge": "Textbook", "verified": false}]},
+        {"id": "derm-surgical-slices-q11", "type": "mcq", "testOnly": true, "prompt": "Which **3 absolute contraindications** to compression therapy were agreed upon across **20 VLU guidelines** (Andriessen et al., cited in PMC8573799)?", "options": ["Arterial occlusive disease, heart failure, and ABPI < 0.5", "Female sex, varicose veins, ABPI 1.1", "Diabetes alone, edema, ABPI 1.0", "Age >50, venous stasis, hemosiderosis"], "answerIndex": 0, "rationale": "Always screen both arterial flow and decompensated heart failure before compression.", "sources": [{"citation": "PMC8573799", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "derm-surgical-slices-q12", "type": "mcq", "testOnly": true, "prompt": "Classic pain posture pattern distinguishing **severe arterial leg ulcers** from venous stasis?", "options": ["Painless completely always", "Improves on 60° elevation", "Only hurts during sleep apnea", "Pain worsens when leg is elevated and eases when dangled dependent over bed edge"], "answerIndex": 3, "rationale": "Gravity partially aids distal arterial perfusion when dependent.", "sources": [{"citation": "Vascular Surgery Principles", "badge": "Textbook", "verified": false}]}
+      ],
+      "testPoolIds": ["derm-surgical-slices-q01","derm-surgical-slices-q02","derm-surgical-slices-q03","derm-surgical-slices-q04","derm-surgical-slices-q05","derm-surgical-slices-q06","derm-surgical-slices-q07","derm-surgical-slices-q08","derm-surgical-slices-q09","derm-surgical-slices-q10","derm-surgical-slices-q11","derm-surgical-slices-q12"],
+      "phrases": [
+        {"intent": "Ask if wound has lasted months or keeps growing", "lang": "Bengali", "native": "এই ঘাটা কি অনেক মাস ধরে আছে বা বড় হচ্ছে?", "romanized": "Ei ghata ki onek mash dhore achhe ba boro hochchhe?", "en": "Has this sore been present for many months or growing bigger?", "region": "WB"},
+        {"intent": "Ask if any new medicine started before rash", "lang": "Assamese", "native": "এই চৰ্মৰোগ হোৱাৰ আগতে কিবা নতুন দৰৱ খাইছিল নেকি?", "romanized": "Ei sormorog howar agote kiba notun dorob khaisil neki?", "en": "Did you start any new medicine before this rash appeared?", "region": "AS"}
+      ],
+      "cheatCard": {"quickRefs": ["VLU ABPI: 0.8–1.3 full | 0.5–0.8 modified | <0.5 & HF CONTRA | >1.3 calcified -> TBI", "SJS <10% | Overlap 10–30% | TEN >30% -> STOP drug + ICU/burn + early eye consult"]}
+    },
+    {
+      "id": "peds-surgical-emergencies",
+      "title": "Pediatrics Surgical Emergencies & Fluids",
+      "subject": "Pediatrics",
+      "wing": "Tier 3",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 22,
+      "briefing": [
+        {
+          "id": "peds-surgical-emergencies-b01",
+          "title": "Bilious Vomiting, Pyloric Stenosis & Intussusception",
+          "body": "Three classic pediatric abdominal emergencies — separate **operative emergencies** from **resuscitate-first** operations.",
+          "svgId": "svg-peds-abdo-fluids",
+          "table": {
+            "headers": ["Condition", "Hallmark Clue & Imaging", "Verified Management"],
+            "rows": [
+              ["Malrotation + Midgut Volvulus", "**BILIOUS (green) vomiting** in neonate/infant = surgical emergency until excluded! US: **SMV anterior/left of SMA + whirlpool sign**; UGI: **corkscrew** jejunum.", "IV resus + NG + abx → **emergent Ladd's procedure** (recurrence **2%–8%** post-Ladd's — new bilious vomiting needs urgent reimaging!)."],
+              ["Hypertrophic Pyloric Stenosis (mean ~4.6 wk)", "**Non-bilious projectile vomiting**, eager feeder, hypochloremic hypokalemic metabolic alkalosis. **Rohrschneider US:** muscle thickness **`≥ 3 mm`**, length **`≥ 15 mm`**, diameter **`≥ 11 mm`** *(smaller/younger infants can sit below cutoffs!)*. ", "**NOT an emergency op!** Correct fluids & electrolytes **FIRST**, then Ramstedt pyloromyotomy."],
+              ["Intussusception (peak ~6–36 mo)", "Waxing/waning crying, **currant-jelly stool (late)**. US: **doughnut/target** (transverse) & **sandwich/pseudokidney** (longitudinal). **~10%** pediatric lead point.", "Stable child: **air/water-soluble/barium enema (`> 80%` success; up to `10%` recur within 24 hr)**. **NEVER air-enema in adults** (usually organic lead point/tumor → surgery)!"]
+            ]
+          },
+          "qualifiers": ["Pyloric ultrasound cutoffs vary slightly across age/weight (smaller/preterm infants may have true HPS below 3 mm/15 mm — correlate clinically)."],
+          "seniorTrap": "Rushing a dehydrated **pyloric stenosis** infant straight to OT before fixing hypochloremic alkalosis & hypokalemia risks severe post-op **apnea** under anesthesia.",
+          "sources": [
+            {"citation": "Midgut Malrotation & Volvulus — StatPearls (NBK560888 Jan 2026 / NBK441962)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "HPS Ultrasound Measurements (Permanente J / Rohrschneider)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Child Intussusception — StatPearls (NBK431078)", "badge": "Peer-Reviewed Study", "verified": true}
+          ]
+        },
+        {
+          "id": "peds-surgical-emergencies-b02",
+          "title": "Pediatric Fluids (4-2-1) & Burn Resuscitation",
+          "body": "**Children are NOT small adults.** Strong sympathetic tone maintains BP until sudden pre-arrest collapse — **hypotension is a very late sign**.",
+          "table": {
+            "headers": ["Rule", "Verified Formula / Target"],
+            "rows": [
+              ["Holliday-Segar `4-2-1` (≥28 d)", "`0–10 kg`: **4 mL/kg/hr** (`100 mL/kg/d`) · `11–20 kg`: **+2** (`50 mL/kg/d`) · `>20 kg`: **+1** (`20 mL/kg/d`). *(16 kg = **52 mL/hr**; 25 kg = **65 mL/hr**.)*"],
+              ["Term Neonates (<28 d)", "Day 1: `50–60 mL/kg/day` · Day 2: `70–80 mL/kg/day` (check newborn hypoglycemia/electrolyte SOP — **do NOT blindly apply 4-2-1**!)."],
+              ["Lund-Browder Head %TBSA", "Infant (**0 yr**): **`19%`** · **1 yr:** `17%` · **5 yr:** `13%` · **10 yr:** `11%` · **15 yr / Adult:** **`9%`** *(neck 2%, ant. trunk 13%, post. trunk 13%)*."],
+              ["Pediatric Burn Fluid (VUMC Mar 2025)", "Modified Parkland **LR** (titrated hourly to UOP!) + **non-titrated `D5LR` maintenance (`4-2-1`) for ages `< 6 yr`**. **UOP goals:** `< 30 kg` = **`0.9–1.1 mL/kg/hr`** · `≥ 30 kg` = **`0.4–0.6 mL/kg/hr`** · Myoglobinuria = **`1–2 mL/kg/hr`**."]
+            ]
+          },
+          "qualifiers": ["VUMC 2025 protocol also utilizes FFP bolus/drip for burns ≥15% TBSA — verify exact burn Parkland factor (2 vs 3 vs 4 mL/kg/%TBSA) and colloid policy against your hospital burn unit SOP."],
+          "seniorTrap": "Calculating a **neonate/infant scald** using the **adult 9% head rule** halves the true head area (**19%** on Lund-Browder) and dramatically under-resuscitates the child.",
+          "sources": [
+            {"citation": "Holliday-Segar / WWL NHS Paediatric IV Fluid Guideline CG20-028 (May 2025)", "badge": "Guideline / Law", "verified": true},
+            {"citation": "Lund-Browder Burn Chart (USA) & VUMC Pediatric Burn Fluid Protocol (Mar 2025)", "badge": "Guideline / Law", "verified": true}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "peds-surgical-emergencies-c01",
+          "title": "Green Vomit Neonate vs Eager 4-Week-Old",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "10-day-old neonate | Sudden bilious green vomiting | HR 178 | Irritable",
+              "prompt": "Intern assumes 'viral gastroenteritis' and orders oral ORS + morning pediatric outpatient clinic.",
+              "meters": {"stability": 50, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Treat bilious vomiting as malrotation w/ midgut volvulus until excluded — IV access, NG, fluids, urgent UGI / surgical consult for Ladd's!", "nextNode": "n2", "delta": {"stability": 30, "trust": 25, "clockMin": 3}, "hint": "Delayed volvulus causes catastrophic necrosis of the entire midgut!"},
+                {"label": "Give oral rehydration and send home overnight", "nextNode": "n1_fail", "delta": {"stability": -45, "trust": -40, "clockMin": 60}, "hint": "Pan-intestinal midgut infarction and death!"}
+              ]
+            },
+            "n1_fail": {
+              "prompt": "Neonate returns in shock with necrotic midgut — NEVER send bilious vomiting home!",
+              "endState": "failed",
+              "debrief": "Bilious (green) vomiting in a neonate/infant = malrotation/volvulus emergency until disproven."
+            },
+            "n2": {
+              "vitals": "4-week-old boy | Non-bilious projectile vomit | Eager feeder | Na 136, Cl 84, K 2.9, HCO3- 33",
+              "prompt": "USG confirms hypertrophic pyloric stenosis (muscle thickness 4.2 mm). Surgeon asks when to wheel baby to OT.",
+              "choices": [
+                {"label": "Hold OT until fluid & electrolyte alkalosis/hypokalemia are corrected — then Ramstedt pyloromyotomy", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 5}, "hint": "Pyloric stenosis is a medical resuscitation emergency, NOT a rushed midnight operation!"},
+                {"label": "Wheel immediately to OT tonight before fixing Cl- 84 and K+ 2.9", "nextNode": "n3_warn", "delta": {"stability": -20, "trust": -25, "clockMin": 4}, "hint": "Metabolic alkalosis triggers post-op apnea and anesthetic risk!"}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Anesthesia postpones induction — always fix Cl⁻/K⁺/HCO₃⁻ FIRST in HPS.",
+              "endState": "cleared",
+              "debrief": "Bilious neonate = emergent Ladd's | HPS = resuscitate FIRST, then Ramstedt."
+            },
+            "n3": {
+              "prompt": "Volvulus escalated immediately; pyloric stenosis resuscitated safely before OT.",
+              "endState": "cleared",
+              "debrief": "Separate surgical emergency (volvulus) from resuscitation-first op (HPS)."
+            }
+          },
+          "sources": [{"citation": "StatPearls NBK560888 & HPS Standards", "badge": "Peer-Reviewed Study", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "peds-surgical-emergencies-f01", "type": "flashcard", "front": "State the **Holliday-Segar `4-2-1`** hourly formula (≥28 days) + compute for **16 kg**.", "back": "`0–10 kg`: `4 mL/kg/hr` · `11–20 kg`: `+2` · `>20 kg`: `+1`.\n**16 kg:** `(10×4) + (6×2)` = **`52 mL/hr`**. *(Term neonates use lower day-of-life mL/kg/day targets!)*", "sources": [{"citation": "WWL NHS CG20-028 (May 2025)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "peds-surgical-emergencies-f02", "type": "flashcard", "front": "State the **Lund-Browder head %TBSA** for **infant (0 yr)**, **1 yr**, **5 yr**, and **15 yr / adult**.", "back": "**0 yr:** `19%` · **1 yr:** `17%` · **5 yr:** `13%` · **10 yr:** `11%` · **15 yr / Adult:** `9%`.", "sources": [{"citation": "Infant/Pediatric Lund-Browder Chart", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "peds-surgical-emergencies-s01", "type": "sequence", "prompt": "Order the **casualty management of a stable 11-month-old** with suspected **intussusception** (no peritonitis).", "orderedItems": ["Assess ABCDE, hydration & rule out peritonitis/shock", "Place IV line, start isotonic fluid resus & NGT if vomiting", "Confirm via abdominal ultrasound (doughnut / sandwich sign)", "Arrange pediatric surgeon backup & air/water-soluble enema (>80% success)", "Observe post-reduction (up to 10% recur within 24 hr)"], "sources": [{"citation": "StatPearls: Child Intussusception (NBK431078)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "peds-surgical-emergencies-l01", "type": "loadout", "scenario": "4-week-old boy w/ non-bilious projectile vomiting, Cl- 83, K+ 2.8, HCO3- 34, USG muscle 4.2 mm.", "slots": [{"key": "dx", "label": "Classic Acid-Base Disorder", "options": ["Hypochloremic hypokalemic metabolic alkalosis", "Hyperchloremic hyperkalemic acidosis", "Respiratory acidosis"]}, {"key": "order", "label": "Timing of Ramstedt Pyloromyotomy", "options": ["AFTER fluid/electrolyte correction", "Midnight knife before IV access", "Never operate"]}, {"key": "bolus", "label": "Fluid Resuscitation Class", "options": ["Isotonic crystalloid (0.9% NS + K+ once voiding)", "Hypotonic D5W alone", "10% mannitol"]}], "answerMap": {"dx": "Hypochloremic hypokalemic metabolic alkalosis", "order": "AFTER fluid/electrolyte correction", "bolus": "Isotonic crystalloid (0.9% NS + K+ once voiding)"}, "rationale": "Correct dehydration, hypochloremia, hypokalemia, and alkalosis before induction to avoid post-op apnea.", "sources": [{"citation": "Pediatric Surgery Principles / HPS Ultrasound", "badge": "Textbook", "verified": false}]},
+        {"id": "peds-surgical-emergencies-q01", "type": "mcq", "testOnly": false, "prompt": "A **12-day-old newborn** develops sudden **bilious (green) vomiting**. Leading surgical emergency to rule out IMMEDIATELY?", "options": ["Benign reflux", "Mild milk allergy", "Malrotation with midgut volvulus", "Pyloric stenosis"], "answerIndex": 2, "rationale": "Bilious vomiting in a neonate is midgut volvulus until excluded; US whirlpool / UGI corkscrew confirm.", "sources": [{"citation": "StatPearls NBK560888 / NBK441962", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q02", "type": "mcq", "testOnly": false, "prompt": "Classic electrolyte & acid-base disturbance in **hypertrophic pyloric stenosis (HPS)**?", "options": ["Hypochloremic, hypokalemic metabolic alkalosis", "Hyperkalemic NAGMA", "Lactic HAGMA with hyperchloremia", "Hypercalcemic alkalosis"], "answerIndex": 0, "rationale": "Repeated gastric HCl loss + volume contraction drives alkalosis & hypokalemia.", "sources": [{"citation": "Pediatric Surgery Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "peds-surgical-emergencies-q03", "type": "mcq", "testOnly": false, "prompt": "Current classic **Rohrschneider ultrasound minimum cutoffs** for **hypertrophic pyloric stenosis (HPS)** (noting smaller/younger infants may sit below limits)?", "options": ["1 mm thick, 5 mm long", "3 mm muscle thickness, 15 mm length, 11 mm diameter", "10 mm thick, 40 mm long", "No measurements ever exist"], "answerIndex": 1, "rationale": "Muscle thickness is the most discriminating measure, though smaller/younger infants can still have true HPS below thresholds.", "sources": [{"citation": "The Permanente Journal (Rohrschneider Criteria)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q04", "type": "mcq", "testOnly": true, "prompt": "Classic ultrasound appearance of **intussusception** (transverse & longitudinal views) and approximate pediatric **anatomic lead-point** rate?", "options": ["Coffee-bean; 95%", "Double-bubble; 0%", "Corkscrew; 80%", "Doughnut/target (transverse) & sandwich (longitudinal); ~10% anatomic lead point"], "answerIndex": 3, "rationale": "Adults usually harbor an organic lead point (cancer/lesion) — do NOT use air enema in adults.", "sources": [{"citation": "StatPearls: Child Intussusception (NBK431078)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q05", "type": "mcq", "testOnly": true, "prompt": "Success rate of **non-surgical enema reduction** (air / water-soluble / barium) in pediatric intussusception, and **24-hr recurrence** risk?", "options": ["10% success; 80% recur", "> 80% success; up to 10% may recur within 24 hours", "50% success; 0% recur", "100% success; 50% recur"], "answerIndex": 1, "rationale": "Keep post-reduction observation in place for early recurrence.", "sources": [{"citation": "StatPearls: Child Intussusception (NBK431078)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q06", "type": "mcq", "testOnly": true, "prompt": "Using the **Holliday-Segar `4-2-1` rule**, compute hourly maintenance fluid for a **16 kg** child.", "options": ["32 mL/hr", "40 mL/hr", "52 mL/hr", "64 mL/hr"], "answerIndex": 2, "rationale": "(10 × 4) + (6 × 2) = 40 + 12 = 52 mL/hr.", "sources": [{"citation": "WWL NHS CG20-028 (May 2025)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q07", "type": "mcq", "testOnly": true, "prompt": "Using the **Holliday-Segar `4-2-1` rule**, compute hourly maintenance fluid for a **25 kg** child.", "options": ["65 mL/hr", "55 mL/hr", "75 mL/hr", "100 mL/hr"], "answerIndex": 0, "rationale": "(10 × 4) + (10 × 2) + (5 × 1) = 40 + 20 + 5 = 65 mL/hr.", "sources": [{"citation": "WWL NHS CG20-028 (May 2025)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q08", "type": "mcq", "testOnly": true, "prompt": "What **recurrence rate** after a **Ladd procedure** for midgut malrotation still requires vigilance whenever bilious vomiting recurs even years later?", "options": ["0% permanently", "50%", "90%", "2%–8%"], "answerIndex": 3, "rationale": "StatPearls (Jan 2026): new bilious vomiting post-Ladd's warrants urgent reimaging.", "sources": [{"citation": "StatPearls: Midgut Malrotation (NBK560888, Jan 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q09", "type": "mcq", "testOnly": true, "prompt": "Why is **air-contrast enema** NOT used to treat **adult intussusception**?", "options": ["Air escapes immediately", "Adults typically harbor an organic pathologic lead point (often malignancy) requiring resection", "Adults have no cecum", "High risk of hypoglycemia"], "answerIndex": 1, "rationale": "CT diagnoses adult intussusception; operative resection treats the underlying lesion.", "sources": [{"citation": "StatPearls: Child Intussusception (NBK431078)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q10", "type": "mcq", "testOnly": true, "prompt": "On the **Lund-Browder pediatric burn chart**, what **head %TBSA** applies to an **infant (0 yr)** vs a **15-year-old/adult**?", "options": ["9% vs 19%", "5% vs 5%", "19% (infant) vs 9% (15 yr / adult)", "30% vs 15%"], "answerIndex": 2, "rationale": "Head shrinks proportionally with age: 19% (0y) -> 17% (1y) -> 13% (5y) -> 11% (10y) -> 9% (15y).", "sources": [{"citation": "Lund-Browder Pediatric Burn Chart", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q11", "type": "mcq", "testOnly": true, "prompt": "In **VUMC's Mar 2025 pediatric burn protocol**, which children receive **non-titrated `D5LR` maintenance (`4-2-1`)** *alongside* titrated Modified Parkland LR?", "options": ["Children aged < 6 years", "Only adults > 70 yr", "Never give dextrose to burned kids", "Only burns < 5% TBSA"], "answerIndex": 0, "rationale": "Maintenance D5LR stays fixed (not titrated to UOP) until tube feeds meet goal.", "sources": [{"citation": "VUMC Pediatric Burn Fluid Resuscitation (Mar 2025)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "peds-surgical-emergencies-q12", "type": "mcq", "testOnly": true, "prompt": "Target **urine output (UOP)** goals in **VUMC's Mar 2025 pediatric burn protocol** for **`< 30 kg`**, **`≥ 30 kg`**, and **myoglobinuria**?", "options": ["0.1 / 0.2 / 0.5", "5 / 5 / 10", "0.2 / 1 / 0.5", "0.9–1.1 (<30 kg) | 0.4–0.6 (≥30 kg) | 1–2 mL/kg/hr (myoglobinuria)"], "answerIndex": 3, "rationale": "Titrate only the resuscitation LR rate hourly against UOP goals (notify burn team if <1 mL/kg/hr in young kids).", "sources": [{"citation": "VUMC Pediatric Burn Fluid Resuscitation (Mar 2025)", "badge": "Guideline / Law", "verified": true}]}
+      ],
+      "testPoolIds": ["peds-surgical-emergencies-q01","peds-surgical-emergencies-q02","peds-surgical-emergencies-q03","peds-surgical-emergencies-q04","peds-surgical-emergencies-q05","peds-surgical-emergencies-q06","peds-surgical-emergencies-q07","peds-surgical-emergencies-q08","peds-surgical-emergencies-q09","peds-surgical-emergencies-q10","peds-surgical-emergencies-q11","peds-surgical-emergencies-q12"],
+      "phrases": [
+        {"intent": "Ask if vomit was greenish/yellow", "lang": "Bengali", "native": "বমি কি সবুজ বা হলুদ রঙের ছিল?", "romanized": "Bomi ki sobuj ba holud ronger chhilo?", "en": "Was the vomit green or yellow in color?", "region": "WB"},
+        {"intent": "Ask if child passed red jelly-like stool", "lang": "Assamese", "native": "বাচ্চাৰ পায়খানাত তেজ বা ৰঙা জেলিৰ দৰে ওলাইছে নেকি?", "romanized": "Bachchar paykhanat tez ba ronga jelir dore olaise neki?", "en": "Did the child pass blood or red jelly-like stool?", "region": "AS"}
+      ],
+      "cheatCard": {"quickRefs": ["Bilious neonate = volvulus (2-8% recur post-Ladd) | HPS: ≥3mm/≥15mm, resus FIRST", "4-2-1: 16 kg=52 | Head: 0y 19% -> 15y 9% | UOP <30kg: 0.9–1.1 mL/kg/hr"]}
+    },
+    {
+      "id": "psm-ic-ebm-tetanus",
+      "title": "Hand Hygiene, Spaulding, Tetanus & EBM",
+      "subject": "PSM & Biostatistics",
+      "wing": "Tier 2",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 22,
+      "briefing": [
+        {
+          "id": "psm-ic-ebm-tetanus-b01",
+          "title": "WHO 5 Moments, Spaulding & CDC Tetanus Matrix (Sep 2026)",
+          "body": "Practical infection control and casualty tetanus decisions keep patients and staff safe across wards, CSSD, and minor OT.",
+          "svgId": "svg-psm-spaulding-ebm",
+          "table": {
+            "headers": ["Topic / Category", "Verified Guideline Rule (Confirm India/Hospital SOP)"],
+            "rows": [
+              ["WHO 5 Moments", "1. **Before touching** patient · 2. **Before clean/aseptic** task · 3. **After body fluid exposure risk** (incl. glove removal) · 4. **After touching** patient + surroundings · 5. **After patient surroundings** (even if patient not touched)."],
+              ["Spaulding: Critical (CDC 2008 / Jun 2024)", "Enters **sterile tissue / vascular** (surgical instruments, cardiac/urinary catheters, implants, sterile-cavity US probes) → **Sterilization** (steam preferred; heat-sensitive: **EtO, H2O2 gas plasma**, or liquid chemical sterilants e.g. **≥2.4% glutaraldehyde**)."],
+              ["Spaulding: Semi-critical / Non-critical", "**Semi-critical** (mucosa / non-intact skin: scopes, blades) → **HLD** min. · **Non-critical** (intact skin: BP cuffs, stethoscopes) → low/intermediate disinfection."],
+              ["Tetanus — No Vaccine Needed", "Complete primary series **AND** last tetanus dose **`< 5 years`** ago (regardless of wound type)."],
+              ["Tetanus — Clean, Minor Wound", "Vaccine if unknown/unvaccinated/incomplete OR last dose **`≥ 10 years`** ago. **TIG is NEVER indicated for clean/minor wounds.**"],
+              ["Tetanus — Dirty / Major Wound*", "Vaccine if unknown/incomplete OR last dose **`≥ 5 years`** ago. **TIG `250 IU IM`** if unknown/unvaccinated/incomplete series, **OR HIV, OR severe immunodeficiency**. **NO antibiotic prophylaxis** to prevent tetanus!"]
+            ]
+          },
+          "qualifiers": ["*'Dirty/major' (CDC Sep 8, 2026): punctures/penetrating, dirt/soil/feces/saliva (animal/human bites), burns, compound fractures, crush injuries, frostbite, necrotic/gangrenous wounds. Confirm Indian MoHFW Td/Tdap schedule & TIG vs equine ATS availability locally."],
+          "seniorTrap": "Prescribing **antibiotics to 'prevent tetanus'**, giving **TIG for a clean paper cut**, or skipping **TIG in an HIV-positive patient with a dirty crush wound** all violate updated CDC (Sep 2026) wound guidance.",
+          "sources": [
+            {"citation": "WHO Your 5 Moments for Hand Hygiene (Official Poster PDF)", "badge": "Guideline / Law", "verified": true},
+            {"citation": "CDC Disinfection & Sterilization Guideline (2008; last update June 2024)", "badge": "Guideline / Law", "verified": true},
+            {"citation": "CDC Clinical Guidance for Wound Management to Prevent Tetanus (Updated Sep 8, 2026)", "badge": "Guideline / Law", "verified": true}
+          ]
+        },
+        {
+          "id": "psm-ic-ebm-tetanus-b02",
+          "title": "High-Yield Biostatistics & EBM for Rounds",
+          "body": "Cut straight through misleading journal abstracts and drug-rep charts by checking **ARR**, **NNT**, confidence intervals, and **study bias**.",
+          "table": {
+            "headers": ["Metric / Bias", "Formula or Quick Interpretation"],
+            "rows": [
+              ["Sensitivity / Specificity", "`Sens = TP/(TP+FN)` (**SnNout**: high sens + Neg rules OUT) · `Spec = TN/(TN+FP)` (**SpPin**: high spec + Pos rules IN). Intrinsic to test."],
+              ["PPV / NPV", "`PPV = TP/(TP+FP)` (**rises** as prevalence rises!) · `NPV = TN/(TN+FN)` (**rises** as prevalence drops)."],
+              ["ARR / RRR / NNT", "Ex: Control **10%**, Drug **6%** → **`ARR = 4%`**, **`RRR = 40%`** (`4/10`), **`NNT = 1 / 0.04 = 25`**! Drug ads hype RRR; read ARR & NNT."],
+              ["Core Study Designs", "**RCT** (therapy; randomization curbs confounding) · **Cohort** (yields **RR**) · **Case-Control** (rare disease; yields **OR**; recall bias)."],
+              ["Screening Biases", "**Lead-time bias:** earlier detection inflates *apparent* survival w/o changing death date. **Length-time bias:** screening preferentially detects slow, indolent tumors."]
+            ]
+          },
+          "qualifiers": ["Always inspect confidence intervals alongside p-values; a statistically significant p < 0.05 with an ARR of 0.2% (NNT = 500) may carry minimal bedside impact."],
+          "seniorTrap": "Treating a **high-specificity test's positive result** as equally trustworthy in a **1%-prevalence screen** as in a **40%-prevalence referral clinic** ignores **PPV prevalence dependence**.",
+          "sources": [
+            {"citation": "Park's PSM / Standard Epidemiology & Biostatistics", "badge": "Textbook", "verified": false}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "psm-ic-ebm-tetanus-c01",
+          "title": "Barnyard Puncture & Misleading Trial Pitch",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "42M farmer | Deep rusty-nail manure puncture | Unknown childhood vaccination",
+              "prompt": "Patient has a dirty soil-contaminated puncture wound. Intern suggests 'skip TIG, just give oral penicillin to prevent tetanus' and hands a laryngoscope blade for a quick alcohol wipe.",
+              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Clean/debride, give Tetanus vaccine + TIG 250 IU IM (separate sites; NO abx for tetanus!), send blade for HLD/sterilization", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "CDC Sep 2026: antibiotic prophylaxis is NOT recommended against tetanus; dirty + unknown series needs vaccine + 250 IU IM TIG!"},
+                {"label": "Give penicillin only (skip TIG) and reuse alcohol-wiped laryngoscope blade", "nextNode": "n1_bad", "delta": {"stability": -25, "trust": -30, "clockMin": 4}, "hint": "Fails passive tetanus neutralization AND breaches Spaulding semi-critical HLD!"}
+              ]
+            },
+            "n1_bad": {
+              "prompt": "Charge nurse blocks both orders — give vaccine + 250 IU IM TIG separately, send blade to CSSD for HLD/sterilization.",
+              "choices": [
+                {"label": "Correct orders: vaccine + TIG 250 IU IM separate sites & semi-critical HLD", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 2}, "hint": "Always separate vaccine & TIG sites."}
+              ]
+            },
+            "n2": {
+              "prompt": "On journal club: a rep pitches a new surgical wound drug claiming **'40% relative risk reduction!'** — infection dropped from **10% (control)** to **6% (drug)**. What is the real **NNT**?",
+              "choices": [
+                {"label": "ARR = 4%, so NNT = 25 patients (check cost, harms & confidence interval)", "nextNode": "n3", "delta": {"stability": 15, "trust": 25, "clockMin": 2}, "hint": "1 / 0.04 = 25 — far clearer than hyped RRR alone!"},
+                {"label": "NNT = 2.5 patients (since 100 ÷ 40 = 2.5)", "nextNode": "n3_warn", "delta": {"stability": -5, "trust": -20, "clockMin": 2}, "hint": "Never divide 1 by RRR — NNT uses ABSOLUTE risk reduction (ARR)!"}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Consultant corrects formula: `NNT = 1 / ARR = 1 / 0.04 = 25`.",
+              "endState": "cleared",
+              "debrief": "Vaccine + TIG 250 IU IM (separate sites) | Semi-critical = HLD min | NNT = 1 / ARR."
+            },
+            "n3": {
+              "prompt": "Clean CDC Sep 2026 tetanus prophylaxis, Spaulding-compliant reprocessing, and sharp EBM math on rounds.",
+              "endState": "cleared",
+              "debrief": "WHO 5 Moments | Spaulding C/SC/NC | Dirty + <3/HIV = vax + TIG 250 IU | NNT = 1/ARR."
+            }
+          },
+          "sources": [{"citation": "CDC Tetanus (Sep 2026), CDC Spaulding & EBM Math", "badge": "Guideline / Law", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "psm-ic-ebm-tetanus-f01", "type": "flashcard", "front": "List the **WHO 5 Moments** for Hand Hygiene (note Moment 3 & Moment 5 details).", "back": "1. **Before touching** a patient\n2. **Before clean/aseptic** procedure\n3. **After body fluid exposure risk** *(and after glove removal)*\n4. **After touching** patient + surroundings\n5. **After patient surroundings** *(even if patient NOT touched)*.", "sources": [{"citation": "WHO 5 Moments Official PDF", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-f02", "type": "flashcard", "front": "State the **NNT formula** and compute for **CER 10% → EER 6%**.", "back": "`ARR = |CER − EER| = 10% − 6% = 4% (0.04)`\n`NNT = 1 / ARR = 1 / 0.04 =` **`25`** *(vs flashy `RRR = 40%`)*.", "sources": [{"citation": "Biostatistics Math", "badge": "Textbook", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-s01", "type": "sequence", "prompt": "Order the **WHO 5 Moments** sequentially across a bedside dressing visit.", "orderedItems": ["Before touching the patient", "Before starting the clean/aseptic dressing task", "After body fluid exposure risk (and after glove removal)", "After touching the patient", "After touching patient surroundings (even if patient not touched)"], "sources": [{"citation": "WHO 5 Moments Official PDF", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-l01", "type": "loadout", "scenario": "Match Spaulding reprocessing level (CDC 2008 / June 2024 update).", "slots": [{"key": "scalpel", "label": "Surgical Scalpel / Implant / Sterile US Probe", "options": ["Sterilization (Critical)", "Low-level wipe only", "Tap water rinse"]}, {"key": "scope", "label": "Flexible GI Endoscope / Laryngoscope Blade", "options": ["HLD minimum (Semi-critical)", "Dry cloth wipe", "Soap only"]}, {"key": "cuff", "label": "BP Cuff on Intact Skin", "options": ["Low/intermediate disinfection (Non-critical)", "Mandatory ETO sterilization", "Throw away every use"]}], "answerMap": {"scalpel": "Sterilization (Critical)", "scope": "HLD minimum (Semi-critical)", "cuff": "Low/intermediate disinfection (Non-critical)"}, "rationale": "Critical = sterile tissue/vascular (steam/EtO/H2O2 plasma/≥2.4% glut.); semi-critical = mucosa (HLD min); non-critical = intact skin.", "sources": [{"citation": "CDC Disinfection & Sterilization Guideline (2008/2024)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-q01", "type": "mcq", "testOnly": false, "prompt": "Which **WHO Moment** happens immediately **before** performing a clean or aseptic procedure (e.g., Foley or dressing)?", "options": ["Moment 2: Before a clean / aseptic procedure", "Moment 5: After surroundings", "Moment 4: After patient touch", "Only after leaving ward"], "answerIndex": 0, "rationale": "Protects the patient against harmful germs (including their own) entering the body.", "sources": [{"citation": "WHO 5 Moments Official PDF", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-q02", "type": "mcq", "testOnly": false, "prompt": "When is **soap and running water** preferred over **alcohol-based hand rub (ABHR)**?", "options": ["Every clean brief visit", "Hands visibly soiled with blood/body fluids or after suspected C. difficile spore care", "Never — ABHR destroys spores", "Only before lunch"], "answerIndex": 1, "rationale": "Alcohol does not reliably inactivate bacterial spores or penetrate visible grime.", "sources": [{"citation": "Infection Control Principles", "badge": "Guideline / Law", "verified": false}]},
+        {"id": "psm-ic-ebm-tetanus-q03", "type": "mcq", "testOnly": false, "prompt": "Under **CDC Spaulding classification**, what minimum reprocessing applies to **semi-critical items** touching mucous membranes (e.g., flexible endoscopes, laryngoscope blades)?", "options": ["Plain dry cloth", "Spray perfume", "High-level disinfection (HLD) minimum", "Discard after 1 week"], "answerIndex": 2, "rationale": "Critical = sterilization; semi-critical = HLD min; non-critical = low/intermediate disinfection.", "sources": [{"citation": "CDC Disinfection & Sterilization (2008/2024)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-q04", "type": "mcq", "testOnly": true, "prompt": "Adult arrives with a **deep soil-contaminated puncture wound** and **unknown tetanus vaccination history**. Under **CDC Sep 2026** guidance, what should you give?", "options": ["Oral penicillin alone to prevent tetanus", "Nothing", "TIG only", "Tetanus vaccine + TIG 250 IU IM (separate sites; NO antibiotic prophylaxis for tetanus)"], "answerIndex": 3, "rationale": "CDC explicitly advises against topical or systemic antibiotics to prevent tetanus; give vaccine + 250 IU IM TIG.", "sources": [{"citation": "CDC Tetanus Wound Management (Sep 8, 2026)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-q05", "type": "mcq", "testOnly": true, "prompt": "Healthy adult with **complete primary tetanus series** (last dose **7 years ago**) gets a **clean, minor cut**. Required prophylaxis (CDC Sep 2026)?", "options": ["Neither vaccine nor TIG (clean minor booster at ≥10 yr; TIG NEVER for clean/minor)", "Both vaccine and TIG", "3 repeat doses of vaccine", "Equine ATS urgently"], "answerIndex": 0, "rationale": "TIG is never indicated for clean and minor wounds.", "sources": [{"citation": "CDC Tetanus Wound Management (Sep 8, 2026)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-q06", "type": "mcq", "testOnly": true, "prompt": "Which **fully vaccinated** patient group **STILL receives `250 IU IM TIG`** for a **dirty/major wound** under **CDC Sep 2026** guidance?", "options": ["All healthy 25-year-olds", "People with HIV or severe immunodeficiency", "Hypertensive adults only", "Nobody ever"], "answerIndex": 1, "rationale": "CDC lists unknown/never/incomplete series, HIV, AND severe immunodeficiency for TIG in dirty/major wounds.", "sources": [{"citation": "CDC Tetanus Wound Management (Sep 8, 2026)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-q07", "type": "mcq", "testOnly": true, "prompt": "What does the clinical mnemonic **'SnNout'** mean?", "options": ["Specific test rules out", "Negative test guarantees cancer", "High Sensitivity + Negative result helps rule OUT disease", "Sensitivity equals prevalence"], "answerIndex": 2, "rationale": "Few false negatives when sensitivity is high (SpPin = high Specificity + Positive rules IN).", "sources": [{"citation": "Park's PSM / EBM Basics", "badge": "Textbook", "verified": false}]},
+        {"id": "psm-ic-ebm-tetanus-q08", "type": "mcq", "testOnly": true, "prompt": "Moving a diagnostic test from a **1%-prevalence screen** to a **40%-prevalence surgical clinic** changes **PPV, sensitivity, and specificity** how?", "options": ["Sensitivity doubles", "Specificity drops to zero", "PPV falls to 0%", "PPV rises substantially; sensitivity & specificity stay mathematically unchanged"], "answerIndex": 3, "rationale": "Predictive values depend heavily on pre-test disease prevalence.", "sources": [{"citation": "Biostatistics Basics", "badge": "Textbook", "verified": false}]},
+        {"id": "psm-ic-ebm-tetanus-q09", "type": "mcq", "testOnly": true, "prompt": "A trial reports SSI dropping from **10% (control)** to **6% (treatment)**. Exact **ARR**, **RRR**, and **NNT**?", "options": ["ARR 4%, RRR 40%, NNT 25", "ARR 40%, RRR 4%, NNT 2.5", "ARR 16%, RRR 60%, NNT 6", "ARR 6%, RRR 10%, NNT 100"], "answerIndex": 0, "rationale": "ARR = 10−6 = 4%; RRR = 4/10 = 40%; NNT = 1/0.04 = 25.", "sources": [{"citation": "Biostatistics Math", "badge": "Textbook", "verified": true}]},
+        {"id": "psm-ic-ebm-tetanus-q10", "type": "mcq", "testOnly": true, "prompt": "Which observational **study design** starts with diseased vs non-diseased subjects (ideal for rare tumors) and computes the **Odds Ratio (OR)**?", "options": ["Randomized controlled trial", "Case-control study", "Cross-sectional poll", "Case report"], "answerIndex": 1, "rationale": "Cohort studies follow exposure forward and yield Relative Risk (RR).", "sources": [{"citation": "Park's PSM / EBM Basics", "badge": "Textbook", "verified": false}]},
+        {"id": "psm-ic-ebm-tetanus-q11", "type": "mcq", "testOnly": true, "prompt": "A screening program detects slow cancer 3 years earlier without changing the date of death — inflating '5-year survival'. Name this bias.", "options": ["Recall bias", "Attrition bias", "Lead-time bias", "Hawthorne effect"], "answerIndex": 2, "rationale": "Length-time bias preferentially detects indolent slower-growing tumors.", "sources": [{"citation": "Biostatistics / Screening Biases", "badge": "Textbook", "verified": false}]},
+        {"id": "psm-ic-ebm-tetanus-q12", "type": "mcq", "testOnly": true, "prompt": "Under **CDC Spaulding (2008 / June 2024)**, which sterilization options apply to **heat-sensitive CRITICAL items**?", "options": ["Plain soap rinse", "Low-level wipe", "70% alcohol spray only", "EtO, H2O2 gas plasma, or validated liquid chemical sterilants (e.g., ≥2.4% glutaraldehyde)"], "answerIndex": 3, "rationale": "Steam sterilization is preferred whenever heat-tolerant; liquid sterilants require strict pre-cleaning, concentration, and contact time.", "sources": [{"citation": "CDC Disinfection & Sterilization (2008/2024)", "badge": "Guideline / Law", "verified": true}]}
+      ],
+      "testPoolIds": ["psm-ic-ebm-tetanus-q01","psm-ic-ebm-tetanus-q02","psm-ic-ebm-tetanus-q03","psm-ic-ebm-tetanus-q04","psm-ic-ebm-tetanus-q05","psm-ic-ebm-tetanus-q06","psm-ic-ebm-tetanus-q07","psm-ic-ebm-tetanus-q08","psm-ic-ebm-tetanus-q09","psm-ic-ebm-tetanus-q10","psm-ic-ebm-tetanus-q11","psm-ic-ebm-tetanus-q12"],
+      "phrases": [],
+      "cheatCard": {"quickRefs": ["WHO 5 Moments | Critical: steam/EtO/H2O2/≥2.4% glut | Semi: HLD min", "Tetanus CDC Sep 2026: No abx | Clean=NO TIG | Dirty+<3/unk/HIV=250 IU IM TIG"]}
+    }
+  ]
+}
