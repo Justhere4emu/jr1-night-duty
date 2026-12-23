@@ -1,5 +1,5 @@
 {
-  "registryVersion": "1.1.0",
+  "registryVersion": "1.2.0",
   "packs": [
     {
       "packId": "pack1a_skills_lab",
@@ -48,6 +48,30 @@
       "path": "./packs/pack2c_surgical_crossovers.json",
       "expectedModules": 4,
       "summary": "OBG surgical abdomen, ENT airway/deep neck, Ortho compartment/open fractures, delirium/withdrawal/transfusion."
+    },
+    {
+      "packId": "pack3a_ophth_derm_peds_psm",
+      "title": "P3a · Ophth, Derm, Peds & IC/EBM",
+      "priority": "P3",
+      "path": "./packs/pack3a_ophth_derm_peds_psm.json",
+      "expectedModules": 4,
+      "summary": "Eye emergencies, leg ulcers/SJS-TEN/scars, pediatric surgical abdomen & 4-2-1 fluids, WHO 5 Moments, Spaulding, tetanus & EBM."
+    },
+    {
+      "packId": "pack3b_basic_sciences",
+      "title": "P3b · Basic Surgical Sciences",
+      "priority": "P3",
+      "path": "./packs/pack3b_basic_sciences.json",
+      "expectedModules": 4,
+      "summary": "Surgical physiology, biochemistry (refeeding/LFT/RFT/tumor markers), surgical anatomy triangles & surgical pathology."
+    },
+    {
+      "packId": "pack3c_pharma_med_crossovers",
+      "title": "P3c · Pharma, Medicine, Final Slices & 6-State Phrases",
+      "priority": "P3",
+      "path": "./packs/pack3c_pharma_med_crossovers.json",
+      "expectedModules": 4,
+      "summary": "Peri-op pharmacology, medicine mimics, remaining Psych/ENT/OBG/FMT slices & extended 6-state chronic surgery + phrasebook."
     }
   ]
 }
