@@ -852,23 +852,29 @@
     }
 
     function getModuleStats(mod) {
-      const bIds = (mod.briefing || []).map((b) => b.id);
+      const bIds = (mod.briefing || []).filter((b) => !b.deprecated).map((b) => b.id);
       const bRead = bIds.filter((id) => App.state.progress[id]?.read).length;
-      const bPct = bIds.length ? (bRead / bIds.length) : 1;
 
-      const cIds = (mod.cases || []).map((c) => c.id);
+      const cIds = (mod.cases || []).filter((c) => !c.deprecated).map((c) => c.id);
       const cDone = cIds.filter((id) => App.state.progress[id]?.completed).length;
-      const cPct = cIds.length ? (cDone / cIds.length) : 1;
 
       const drills = (mod.drills || []).filter((d) => !d.deprecated && !d.testOnly);
       const dDone = drills.filter((d) => (App.state.progress[d.id]?.attempts || 0) > 0).length;
-      const dPct = drills.length ? (dDone / drills.length) : 1;
 
+      const hasTest = getTestPool(mod).length > 0;
       const modRec = App.state.progress[mod.id] || {};
       const testPassed = !!modRec.testPassed;
       const tPct = testPassed ? 1 : (modRec.testBestPct ? Math.min(0.75, modRec.testBestPct / 100) : 0);
 
-      const readiness = Math.round((bPct * 20 + cPct * 20 + dPct * 20 + tPct * 40));
+      // Weight only stages that exist in this module so 0-case modules start at 0% (not free 20%)
+      let weightedSum = 0;
+      let totalWeight = 0;
+      if (bIds.length) { weightedSum += (bRead / bIds.length) * 20; totalWeight += 20; }
+      if (cIds.length) { weightedSum += (cDone / cIds.length) * 20; totalWeight += 20; }
+      if (drills.length) { weightedSum += (dDone / drills.length) * 20; totalWeight += 20; }
+      if (hasTest) { weightedSum += tPct * 40; totalWeight += 40; }
+
+      const readiness = totalWeight ? Math.round((weightedSum / totalWeight) * 100) : 0;
       const touched = bRead > 0 || cDone > 0 || dDone > 0 || (modRec.testAttempts || 0) > 0;
 
       return {
