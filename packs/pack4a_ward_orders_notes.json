@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "pack4a_ward_orders_notes",
+  "packVersion": "1.0.0",
+  "title": "P4a · Ward Orders, Handover, Consent & MCCD",
+  "priority": "P4",
+  "modules": [
+    {
+      "id": "prep-ward-handover-isbar",
+      "title": "Admission Orders, SOAP & ISBAR Handover",
+      "subject": "Ward Operations",
+      "wing": "JR1 Prep",
+      "priority": "P4",
+      "regionTags": ["INDIA"],
+      "estMinutes": 10,
+      "briefing": [
+        {
+          "id": "prep-ward-handover-isbar-b01",
+          "title": "Structured Clinical Escalation & Handover (ISBAR)",
+          "body": "Communication breakdowns are a leading root cause of preventable ward errors. **ISBAR** replaces rambling stories with a predictable five-step brief when escalating a deteriorating patient or handing over a shift, followed by **read-back** to close the loop.",
+          "table": {
+            "headers": ["Step", "What to Say", "Bedside Example"],
+            "rows": [
+              ["**I — Identify**", "Your name, role, location + patient name/bed/ID", "Dr. Rao, JR1 Surg Ward 2 — Bed 4, Mr. Verma (IP 14820)"],
+              ["**S — Situation**", "Concise statement of what is happening right now", "Sudden tachypnea and SpO2 drop from 98% to 88% on room air"],
+              ["**B — Background**", "Admission diagnosis, surgery/day, key PMH & baseline vitals", "POD 1 open laparotomy, known COPD, baseline BP 124/78"],
+              ["**A — Assessment**", "Objective vitals, exam findings & clinical impression", "RR 30, BP 92/60, reduced right breath sounds — suspect pneumothorax/effusion"],
+              ["**R — Recommendation**", "Exact action/urgency needed + ask for read-back", "Please review at bedside now; confirm if we should prepare portable CXR/ICD"]
+            ]
+          },
+          "checklist": {
+            "steps": [
+              "State your identity and confirm the patient with two identifiers (name + bed/ID).",
+              "Lead with the single acute change (Situation), not a chronological novel.",
+              "Include latest objective vitals, trend, urine output, and key labs.",
+              "End with a clear Recommendation and timeframe ('review within 10 min').",
+              "Ask the receiver to read back critical orders or changes."
+            ]
+          },
+          "seniorTrap": "Never call a senior at 3 AM with only 'Sir, Bed 4 looks sick.' Bring current vitals, trend, urine output, and what you need them to do.",
+          "qualifiers": ["Use for shift handover, inter-ward transfers, and acute deterioration calls", "Confirm local hospital rapid-response escalation numbers/SOP"],
+          "sources": [
+            {
+              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "AHRQ SBAR Communication Tool",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "prep-ward-handover-isbar-c01",
+          "title": "3 AM Escalation Call — Post-Op Desaturation",
+          "startNode": "n1",
+          "sources": [
+            {
+              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ],
+          "nodes": {
+            "n1": {
+              "prompt": "Bed 7 (POD 2 exploratory laparotomy) drops SpO2 to 89% on room air, HR 118, BP 96/62, RR 28. You need to call your Senior Registrar.",
+              "vitals": "SpO2 89% RA | HR 118 | BP 96/62 | RR 28",
+              "meters": { "stability": 60, "trust": 50, "clockMin": 0 },
+              "choices": [
+                {
+                  "label": "Open with ISBAR: identify self/patient, state acute desaturation, give POD 2 context + full vitals, request urgent bedside review.",
+                  "delta": { "stability": 15, "trust": 25, "clockMin": 2 },
+                  "hint": "Clean, actionable escalation lets the Senior Reg prepare immediately.",
+                  "nextNode": "n2"
+                },
+                {
+                  "label": "Say 'Bed 7 is not looking good, come see' and hang up before giving vitals.",
+                  "delta": { "stability": -20, "trust": -25, "clockMin": 8 },
+                  "hint": "Missing Situation, Background, Assessment, and vitals delays help.",
+                  "nextNode": "n2"
+                }
+              ]
+            },
+            "n2": {
+              "prompt": "Senior Reg orders high-flow O2 to target SpO2 per COPD status and requests an ABG and portable CXR while walking down.",
+              "vitals": "SpO2 94% on O2 | HR 112 | BP 98/64",
+              "choices": [
+                {
+                  "label": "Read back the exact orders (O2 target, ABG, portable CXR), start immediately, and confirm bedside arrival.",
+                  "delta": { "stability": 20, "trust": 20, "clockMin": 4 },
+                  "hint": "Read-back closes the loop and catches misheard orders.",
+                  "nextNode": "end_ok"
+                },
+                {
+                  "label": "Say 'Okay sir' without repeating orders and wait to draw ABG after CXR arrives.",
+                  "delta": { "stability": -10, "trust": -15, "clockMin": 12 },
+                  "hint": "Skipping read-back risks errors and delays urgent blood gas assessment.",
+                  "nextNode": "end_ok"
+                }
+              ]
+            },
+            "end_ok": {
+              "endState": "cleared",
+              "prompt": "Senior Reg arrives, reviews the ABG/CXR, and takes over escalation.",
+              "debrief": "Strong ISBAR + read-back shaves critical minutes off acute ward escalations."
+            }
+          }
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-ward-handover-isbar-s01",
+          "type": "sequence",
+          "prompt": "Order the **ISBAR** escalation framework from start to finish.",
+          "orderedItems": [
+            "Identify (speaker, location, patient name/ID)",
+            "Situation (acute problem right now)",
+            "Background (diagnosis, POD/PMH, baseline)",
+            "Assessment (objective vitals, exam & impression)",
+            "Recommendation (specific action & timeframe + read-back)"
+          ],
+          "rationale": "ISBAR puts identity and acute threat upfront, then grounds the ask in context and vitals.",
+          "sources": [{ "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-ward-handover-isbar-f01",
+          "type": "flashcard",
+          "front": "What closes the loop after receiving verbal emergency orders during an ISBAR call?",
+          "back": "**Read-back:** Repeat the exact drug, dose, route, test, or target back to the ordering clinician and confirm understanding before acting.",
+          "sources": [{ "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-ward-handover-isbar-q01",
+          "type": "mcq",
+          "prompt": "Which opening line best reflects the **S (Situation)** component of ISBAR?",
+          "options": [
+            "\"This patient was admitted 4 days ago from another district after mild pain.\"",
+            "\"I am calling because Bed 4 just developed sudden RR 30 and SpO2 87% on room air.\"",
+            "\"Maybe we can review the admission notes tomorrow morning.\"",
+            "\"His cousin thinks he might have had asthma ten years ago.\""
+          ],
+          "answerIndex": 1,
+          "rationale": "Situation states the exact acute issue prompting the call right now; history belongs in Background.",
+          "sources": [{ "citation": "AHRQ SBAR Communication Tool", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-ward-handover-isbar-q02",
+          "type": "mcq",
+          "prompt": "In **ISBAR**, which piece belongs under **A (Assessment)** rather than **B (Background)**?",
+          "options": [
+            "History of hypertension for 8 years",
+            "Underwent laparoscopic appendectomy yesterday",
+            "Current BP 88/54, HR 122, cool extremities — clinical impression of hypovolemic/septic shock",
+            "Penicillin allergy noted on admission"
+          ],
+          "answerIndex": 2,
+          "rationale": "Assessment combines current objective findings with your working clinical impression.",
+          "sources": [{ "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-ward-handover-isbar-q01", "prep-ward-handover-isbar-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "ISBAR: Identify -> Situation -> Background -> Assessment -> Recommendation + Read-back.",
+          "Never hang up without confirming the next action and exact review timeframe."
+        ]
+      }
+    },
+    {
+      "id": "prep-consent-mccd",
+      "title": "Informed Consent (Samira Kohli) & MCCD (Form 4/4A)",
+      "subject": "Medicolegal & Ward Docs",
+      "wing": "JR1 Prep",
+      "priority": "P4",
+      "regionTags": ["INDIA"],
+      "estMinutes": 12,
+      "briefing": [
+        {
+          "id": "prep-consent-mccd-b01",
+          "title": "Valid Surgical Informed Consent (India)",
+          "body": "Under **_Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1_**, real and valid surgical consent requires **capacity/competence**, **voluntariness** (free of coercion), and **adequate information**. Consent for a **diagnostic** procedure does **NOT** authorize a radical or different **therapeutic** surgery under anesthesia (except true life-threatening emergencies).",
+          "checklist": {
+            "indications": [
+              "Nature, purpose, and expected benefits of the specific planned procedure",
+              "Reasonable alternative treatments (including conservative options)",
+              "Substantial/material risks and complications",
+              "Adverse consequences of refusing the procedure"
+            ],
+            "contraindications": [
+              "Relying on a spouse/relative's signature for a competent adult undergoing elective surgery",
+              "Converting diagnostic laparoscopy to hysterectomy/organ removal without prior specific consent (non-emergency)"
+            ]
+          },
+          "seniorTrap": "Performing a different or broader elective surgery without consent is treated as **assault/battery** even if done skillfully and with good outcome.",
+          "qualifiers": ["Adults with capacity consent for themselves; exceptions: minors, legal incapacity, or unconscious life-threatening emergency (BNS Sec 30)", "Confirm hospital consent form SOP"],
+          "sources": [
+            {
+              "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "prep-consent-mccd-b02",
+          "title": "MCCD Death Certification — Form 4 vs Form 4A (RBD Act 1969)",
+          "body": "Under **Section 10 of the Registration of Births and Deaths (RBD) Act, 1969**, the attending doctor issues the **Medical Certificate of Cause of Death (MCCD)** free of charge. Never write modes of dying (`cardiac arrest`, `cardiorespiratory arrest`, `heart failure` alone) as the sole underlying cause of death.",
+          "table": {
+            "headers": ["Form", "Where Death Occurred", "Issued By / Submitted"],
+            "rows": [
+              ["**Form 4**", "Institutional (hospital, nursing home, clinic)", "Attending medical officer; hospital forwards to Registrar & gives copy to family"],
+              ["**Form 4A**", "Non-institutional / domiciliary (home)", "Treating practitioner; handed to relative to submit with Form 2 (Death Report)"],
+              ["**Part I (a→b→c)**", "Fatal chain of events", "Immediate cause (top) due to antecedent/underlying cause (lowest completed line)"],
+              ["**Part II**", "Other significant conditions", "Contributing comorbidities not directly in the Part I fatal sequence"]
+            ]
+          },
+          "qualifiers": ["Pregnancy status must be checked for females of childbearing age", "MLC/unnatural deaths follow police/post-mortem workflow — confirm hospital SOP"],
+          "sources": [
+            {
+              "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-consent-mccd-f01",
+          "type": "flashcard",
+          "front": "Difference between **Form 4** and **Form 4A** under India's RBD Act 1969?",
+          "back": "**Form 4:** Institutional deaths (hospital/nursing home).\n**Form 4A:** Non-institutional / domiciliary deaths (home), given to the family to submit with Form 2.",
+          "sources": [{ "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-consent-mccd-q01",
+          "type": "mcq",
+          "prompt": "A competent 34-year-old woman consents to **diagnostic laparoscopy** for pelvic pain. Under anesthesia, endometriosis is seen. Can the surgeon remove both ovaries/uterus without prior specific consent (no immediate threat to life)?",
+          "options": [
+            "Yes, if her husband signs outside the OT during the procedure",
+            "No — diagnostic consent does not cover a radical therapeutic surgery in a non-emergency",
+            "Yes, whenever it prevents future pain",
+            "Yes, as long as the surgical technique is flawless"
+          ],
+          "answerIndex": 1,
+          "rationale": "Per Samira Kohli (2008), exceeding specific consent for a competent adult in a non-emergency constitutes battery/unauthorized invasion.",
+          "sources": [{ "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-consent-mccd-q02",
+          "type": "mcq",
+          "prompt": "A hospitalized patient dies of septic shock after a perforated duodenal ulcer. Which **MCCD form** is required and what goes on the **lowest completed line of Part I**?",
+          "options": [
+            "Form 4A; 'Cardiac arrest'",
+            "Form 4; 'Cardiorespiratory arrest'",
+            "Form 4; 'Perforated duodenal ulcer' (underlying cause)",
+            "Form 4A; 'Sepsis' without underlying pathology"
+          ],
+          "answerIndex": 2,
+          "rationale": "Institutional deaths use Form 4. Part I ends with the underlying cause that initiated the fatal chain; cardiac/cardiorespiratory arrest is only a mode of dying.",
+          "sources": [{ "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-consent-mccd-q03",
+          "type": "mcq",
+          "prompt": "Which of the following is **NOT** a mandatory disclosure element of valid informed consent under _Samira Kohli (2008)_?",
+          "options": [
+            "Nature and purpose of the proposed procedure",
+            "Reasonable alternative treatments",
+            "Every remote, theoretical, ultra-rare risk that may confuse the patient",
+            "Consequences of refusing treatment"
+          ],
+          "answerIndex": 2,
+          "rationale": "The Supreme Court specifically clarified doctors must disclose substantial/material risks, not remote theoretical possibilities.",
+          "sources": [{ "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-consent-mccd-q01", "prep-consent-mccd-q02", "prep-consent-mccd-q03"],
+      "cheatCard": {
+        "quickRefs": [
+          "Samira Kohli: Capacity + Voluntariness + Adequate Info (nature, alternatives, material risks, refusal risk).",
+          "MCCD: Form 4 = hospital | Form 4A = home | Never write 'cardiac arrest' alone as underlying cause."
+        ]
+      }
+    }
+  ]
+}

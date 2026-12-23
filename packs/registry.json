@@ -1,5 +1,5 @@
 {
-  "registryVersion": "1.2.0",
+  "registryVersion": "1.3.0",
   "packs": [
     {
       "packId": "pack1a_skills_lab",
@@ -72,6 +72,30 @@
       "path": "./packs/pack3c_pharma_med_crossovers.json",
       "expectedModules": 4,
       "summary": "Peri-op pharmacology, medicine mimics, remaining Psych/ENT/OBG/FMT slices & extended 6-state chronic surgery + phrasebook."
+    },
+    {
+      "packId": "pack4a_ward_orders_notes",
+      "title": "P4a · Ward Orders, Handover, Consent & MCCD",
+      "priority": "P4",
+      "path": "./packs/pack4a_ward_orders_notes.json",
+      "expectedModules": 2,
+      "summary": "ISBAR clinical escalation & read-back, Samira Kohli surgical informed consent & RBD Act Form 4/4A MCCD."
+    },
+    {
+      "packId": "pack5a_specialty_prep",
+      "title": "P5a · Specialty Prep — Burns & Acute Limb Ischemia",
+      "priority": "P5",
+      "path": "./packs/pack5a_specialty_prep.json",
+      "expectedModules": 2,
+      "summary": "ATLS/ABLS 2/3/4 mL/kg/%TBSA burn resuscitation & ESVS 2020 acute limb ischemia (6 Ps, Rutherford, UFH)."
+    },
+    {
+      "packId": "pack6a_exam_viva_osce",
+      "title": "P6a · Viva & OSCE Prep — Breast Triple Assessment",
+      "priority": "P6",
+      "path": "./packs/pack6a_exam_viva_osce.json",
+      "expectedModules": 1,
+      "summary": "Triple assessment (clinical, US/mammogram, CNB histology) & discordance rules for viva/OSCE prep."
     }
   ]
 }

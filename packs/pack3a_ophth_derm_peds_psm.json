@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3a_ophth_derm_peds_psm",
-  "packVersion": "1.0.3",
+  "packVersion": "1.0.4",
   "title": "P3a · Ophth, Derm, Peds & IC/EBM",
   "priority": "P3",
   "svgLibrary": {
@@ -728,6 +728,14 @@
               "sourceName": "Wikimedia Commons (Bobjgalindo)",
               "license": "CC BY 4.0",
               "attributionUrl": "https://commons.wikimedia.org/wiki/File:A_keloid_scar_on_ear_lobe.jpg",
+              "preserveUncropped": true
+            },
+            {
+              "src": "./images/sjs_oral_mucosa.webp",
+              "alt": "Oral mucosal desquamation in a patient with Stevens-Johnson syndrome",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Mucosal_desquamation_in_a_person_with_Stevens%E2%80%93Johnson_syndrome.jpg",
               "preserveUncropped": true
             }
           ]

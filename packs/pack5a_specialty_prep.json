@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "pack5a_specialty_prep",
+  "packVersion": "1.0.0",
+  "title": "P5a · Specialty Prep — Burns & Acute Limb Ischemia",
+  "priority": "P5",
+  "modules": [
+    {
+      "id": "prep-burns-resus",
+      "title": "Burn Fluid Resuscitation (2 / 3 / 4 mL/kg/%TBSA)",
+      "subject": "Plastic / Burns Surgery",
+      "wing": "JR1 Prep",
+      "priority": "P5",
+      "regionTags": ["INDIA"],
+      "estMinutes": 10,
+      "briefing": [
+        {
+          "id": "prep-burns-resus-b01",
+          "title": "Weight-Based Crystalloid Multipliers & Rule of Halves",
+          "body": "Modern ATLS/ABLS consensus replaced the universal 4 mL/kg Parkland start for routine adult thermal burns to limit **fluid creep** (pulmonary edema, abdominal/extremity compartment syndrome). Calculate **half in the first 8 hours from the TIME OF INJURY** (not arrival time) and the remaining half over the next 16 hours using **Lactated Ringer's**. Treat formulas strictly as starting points — **titrate hourly to urine output**.",
+          "table": {
+            "headers": ["Patient / Burn Type", "24-hr Formula (LR)", "Target Urine Output"],
+            "rows": [
+              ["**Adult thermal** (≥14 yr / >30 kg, ≥20% TBSA)", "**2 mL × kg × %TBSA**", "0.5–1.0 mL/kg/hr"],
+              ["**Pediatric thermal** (<14 yr / ≤30 kg, ≥10–15% TBSA)", "**3 mL × kg × %TBSA** (+ separate D5 maintenance)", "1.0 mL/kg/hr (confirm local SOP)"],
+              ["**High-voltage electrical** (all ages)", "**4 mL × kg × %TBSA**", "1–1.5 mL/kg/hr (adults) until gross myoglobinuria clears"]
+            ]
+          },
+          "seniorTrap": "Counting the first 8 hours from **ED arrival** instead of **time of burn injury** severely under-resuscitates delayed transfers.",
+          "qualifiers": ["Count only partial- and full-thickness burns (exclude superficial erythema)", "Titrate to urine output; confirm hospital burn-unit SOP"],
+          "sources": [
+            {
+              "citation": "ATLS / ABA ABLS Burn Resuscitation Consensus (2/3/4 mL/kg/%TBSA)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-burns-resus-q01",
+          "type": "mcq",
+          "prompt": "A **70 kg adult** sustains **30% TBSA** deep partial-thickness flame burns 2 hours before arrival. Using the **ATLS/ABLS 2 mL/kg/%TBSA** starting formula, how much Lactated Ringer's should remain over the **next 6 hours** (assuming 0 mL given pre-hospital)?",
+          "options": [
+            "4,200 mL over 6 hours",
+            "2,100 mL over 6 hours (~350 mL/hr)",
+            "1,050 mL over 6 hours",
+            "2,100 mL over 8 hours"
+          ],
+          "answerIndex": 1,
+          "rationale": "24-hr total = 2 × 70 × 30 = 4,200 mL. First half = 2,100 mL over the first 8 hr FROM INJURY; since 2 hr elapsed, 2,100 mL goes over the remaining 6 hr (~350 mL/hr), then titrate to urine output.",
+          "qualifiers": ["Adult thermal burn ≥20% TBSA", "Titrate hourly to UOP 0.5–1 mL/kg/hr"],
+          "sources": [{ "citation": "ATLS / ABA ABLS Burn Resuscitation Consensus (2/3/4 mL/kg/%TBSA)", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-burns-resus-q02",
+          "type": "mcq",
+          "prompt": "Which burn injury starts at **4 mL/kg/%TBSA** and targets a higher adult urine output (**1–1.5 mL/kg/hr**) until dark urine clears?",
+          "options": [
+            "Routine adult hot-water scald",
+            "High-voltage electrical injury",
+            "Isolated facial sunburn",
+            "Adult 12% TBSA forearm flame burn"
+          ],
+          "answerIndex": 1,
+          "rationale": "High-voltage electrical burns cause hidden deep muscle necrosis and myoglobinuria risking acute tubular necrosis.",
+          "sources": [{ "citation": "ATLS / ABA ABLS Burn Resuscitation Consensus (2/3/4 mL/kg/%TBSA)", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-burns-resus-q01", "prep-burns-resus-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "Adult thermal: 2 mL/kg/%TBSA | Peds thermal: 3 mL/kg/%TBSA (+ dextrose maint) | Electrical: 4 mL/kg/%TBSA.",
+          "Half in first 8 hr FROM INJURY TIME; titrate to urine output."
+        ]
+      }
+    },
+    {
+      "id": "prep-ali-rutherford",
+      "title": "Acute Limb Ischemia (6 Ps & Rutherford Staging)",
+      "subject": "Vascular Surgery",
+      "wing": "JR1 Prep",
+      "priority": "P5",
+      "regionTags": ["INDIA"],
+      "estMinutes": 10,
+      "briefing": [
+        {
+          "id": "prep-ali-rutherford-b01",
+          "title": "ESVS 2020 — Acute Limb Ischemia (6 Ps, Rutherford & Heparin)",
+          "body": "Acute limb ischemia (ALI) is a sudden drop in arterial perfusion threatening limb viability (typically within 2 weeks). Assess the **6 Ps** (**Pain, Pallor, Pulselessness, Polar/cold, Paresthesia, Paralysis**) with a hand-held Doppler, give **immediate IV unfractionated heparin (UFH)** unless contraindicated, and stage by **Rutherford classification** to decide urgency.",
+          "table": {
+            "headers": ["Grade", "Category", "Sensory / Motor", "Doppler (Art / Ven)", "Action"],
+            "rows": [
+              ["**I**", "Viable", "None / None", "Audible / Audible", "Not immediately threatened; selective workup"],
+              ["**IIa**", "Marginally threatened", "Minimal (toes) / None", "Inaudible / Audible", "Prompt revascularization (imaging / CDT or surgery)"],
+              ["**IIb**", "Immediately threatened", "> toes / Mild–mod weakness", "Inaudible / Audible", "**Immediate revascularization** (no delay for lengthy lysis)"],
+              ["**III**", "Irreversible", "Profound anesthesia / Paralysis (rigor)", "Inaudible / Inaudible", "Major loss inevitable; primary amputation (avoid lethal reperfusion)"]
+            ]
+          },
+          "seniorTrap": "Watch for **reperfusion syndrome** (hyperkalemia, myoglobinuria, acidosis) and **post-revascularization compartment syndrome** — keep a low threshold for 4-compartment fasciotomy after prolonged (>6 hr) IIb ischemia.",
+          "qualifiers": ["Administer IV UFH immediately unless active major bleeding/contraindication", "Confirm local vascular/OT escalation SOP"],
+          "sources": [
+            {
+              "citation": "ESVS 2020 Clinical Practice Guidelines on Acute Limb Ischaemia",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-ali-rutherford-q01",
+          "type": "mcq",
+          "prompt": "A 68-year-old man with atrial fibrillation presents with sudden cold, pale right leg, **sensory loss up to mid-calf**, **weak ankle dorsiflexion**, **inaudible arterial Doppler**, and **audible venous Doppler**. What is the **Rutherford stage** and immediate step?",
+          "options": [
+            "Rutherford I — discharge on oral aspirin",
+            "Rutherford IIa — schedule elective outpatient CTA next week",
+            "Rutherford IIb — immediate IV UFH + urgent surgical revascularization",
+            "Rutherford III — immediate primary above-knee amputation"
+          ],
+          "answerIndex": 2,
+          "rationale": "Sensory loss beyond toes + mild-to-moderate motor weakness with audible venous Doppler = IIb (immediately threatened). Start IV UFH and move directly to rapid revascularization without waiting for lengthy thrombolysis.",
+          "sources": [{ "citation": "ESVS 2020 Clinical Practice Guidelines on Acute Limb Ischaemia", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-ali-rutherford-q02",
+          "type": "mcq",
+          "prompt": "Which Doppler pair defines **Rutherford Class III (irreversible)** acute limb ischemia?",
+          "options": [
+            "Arterial audible, venous audible",
+            "Arterial inaudible, venous audible",
+            "Arterial audible, venous inaudible",
+            "Arterial inaudible, venous inaudible"
+          ],
+          "answerIndex": 3,
+          "rationale": "Both arterial and venous Doppler signals are lost in Class III alongside profound anesthesia and rigor/paralysis; revascularization risks lethal reperfusion syndrome.",
+          "sources": [{ "citation": "ESVS 2020 Clinical Practice Guidelines on Acute Limb Ischaemia", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-ali-rutherford-q01", "prep-ali-rutherford-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "6 Ps: Pain, Pallor, Pulselessness, Polar, Paresthesia, Paralysis.",
+          "IV UFH immediately unless contraindicated; IIb = immediate revascularization; III = both Dopplers absent."
+        ]
+      }
+    }
+  ]
+}

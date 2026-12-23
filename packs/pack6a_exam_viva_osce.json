@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "pack6a_exam_viva_osce",
+  "packVersion": "1.0.0",
+  "title": "P6a · Viva & OSCE Prep — Breast Triple Assessment",
+  "priority": "P6",
+  "modules": [
+    {
+      "id": "prep-breast-triple",
+      "title": "Breast Lump — Triple Assessment & Concordance",
+      "subject": "General Surgery Viva/OSCE",
+      "wing": "JR1 Prep",
+      "priority": "P6",
+      "regionTags": ["INDIA"],
+      "estMinutes": 8,
+      "briefing": [
+        {
+          "id": "prep-breast-triple-b01",
+          "title": "Triple Assessment (Clinical + Imaging + Pathology)",
+          "body": "The gold standard for evaluating any discrete breast lump combines **three pillars** — all three must be **concordant**. If clinical exam or imaging looks suspicious while biopsy looks benign, treat the result as **discordant** and re-evaluate/repeat biopsy.",
+          "table": {
+            "headers": ["Pillar", "Core Modality", "Key Viva Rule"],
+            "rows": [
+              ["**1. Clinical**", "History + breast, nipple, skin & axillary/SC lymph nodes", "Scored P1–P5 (or S1–S5); hard/fixed/skin dimpling raises suspicion"],
+              ["**2. Imaging**", "**Ultrasound** (<35 yr / dense / pregnant) · **Mammography** (≥35–40 yr)", "Scored R1–R5; US distinguishes solid vs cyst, mammo detects microcalcifications"],
+              ["**3. Pathology**", "**Core Needle Biopsy (CNB)** preferred over FNAC", "CNB preserves architecture + provides ER/PR/HER2 receptor status (B1–B5)"]
+            ]
+          },
+          "seniorTrap": "Never discharge a patient with a **clinically suspicious (P4/P5)** breast lump just because a biopsy returned 'benign' — **discordance mandates repeat sampling / MDT review**.",
+          "qualifiers": ["NICE NG12 uses age ≥30 yr for urgent suspected cancer referral of unexplained breast lump (confirm local Indian clinic pathway/SOP)"],
+          "sources": [
+            {
+              "citation": "NICE NG12 (Suspected Cancer Referral) & Standard Breast Triple Assessment",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
+      ],
+      "drills": [
+        {
+          "id": "prep-breast-triple-q01",
+          "type": "mcq",
+          "prompt": "Why is **Core Needle Biopsy (CNB)** preferred over FNAC in the pathology pillar of **triple assessment** for a solid breast mass?",
+          "options": [
+            "CNB requires no local anesthesia",
+            "CNB preserves tissue architecture (invasion vs in-situ) and permits ER/PR/HER2 testing",
+            "CNB replaces the need for breast imaging",
+            "FNAC cannot aspirate cysts"
+          ],
+          "answerIndex": 1,
+          "rationale": "FNAC provides cytology only; CNB gives histology confirming invasion vs DCIS and enables ER/PR/HER2 receptor assays.",
+          "sources": [{ "citation": "NICE NG12 (Suspected Cancer Referral) & Standard Breast Triple Assessment", "badge": "Guideline / Law", "verified": true }]
+        },
+        {
+          "id": "prep-breast-triple-q02",
+          "type": "mcq",
+          "prompt": "A 52-year-old woman has a hard, tethered breast mass (**P5**), spiculated mammogram (**R5**), and a core biopsy showing benign fibroglandular tissue (**B1**). Best next step?",
+          "options": [
+            "Reassure and discharge — pathology always overrides clinical exam",
+            "Treat as discordant: MDT review and repeat core/excision biopsy",
+            "Repeat ultrasound in 12 months",
+            "Give a 2-week course of oral antibiotics"
+          ],
+          "answerIndex": 1,
+          "rationale": "A benign biopsy does NOT exclude malignancy when exam/imaging are strongly suspicious — discordant triple assessment mandates repeat tissue sampling.",
+          "sources": [{ "citation": "NICE NG12 (Suspected Cancer Referral) & Standard Breast Triple Assessment", "badge": "Guideline / Law", "verified": true }]
+        }
+      ],
+      "testPoolIds": ["prep-breast-triple-q01", "prep-breast-triple-q02"],
+      "cheatCard": {
+        "quickRefs": [
+          "Triple Assessment: Clinical (P1–P5) + Imaging (US <35 / Mammo ≥35–40, R1–R5) + CNB Pathology (B1–B5).",
+          "Any discordance -> MDT review & repeat/surgical biopsy."
+        ]
+      }
+    }
+  ]
+}

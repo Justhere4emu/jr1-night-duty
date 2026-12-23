@@ -2082,7 +2082,7 @@
           <button class="btn btn-green btn-sm" id="shareSaveWaBtn">Share via WhatsApp</button>
           <button class="btn btn-sm" id="importSaveBtn">Import Backup JSON</button>
         </div>
-        <div class="tiny mt-1">On phone, <strong>Share via WhatsApp</strong> attaches <code>jr1_save.json</code> via the share menu. On PC, it downloads the file and opens WhatsApp so you can attach it.</div>
+        <div class="tiny mt-1">On phone, <strong>Share via WhatsApp</strong> attaches the backup file directly (as <code>jr1_save.json</code> or <code>jr1_save.txt</code> on Android Chrome — both import identically here). On PC, it downloads the file and opens WhatsApp so you can attach it.</div>
       </section>
 
       <section class="card">
@@ -2211,21 +2211,28 @@
       const jsonStr = JSON.stringify(payload, null, 2);
       const itemCount = Object.keys(payload.progress || {}).length;
       const streakDays = payload.streak?.days || 0;
-      const note = `JR1 Night Duty backup (jr1_save.json) — ${todayStr()} (${itemCount} saved items, ${streakDays}d streak). API key excluded.`;
+      const note = `JR1 Night Duty backup — ${todayStr()} (${itemCount} saved items, ${streakDays}d streak). API key excluded.`;
 
-      // Mobile / supported browsers: invoke native share sheet directly while user gesture is active
+      // Mobile / supported browsers: invoke native share sheet directly while user gesture is active.
+      // Android Chrome rejects 'application/json' in navigator.canShare({ files }), so fall back to 'text/plain' (.txt).
       if (typeof File !== 'undefined' && navigator.share) {
-        const file = new File([jsonStr], 'jr1_save.json', { type: 'application/json' });
-        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+        const candidates = [
+          new File([jsonStr], 'jr1_save.json', { type: 'application/json' }),
+          new File([jsonStr], 'jr1_save.txt', { type: 'text/plain' })
+        ];
+        const shareFile = navigator.canShare
+          ? candidates.find((f) => { try { return navigator.canShare({ files: [f] }); } catch { return false; } })
+          : candidates[1];
+        if (shareFile) {
           try {
             await navigator.share({
-              files: [file],
+              files: [shareFile],
               title: 'JR1 Night Duty Backup',
               text: note
             });
             App.state.lastBackupAt = ts;
             await persist();
-            toast('Backup shared (API key excluded).');
+            toast(`Backup shared as ${shareFile.name} (API key excluded).`);
             if (App.view === 'settings') render();
             return;
           } catch (err) {
@@ -2248,7 +2255,7 @@
 
     function triggerSaveImportPicker() {
       const inp = document.createElement('input');
-      inp.type = 'file'; inp.accept = '.json,application/json';
+      inp.type = 'file'; inp.accept = '.json,.txt,application/json,text/plain';
       inp.onchange = async () => {
         const f = inp.files?.[0]; if (!f) return;
         try {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1c_safety_mlc_regional",
-  "packVersion": "1.0.1",
+  "packVersion": "1.0.2",
   "title": "P1c · Safety, MLC & Regional Red Flags",
   "priority": "P1",
   "svgLibrary": {
@@ -685,9 +685,9 @@
           "seniorTrap": "Never write **'cardiopulmonary arrest'** as the underlying cause of death, and never hand a sealed bullet/garment packet to a constable without a **signed chain-of-custody receipt**.",
           "sources": [
             {
-              "citation": "BSA Sec 26(a) / Standard Indian FMT & Casualty Procedures",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "BSA 2023 Sec 26(a) (ex-IEA Sec 32(1))",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         }
@@ -819,9 +819,9 @@
           ],
           "sources": [
             {
-              "citation": "BNS Sec 30 / FMT Casualty Practice",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "BNS 2023 Sec 30 (ex-IPC Sec 92)",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         },
@@ -1118,9 +1118,9 @@
           "rationale": "Cardiorespiratory arrest is a mode of dying, not an underlying cause of death.",
           "sources": [
             {
-              "citation": "MCCD / RBD Act Teaching",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         }
@@ -2203,9 +2203,9 @@
           "rationale": "Glass activates intrinsic clotting; plastic or anticoagulant tubes produce false 'unclotted' results.",
           "sources": [
             {
-              "citation": "Snakebite Bedside Testing",
-              "badge": "Textbook",
-              "verified": false
+              "citation": "WHO Snakebite Guidelines — 20WBCT Protocol",
+              "badge": "Guideline / Law",
+              "verified": true
             }
           ]
         },
@@ -2224,9 +2224,9 @@
           "rationale": "Use gentle immobilization & prompt transport instead of tight ropes.",
           "sources": [
             {
-              "citation": "MoHFW / WHO Snakebite First Aid",
+              "citation": "MoHFW India STG / WHO Snakebite First Aid",
               "badge": "Guideline / Law",
-              "verified": false
+              "verified": true
             }
           ]
         },
