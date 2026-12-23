@@ -1,0 +1,482 @@
+{
+  "schemaVersion": "1.0",
+  "packId": "pack3c_pharma_med_crossovers",
+  "packVersion": "1.0.0",
+  "title": "P3c · Pharma, Medicine, Final Slices & 6-State Phrases",
+  "priority": "P3",
+  "svgLibrary": {
+    "svg-pharma-nmba-steroids": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>NMBA Reversal &amp; Peri-Op Stress Steroids</text><rect x='14' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#ef4444'/><text x='95' y='46' fill='#fca5a5' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Succinylcholine Red Flags</text><text x='23' y='62' fill='#fca5a5' font-size='8' font-weight='bold' font-family='sans-serif'>• Fatal HyperK⁺ risk:</text><text x='23' y='73' fill='#e6edf3' font-size='7.7' font-family='sans-serif'>  Burns, crush, SCI/denervation,</text><text x='23' y='83' fill='#e6edf3' font-size='7.7' font-family='sans-serif'>  rhabdomyolysis, hyperkalemic CKD</text><text x='23' y='97' fill='#fde68a' font-size='8' font-weight='bold' font-family='sans-serif'>• Malignant Hyperthermia:</text><text x='23' y='108' fill='#cbd5e1' font-size='7.6' font-family='sans-serif'>  RYR1/CACNA1S → Dantrolene</text><text x='23' y='123' fill='#5eead4' font-size='7.8' font-weight='bold' font-family='sans-serif'>Roc/Vec → Sugammadex</text><rect x='184' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#14b8a6'/><text x='265' y='46' fill='#5eead4' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Stress Hydrocortisone</text><text x='193' y='62' fill='#cbd5e1' font-size='7.7' font-family='sans-serif'>(&gt;10 mg pred/d in past 3 mo)</text><text x='193' y='76' fill='#e6edf3' font-size='8' font-family='sans-serif'>• Minor: 25 mg at induction</text><text x='193' y='90' fill='#e6edf3' font-size='8' font-family='sans-serif'>• Mod: 25 mg + 100 mg/d × 24h</text><text x='193' y='104' fill='#fde68a' font-size='8' font-weight='bold' font-family='sans-serif'>• Major: 25 mg + 100 mg/d × 2–3d</text><text x='193' y='120' fill='#9db0c4' font-size='7.5' font-family='sans-serif'>40 mg HC ≈ 10 mg Pred ≈ 1.5 Dex</text><rect x='14' y='154' width='332' height='28' rx='6' fill='#15202d' stroke='#47607a'/><text x='180' y='171' fill='#cbd5e1' font-size='8.1' text-anchor='middle' font-family='sans-serif'>Without quantitative TOF monitor, wait ≥10 min after Neostigmine before extubation</text></svg>",
+    "svg-med-rcri-storm-pe": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>RCRI (6 Predictors) &amp; Thyroid Storm Sequence</text><rect x='14' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#38bdf8'/><text x='95' y='46' fill='#7dd3fc' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Lee's RCRI (1 pt each)</text><text x='23' y='62' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>1. High-risk surgery (vascular/IP/IT)</text><text x='23' y='74' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>2. Ischemic heart disease</text><text x='23' y='86' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>3. Congestive heart failure</text><text x='23' y='98' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>4. Cerebrovascular disease</text><text x='23' y='110' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>5. Insulin-dependent DM</text><text x='23' y='122' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>6. Serum Cr &gt; 2.0 mg/dL</text><rect x='184' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#f59e0b'/><text x='265' y='46' fill='#fde68a' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Thyroid Storm Order</text><text x='193' y='62' fill='#5eead4' font-size='8' font-weight='bold' font-family='sans-serif'>1. Propranolol 40–80 mg q4-6h</text><text x='193' y='75' fill='#5eead4' font-size='8' font-weight='bold' font-family='sans-serif'>2. PTU 500–1000 mg load (or MMI)</text><text x='193' y='88' fill='#fca5a5' font-size='8' font-weight='bold' font-family='sans-serif'>3. WAIT 1 HR → SSKI 5 gtt q6h</text><text x='193' y='101' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>4. Hydrocortisone 100 mg IV q8h</text><text x='193' y='115' fill='#fca5a5' font-size='7.6' font-family='sans-serif'>Avoid Aspirin (displaces T4/T3)</text><rect x='14' y='154' width='332' height='28' rx='6' fill='#15202d' stroke='#47607a'/><text x='180' y='171' fill='#cbd5e1' font-size='8.1' text-anchor='middle' font-family='sans-serif'>Modified Wells PE: ≤4 Unlikely (D-dimer)  •  &gt;4 Likely (CTPA)  •  Unstable → Bedside Echo/Reperfuse</text></svg>",
+    "svg-trach-ureter-caustic": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Tracheostomy, Caustic Ingestion &amp; Ureter</text><rect x='14' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#ef4444'/><text x='95' y='46' fill='#fca5a5' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Caustic Ingestion (WJGE)</text><text x='23' y='62' fill='#fca5a5' font-size='8' font-weight='bold' font-family='sans-serif'>• NO emesis / NO neutralization</text><text x='23' y='74' fill='#fca5a5' font-size='8' font-weight='bold' font-family='sans-serif'>• NO blind NG tube in ED!</text><text x='23' y='87' fill='#e6edf3' font-size='8' font-family='sans-serif'>• Alkali → esophagus (liquefactive)</text><text x='23' y='99' fill='#e6edf3' font-size='8' font-family='sans-serif'>• Acid → stomach (coagulative)</text><text x='23' y='112' fill='#5eead4' font-size='8' font-weight='bold' font-family='sans-serif'>• EGD within 12–24 hr (≤48h)</text><text x='23' y='124' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>CT if necrosis/perf suspected</text><rect x='184' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#14b8a6'/><text x='265' y='46' fill='#5eead4' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Trach &amp; Pelvic Ureter</text><text x='193' y='62' fill='#fde68a' font-size='8' font-weight='bold' font-family='sans-serif'>• Dislodged Trach &lt; 7 days:</text><text x='193' y='73' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>  Immature tract → intubate from</text><text x='193' y='83' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>  above (no blind stoma thrust!)</text><text x='193' y='98' fill='#e6edf3' font-size='8' font-weight='bold' font-family='sans-serif'>• Ureter Injury (52–82% Gyn):</text><text x='193' y='109' fill='#cbd5e1' font-size='7.5' font-family='sans-serif'>  IP lig., uterine art., uterosacral</text><text x='193' y='122' fill='#7dd3fc' font-size='7.6' font-family='sans-serif'>SPIKES • 4 Capacity Pillars</text><rect x='14' y='154' width='332' height='28' rx='6' fill='#15202d' stroke='#47607a'/><text x='180' y='171' fill='#cbd5e1' font-size='8.1' text-anchor='middle' font-family='sans-serif'>Capacity (Appelbaum): Understand • Appreciate • Reason • Express a choice</text></svg>",
+    "svg-6state-chronic-phrases": "<svg viewBox='0 0 360 194' xmlns='http://www.w3.org/2000/svg'><rect width='360' height='194' rx='10' fill='#0b1117'/><text x='180' y='19' fill='#e6edf3' font-size='11' font-weight='bold' text-anchor='middle' font-family='sans-serif'>6-State Chronic Surgery &amp; Bedside Cues</text><rect x='14' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#10b981'/><text x='95' y='46' fill='#6ee7b7' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Chronic Surgical Belt</text><text x='23' y='62' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• Ileocecal TB: stricture / perf</text><text x='23' y='74' fill='#cbd5e1' font-size='7.4' font-family='sans-serif'>  (Pulled-up cecum, caseating gran.)</text><text x='23' y='87' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• Filariasis (BR/JH/UP/WB):</text><text x='23' y='98' fill='#cbd5e1' font-size='7.4' font-family='sans-serif'>  Hydrocele, chylocele, lymphedema</text><text x='23' y='111' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• Leprosy: painless plantar ulcer</text><text x='23' y='123' fill='#e6edf3' font-size='7.9' font-family='sans-serif'>• CG SCD: hip AVN, pigment stones</text><rect x='184' y='30' width='162' height='114' rx='8' fill='#15202d' stroke='#f59e0b'/><text x='265' y='46' fill='#fde68a' font-size='9.3' font-weight='bold' text-anchor='middle' font-family='sans-serif'>Ward Dialect Decoder</text><text x='193' y='62' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• BR/UP: &quot;Pet phulal ba / hawa band&quot;</text><text x='193' y='74' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• WB: &quot;Paykhana/gas bondho&quot;</text><text x='193' y='86' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• AS: &quot;Petor bayu bondho hoise&quot;</text><text x='193' y='98' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• JH: &quot;Andkosh phulal / bukhar&quot;</text><text x='193' y='110' fill='#e6edf3' font-size='7.8' font-family='sans-serif'>• CG: &quot;Haddi ma katkat dard&quot;</text><text x='193' y='123' fill='#9db0c4' font-size='7.3' font-family='sans-serif'>Native script + romanized in tab</text><rect x='14' y='154' width='332' height='28' rx='6' fill='#15202d' stroke='#47607a'/><text x='180' y='171' fill='#cbd5e1' font-size='8' text-anchor='middle' font-family='sans-serif'>Always confirm consent in the patient's own spoken language with an unbiased interpreter</text></svg>"
+  },
+  "modules": [
+    {
+      "id": "pharm-peri-op-drugs",
+      "title": "Peri-Op Pharmacology, NMBAs & Stress Steroids",
+      "subject": "Pharmacology",
+      "wing": "Tier 1",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 22,
+      "briefing": [
+        {
+          "id": "pharm-peri-op-drugs-b01",
+          "title": "Neuromuscular Blockers, Hyperkalemia & Reversal",
+          "body": "**Succinylcholine (`0.6–1.5 mg/kg`)** is the only depolarizing NMBA — fast onset (`~45–60 s`) for RSI, but upregulates extrajunctional nicotinic ACh receptors in denervated or damaged muscle, triggering **life-threatening acute hyperkalemia**.",
+          "svgId": "svg-pharma-nmba-steroids",
+          "table": {
+            "headers": ["Agent / Class", "Key Mechanism & Dosing", "Critical Ward / OT Safety Rule"],
+            "rows": [
+              ["Succinylcholine (Depolarizing)", "Sustained depolarization → fasciculations; hydrolyzed by plasma pseudocholinesterase", "**CONTRAINDICATED:** **burns**, **crush injuries**, **spinal cord injury / denervation**, **rhabdomyolysis**, hyperkalemic CKD, and personal/family **malignant hyperthermia** (`RYR1`/`CACNA1S` → treat w/ **IV dantrolene**)."],
+              ["Rocuronium / Vecuronium (Aminosteroid)", "Non-depolarizing competitive antagonists; RSI rocuronium `0.6–1.2 mg/kg`", "Reversed rapidly & directly by **Sugammadex** (encapsulates steroidal NMBAs) OR **Neostigmine + Glycopyrrolate**."],
+              ["Atracurium / Cisatracurium (Benzylisoquinolinium)", "Spontaneous **Hofmann elimination** + ester hydrolysis (organ-independent!)", "**Preferred in severe renal & hepatic failure.** Atracurium releases histamine (hypotension/bronchospasm) & laudanosine; cisatracurium is cleaner."],
+              ["Reversal & Extubation", "Train-of-Four (TOF) monitoring recommended (`TOFC 1` = >95% blocked; `TOFC 4` = 70–75% blocked)", "Without quantitative TOF monitoring, ASA advises waiting **at least 10 minutes after neostigmine** before extubation to avoid residual curarization."]
+            ]
+          },
+          "qualifiers": ["Succinylcholine remains an option in CKD *only* when serum potassium is verified within the normal range. Sugammadex binds hormonal contraceptives (advise 7 days backup contraception)."],
+          "seniorTrap": "Using **succinylcholine** to re-intubate a **Day-5 major burn** or **paraplegic trauma** patient causes sudden hyperkalemic cardiac arrest within seconds.",
+          "sources": [
+            {"citation": "Neuromuscular Blocking Agents — StatPearls (NBK537168, June 2024)", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Neuromuscular Blockade & ASA 2023 Guideline — StatPearls (NBK538301)", "badge": "Guideline / Law", "verified": true}
+          ]
+        },
+        {
+          "id": "pharm-peri-op-drugs-b02",
+          "title": "Peri-Op Stress Steroids, Analgesics & Vasopressors",
+          "body": "Exogenous glucocorticoids (`> 10 mg/day` prednisolone or equivalent within the past **3 months**, or high-dose inhaled steroids e.g. `≥ 750 µg/day` fluticasone) can suppress the HPA axis, risking refractory perioperative hypotension.",
+          "table": {
+            "headers": ["Drug / Scenario", "Verified Protocol / Pharmacology Rule"],
+            "rows": [
+              ["Stress-Dose Hydrocortisone (PMC6598572)", "**Minor surgery** (hernia, hand): `25 mg` IV at induction. **Moderate** (hysterectomy, colectomy): usual steroid + `25 mg` at induction + `100 mg/day` × 24 hr. **Major** (trauma/delayed oral): usual + `25 mg` at induction + `100 mg/day` × 2–3 days."],
+              ["Steroid Equivalency", "**Hydrocortisone `40 mg`** ≈ **Prednisone/Prednisolone `10 mg`** ≈ **Methylprednisolone `8 mg`** ≈ **Dexamethasone `1.5 mg`** (dexamethasone has ~zero mineralocorticoid activity)."],
+              ["Analgesia in Renal / GI Risk", "**Morphine** forms active **M6G** metabolite (accumulates in CKD → prolonged sedation/apnea; prefer **fentanyl** or hydromorphone per SOP). **NSAIDs (ketorolac/diclofenac)** inhibit prostaglandins → AKI, GI bleed, platelet dysfunction."],
+              ["Pressor Receptor Match", "**Norepinephrine** (α1 > β1 — septic shock 1st line) · **Vasopressin** (`V1`, fixed non-titrated catecholamine-sparing adjunct) · **Phenylephrine** (pure α1 — reflex bradycardia) · **Dobutamine** (β1 > β2 — cardiogenic low-CO inotrope)."]
+            ]
+          },
+          "qualifiers": ["Paracetamol adult ceiling is commonly `4 g/day` (reduce to `≤ 2 g/day` in chronic liver disease/malnutrition; confirm hospital SOP). Naloxone (`0.04–0.4 mg` IV incremental) has a shorter half-life than morphine/fentanyl — watch for recurrent respiratory depression!"],
+          "seniorTrap": "Reversing a **fentanyl or morphine overdose** with a single IV **naloxone** push and walking away — naloxone wears off in ~30–60 minutes while renally cleared morphine-6-glucuronide re-sedates the patient into apnea.",
+          "sources": [
+            {"citation": "Perioperative 'Stress Dose' of Corticosteroid — PMC6598572 & Endocrine Society JES 2023", "badge": "Peer-Reviewed Study", "verified": true},
+            {"citation": "Katzung / Goodman & Gilman Perioperative Pharmacology", "badge": "Textbook", "verified": false}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "pharm-peri-op-drugs-c01",
+          "title": "Day-7 Burn Re-Intubation & Chronic Steroid Laparotomy",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "29M | 45% TBSA burn on Day 7 | Sudden mucus plugging & hypoxia | K+ 4.8 mEq/L",
+              "prompt": "Needs urgent re-intubation in the burn ICU. Junior draws up **succinylcholine 100 mg** for rapid paralysis.",
+              "meters": {"stability": 55, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "STOP succinylcholine immediately — use Rocuronium (with Sugammadex available) to prevent fatal hyperkalemic arrest!", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 2}, "hint": "Burn injury upregulates extrajunctional ACh receptors within days, causing massive potassium efflux with succinylcholine!"},
+                {"label": "Push succinylcholine 100 mg IV right away", "nextNode": "n1_fail", "delta": {"stability": -45, "trust": -40, "clockMin": 2}, "hint": "Serum K+ surges to 8.9 mEq/L → immediate ventricular fibrillation!"}
+              ]
+            },
+            "n1_fail": {
+              "prompt": "Peaked T waves evolve immediately into sine-wave VF arrest! Never give succinylcholine in subacute burns, crush, or denervation.",
+              "endState": "failed",
+              "debrief": "Burns, crush, SCI/denervation = strict succinylcholine contraindication -> use rocuronium."
+            },
+            "n2": {
+              "vitals": "Next OT case: 56F on Prednisolone 20 mg/day × 8 months for RA | Undergoing open hemicolectomy",
+              "prompt": "Select the appropriate **perioperative glucocorticoid stress-dose plan** (PMC6598572).",
+              "choices": [
+                {"label": "Give usual morning steroid + Hydrocortisone 25 mg IV at induction + 100 mg/day (e.g., 25 mg q6h or infusion) for 2–3 days until oral intake resumes", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Prevents perioperative adrenal crisis in major abdominal surgery!"},
+                {"label": "Stop prednisolone 3 days before OT and give zero IV steroids", "nextNode": "n3_warn", "delta": {"stability": -25, "trust": -25, "clockMin": 5}, "hint": "Precipitates catecholamine-refractory hypotension and adrenal crisis!"}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Anesthesia flags chronic prednisolone >10 mg/day and administers IV hydrocortisone coverage.",
+              "endState": "cleared",
+              "debrief": "Chronic >10 mg pred/day + major surgery = 25 mg HC at induction + 100 mg/day × 2–3 d."
+            },
+            "n3": {
+              "prompt": "Avoided burn hyperkalemic arrest AND prevented adrenal crisis on the colectomy table.",
+              "endState": "cleared",
+              "debrief": "No succinylcholine in burns/crush/SCI | Stress-dose hydrocortisone for suppressed HPA axis."
+            }
+          },
+          "sources": [{"citation": "StatPearls NBK537168 & PMC6598572", "badge": "Peer-Reviewed Study", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "pharm-peri-op-drugs-f01", "type": "flashcard", "front": "List **5 major contraindications** to **succinylcholine** due to fatal hyperkalemia or malignant hyperthermia.", "back": "1. **Subacute burns**\n2. **Severe crush injuries / rhabdomyolysis**\n3. **Denervation / spinal cord injury / stroke**\n4. **Pre-existing hyperkalemia / hyperkalemic CKD**\n5. **Personal or family history of Malignant Hyperthermia** (`RYR1`/`CACNA1S`).", "sources": [{"citation": "StatPearls: NMBA (NBK537168 / NBK538301)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-f02", "type": "flashcard", "front": "State the **glucocorticoid equivalent doses** matching **40 mg IV Hydrocortisone**.", "back": "`40 mg` Hydrocortisone ≈ **`10 mg` Prednisone/Prednisolone** ≈ **`8 mg` Methylprednisolone** ≈ **`1.5 mg` Dexamethasone**.", "sources": [{"citation": "PMC6598572 Steroid Equivalency", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-s01", "type": "sequence", "prompt": "Order the immediate crisis response to suspected intraoperative **Malignant Hyperthermia** (hypercarbia, masseter spasm, rigidity, hyperthermia).", "orderedItems": ["STOP all volatile anesthetics and succinylcholine immediately", "Call for MH cart/help & hyperventilate with 100% O2 at high fresh gas flow", "Administer IV Dantrolene sodium bolus promptly", "Actively cool patient & treat hyperkalemia, acidosis & arrhythmias", "Monitor CK, urine output (myoglobinuria) & ICU care for 24–48 hr"], "sources": [{"citation": "StatPearls NBK537168 / MHAUS Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "pharm-peri-op-drugs-l01", "type": "loadout", "scenario": "Patient with severe end-stage renal failure (anuric) undergoing emergency surgery.", "slots": [{"key": "nmba", "label": "Organ-Independent NMBA", "options": ["Cisatracurium (Hofmann elimination)", "Pancuronium", "Gallamine"]}, {"key": "opioid", "label": "Safer Opioid (avoids active M6G)", "options": ["Fentanyl (titrated)", "High-dose morphine infusion", "Codeine"]}, {"key": "nsaid", "label": "Ketorolac / Diclofenac", "options": ["Avoid in severe renal failure", "Give double IV dose", "Mandatory every 6 hr"]}], "answerMap": {"nmba": "Cisatracurium (Hofmann elimination)", "opioid": "Fentanyl (titrated)", "nsaid": "Avoid in severe renal failure"}, "rationale": "Cisatracurium undergoes non-enzymatic Hofmann degradation; morphine-6-glucuronide accumulates in renal failure.", "sources": [{"citation": "Perioperative Pharmacology Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "pharm-peri-op-drugs-q01", "type": "mcq", "testOnly": false, "prompt": "Why is **succinylcholine** strictly avoided in patients with **major burns (>24–48 hr)**, **crush injuries**, or **spinal cord denervation**?", "options": ["Upregulation of extrajunctional nicotinic ACh receptors causes massive potassium efflux and fatal hyperkalemic arrest", "Causes severe hypoglycemia", "Zero muscle relaxation occurs", "Triggers immediate anaphylaxis in 100%"], "answerIndex": 0, "rationale": "Use a non-depolarizing agent such as rocuronium instead.", "sources": [{"citation": "StatPearls: Neuromuscular Blockade (NBK538301)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q02", "type": "mcq", "testOnly": false, "prompt": "Which reversal agent directly encapsulates and reverses **rocuronium** and **vecuronium** (without muscarinic cholinergic side effects)?", "options": ["Flumazenil", "Sugammadex", "Naloxone", "Protamine"], "answerIndex": 1, "rationale": "Selective relaxant binding agent for aminosteroid NMBAs (does NOT reverse cisatracurium/atracurium or succinylcholine).", "sources": [{"citation": "StatPearls: NMBA (NBK537168)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q03", "type": "mcq", "testOnly": false, "prompt": "In the **absence of quantitative neuromuscular monitoring**, what minimum time does the **ASA** advise waiting after **neostigmine** reversal before extubation?", "options": ["30 seconds", "2 minutes", "At least 10 minutes", "2 hours"], "answerIndex": 2, "rationale": "Reduces residual neuromuscular blockade, upper airway obstruction, and aspiration.", "sources": [{"citation": "ASA Neuromuscular Blockade Guideline (StatPearls NBK538301)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q04", "type": "mcq", "testOnly": true, "prompt": "Recommended **perioperative hydrocortisone stress regimen** for a patient on **> 10 mg/day prednisolone** undergoing **major abdominal surgery** (PMC6598572)?", "options": ["Stop steroids completely", "Single 5 mg oral tablet", "Dexamethasone 0.1 mg once", "Usual pre-op steroid + 25 mg IV hydrocortisone at induction + 100 mg/day for 2–3 days"], "answerIndex": 3, "rationale": "Minor surgery uses 25 mg at induction; moderate uses 25 mg + 100 mg/day × 24 hr.", "sources": [{"citation": "Perioperative Stress Dose Steroids (PMC6598572)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q05", "type": "mcq", "testOnly": true, "prompt": "Why does **morphine** cause prolonged sedation and delayed respiratory depression in **renal failure (AKI/CKD)**?", "options": ["Accumulation of renally cleared active metabolite morphine-6-glucuronide (M6G)", "Morphine converts to adrenaline", "Kidney synthesizes extra morphine", "Blocks naloxone permanently"], "answerIndex": 0, "rationale": "Fentanyl lacks active renally cleared metabolites and is safer in renal impairment.", "sources": [{"citation": "Clinical Pharmacology Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "pharm-peri-op-drugs-q06", "type": "mcq", "testOnly": true, "prompt": "Which non-depolarizing neuromuscular blocker is cleared via spontaneous **Hofmann elimination** independent of renal and hepatic function?", "options": ["Pancuronium", "Cisatracurium (and atracurium)", "Vecuronium", "Rocuronium"], "answerIndex": 1, "rationale": "Ideal choice when both kidney and liver clearance are severely impaired.", "sources": [{"citation": "StatPearls: NMBA (NBK537168)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q07", "type": "mcq", "testOnly": true, "prompt": "Which genetic mutations are classically linked to **Malignant Hyperthermia** triggered by volatile anesthetics and succinylcholine?", "options": ["BRCA1 and BRCA2", "CFTR and HBB", "RYR1 and CACNA1S", "BRAF and KRAS"], "answerIndex": 2, "rationale": "Uncontrolled sarcoplasmic reticulum calcium release causes hypercarbia, rigidity, rhabdomyolysis, and hyperthermia.", "sources": [{"citation": "StatPearls: NMBA (NBK537168)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q08", "type": "mcq", "testOnly": true, "prompt": "Why must a patient reversed from **opioid respiratory depression** with **IV naloxone** be monitored closely for at least 1–2 hours afterward?", "options": ["Naloxone causes permanent coma", "Naloxone causes malignant hyperthermia", "Naloxone is excreted in 10 days", "Naloxone's short half-life (~30–60 min) wears off before longer-acting opioids, risking recurrent apnea"], "answerIndex": 3, "rationale": "Repeat incremental doses or an infusion may be required.", "sources": [{"citation": "Emergency Pharmacology", "badge": "Textbook", "verified": false}]},
+        {"id": "pharm-peri-op-drugs-q09", "type": "mcq", "testOnly": true, "prompt": "Why is **neostigmine** always co-administered with an antimuscarinic such as **glycopyrrolate** or **atropine**?", "options": ["Prevents severe muscarinic bradycardia, bronchospasm, and hypersalivation", "Increases paralysis depth", "Lowers blood glucose", "Prevents nephrotoxicity"], "answerIndex": 0, "rationale": "Neostigmine raises ACh at both nicotinic NMJs and muscarinic parasympathetic receptors.", "sources": [{"citation": "StatPearls: Neuromuscular Blockade (NBK538301)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q10", "type": "mcq", "testOnly": true, "prompt": "Which **Train-of-Four Count (TOFC)** during nerve stimulation still reflects **70%–75% neuromuscular receptor blockade** (meaning extubation is NOT yet safe)?", "options": ["TOFC = 0", "TOFC = 4 (presence of 4 twitches still leaves 70–75% receptors blocked until TOF ratio ≥ 0.9!)", "Only after 6 hr", "TOFC never measures block"], "answerIndex": 1, "rationale": "Quantitative TOF ratio ≥ 0.90 is the true benchmark of safe neuromuscular recovery.", "sources": [{"citation": "StatPearls: Neuromuscular Blockade (NBK538301)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q11", "type": "mcq", "testOnly": true, "prompt": "What **daily inhaled steroid threshold** (e.g., fluticasone) carries enough systemic HPA-axis suppression risk to warrant perioperative stress-dose evaluation (PMC6598572)?", "options": ["≥ 50 µg/day", "≥ 100 µg/day", "≥ 750 µg/day fluticasone (or ≥ 1,500 µg/day beclomethasone)", "Inhaled steroids never absorb"], "answerIndex": 2, "rationale": "Equivalent to ~10 mg/day oral prednisolone.", "sources": [{"citation": "Perioperative Stress Dose Steroids (PMC6598572)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "pharm-peri-op-drugs-q12", "type": "mcq", "testOnly": true, "prompt": "Which vasopressor acts as a **pure α1-adrenergic agonist** (raising SVR/BP rapidly via vasoconstriction, often causing **reflex bradycardia**)?", "options": ["Dobutamine", "Isoproterenol", "Milrinone", "Phenylephrine"], "answerIndex": 3, "rationale": "Useful for anesthesia-induced vasodilation hypotension when HR is normal/high.", "sources": [{"citation": "Perioperative Vasopressor Pharmacology", "badge": "Textbook", "verified": false}]}
+      ],
+      "testPoolIds": ["pharm-peri-op-drugs-q01","pharm-peri-op-drugs-q02","pharm-peri-op-drugs-q03","pharm-peri-op-drugs-q04","pharm-peri-op-drugs-q05","pharm-peri-op-drugs-q06","pharm-peri-op-drugs-q07","pharm-peri-op-drugs-q08","pharm-peri-op-drugs-q09","pharm-peri-op-drugs-q10","pharm-peri-op-drugs-q11","pharm-peri-op-drugs-q12"],
+      "phrases": [],
+      "cheatCard": {"quickRefs": ["No succinylcholine in burns, crush, SCI/denervation, hyperK, MH | Roc → Sugammadex", "Stress HC: Minor 25 mg | Mod +100 mg/d ×24h | Major +100 mg/d ×2-3d"]}
+    },
+    {
+      "id": "med-surgical-crossovers",
+      "title": "Medicine Crossovers: RCRI, Thyroid Storm & PE",
+      "subject": "Internal Medicine",
+      "wing": "Tier 2",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 24,
+      "briefing": [
+        {
+          "id": "med-surgical-crossovers-b01",
+          "title": "RCRI Cardiac Risk & Medical Mimics of Acute Abdomen",
+          "body": "**Before booking a negative laparotomy**, always check **capillary glucose, 12-lead ECG, and chest X-ray** — medical emergencies frequently masquerade as surgical peritonitis!",
+          "svgId": "svg-med-rcri-storm-pe",
+          "table": {
+            "headers": ["Mimic / Index", "Key Bedside Trap & Action"],
+            "rows": [
+              ["DKA / HHS 'Pseudo-Peritonitis'", "Severe abdominal pain + vomiting + leukocytosis from ketoacidosis → **always check POC glucose & ketones/ABG**! Abdominal pain resolves as DKA clears (unless underlying pancreatitis/appendicitis triggered DKA)."],
+              ["Inferior Wall MI / Basal Pneumonia", "Epigastric pain, diaphoresis, N/V (inferior MI) or RUQ/upper-abdominal guarding from lower-lobe pleurisy → **12-lead ECG + CXR** before OT!"],
+              ["**Lee's RCRI (6 Equal Predictors)**", "(1) **High-risk surgery** (suprainguinal vascular, intraperitoneal, intrathoracic); (2) **Ischemic heart disease**; (3) **CHF**; (4) **Cerebrovascular disease**; (5) **Insulin-dependent DM**; (6) **SCr > 2.0 mg/dL**."],
+              ["Functional Capacity (`< 4 METs`)", "Unable to climb **1 flight of stairs** or walk 2 blocks on flat ground (`< 4 METs`) + RCRI ≥ 1–2 prompts ACC/AHA perioperative cardiac evaluation in elective cases (never delay life-saving emergency surgery!)."]
+            ]
+          },
+          "qualifiers": ["Do NOT start high-dose beta-blockers *de novo* on the morning of surgery (POISE trial increased stroke/mortality) — continue chronic beta-blockers and statins perioperatively."],
+          "seniorTrap": "Operating on a **21-year-old with DKA abdominal pain** (`BG 480 mg/dL, pH 7.12`) without correcting acidosis first carries high perioperative mortality for a non-surgical abdomen.",
+          "sources": [
+            {"citation": "Cardiac Risk Assessment & RCRI — StatPearls (NBK537146)", "badge": "Guideline / Law", "verified": true},
+            {"citation": "Harrison's 22e Acute Abdomen Medical Mimics", "badge": "Textbook", "verified": false}
+          ]
+        },
+        {
+          "id": "med-surgical-crossovers-b02",
+          "title": "Thyroid Storm Sequence & Acute Pulmonary Embolism",
+          "body": "**Thyroid Storm** (Burch-Wartofsky Point Scale **`≥ 45`**; `25–44` impending) is triggered by thyroid/non-thyroid surgery, infection, or iodine load — hyperpyrexia, tachycardia (`>140`), delirium/agitation, heart failure, GI distress. **Order of drugs is life-or-death!**",
+          "table": {
+            "headers": ["Condition", "Verified Drug / Diagnostic Sequence"],
+            "rows": [
+              ["Thyroid Storm — Step 1 & 2", "**1. Beta-blocker:** Propranolol `40–80 mg` q4–6h (also blocks peripheral T4→T3). **2. Thionamide FIRST:** **PTU `500–1,000 mg` load**, then `250 mg` q4h (favored acutely because PTU blocks peripheral T4→T3 conversion; switch to methimazole later) OR methimazole `20 mg` q4–6h."],
+              ["Thyroid Storm — Step 3 & 4", "**3. WAIT 1 FULL HOUR after thionamide → give Iodine (`SSKI 5 drops` PO q6h / Lugol's)** (Wolff-Chaikoff block of hormone release — giving iodine *before* thionamide fuels massive new T4/T3 synthesis!). **4. Hydrocortisone `100 mg` IV q8h** (or dex `2 mg` q6h). **Avoid Aspirin!**"],
+              ["Modified Wells PE (`2-Tier`)", "DVT signs (`+3`), PE #1 diagnosis (`+3`), HR `>100` (`+1.5`), immobility ≥3d / surgery ≤4 wk (`+1.5`), prior DVT/PE (`+1.5`), hemoptysis (`+1`), malignancy (`+1`). **`≤ 4.0` = PE unlikely** → **D-dimer** (`<500 ng/mL` excludes); **`> 4.0` = PE likely** → **CTPA**."],
+              ["Massive / Unstable PE", "SBP `< 90 mmHg` or drop `≥ 40 mmHg` × 15 min → immediate anticoagulation (UFH) + bedside echo RV strain + systemic thrombolysis / thrombectomy (weigh fresh post-op bleed risk w/ surgical/ICU team)."]
+            ]
+          },
+          "qualifiers": ["In post-op surgical patients, D-dimer is almost always elevated from surgery itself — use clinical probability (Wells) + CTPA / lower-limb compression Doppler rather than D-dimer alone."],
+          "seniorTrap": "Giving **Lugol's iodine / SSKI BEFORE propylthiouracil** in thyroid storm hands the hyperactive gland raw substrate to synthesize and dump even more thyroid hormone.",
+          "sources": [
+            {"citation": "Thyroid Storm — StatPearls (NBK448095)", "badge": "Guideline / Law", "verified": true},
+            {"citation": "Acute Pulmonary Embolism — StatPearls (NBK560551) & PMC11152639", "badge": "Guideline / Law", "verified": true}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "med-surgical-crossovers-c01",
+          "title": "Post-Op Thyroid Storm & POD 4 Dyspnea",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "38F 6 hr post-subtotal thyroidectomy | Temp 40.1°C | HR 156 (AF) | Agitated/delirious | BP 138/76",
+              "prompt": "Thyroid storm (BWPS > 45). Intern orders **Aspirin 600 mg** for fever and wants to give **Lugol's iodine immediately BEFORE propylthiouracil**.",
+              "meters": {"stability": 45, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Paracetamol + cooling (NO aspirin!), Propranolol + PTU load FIRST, WAIT 1 HOUR before SSKI/Lugol's iodine, plus IV Hydrocortisone 100 mg q8h", "nextNode": "n2", "delta": {"stability": 30, "trust": 25, "clockMin": 3}, "hint": "Exact ATA/StatPearls thyroid storm sequence — blocks synthesis 1 hr before iodine blocks release, and avoids aspirin T4-displacement!"},
+                {"label": "Give aspirin + Lugol's iodine first, hold PTU until tomorrow", "nextNode": "n1_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 15}, "hint": "Iodine without prior thionamide fuels massive thyroid hormone synthesis, and aspirin displaces T4 from TBG!"}
+              ]
+            },
+            "n1_fail": {
+              "prompt": "HR spikes to 188 with acute pulmonary edema! Always give thionamide 1 hour BEFORE iodine.",
+              "endState": "failed",
+              "debrief": "Thyroid storm: Beta-blocker + PTU first → wait 1 hr → iodine + hydrocortisone; no aspirin."
+            },
+            "n2": {
+              "vitals": "Next bed: 61M POD 4 pelvic cancer surgery | Sudden dyspnea, HR 118, SpO2 87%, BP 116/74, swollen tender left calf",
+              "prompt": "Modified Wells PE score = `3 (DVT) + 3 (PE #1) + 1.5 (HR>100) + 1.5 (surg) + 1 (cancer) = 10` (`> 4` PE likely). Next step?",
+              "choices": [
+                {"label": "Skip D-dimer — initiate therapeutic anticoagulation (if no active bleed) & obtain urgent CTPA!", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 4}, "hint": "Modified Wells > 4 ('PE likely') + post-op cancer goes straight to CTPA — never delay for D-dimer!"},
+                {"label": "Order D-dimer only and wait until morning rounds", "nextNode": "n3_warn", "delta": {"stability": -25, "trust": -25, "clockMin": 30}, "hint": "Wells >4 requires direct CTPA imaging, and post-op D-dimer is non-specific."}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Pulmonary team cancels D-dimer delay and orders immediate CTPA + anticoagulation.",
+              "endState": "cleared",
+              "debrief": "Wells > 4 = direct CTPA + anticoagulation (skip D-dimer)."
+            },
+            "n3": {
+              "prompt": "Thyroid storm cooled & blocked in exact sequence; high-probability post-op PE imaged and treated rapidly.",
+              "endState": "cleared",
+              "debrief": "PTU 1 hr before iodine + no aspirin | Wells >4 = CTPA directly."
+            }
+          },
+          "sources": [{"citation": "StatPearls NBK448095 & NBK560551", "badge": "Guideline / Law", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "med-surgical-crossovers-f01", "type": "flashcard", "front": "List all **6 equal-weight predictors** of **Lee's Revised Cardiac Risk Index (RCRI)**.", "back": "1. **High-risk surgery** (suprainguinal vascular, intraperitoneal, intrathoracic)\n2. **Ischemic heart disease**\n3. **Congestive heart failure**\n4. **Cerebrovascular disease**\n5. **Insulin-dependent diabetes mellitus**\n6. **Serum creatinine > 2.0 mg/dL**.", "sources": [{"citation": "StatPearls: Cardiac Risk Assessment (NBK537146)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-f02", "type": "flashcard", "front": "Why must **iodine (SSKI / Lugol's)** be given **1 HOUR AFTER** propylthiouracil/methimazole in **thyroid storm** (and why avoid **aspirin**)?", "back": "Prior thionamide blocks organification so iodine **cannot be used to synthesize new T4/T3** (instead blocking release via Wolff-Chaikoff).\n**Aspirin** displaces thyroid hormone from binding proteins, raising **free T4/T3**.", "sources": [{"citation": "StatPearls: Thyroid Storm (NBK448095)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-s01", "type": "sequence", "prompt": "Order the **pharmacologic management sequence** for acute **thyroid storm (BWPS ≥ 45)**.", "orderedItems": ["IV fluids, O2, active cooling & paracetamol (AVOID aspirin)", "Start Beta-blocker (e.g., propranolol 40–80 mg q4–6h)", "Administer Thionamide load (PTU 500–1,000 mg favored acutely, or methimazole)", "Wait 1 full hour, then give SSKI (5 drops q6h) or Lugol's iodine", "Add Hydrocortisone 100 mg IV q8h & treat precipitating infection/trigger"], "sources": [{"citation": "StatPearls: Thyroid Storm (NBK448095)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-l01", "type": "loadout", "scenario": "Post-op pelvic surgery patient with Modified Wells PE score = 7.5 ('PE likely'), BP 118/72, no active bleeding.", "slots": [{"key": "tier", "label": "2-Tier Modified Wells Category", "options": ["PE likely (> 4.0)", "PE unlikely (≤ 4.0)", "PERC negative"]}, {"key": "test", "label": "Diagnostic Test of Choice", "options": ["CT Pulmonary Angiography (CTPA)", "D-dimer alone", "24-hr Holter"]}, {"key": "rx", "label": "Immediate Therapy While Awaiting Scan", "options": ["Therapeutic anticoagulation (LMWH/UFH)", "Aspirin 75 mg only", "Withhold all anticoagulation"]}], "answerMap": {"tier": "PE likely (> 4.0)", "test": "CT Pulmonary Angiography (CTPA)", "rx": "Therapeutic anticoagulation (LMWH/UFH)"}, "rationale": "Modified Wells > 4.0 goes straight to CTPA without D-dimer, with empiric anticoagulation if bleeding risk allows.", "sources": [{"citation": "StatPearls NBK560551 & PMC11152639", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q01", "type": "mcq", "testOnly": false, "prompt": "How long must you wait after giving **propylthiouracil (PTU) or methimazole** before administering **SSKI / Lugol's iodine** in **thyroid storm**?", "options": ["1 full hour (so organification is blocked before iodine load arrives)", "Give iodine 2 hours BEFORE PTU", "Simultaneously in same syringe", "Wait 7 days"], "answerIndex": 0, "rationale": "Prevents iodine-induced surge in new thyroid hormone synthesis.", "sources": [{"citation": "StatPearls: Thyroid Storm (NBK448095)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q02", "type": "mcq", "testOnly": false, "prompt": "Which antipyretic is **CONTRAINDICATED** in **thyroid storm** because it displaces thyroid hormone from binding proteins and raises free T4/T3?", "options": ["Paracetamol (acetaminophen)", "Aspirin (salicylates)", "External cooling blankets", "Cold IV saline"], "answerIndex": 1, "rationale": "Use paracetamol and physical cooling instead.", "sources": [{"citation": "StatPearls: Thyroid Storm (NBK448095)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q03", "type": "mcq", "testOnly": false, "prompt": "Under the **2-tier Modified Wells criteria**, which score defines **'PE likely'** (proceeding directly to **CTPA** rather than D-dimer)?", "options": ["0", "≤ 2.0", "> 4.0", "> 15.0"], "answerIndex": 2, "rationale": "≤ 4.0 = PE unlikely (D-dimer < 500 ng/mL rules out); > 4.0 = PE likely (CTPA).", "sources": [{"citation": "StatPearls: Acute PE (NBK560551) & PMC11152639", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q04", "type": "mcq", "testOnly": true, "prompt": "Which **serum creatinine cutoff** counts as 1 point in **Lee's Revised Cardiac Risk Index (RCRI)**?", "options": ["> 0.8 mg/dL", "> 1.1 mg/dL", "> 5.0 mg/dL", "> 2.0 mg/dL"], "answerIndex": 3, "rationale": "Alongside CHD, CHF, CVD, insulin-dependent DM, and high-risk surgery.", "sources": [{"citation": "StatPearls: Cardiac Risk Assessment (NBK537146)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q05", "type": "mcq", "testOnly": true, "prompt": "Why is **propylthiouracil (PTU)** favored over **methimazole** during the **first 24 hours** of **thyroid storm** (before switching to methimazole later)?", "options": ["PTU additionally blocks peripheral T4 → T3 conversion (dropping T3 ~45% in 24 hr vs ~10–15% for methimazole)", "Methimazole causes thyroid storm", "PTU is given IV push", "Methimazole has zero hepatotoxicity"], "answerIndex": 0, "rationale": "Switch back to methimazole once stabilized due to lower hepatotoxicity.", "sources": [{"citation": "StatPearls: Thyroid Storm (NBK448095)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q06", "type": "mcq", "testOnly": true, "prompt": "A 20-year-old type 1 diabetic arrives in surgical casualty with severe diffuse abdominal pain, vomiting, WBC 19,000, glucose `510 mg/dL`, and ketonemia. Crucial first step?", "options": ["Rush immediately to exploratory laparotomy", "Treat DKA aggressively first (IV fluids, insulin, K+) & re-examine abdomen as acidosis clears (rule out trigger)", "Give oral laxatives", "Discharge home"], "answerIndex": 1, "rationale": "DKA frequently causes severe 'pseudo-peritonitis' that resolves completely with metabolic correction.", "sources": [{"citation": "Harrison's / Emergency Medicine Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "med-surgical-crossovers-q07", "type": "mcq", "testOnly": true, "prompt": "Which **Burch-Wartofsky Point Scale (BWPS)** score strongly supports **thyroid storm** (`25–44` = impending storm)?", "options": ["≥ 5", "≥ 15", "≥ 45", "≥ 100"], "answerIndex": 2, "rationale": "Evaluates temperature, CNS effects, GI-hepatic dysfunction, heart rate, CHF, AF, and precipitant history.", "sources": [{"citation": "StatPearls: Thyroid Storm (NBK448095)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q08", "type": "mcq", "testOnly": true, "prompt": "Which **3 surgical categories** qualify as **'high-risk surgery'** (1 point) in **Lee's RCRI**?", "options": ["Cataract, skin biopsy, carpal tunnel", "Dental extraction, vasectomy, arthroscopy", "Breast lumpectomy, thyroid lobectomy, inguinal hernia", "Suprainguinal vascular, intraperitoneal, and intrathoracic surgery"], "answerIndex": 3, "rationale": "Carries substantially higher perioperative MACE risk.", "sources": [{"citation": "StatPearls: Cardiac Risk Assessment (NBK537146)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q09", "type": "mcq", "testOnly": true, "prompt": "An older diabetic presents with acute epigastric pain, diaphoresis, and vomiting; abdomen is soft. Which test MUST precede any surgical diagnosis?", "options": ["12-lead ECG (rule out acute inferior wall myocardial infarction)", "Barium enema", "Bone scan", "Audiometry"], "answerIndex": 0, "rationale": "Inferior MI frequently irritates the diaphragm/vagus, presenting as 'acute indigestion / surgical abdomen'.", "sources": [{"citation": "Harrison's / Emergency Medicine", "badge": "Textbook", "verified": false}]},
+        {"id": "med-surgical-crossovers-q10", "type": "mcq", "testOnly": true, "prompt": "Which **PERC rule** criterion (8 criteria total) allows excluding PE **without even a D-dimer** in a low-probability outpatient?", "options": ["Age > 75 yr", "Age < 50 yr, HR < 100, SpO2 ≥ 95%, no hemoptysis, no estrogen, no prior VTE, no leg swelling, no recent surgery/trauma", "Any cancer patient", "Any post-op inpatient"], "answerIndex": 1, "rationale": "PERC applies ONLY to low pre-test probability patients — never inpatients or high-risk surgical patients.", "sources": [{"citation": "StatPearls: Acute PE (NBK560551)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q11", "type": "mcq", "testOnly": true, "prompt": "What **hydrocortisone IV dose** is recommended in **thyroid storm** to block peripheral T4→T3 conversion and treat relative adrenal insufficiency?", "options": ["5 mg once", "10 mg oral", "100 mg IV every 8 hours (or dexamethasone 2 mg q6h)", "1 g IV push"], "answerIndex": 2, "rationale": "Standard component of thyroid storm bundle.", "sources": [{"citation": "StatPearls: Thyroid Storm (NBK448095)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "med-surgical-crossovers-q12", "type": "mcq", "testOnly": true, "prompt": "What **MET level** threshold represents adequate **perioperative functional capacity** (climbing ≥ 1–2 flights of stairs / walking briskly)?", "options": ["< 1 MET", "2 METs", "3 METs", "≥ 4 METs"], "answerIndex": 3, "rationale": "Functional capacity < 4 METs combined with RCRI predictors guides preoperative cardiac optimization.", "sources": [{"citation": "StatPearls: Cardiac Risk Assessment (NBK537146)", "badge": "Guideline / Law", "verified": true}]}
+      ],
+      "testPoolIds": ["med-surgical-crossovers-q01","med-surgical-crossovers-q02","med-surgical-crossovers-q03","med-surgical-crossovers-q04","med-surgical-crossovers-q05","med-surgical-crossovers-q06","med-surgical-crossovers-q07","med-surgical-crossovers-q08","med-surgical-crossovers-q09","med-surgical-crossovers-q10","med-surgical-crossovers-q11","med-surgical-crossovers-q12"],
+      "phrases": [],
+      "cheatCard": {"quickRefs": ["RCRI (6): High-risk surg, IHD, CHF, CVD, Insulin DM, Cr >2.0 | Check glucose & ECG on belly pain", "Thyroid storm: Propranolol + PTU FIRST → wait 1 hr → SSKI + HC 100 mg IV q8h (NO aspirin)"]}
+    },
+    {
+      "id": "misc-final-ward-slices",
+      "title": "SPIKES, Capacity, Trach, Ureter & Caustics",
+      "subject": "Psych, ENT, OBG & Toxicology",
+      "wing": "Tier 3",
+      "priority": "P3",
+      "regionTags": ["INDIA"],
+      "estMinutes": 24,
+      "briefing": [
+        {
+          "id": "misc-final-ward-slices-b01",
+          "title": "SPIKES Breaking Bad News & Appelbaum Capacity",
+          "body": "Delivering an inoperable biopsy result or handling a high-risk **Leave Against Medical Advice (LAMA)** refusal demands structured communication and documented capacity.",
+          "svgId": "svg-trach-ureter-caustic",
+          "table": {
+            "headers": ["Framework", "Exact 6 Steps / 4 Pillars"],
+            "rows": [
+              ["**SPIKES** (Breaking Bad News)", "**S**etting up (privacy, sit down, involve family if desired) · **P**erception ('what have you been told so far?') · **I**nvitation (how much detail?) · **K**nowledge (warning shot, plain words, no jargon) · **E**motions (empathy, validate silence/tears) · **S**trategy & Summary."],
+              ["**Appelbaum 4 Capacity Pillars**", "Decision-specific (NOT global): **(1) Understand** disclosed info · **(2) Appreciate** clinical situation & consequences · **(3) Reason** logically about options · **(4) Express a choice** consistently."],
+              ["LAMA / Refusal Safety", "If patient **has capacity**: explain risks clearly in their language, offer best safe alternative, document capacity + refusal + witness signature (never punish or withhold follow-up). If **lacking capacity** in emergency → act under **Sec 30 BNS (92 IPC)** / surrogate."]
+            ]
+          },
+          "qualifiers": ["A psychiatric diagnosis or unorthodox choice alone does NOT prove incapacity — assess functional reasoning around the specific surgical decision."],
+          "seniorTrap": "Treating a **refusal of amputation** as automatic proof that the patient 'lacks capacity' without testing **Appelbaum's 4 abilities** violates patient autonomy.",
+          "sources": [
+            {"citation": "SPIKES Protocol & Appelbaum Decision-Making Capacity Criteria (PrimerMed / PsychRights)", "badge": "Guideline / Law", "verified": true}
+          ]
+        },
+        {
+          "id": "misc-final-ward-slices-b02",
+          "title": "Tracheostomy, Caustic Ingestion & Pelvic Ureteric Injury",
+          "body": "Three high-stakes bedside & OT emergencies across ENT, GI, and Gynecologic surgery:",
+          "table": {
+            "headers": ["Emergency", "Verified Rule / Danger Trap"],
+            "rows": [
+              ["Dislodged Tracheostomy (`< 7 days` vs Mature)", "**Fresh `< 7 days` (immature tract):** **DO NOT blindly shove tube back into neck** (creates fatal false pretracheal passage!) → cover stoma, bag-valve-mask from above, **intubate orotracheally from above** + call ENT! **Mature tract (`> 7–10 days`):** gentle reinsertion w/ obturator or suction catheter guide."],
+              ["Tracheoinnominate Fistula (TIF)", "Sentinel bright red bleed from tracheostomy (~days 3–21, low placement) → **hyperinflate cuff** (or finger compression forward against sternum) + rush to OT!"],
+              ["Caustic Ingestion (WJGE / WSES)", "**Alkalis** (`pH > 12`) → **esophageal** liquefactive necrosis; **Acids** (`pH < 2`) → **gastric** coagulative necrosis. **DO NOT induce emesis, neutralize pH, dilute blindly, or pass blind NG in ED!** Perform **EGD within 12–24 hr** (`≤ 48 hr`); **CECT** if necrosis/perforation suspected. Routine steroids NOT recommended."],
+              ["Iatrogenic Ureteric Injury (StatPearls)", "**52%–82% occur during gynecologic surgery** (majority during **hysterectomy**): at **(1) infundibulopelvic ligament** (pelvic brim), **(2) uterine artery ('water under the bridge')**, and **(3) uterosacral ligament / vaginal cuff**. Suspect post-op flank pain, fever, ileus, high clear drain output (check **drain fluid creatinine**!)."]
+            ]
+          },
+          "qualifiers": ["Heavy metals (zinc/mercuric chloride) are a rare exception where activated charcoal is considered; otherwise charcoal is unhelpful and obscures endoscopy in caustic ingestion."],
+          "seniorTrap": "Forcing a dislodged **Day-2 tracheostomy tube** blindly into a fresh neck stoma dissects into the anterior mediastinum while the patient suffocates — **intubate orally from above** instead.",
+          "sources": [
+            {"citation": "Caustic Ingestions — StatPearls (NBK557442) & WJGE / WSES Table (PMC12693313, Dec 2025)", "badge": "Guideline / Law", "verified": true},
+            {"citation": "Ureteral Injury — StatPearls (NBK507817) & Tracheostomy Emergency Standards", "badge": "Peer-Reviewed Study", "verified": true}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "misc-final-ward-slices-c01",
+          "title": "Day-3 Dislodged Tracheostomy & Toilet-Cleaner Ingestion",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "52M | Day 3 post-surgical tracheostomy | Tube coughed out | SpO2 81% & falling",
+              "prompt": "Ward nurse hands you a spare tracheostomy tube and tells you to push it straight into the 3-day-old neck hole.",
+              "meters": {"stability": 45, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Immature tract (<7 days) — DO NOT force tube into neck! Apply O2, cover stoma, ventilate & intubate OROTRACHEALLY from above + call ENT", "nextNode": "n2", "delta": {"stability": 30, "trust": 25, "clockMin": 2}, "hint": "Prevents fatal pretracheal/mediastinal false passage in an unformed tract!"},
+                {"label": "Jam tracheostomy tube forcefully into neck hole without obturator", "nextNode": "n1_fail", "delta": {"stability": -45, "trust": -40, "clockMin": 3}, "hint": "Enters pretracheal fascia, causes massive subcutaneous emphysema and hypoxic arrest!"}
+              ]
+            },
+            "n1_fail": {
+              "prompt": "Tube enters false pretracheal plane — SpO2 drops to 55%! Always secure airway from above in tracts < 7 days.",
+              "endState": "failed",
+              "debrief": "Dislodged trach < 7 days = immature tract -> ventilate & intubate from above."
+            },
+            "n2": {
+              "vitals": "Next bay: 24F swallowed 150 mL industrial drain alkali 2 hr ago | Drooling, odynophagia, stable vitals, soft abdomen",
+              "prompt": "Intern wants to give **vinegar to neutralize the alkali**, **activated charcoal**, and pass a **blind NG tube** in casualty.",
+              "choices": [
+                {"label": "CANCEL vinegar, charcoal & blind NG — airway/IV fluids, PPI, CT if perforation suspected, book EGD within 12–24 hr", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Exact WJGE/WSES/StatPearls caustic ingestion rule!"},
+                {"label": "Pass blind NG tube and instill dilute vinegar", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 5}, "hint": "Exothermic acid-base burn + blind NG perforation of necrotic esophagus!"}
+              ]
+            },
+            "n3_fail": {
+              "prompt": "Blind NG perforates friable caustic esophagus causing mediastinitis!",
+              "endState": "failed",
+              "debrief": "Caustic ingestion: NO emesis, NO neutralization, NO blind NG -> EGD in 12–24 hr."
+            },
+            "n3": {
+              "prompt": "Airway rescued safely from above; caustic ingestion staged without iatrogenic perforation.",
+              "endState": "cleared",
+              "debrief": "Trach <7d -> intubate from above | Caustics -> no neutralizer/blind NG, EGD 12–24h."
+            }
+          },
+          "sources": [{"citation": "StatPearls NBK557442 & PMC12693313 (Dec 2025)", "badge": "Guideline / Law", "verified": true}]
+        }
+      ],
+      "drills": [
+        {"id": "misc-final-ward-slices-f01", "type": "flashcard", "front": "Spell out the **6 steps of SPIKES** for breaking bad surgical news.", "back": "**S**etting up · **P**erception · **I**nvitation · **K**nowledge · **E**motions · **S**trategy & Summary.", "sources": [{"citation": "SPIKES Protocol (PrimerMed)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "misc-final-ward-slices-f02", "type": "flashcard", "front": "State **Appelbaum's 4 pillars** of medical **decision-making capacity**.", "back": "1. **Understand** relevant medical information\n2. **Appreciate** the clinical situation and consequences\n3. **Reason** logically about treatment options\n4. **Express (communicate) a choice**.", "sources": [{"citation": "Appelbaum Criteria (PsychRights)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "misc-final-ward-slices-s01", "type": "sequence", "prompt": "Order the safe emergency response to a **dislodged fresh tracheostomy tube (`Day 3`, immature tract)** with falling SpO2.", "orderedItems": ["Call for ENT/anesthesia help & apply O2 to both face and stoma", "Avoid forceful blind reinsertion into immature (<7-day) neck tract", "Occlude stoma lightly and perform bag-valve-mask ventilation via mouth/nose", "Perform orotracheal intubation from above (passing cuff distal to stoma)", "Confirm waveform capnography & coordinate controlled stoma revision"], "sources": [{"citation": "ENT / Tracheostomy Emergency Standards", "badge": "Textbook", "verified": true}]},
+        {"id": "misc-final-ward-slices-l01", "type": "loadout", "scenario": "Stable adult 3 hours after ingesting household/industrial drain alkali (no peritonitis).", "slots": [{"key": "avoid", "label": "Strictly Avoid in Casualty", "options": ["Emesis, pH neutralization, charcoal & blind NG", "IV access & cardiac monitor", "Airway inspection"]}, {"key": "egd", "label": "Optimal Diagnostic Endoscopy Window (WSES/WJGE)", "options": ["Within 12–24 hr (≤ 48 hr max)", "Wait 3 weeks", "Never perform EGD"]}, {"key": "steroid", "label": "Routine Systemic Corticosteroids", "options": ["Not routinely recommended", "Mandatory high-dose × 30 d", "Topical steroid paste"]}], "answerMap": {"avoid": "Emesis, pH neutralization, charcoal & blind NG", "egd": "Within 12–24 hr (≤ 48 hr max)", "steroid": "Not routinely recommended"}, "rationale": "Exact WSES/WJGE caustic ingestion consensus (PMC12693313).", "sources": [{"citation": "PMC12693313 (Dec 2025) & StatPearls NBK557442", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "misc-final-ward-slices-q01", "type": "mcq", "testOnly": false, "prompt": "Why is **pH neutralization** (giving vinegar for alkali or bicarbonate for acid) **CONTRAINDICATED** in **caustic ingestion** (StatPearls)?", "options": ["Triggers an exothermic chemical reaction generating heat that worsens thermal tissue necrosis", "Cures esophageal strictures instantly", "Causes hypoglycemia", "Blocks IV access"], "answerIndex": 0, "rationale": "Also avoid emesis, routine milk/water dilution, and blind ED nasogastric tubes.", "sources": [{"citation": "StatPearls: Caustic Ingestions (NBK557442)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "misc-final-ward-slices-q02", "type": "mcq", "testOnly": false, "prompt": "Recommended diagnostic **esophagogastroduodenoscopy (EGD) window** for a hemodynamically stable patient after **caustic ingestion** (WSES / WJGE)?", "options": ["Wait 14 days", "Within 12–24 hours (≤ 48 hr max; use CECT if perforation/transmural necrosis suspected)", "After 6 months", "Only if fever > 40°C"], "answerIndex": 1, "rationale": "Stages Zargar mucosal grade early while avoiding the peak friability window.", "sources": [{"citation": "WSES / WJGE Caustic Guidelines (PMC12693313, Dec 2025)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "misc-final-ward-slices-q03", "type": "mcq", "testOnly": false, "prompt": "Which surgical specialty accounts for **52%–82% of all iatrogenic ureteral injuries** (most commonly during **hysterectomy**)?", "options": ["Orthopedic surgery", "Ophthalmology", "Gynecologic surgery (infundibulopelvic ligament, uterine artery, uterosacral ligament)", "Neurosurgery"], "answerIndex": 2, "rationale": "Remember 'water (ureter) runs under the bridge (uterine artery)'.", "sources": [{"citation": "StatPearls: Ureteral Injury (NBK507817)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "misc-final-ward-slices-q04", "type": "mcq", "testOnly": true, "prompt": "A **Day-3 postoperative tracheostomy tube** accidentally dislodges and the patient becomes hypoxic. Safest immediate airway maneuver?", "options": ["Force a larger tube blindly into the fresh tract with sharp forceps", "Pour saline into stoma", "Wait 30 minutes for spontaneous breathing", "Cover stoma, bag-valve-mask ventilate from above, and intubate orotracheally from above"], "answerIndex": 3, "rationale": "Tracts < 7 days are immature and easily dissect into false pretracheal planes.", "sources": [{"citation": "ENT Tracheostomy Emergency Standards", "badge": "Textbook", "verified": true}]},
+        {"id": "misc-final-ward-slices-q05", "type": "mcq", "testOnly": true, "prompt": "Best simple biochemical test on **clear pelvic drain fluid** on POD 3 post-hysterectomy to distinguish **ureteric urine leak** from **serous peritoneal fluid**?", "options": ["Drain fluid creatinine (markedly higher than serum creatinine in urine leak)", "Drain amylase only", "Drain glucose", "Drain troponin"], "answerIndex": 0, "rationale": "Urine creatinine is many-fold higher than serum; serous fluid matches serum.", "sources": [{"citation": "Urology / Pelvic Surgery Post-Op Care", "badge": "Textbook", "verified": false}]},
+        {"id": "misc-final-ward-slices-q06", "type": "mcq", "testOnly": true, "prompt": "Which **4 functional abilities** define medical **decision-making capacity** under **Appelbaum's criteria**?", "options": ["IQ > 120, wealth, age > 40, family agreement", "Understanding, appreciation, reasoning, and expressing a choice", "Normal BP, normal Hb, normal CXR, signed form", "Speaking English fluently"], "answerIndex": 1, "rationale": "Capacity is decision-specific and time-specific — assess it around the exact procedure/refusal.", "sources": [{"citation": "Appelbaum Criteria (PsychRights)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "misc-final-ward-slices-q07", "type": "mcq", "testOnly": true, "prompt": "In the **SPIKES** protocol, what comes immediately **BEFORE** delivering the actual bad diagnosis (**Knowledge**)?", "options": ["Handing a discharge summary", "Walking out of the room", "Checking the patient's Perception and obtaining an Invitation for how much detail they want", "Giving sedatives"], "answerIndex": 2, "rationale": "Setting → Perception → Invitation → Knowledge → Emotions → Strategy/Summary.", "sources": [{"citation": "SPIKES Protocol (PrimerMed)", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "misc-final-ward-slices-q08", "type": "mcq", "testOnly": true, "prompt": "A tracheostomy patient 10 days post-op has a brief **50 mL bright red pulsatile bleed** from the stoma that stops spontaneously. Most dangerous diagnosis to rule out immediately?", "options": ["Mild dry nose", "Reflux esophagitis", "Viral pharyngitis", "Sentinel bleed of a **tracheoinnominate artery fistula (TIF)** (hyperinflate cuff / OT!)"], "answerIndex": 3, "rationale": "A sentinel bleed often precedes catastrophic fatal hemorrhage — never dismiss as 'minor suction trauma'.", "sources": [{"citation": "ENT Airway Emergencies", "badge": "Textbook", "verified": false}]},
+        {"id": "misc-final-ward-slices-q09", "type": "mcq", "testOnly": true, "prompt": "Why do **strong alkalis (`pH > 12`)** predominantly injure the **esophagus**, whereas **strong acids (`pH < 2`)** tend to injure the **stomach** more severely (PMC12693313)?", "options": ["Viscous alkalis cause rapid liquefactive necrosis in esophagus; acids cause coagulative eschar and pool in stomach", "Alkalis evaporate in mouth", "Acids cannot enter stomach", "Both injure only colon"], "answerIndex": 0, "rationale": "Though severe ingestions of either can injure both organs and cause airway edema.", "sources": [{"citation": "PMC12693313 Caustic Esophagitis (Dec 2025)", "badge": "Peer-Reviewed Study", "verified": true}]},
+        {"id": "misc-final-ward-slices-q10", "type": "mcq", "testOnly": true, "prompt": "Core antidote pair for acute **organophosphate (OP) pesticide poisoning** (SLUDGE / muscarinic bronchorrhea + nicotinic weakness)?", "options": ["Flumazenil + protamine", "Atropine (titrated to dry bronchial secretions!) + Pralidoxime (2-PAM)", "N-acetylcysteine alone", "Naloxone + vitamin K"], "answerIndex": 1, "rationale": "Atropine reverses lethal muscarinic bronchorrhea/bradycardia; pralidoxime reactivates acetylcholinesterase before 'aging'.", "sources": [{"citation": "Clinical Toxicology Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "misc-final-ward-slices-q11", "type": "mcq", "testOnly": true, "prompt": "Classic midline anterior neck swelling that **moves upward both on swallowing AND on tongue protrusion**?", "options": ["Branchial cleft cyst", "Carotid body tumor", "Thyroglossal duct cyst", "Cystic hygroma"], "answerIndex": 2, "rationale": "Attachment to foramen cecum of tongue via thyroglossal tract (excise w/ Sistrunk procedure).", "sources": [{"citation": "Bailey & Love's Neck Swellings", "badge": "Textbook", "verified": false}]},
+        {"id": "misc-final-ward-slices-q12", "type": "mcq", "testOnly": true, "prompt": "Bedside facial-nerve clue distinguishing a **lower motor neuron CN VII palsy (Bell's palsy / parotid tumor)** from an **upper motor neuron stroke**?", "options": ["Loss of tongue taste only", "Isolated jaw deviation", "Normal forehead wrinkling", "Loss of ipsilateral forehead wrinkling (LMN paralyzes both upper & lower face; UMN spares upper forehead)"], "answerIndex": 3, "rationale": "Always palpate the parotid gland and inspect external ear canal (Ramsay Hunt vesicles) in LMN facial palsy.", "sources": [{"citation": "ENT / Neurology Cranial Nerve Exam", "badge": "Textbook", "verified": false}]}
+      ],
+      "testPoolIds": ["misc-final-ward-slices-q01","misc-final-ward-slices-q02","misc-final-ward-slices-q03","misc-final-ward-slices-q04","misc-final-ward-slices-q05","misc-final-ward-slices-q06","misc-final-ward-slices-q07","misc-final-ward-slices-q08","misc-final-ward-slices-q09","misc-final-ward-slices-q10","misc-final-ward-slices-q11","misc-final-ward-slices-q12"],
+      "phrases": [
+        {"intent": "Ask consent to explain surgery & risks to family (WB)", "lang": "Bengali", "native": "অপারেশন ও তার ঝুঁকিগুলো কি আপনার পরিবারের সামনে বুঝিয়ে বলব?", "romanized": "Operation o tar jhukigulo ki apnar poribarer shamne bujhiye bolbo?", "en": "May I explain the operation and its risks in front of your family?", "region": "WB"},
+        {"intent": "Ask consent to explain surgery & risks (AS)", "lang": "Assamese", "native": "অপাৰেচন আৰু ইয়াৰ বিপদসমূহ আপোনাৰ পৰিয়ালৰ আগত বুজাই দিম নেকি?", "romanized": "Operation aru iyar bipodxomuh apunar poriyalor agot bujai dim neki?", "en": "Shall I explain the operation and its risks to your family?", "region": "AS"}
+      ],
+      "cheatCard": {"quickRefs": ["SPIKES | Capacity: Understand, Appreciate, Reason, Express choice", "Trach <7d → intubate from above | Caustics → NO neutralizer/blind NG, EGD 12–24h | Ureter: 52–82% Gyn"]}
+    },
+    {
+      "id": "reg-6state-chronic-phrases",
+      "title": "6-State Chronic Surgery & Ward Phrasebook",
+      "subject": "Regional Surgery & Communication",
+      "wing": "Regional Pack",
+      "priority": "P3",
+      "regionTags": ["INDIA", "UP", "BR", "WB", "AS", "JH", "CG"],
+      "estMinutes": 24,
+      "briefing": [
+        {
+          "id": "reg-6state-chronic-phrases-b01",
+          "title": "Chronic Endemic Surgery Across UP, BR, WB, AS, JH & CG",
+          "body": "Beyond acute casualty emergencies, general surgical wards across these 6 states routinely admit four endemic chronic surgical conditions:",
+          "svgId": "svg-6state-chronic-phrases",
+          "table": {
+            "headers": ["Condition & Belt", "Classic Presentation", "Surgical & Medical Rule"],
+            "rows": [
+              ["Abdominal / Ileocecal TB (UP, BR, JH, WB, AS)", "Subacute intestinal obstruction, RIF mass ('pulled-up' subhepatic cecum), night sweats, weight loss, transverse mucosal ulcers/strictures", "CT abdomen + colonoscopy/biopsy (caseating granulomas/AFB/CBNAAT). **ATT is primary**; operate for **perforation, refractory stricture obstruction, or massive bleed** (stricturoplasty / limited resection)."],
+              ["Lymphatic Filariasis (BR, JH, UP, WB, CG)", "Chronic **hydrocele**, **chylocele** (milky fluid), scrotal/lower-limb lymphedema (*Wuchereria bancrofti*)", "Exclude active microfilaremia / treat w/ DEC + albendazole per NCVBDC SOP; Jaboulay/Lord hydrocelectomy; limb elevation, compression & skin/antifungal hygiene for lymphedema."],
+              ["Leprosy Trophic Ulcers (JH, CG, BR, UP, WB)", "Painless punched-out plantar ulcer over metatarsal heads + thickened ulnar/common peroneal nerve + sensory loss", "Offloading, callus paring, secondary-infection control, MDT status check — **never confuse with pure venous stasis**."],
+              ["Chronic Sickle Cell Sequelae (CG, JH)", "Hip **avascular necrosis (AVN)** limp, **pigment gallstones**, chronic malleolar leg ulcers, recurrent **priapism**", "Verify HPLC (`HbSS` vs `HbAS`); hydrate, oxygenate & warm strictly around any orthopedic/biliary operation."]
+            ]
+          },
+          "qualifiers": ["Do NOT start empirical ATT blindly without tissue/microbiologic effort when malignancy (right colon/cecal carcinoma in older adults) or Crohn's disease is in the differential — confirm with senior surgeon."],
+          "seniorTrap": "Performing a **radical right hemicolectomy** for a hyperplastic **ileocecal tuberculosis** mass when limited resection/stricturoplasty + ATT suffices — or vice versa, treating **cecal adenocarcinoma** as 'abdominal TB' without biopsy.",
+          "sources": [
+            {"citation": "Bailey & Love's Tropical Surgery / NCVBDC Endemic Guidelines", "badge": "Textbook", "verified": false}
+          ]
+        },
+        {
+          "id": "reg-6state-chronic-phrases-b02",
+          "title": "6-State Multilingual Bedside Decoder (Native + Romanized)",
+          "body": "Patients in rural casualty wards rarely speak textbook medical terminology — recognizing regional descriptions of **obstipation, jaundice, retention, and severe pain** cuts triage time in half.",
+          "table": {
+            "headers": ["State / Dialect", "Patient Phrase (Native + Romanized)", "Clinical Meaning & Next Check"],
+            "rows": [
+              ["UP / Bihar (Bhojpuri / Maithili)", "`पेट फूलल बा, हवा-पखाना सब बंद बा` (*Pet phulal ba, hawa-pakhana sab band ba*)", "Distension + absolute obstipation → examine **hernia orifices**, AXR, NG + IV resuscitation."],
+              ["Bihar (Maithili / Magahi)", "`बच्चा के चमकी आ रहल छै / देह ठंडा पड़ि गेल` (*Bachcha ke chamki aa rahal chhai / deh thanda padi gel*)", "Pediatric AES / seizure + cold diaphoresis → check **POC blood glucose FIRST**!"],
+              ["West Bengal (Bengali)", "`চোখ হলুদ হয়ে গেছে, প্রস্রাব সরষের তেলের মতো` (*Chokh holud hoye gechhe, prosrab shorsher teler moto*)", "Jaundice + dark bilirubinuria → GBC/biliary USG + LFT + cholangitis screen."],
+              ["Assam (Assamese)", "`পেটটো ফুলি আছে আৰু বায়ু-পায়খানা বন্ধ হৈছে` (*Petto phuli ase aru bayu-paykhana bondho hoise*)", "Bowel obstruction cue → check hernia orifices, vitals, AXR."],
+              ["Jharkhand (Sadri / Nagpuri)", "`जाड़ा देके बुखार आथे आउ बायां पेट में गोला हवे` (*Jada deke bukhar aathe aau bayan pet me gola hawe*)", "Rigors + left upper abdominal mass → malaria / Kala-azar splenomegaly (check platelets & rupture!)."],
+              ["Chhattisgarh (Chhattisgarhi)", "`हड्डी अउ कमर में बहुत कट-कट पीरा हवे` (*Haddi au kamar me bahut kat-kat peera hawe*)", "Severe bone/back pain in tribal belt → screen **sickle cell crisis** (HPLC, hydration, O2, warmth)."]
+            ]
+          },
+          "qualifiers": ["Use an unbiased staff or family interpreter for formal surgical consent whenever dialect fluency is limited."],
+          "seniorTrap": "Brushing off `'hawa-pakhana band ba'` or `'bayu bondho hoise'` as simple 'gas acidity' with an antacid injection sends mechanical bowel obstruction home to perforate.",
+          "sources": [
+            {"citation": "Regional Clinical Communication & Bedside Triage Practice", "badge": "Ward Convention", "verified": true}
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "id": "reg-6state-chronic-phrases-c01",
+          "title": "6-State Night Casualty — Dialect & Endemic Traps",
+          "startNode": "n1",
+          "nodes": {
+            "n1": {
+              "vitals": "54M from rural Patna | Says: 'Pet phulal ba, hawa-pakhana kal se band ba' | HR 110 | Tender groin lump",
+              "prompt": "Patient reports distension and complete inability to pass gas or stool since yesterday. Intern prepares an IV pantoprazole + buscopan discharge shot for 'gas'.",
+              "meters": {"stability": 65, "trust": 50, "clockMin": 0},
+              "choices": [
+                {"label": "Recognize absolute obstipation + inspect groin (irreducible hernia!) -> NPO, IV fluids, NG tube, labs & urgent surgical review", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "Giving antispasmodics and sending home an obstructed groin hernia leads to strangulation!"},
+                {"label": "Give IV pantoprazole + buscopan and discharge home", "nextNode": "n1_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 60}, "hint": "Strangulated bowel perforation overnight!"}
+              ]
+            },
+            "n1_fail": {
+              "prompt": "Patient returns in septic shock with strangulated hernia! Always decode 'hawa-pakhana band' as obstipation.",
+              "endState": "failed",
+              "debrief": "'Hawa-pakhana band' = obstipation -> examine hernia orifices + NPO/NG/IVF."
+            },
+            "n2": {
+              "vitals": "Next bed: 29M from rural Gorakhpur | 4 mo evening fever, weight loss, subacute colic, pulled-up RIF mass",
+              "prompt": "CT shows concentric ileocecal thickening with mesenteric necrotic nodes; chest X-ray shows apical fibrotic changes. Best surgical approach?",
+              "choices": [
+                {"label": "Confirm tissue/microbiology (colonoscopy biopsy / CBNAAT), start ATT primarily, reserve limited resection/stricturoplasty for refractory obstruction or perforation", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 4}, "hint": "Ileocecal TB responds well to ATT; surgery is conservative when required!"},
+                {"label": "Perform immediate radical extended right hemicolectomy without biopsy or ATT", "nextNode": "n3_warn", "delta": {"stability": -15, "trust": -20, "clockMin": 10}, "hint": "Avoid unnecessary radical bowel loss when tissue diagnosis + ATT can cure."}
+              ]
+            },
+            "n3_warn": {
+              "prompt": "Senior advises biopsy + ATT first unless acute perforation or complete refractory obstruction exists.",
+              "endState": "cleared",
+              "debrief": "Ileocecal TB = tissue/CBNAAT + ATT primarily; conservative surgery only for complications."
+            },
+            "n3": {
+              "prompt": "Decoded regional obstipation early AND managed ileocecal TB conservatively.",
+              "endState": "cleared",
+              "debrief": "6-state dialect fluency + endemic TB/filariasis/SCD awareness sharpens every casualty shift."
+            }
+          },
+          "sources": [{"citation": "Tropical General Surgery & Regional Bedside Practice", "badge": "Textbook", "verified": false}]
+        }
+      ],
+      "drills": [
+        {"id": "reg-6state-chronic-phrases-f01", "type": "flashcard", "front": "What is the **commonest gastrointestinal site** of **abdominal tuberculosis**, and what is its classic barium/CT cecal sign?", "back": "**Ileocecal region** (abundant Peyer's patches + physiological stasis).\nClassic sign: **pulled-up, contracted subhepatic cecum** with obtuse ileocecal angle.", "sources": [{"citation": "Bailey & Love's Abdominal TB", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-f02", "type": "flashcard", "front": "Decode these **3 regional casualty phrases**: (1) *'Hawa-pakhana band ba'* (BR/UP), (2) *'Prosrab shorsher teler moto'* (WB), (3) *'Haddi ma kat-kat peera'* (CG).", "back": "1. **Absolute obstipation** (no flatus/stool → check hernias/SBO)\n2. **Mustard-oil dark urine** (bilirubinuria / obstructive jaundice)\n3. **Severe deep bone pain** (screen sickle cell vaso-occlusive crisis in CG).", "sources": [{"citation": "6-State Bedside Phrasebook", "badge": "Ward Convention", "verified": true}]},
+        {"id": "reg-6state-chronic-phrases-s01", "type": "sequence", "prompt": "Order the surgical & medical workup of a stable **30-year-old from UP/Bihar** with a **chronic RIF mass, night sweats, and subacute colic**.", "orderedItems": ["Assess hydration, nutrition & rule out acute perforation/complete obstruction", "Obtain chest X-ray, CBC/ESR/albumin & contrast CT abdomen", "Perform colonoscopy with ileocecal biopsy for histopathology, AFB & CBNAAT", "Initiate full anti-tubercular therapy (ATT) once confirmed", "Reserve stricturoplasty or limited resection only for refractory obstruction/perforation"], "sources": [{"citation": "Tropical General Surgery Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-l01", "type": "loadout", "scenario": "Patient from endemic Bihar/Jharkhand belt with large chronic filarial hydrocele.", "slots": [{"key": "dx", "label": "Pre-Op Screen", "options": ["Scrotal USG (exclude tumor/hernia) + filarial screen", "Immediate blind needle aspiration discharge", "Brain MRI"]}, {"key": "op", "label": "Standard Surgical Repair", "options": ["Lord's plication or Jaboulay eversion", "Radical orchiectomy routinely", "Appendectomy"]}, {"key": "med", "label": "Endemic Public Health Step", "options": ["NCVBDC DEC + albendazole protocol if active/indicated", "High-dose steroids × 1 yr", "No follow-up ever"]}], "answerMap": {"dx": "Scrotal USG (exclude tumor/hernia) + filarial screen", "op": "Lord's plication or Jaboulay eversion", "med": "NCVBDC DEC + albendazole protocol if active/indicated"}, "rationale": "Always rule out underlying testicular pathology or inguinoscrotal hernia before hydrocelectomy.", "sources": [{"citation": "Bailey & Love's Scrotal Surgery / NCVBDC", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q01", "type": "mcq", "testOnly": false, "prompt": "Which gastrointestinal segment is most frequently involved in **abdominal tuberculosis** across UP, Bihar, Jharkhand, and Assam?", "options": ["Ileocecal region", "Esophagus", "Sigmoid colon exclusively", "Gastric fundus"], "answerIndex": 0, "rationale": "Rich lymphoid tissue (Peyer's patches) and relative stasis predispose the ileocecal junction.", "sources": [{"citation": "Bailey & Love's Abdominal TB", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q02", "type": "mcq", "testOnly": false, "prompt": "A rural Bihar/UP patient tells you **'Pet phulal ba, hawa-pakhana kal se band ba'**. What emergency symptom is being described?", "options": ["Mild heartburn", "Abdominal distension with absolute obstipation (no gas or stool since yesterday)", "Isolated dysuria", "Migraine"], "answerIndex": 1, "rationale": "Check groin/femoral hernia orifices, vitals, and erect/supine abdominal radiographs immediately.", "sources": [{"citation": "Regional Bedside Triage", "badge": "Ward Convention", "verified": true}]},
+        {"id": "reg-6state-chronic-phrases-q03", "type": "mcq", "testOnly": false, "prompt": "Primary treatment cornerstone for uncomplicated **ileocecal tuberculosis** without perforation or complete refractory obstruction?", "options": ["Radical extended right hemicolectomy alone", "Permanent ileostomy", "Standard multi-drug anti-tubercular therapy (ATT) after tissue/CBNAAT confirmation", "Oral metronidazole × 5 days"], "answerIndex": 2, "rationale": "Surgery is reserved for complications (perforation, refractory stricture obstruction, fistula, massive bleed).", "sources": [{"citation": "Tropical General Surgery Principles", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q04", "type": "mcq", "testOnly": true, "prompt": "What does **chylocele** (milky fluid aspirated/found in the tunica vaginalis) in a patient from Bihar/Jharkhand/UP strongly indicate?", "options": ["Acute appendicitis", "Renal cell carcinoma", "Testicular torsion", "Lymphatic filariasis (retroperitoneal lymphatic obstruction)"], "answerIndex": 3, "rationale": "Ruptured dilated scrotal lymphatics leak milky chyle into the tunica vaginalis.", "sources": [{"citation": "Tropical Surgery / Filariasis", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q05", "type": "mcq", "testOnly": true, "prompt": "In an older adult (>55 yr) from eastern India presenting with a **chronic right iliac fossa mass and weight loss**, why is **colonoscopy + biopsy** critical before starting empirical ATT?", "options": ["Adenocarcinoma of the cecum/ascending colon closely mimics ileocecal tuberculosis clinically and radiologically", "ATT cures colon cancer", "Colonoscopy is always contraindicated", "TB never affects the cecum"], "answerIndex": 0, "rationale": "Delayed cancer diagnosis from blind empirical ATT is a major regional pitfall.", "sources": [{"citation": "GI Surgical Oncology / Tropical Surgery", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q06", "type": "mcq", "testOnly": true, "prompt": "Patient from **Jharkhand (Sadri/Nagpuri)** says **'Jada deke bukhar aathe aau bayan pet me gola hawe'**. What clinical combination is being reported?", "options": ["Painful right groin hernia", "Fever with chills/rigors and a left upper abdominal lump (splenomegaly — screen malaria/Kala-azar)", "Jaundice with clay stools", "Difficulty swallowing"], "answerIndex": 1, "rationale": "Screen malaria, Kala-azar, platelets, and splenic trauma risk.", "sources": [{"citation": "Regional Bedside Triage", "badge": "Ward Convention", "verified": true}]},
+        {"id": "reg-6state-chronic-phrases-q07", "type": "mcq", "testOnly": true, "prompt": "Which **cranial/peripheral nerve thickening** paired with a **painless plantar metatarsal ulcer** points to **Hansen's disease (leprosy)** across Chhattisgarh, Jharkhand, and Bihar?", "options": ["Optic nerve", "Olfactory nerve", "Posterior tibial / common peroneal / ulnar nerve thickening with loss of protective plantar sensation", "Sciatic nerve only"], "answerIndex": 2, "rationale": "Requires offloading, wound care, MDT check, and protective footwear.", "sources": [{"citation": "Tropical Surgery / Leprosy Care", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q08", "type": "mcq", "testOnly": true, "prompt": "Why should **surgical excision of chronic filarial lower-limb lymphedema (Charles procedure)** be reserved only as a last resort for severe disabling elephantiasis?", "options": ["Cures 100% with zero scar", "Takes 5 minutes under local", "Prevents all mosquito bites", "High morbidity, graft failure, hyperkeratosis, and recurrence — conservative CDT/hygiene is first-line"], "answerIndex": 3, "rationale": "Daily skin washing, antifungal interdigital care, limb elevation, and compression prevent recurrent cellulitis/adenolymphangitis.", "sources": [{"citation": "Bailey & Love's Lymphatic Surgery", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q09", "type": "mcq", "testOnly": true, "prompt": "Which **orthopedic complication** in young adults from **Chhattisgarh's sickle cell belt** presents with chronic progressive **groin/hip pain and limp**?", "options": ["Avascular necrosis (osteonecrosis) of the femoral head", "Osgood-Schlatter disease", "Simple plantar fasciitis", "Tennis elbow"], "answerIndex": 0, "rationale": "Vaso-occlusion of epiphyseal end-arteries causes femoral head collapse.", "sources": [{"citation": "Sickle Cell Orthopedic Complications", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q10", "type": "mcq", "testOnly": true, "prompt": "Before performing **Jaboulay or Lord's hydrocelectomy** in an adult male, what pre-op imaging check prevents missing a hidden **testicular tumor**?", "options": ["Skull X-ray", "High-frequency scrotal ultrasound (especially if testis is impalpable behind tense fluid)", "Barium swallow", "DEXA scan"], "answerIndex": 1, "rationale": "Secondary hydrocele can mask underlying testicular malignancy or epididymo-orchitis.", "sources": [{"citation": "Bailey & Love's Scrotal Surgery", "badge": "Textbook", "verified": false}]},
+        {"id": "reg-6state-chronic-phrases-q11", "type": "mcq", "testOnly": true, "prompt": "When obtaining **informed surgical consent** from a patient who speaks only **Bhojpuri, Maithili, Sadri, or Chhattisgarhi**, best clinical and medicolegal practice is:", "options": ["Have patient thumbprint an English form unexplained", "Skip consent completely", "Explain procedure, risks, alternatives & refusal consequences in their spoken dialect via an unbiased interpreter and document", "Ask security guard to sign instead"], "answerIndex": 2, "rationale": "Valid informed consent requires true comprehension in a language the patient understands.", "sources": [{"citation": "Medical Ethics & Consent Standards", "badge": "Guideline / Law", "verified": true}]},
+        {"id": "reg-6state-chronic-phrases-q12", "type": "mcq", "testOnly": true, "prompt": "During surgical resection for **obstructing ileocecal tuberculosis**, why is **limited ileocecal resection or stricturoplasty** favored over wide radical colectomy?", "options": ["Preserves absorptive bowel length and ileocecal valve function where feasible while ATT eradicates bacilli", "TB is resistant to all ATT", "Wide colectomy is illegal", "Stricturoplasty cures colon cancer"], "answerIndex": 3, "rationale": "Avoids short-bowel morbidity in benign infectious strictures.", "sources": [{"citation": "Tropical GI Surgery Principles", "badge": "Textbook", "verified": false}]}
+      ],
+      "testPoolIds": ["reg-6state-chronic-phrases-q01","reg-6state-chronic-phrases-q02","reg-6state-chronic-phrases-q03","reg-6state-chronic-phrases-q04","reg-6state-chronic-phrases-q05","reg-6state-chronic-phrases-q06","reg-6state-chronic-phrases-q07","reg-6state-chronic-phrases-q08","reg-6state-chronic-phrases-q09","reg-6state-chronic-phrases-q10","reg-6state-chronic-phrases-q11","reg-6state-chronic-phrases-q12"],
+      "phrases": [
+        {"intent": "Ask about abdominal swelling & blocked gas/stool (BR/UP)", "lang": "Bhojpuri / Maithili", "native": "पेट फूलल बा का? हवा आ पखाना कब से बंद बा?", "romanized": "Pet phulal ba ka? Hawa aa pakhana kab se band ba?", "en": "Is your belly swollen? Since when have gas and stool stopped?", "cue": "UP/Bihar rural casualty phrase", "region": "BR"},
+        {"intent": "Ask about mustard-oil dark urine & yellow eyes (WB)", "lang": "Bengali", "native": "চোখ কি হলুদ হয়েছে আর প্রস্রাব সরষের তেলের মতো গাঢ় হচ্ছে?", "romanized": "Chokh ki holud hoyechhe ar prosrab shorsher teler moto garho hochchhe?", "en": "Have your eyes turned yellow and urine turned dark like mustard oil?", "region": "WB"},
+        {"intent": "Ask about blocked gas/stool & abdominal distension (AS)", "lang": "Assamese", "native": "পেটটো ফুলি আছে নেকি আৰু বায়ু-পায়খানা বন্ধ হৈছে নেকি?", "romanized": "Petto phuli ase neki aru bayu-paykhana bondho hoise neki?", "en": "Is your stomach bloated and have gas and stool stopped?", "region": "AS"},
+        {"intent": "Ask about shivering fever & left upper belly lump (JH)", "lang": "Sadri / Nagpuri", "native": "जाड़ा देके बुखार आथे का आउ बायां पेट में गोला जैसा लागथे?", "romanized": "Jada deke bukhar aathe ka aau bayan pet me gola jaisa laagthe?", "en": "Do you get fever with chills and feel a lump in your left upper belly?", "cue": "Jharkhand rural triage cue", "region": "JH"},
+        {"intent": "Ask about severe bone/back pain & family sickle card (CG)", "lang": "Chhattisgarhi", "native": "हड्डी अउ कमर में बहुत कट-कट पीरा हावे का? सिकिल सेल वाला कार्ड हावे?", "romanized": "Haddi au kamar me bahut kat-kat peera hawe ka? Sickle cell wala card hawe?", "en": "Do you have severe deep bone/back pain? Do you have a sickle cell card?", "cue": "Chhattisgarh tribal triage cue", "region": "CG"}
+      ],
+      "cheatCard": {"quickRefs": ["Ileocecal TB: pulled-up cecum + biopsy/CBNAAT + ATT primary | Filariasis: chylocele/hydrocele", "6-State Decoder: Hawa-pakhana band (BR/UP) | Shorsher tel urine (WB) | Kat-kat bone pain (CG)"]}
+    }
+  ]
+}
