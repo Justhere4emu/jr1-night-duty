@@ -1,1 +1,29 @@
-
+{
+  "registryVersion": "1.0.0",
+  "packs": [
+    {
+      "packId": "pack1a_skills_lab",
+      "title": "P1a · Day-1 Skills Lab",
+      "priority": "P1",
+      "path": "./packs/pack1a_skills_lab.json",
+      "expectedModules": 6,
+      "summary": "PIV, ABG, Ryle's, Foley, ICD, I&D, debridement, suturing, ward instruments, sutures & needles."
+    },
+    {
+      "packId": "pack1b_trauma_critcare",
+      "title": "P1b · Trauma, Shock & ABG",
+      "priority": "P1",
+      "path": "./packs/pack1b_trauma_critcare.json",
+      "expectedModules": 4,
+      "summary": "ATLS 11e xABCDE survey, shock resuscitation, ABG interpretation, acute electrolytes."
+    },
+    {
+      "packId": "pack1c_safety_mlc_regional",
+      "title": "P1c · Safety, MLC & Regional Red Flags",
+      "priority": "P1",
+      "path": "./packs/pack1c_safety_mlc_regional.json",
+      "expectedModules": 5,
+      "summary": "BMW bins & PEP, MLC / BNS-BNSS-BSA 2023 + IPC pairs, 6-state acute red flags & language cues."
+    }
+  ]
+}
