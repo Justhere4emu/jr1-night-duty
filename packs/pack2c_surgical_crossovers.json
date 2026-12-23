@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2c_surgical_crossovers",
-  "packVersion": "1.0.0",
+  "packVersion": "1.0.1",
   "title": "P2c · High-Yield Ward Crossovers",
   "priority": "P2",
   "svgLibrary": {
@@ -17,7 +17,9 @@
       "subject": "Obstetrics & Gynecology",
       "wing": "Tier 3",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 24,
       "briefing": [
         {
@@ -26,20 +28,66 @@
           "body": "Rule out pregnancy with a **urine/serum β-hCG** in **every reproductive-age female** presenting with lower abdominal pain or syncope before labeling appendicitis. In normal early intrauterine pregnancy, β-hCG rises **≥ 53%–66% over 48 hr**; the transvaginal ultrasound (TVS) discriminatory zone is typically **`1,500–3,500 mIU/mL`** (conservative higher cutoffs avoid terminating a desired normal IUP).",
           "svgId": "svg-obg-preg-trauma",
           "table": {
-            "headers": ["Condition", "Key Bedside / ACOG Standard"],
+            "headers": [
+              "Condition",
+              "Key Bedside / ACOG Standard"
+            ],
             "rows": [
-              ["Ruptured Ectopic", "Cervical motion tenderness + free fluid in pouch of Douglas + shock/syncope → **emergency surgery** (salpingectomy/salpingostomy) + cross-match."],
-              ["Unruptured Ectopic — Methotrexate (ACOG 191)", "**Single-dose `50 mg/m² IM`** (Day 1): check β-hCG **Day 4 & Day 7** — need **> 15% drop** D4→D7 (then weekly until non-pregnant); if `< 15%`, repeat `50 mg/m²` (surgery if fails 2 doses). *Even falling β-hCG can still rupture!*"],
-              ["MTX Contraindications (ACOG 191)", "**Absolute:** IUP, hemodynamic instability, immunodeficiency, mod-severe anemia/leukopenia/thrombocytopenia, MTX allergy, active lung disease, active PUD, hepatic/renal dysfunction, breastfeeding. **Relative:** fetal cardiac activity, high baseline β-hCG, **> 4 cm** mass on TVS, refuses transfusion."],
-              ["Ovarian Torsion", "Sudden severe unilateral pain + N/V + tender adnexal mass (Doppler arterial flow can remain normal early!). **Emergent laparoscopy & detorsion — preserve the ovary even if dark blue-black!**"],
-              ["PID / TOA vs Appendicitis", "Bilateral lower pain, mucopurulent discharge, CMT, fever → broad-spectrum Abx (± drainage if TOA ruptures/fails); CT/laparoscopy if appendicitis cannot be excluded."]
+              [
+                "Ruptured Ectopic",
+                "Cervical motion tenderness + free fluid in pouch of Douglas + shock/syncope → **emergency surgery** (salpingectomy/salpingostomy) + cross-match."
+              ],
+              [
+                "Unruptured Ectopic — Methotrexate (ACOG 191)",
+                "**Single-dose `50 mg/m² IM`** (Day 1): check β-hCG **Day 4 & Day 7** — need **> 15% drop** D4→D7 (then weekly until non-pregnant); if `< 15%`, repeat `50 mg/m²` (surgery if fails 2 doses). *Even falling β-hCG can still rupture!*"
+              ],
+              [
+                "MTX Contraindications (ACOG 191)",
+                "**Absolute:** IUP, hemodynamic instability, immunodeficiency, mod-severe anemia/leukopenia/thrombocytopenia, MTX allergy, active lung disease, active PUD, hepatic/renal dysfunction, breastfeeding. **Relative:** fetal cardiac activity, high baseline β-hCG, **> 4 cm** mass on TVS, refuses transfusion."
+              ],
+              [
+                "Ovarian Torsion",
+                "Sudden severe unilateral pain + N/V + tender adnexal mass (Doppler arterial flow can remain normal early!). **Emergent laparoscopy & detorsion — preserve the ovary even if dark blue-black!**"
+              ],
+              [
+                "PID / TOA vs Appendicitis",
+                "Bilateral lower pain, mucopurulent discharge, CMT, fever → broad-spectrum Abx (± drainage if TOA ruptures/fails); CT/laparoscopy if appendicitis cannot be excluded."
+              ]
             ]
           },
-          "qualifiers": ["Advise patients receiving methotrexate to avoid folic-acid supplements, NSAIDs, alcohol, and new pregnancy until β-hCG reaches non-pregnant levels."],
+          "qualifiers": [
+            "Advise patients receiving methotrexate to avoid folic-acid supplements, NSAIDs, alcohol, and new pregnancy until β-hCG reaches non-pregnant levels."
+          ],
           "seniorTrap": "Removing a **dark blue-black twisted ovary** routinely during emergency surgery is outdated — detorsion restores viability in the vast majority of ovaries even when ischemic-looking.",
           "sources": [
-            {"citation": "ACOG Practice Bulletin No. 191: Tubal Ectopic Pregnancy (Obstet Gynecol)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "PMC13437762 (MTX in Relatively Contraindicated Ectopic Pregnancy)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "ACOG Practice Bulletin No. 191: Tubal Ectopic Pregnancy (Obstet Gynecol)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "PMC13437762 (MTX in Relatively Contraindicated Ectopic Pregnancy)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/fast_morison_fluid.webp",
+              "alt": "Abdominal ultrasound showing free fluid in Morison's pouch (hepatorenal recess) from ruptured ectopic pregnancy",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:FluidMorisonsPouchEctop.PNG",
+              "preserveUncropped": true
+            },
+            {
+              "src": "./images/ectopic_left_mass_usg.webp",
+              "alt": "Pelvic ultrasound demonstrating a left adnexal ectopic pregnancy mass",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Ectopicleftmass.PNG",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -47,13 +95,29 @@
           "title": "Trauma in Pregnancy — Maternal & Fetal Rescue Rules",
           "body": "**Resuscitate the mother to save the fetus.** Supine aortocaval compression at **≥ 20 weeks** (or fundal height at/above umbilicus) drops venous return sharply — **manual left uterine displacement (LUD)** boosts cardiac output by up to **~20%** while keeping the torso flat for effective CPR.",
           "checklist": {
-            "steps": ["**Positioning:** Manual **LUD** (pull/push uterus upward & to the left) at ≥20 wk; **avoid left lateral tilt during cardiac arrest** because tilt degrades chest-compression quality.", "**Airway & Breathing:** Use an **endotracheal tube 1 size smaller** (mucosal edema) + early aspiration precautions; insert **ICD 1–2 intercostal spaces higher** (gravid diaphragm elevation); target **SpO2 > 95%**. Late-pregnancy normal PaCO2 is ~27–32 mmHg — **PaCO2 40 mmHg signals impending respiratory failure**!", "**Imaging:** Do **NOT** withhold clinically indicated CT scans or X-rays — missing maternal injury endangers the fetus far more than diagnostic radiation.", "**Rh(D)-Negative Trauma:** Give **anti-D immunoglobulin** to all Rh-negative pregnant patients with abdominal trauma or vaginal bleeding (quantify fetomaternal hemorrhage with **Kleihauer-Betke** for extra dosing).", "**Perimortem Cesarean / Resuscitative Hysterotomy (PMCD):** If maternal ROSC is not achieved within **4 minutes of CPR** (fundal height ≥ umbilicus / ≥20–24 wk), perform **at the site of arrest** immediately (aiming delivery by ~5 min; do NOT waste minutes moving to OT)."]
+            "steps": [
+              "**Positioning:** Manual **LUD** (pull/push uterus upward & to the left) at ≥20 wk; **avoid left lateral tilt during cardiac arrest** because tilt degrades chest-compression quality.",
+              "**Airway & Breathing:** Use an **endotracheal tube 1 size smaller** (mucosal edema) + early aspiration precautions; insert **ICD 1–2 intercostal spaces higher** (gravid diaphragm elevation); target **SpO2 > 95%**. Late-pregnancy normal PaCO2 is ~27–32 mmHg — **PaCO2 40 mmHg signals impending respiratory failure**!",
+              "**Imaging:** Do **NOT** withhold clinically indicated CT scans or X-rays — missing maternal injury endangers the fetus far more than diagnostic radiation.",
+              "**Rh(D)-Negative Trauma:** Give **anti-D immunoglobulin** to all Rh-negative pregnant patients with abdominal trauma or vaginal bleeding (quantify fetomaternal hemorrhage with **Kleihauer-Betke** for extra dosing).",
+              "**Perimortem Cesarean / Resuscitative Hysterotomy (PMCD):** If maternal ROSC is not achieved within **4 minutes of CPR** (fundal height ≥ umbilicus / ≥20–24 wk), perform **at the site of arrest** immediately (aiming delivery by ~5 min; do NOT waste minutes moving to OT)."
+            ]
           },
-          "qualifiers": ["Placental abruption is a leading cause of fetal death after blunt maternal trauma (even minor) — obtain CTG/tocodynamometry fetal monitoring in viable pregnancies per OBG SOP."],
+          "qualifiers": [
+            "Placental abruption is a leading cause of fetal death after blunt maternal trauma (even minor) — obtain CTG/tocodynamometry fetal monitoring in viable pregnancies per OBG SOP."
+          ],
           "seniorTrap": "Treating a 28-week trauma patient's **ABG `PaCO2 = 41 mmHg`** as 'reassuringly normal' misses **impending ventilatory decompensation** because pregnant baseline PaCO2 is hypocapnic (~30 mmHg).",
           "sources": [
-            {"citation": "Trauma in Pregnancy — CorePendium EM:RAP (updated Mar 24, 2026)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Perimortem Cesarean Delivery — StatPearls (NBK534240)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "Trauma in Pregnancy — CorePendium EM:RAP (updated Mar 24, 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Perimortem Cesarean Delivery — StatPearls (NBK534240)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         }
       ],
@@ -66,23 +130,72 @@
             "n1": {
               "vitals": "26F | 28 weeks pregnant | Post-RTA | BP 84/50 | HR 128 | Rh-negative",
               "prompt": "Pregnant trauma patient lies flat supine on spinal board with hypotension and abdominal seat-belt bruising. Intern holds off abdominal CT because 'radiation is banned in pregnancy'.",
-              "meters": {"stability": 50, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 50,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Apply manual Left Uterine Displacement (LUD), give O2 (SpO2 >95%), proceed w/ indicated CT + OBG fetal monitoring & Anti-D Ig", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "LUD relieves IVC compression immediately; vital maternal CT is never withheld; Rh-negative trauma needs Anti-D!"},
-                {"label": "Leave flat supine, cancel CT completely, and skip Anti-D until delivery", "nextNode": "n1_bad", "delta": {"stability": -30, "trust": -30, "clockMin": 12}, "hint": "Supine IVC compression worsens shock, missed solid-organ/placental injury kills both, and Rh isoimmunization occurs."}
+                {
+                  "label": "Apply manual Left Uterine Displacement (LUD), give O2 (SpO2 >95%), proceed w/ indicated CT + OBG fetal monitoring & Anti-D Ig",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "LUD relieves IVC compression immediately; vital maternal CT is never withheld; Rh-negative trauma needs Anti-D!"
+                },
+                {
+                  "label": "Leave flat supine, cancel CT completely, and skip Anti-D until delivery",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -30,
+                    "trust": -30,
+                    "clockMin": 12
+                  },
+                  "hint": "Supine IVC compression worsens shock, missed solid-organ/placental injury kills both, and Rh isoimmunization occurs."
+                }
               ]
             },
             "n1_bad": {
               "prompt": "BP drops further to 72/44! Senior applies manual LUD immediately and orders indicated CT + Anti-D.",
               "choices": [
-                {"label": "Maintain LUD, resuscitate mother first, arrange OBG CTG + Anti-D", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 4}, "hint": "Manual LUD raises cardiac output up to ~20%."}
+                {
+                  "label": "Maintain LUD, resuscitate mother first, arrange OBG CTG + Anti-D",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 5,
+                    "clockMin": 4
+                  },
+                  "hint": "Manual LUD raises cardiac output up to ~20%."
+                }
               ]
             },
             "n2": {
               "prompt": "Next OT table: 21F emergency laparoscopy for acute RLQ pain (β-hCG negative) reveals a **twisted, dark blue-black right ovary** with normal appendix.",
               "choices": [
-                {"label": "Perform laparoscopic detorsion and LEAVE the ovary in place (cystectomy only if clear benign cyst)", "nextNode": "n3", "delta": {"stability": 15, "trust": 25, "clockMin": 4}, "hint": "Even dusky blue-black ovaries recover perfusion and endocrine/reproductive function after detorsion!"},
-                {"label": "Perform routine oophorectomy immediately because the ovary looks dark", "nextNode": "n3_warn", "delta": {"stability": -10, "trust": -25, "clockMin": 5}, "hint": "Visual darkness does NOT prove irreversible necrosis — preserve ovarian tissue."}
+                {
+                  "label": "Perform laparoscopic detorsion and LEAVE the ovary in place (cystectomy only if clear benign cyst)",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Even dusky blue-black ovaries recover perfusion and endocrine/reproductive function after detorsion!"
+                },
+                {
+                  "label": "Perform routine oophorectomy immediately because the ovary looks dark",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -10,
+                    "trust": -25,
+                    "clockMin": 5
+                  },
+                  "hint": "Visual darkness does NOT prove irreversible necrosis — preserve ovarian tissue."
+                }
               ]
             },
             "n3_warn": {
@@ -96,33 +209,399 @@
               "debrief": "≥20 wk trauma: manual LUD + 1-size smaller ETT + ICD 1-2 ICS higher + Anti-D + 4-min PMCD | Detort dusky ovaries."
             }
           },
-          "sources": [{"citation": "CorePendium Trauma in Pregnancy (Mar 2026) & ACOG Guidance", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "CorePendium Trauma in Pregnancy (Mar 2026) & ACOG Guidance",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "obg-surgical-abdomen-f01", "type": "flashcard", "front": "State the **ACOG 191 single-dose methotrexate (`50 mg/m² IM`)** Day 4 → Day 7 success rule.", "back": "Measure β-hCG on **Day 4** and **Day 7** post-MTX: expect a **> 15% decrease** between Day 4 and Day 7 (then monitor weekly until non-pregnant). If **< 15% drop**, give a repeat `50 mg/m² IM` dose.", "sources": [{"citation": "ACOG Practice Bulletin No. 191", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-f02", "type": "flashcard", "front": "List **4 key anatomic/physiologic adjustments** in **late-pregnancy trauma (`≥ 20 weeks`)**.", "back": "1. **Manual Left Uterine Displacement (LUD)** (relieves IVC compression; avoid tilt in arrest)\n2. **ETT 1 size smaller** (airway edema)\n3. **ICD 1–2 intercostal spaces higher** (elevated diaphragm)\n4. **SpO2 > 95%** & remember **PaCO2 ~40 mmHg = impending respiratory failure**.", "sources": [{"citation": "CorePendium Trauma in Pregnancy (Mar 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-s01", "type": "sequence", "prompt": "Order the immediate response to **maternal cardiac arrest at 30 weeks gestation**.", "orderedItems": ["Call maternal resuscitation, OBG & neonatology teams immediately", "Start high-quality supine CPR with continuous manual Left Uterine Displacement", "Secure airway (1 size smaller ETT) & IV/IO access above diaphragm", "Initiate Resuscitative Hysterotomy (PMCD) at 4 minutes if no ROSC", "Perform PMCD at the site of arrest (do NOT delay by moving to OT)"], "sources": [{"citation": "StatPearls PMCD NBK534240 & CorePendium 2026", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-l01", "type": "loadout", "scenario": "28-week Rh-negative pregnant woman with blunt abdominal trauma, BP 82/48, right hemopneumothorax.", "slots": [{"key": "pos", "label": "Uterine Position During Resuscitation", "options": ["Manual Left Uterine Displacement", "Flat supine w/ no displacement", "Prone"]}, {"key": "icd", "label": "Chest Drain Insertion Level", "options": ["1–2 intercostal spaces higher than usual", "8th ICS subdiaphragmatic", "Below costal margin"]}, {"key": "rh", "label": "Mandatory Rh-Negative Prophylaxis", "options": ["Anti-D immunoglobulin (+ Kleihauer-Betke)", "No prophylaxis needed", "Oral iron only"]}], "answerMap": {"pos": "Manual Left Uterine Displacement", "icd": "1–2 intercostal spaces higher than usual", "rh": "Anti-D immunoglobulin (+ Kleihauer-Betke)"}, "rationale": "Exact gravid trauma adjustments (CorePendium 2026).", "sources": [{"citation": "CorePendium Trauma in Pregnancy (Mar 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q01", "type": "mcq", "testOnly": false, "prompt": "Within how many minutes of unsuccessful maternal CPR should **resuscitative hysterotomy (perimortem cesarean delivery)** be initiated when fundal height is at/above the umbilicus (`≥ 20–24 wk`)?", "options": ["4 minutes (aiming delivery by ~5 min, at the site of arrest)", "30 minutes after ICU transfer", "Only after fetal ultrasound confirms heartbeat", "60 minutes"], "answerIndex": 0, "rationale": "Relieves aortocaval compression to restore maternal venous return while optimizing fetal survival; perform on-site without transport delay.", "sources": [{"citation": "StatPearls NBK534240 / CorePendium 2026", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q02", "type": "mcq", "testOnly": false, "prompt": "During emergency laparoscopy for acute unilateral pelvic pain in a 22-year-old woman, the twisted ovary appears **dark blue-black**. Correct surgical action?", "options": ["Routine oophorectomy because dark color proves necrosis", "Detort the ovary and preserve it (drain/excise obvious cyst only)", "Leave ovary twisted and close", "Bilateral oophorectomy"], "answerIndex": 1, "rationale": "Gross dark appearance correlates poorly with true viability; detorsion preserves ovarian function in most cases.", "sources": [{"citation": "ACOG Adnexal Torsion Principles", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q03", "type": "mcq", "testOnly": false, "prompt": "Why is **manual left uterine displacement (LUD)** preferred over **left lateral table tilt** during maternal cardiac arrest?", "options": ["Tilt increases blood loss", "LUD cures placental abruption", "Left tilt reduces chest compression quality, whereas manual LUD keeps the chest supine while relieving IVC pressure", "Manual LUD requires general anesthesia"], "answerIndex": 2, "rationale": "Manual LUD boosts cardiac output up to ~20% without compromising CPR mechanics.", "sources": [{"citation": "StatPearls NBK534240 & CorePendium 2026", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q04", "type": "mcq", "testOnly": true, "prompt": "Which of the following is an **ABSOLUTE contraindication** to **methotrexate** therapy for ectopic pregnancy (ACOG Practice Bulletin 191)?", "options": ["Ectopic mass 2.5 cm", "Initial β-hCG 2,200 mIU/mL", "Absent embryonic cardiac activity", "Active peptic ulcer disease (or hepatic/renal dysfunction, immunodeficiency, breastfeeding)"], "answerIndex": 3, "rationale": ">4 cm mass, high initial β-hCG, embryonic cardiac activity, and refusal of transfusion are relative contraindications.", "sources": [{"citation": "ACOG Practice Bulletin No. 191", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q05", "type": "mcq", "testOnly": true, "prompt": "True or false: Can a tubal ectopic pregnancy **still rupture** after methotrexate even while serial **β-hCG levels are decreasing**?", "options": ["True — monitor until non-pregnant levels and counsel on rupture red flags", "False — falling β-hCG eliminates rupture risk 100%", "Only if β-hCG > 50,000", "Only after 6 months"], "answerIndex": 0, "rationale": "ACOG 191 explicitly warns that rupture can occur even with decreasing or very low β-hCG levels.", "sources": [{"citation": "ACOG Practice Bulletin No. 191", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q06", "type": "mcq", "testOnly": true, "prompt": "A **32-week pregnant** trauma patient has an ABG showing **PaCO2 = 42 mmHg** and RR 26/min. How should you interpret this PaCO2?", "options": ["Completely normal resting pregnancy PaCO2", "Impending respiratory failure (late pregnancy baseline PaCO2 is ~27–32 mmHg)", "Severe hyperventilation alkalosis", "Laboratory dilution error"], "answerIndex": 1, "rationale": "Progesterone-driven hyperventilation lowers normal late-pregnancy PaCO2 to ~30 mmHg; 'normal' 40 mmHg signals fatigue/CO2 retention.", "sources": [{"citation": "CorePendium Trauma in Pregnancy (Mar 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q07", "type": "mcq", "testOnly": true, "prompt": "Where should a **chest tube (ICD)** be inserted in a **third-trimester pregnant** trauma patient compared with a non-pregnant adult?", "options": ["3 intercostal spaces lower", "Directly through the 9th rib", "1–2 intercostal spaces higher (because the gravid uterus elevates the diaphragm)", "Subxiphoid midline"], "answerIndex": 2, "rationale": "Prevents inadvertent subdiaphragmatic / liver / splenic insertion.", "sources": [{"citation": "CorePendium Trauma in Pregnancy (Mar 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q08", "type": "mcq", "testOnly": true, "prompt": "Mandatory blood/immunologic order for an **Rh(D)-negative** pregnant woman presenting after blunt abdominal trauma or vaginal bleeding?", "options": ["IV iron sucrose alone", "Immediate Rh-positive blood transfusion", "Oral folic acid only", "Anti-D immunoglobulin (+ Kleihauer-Betke test to quantify fetomaternal hemorrhage)"], "answerIndex": 3, "rationale": "Prevents maternal Rh alloimmunization.", "sources": [{"citation": "CorePendium Trauma in Pregnancy (Mar 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q09", "type": "mcq", "testOnly": true, "prompt": "What **endotracheal tube (ETT) size** adjustment is advised during intubation of a late-pregnancy trauma patient?", "options": ["One size smaller than standard (due to upper airway mucosal edema)", "Two sizes larger", "Uncuffed pediatric tube only", "No change ever"], "answerIndex": 0, "rationale": "Vascular engorgement narrows the glottic/subglottic airway.", "sources": [{"citation": "CorePendium Trauma in Pregnancy (Mar 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q10", "type": "mcq", "testOnly": true, "prompt": "Which initial test MUST be obtained in **every reproductive-age woman** presenting to surgical casualty with acute RLQ pain before scheduling appendectomy?", "options": ["Serum CA-125", "Urine or serum β-hCG", "Hysterosalpingogram", "Serum prolactin"], "answerIndex": 1, "rationale": "Ectopic pregnancy is the single deadliest gynecologic mimic of acute appendicitis.", "sources": [{"citation": "Bailey & Love's / Acute Abdomen Principles", "badge": "Textbook", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q11", "type": "mcq", "testOnly": true, "prompt": "What **minimum oxygen saturation (`SpO2`)** is targeted during resuscitation of a pregnant trauma patient?", "options": ["> 85%", "> 88%", "> 95%", "100% on hyperbaric O2 only"], "answerIndex": 2, "rationale": "Fetal oxygenation falls steeply if maternal SpO2 drops below 95%.", "sources": [{"citation": "CorePendium Trauma in Pregnancy (Mar 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "obg-surgical-abdomen-q12", "type": "mcq", "testOnly": true, "prompt": "In ACOG 191, which transvaginal ultrasound ectopic mass size is a **relative contraindication** to methotrexate therapy?", "options": ["> 0.5 cm", "> 1.0 cm", "> 2.0 cm", "> 4.0 cm"], "answerIndex": 3, "rationale": "Mass >4 cm, fetal cardiac activity, high baseline β-hCG, and refusal of blood transfusion are relative contraindications.", "sources": [{"citation": "ACOG Practice Bulletin No. 191", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "obg-surgical-abdomen-f01",
+          "type": "flashcard",
+          "front": "State the **ACOG 191 single-dose methotrexate (`50 mg/m² IM`)** Day 4 → Day 7 success rule.",
+          "back": "Measure β-hCG on **Day 4** and **Day 7** post-MTX: expect a **> 15% decrease** between Day 4 and Day 7 (then monitor weekly until non-pregnant). If **< 15% drop**, give a repeat `50 mg/m² IM` dose.",
+          "sources": [
+            {
+              "citation": "ACOG Practice Bulletin No. 191",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-f02",
+          "type": "flashcard",
+          "front": "List **4 key anatomic/physiologic adjustments** in **late-pregnancy trauma (`≥ 20 weeks`)**.",
+          "back": "1. **Manual Left Uterine Displacement (LUD)** (relieves IVC compression; avoid tilt in arrest)\n2. **ETT 1 size smaller** (airway edema)\n3. **ICD 1–2 intercostal spaces higher** (elevated diaphragm)\n4. **SpO2 > 95%** & remember **PaCO2 ~40 mmHg = impending respiratory failure**.",
+          "sources": [
+            {
+              "citation": "CorePendium Trauma in Pregnancy (Mar 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-s01",
+          "type": "sequence",
+          "prompt": "Order the immediate response to **maternal cardiac arrest at 30 weeks gestation**.",
+          "orderedItems": [
+            "Call maternal resuscitation, OBG & neonatology teams immediately",
+            "Start high-quality supine CPR with continuous manual Left Uterine Displacement",
+            "Secure airway (1 size smaller ETT) & IV/IO access above diaphragm",
+            "Initiate Resuscitative Hysterotomy (PMCD) at 4 minutes if no ROSC",
+            "Perform PMCD at the site of arrest (do NOT delay by moving to OT)"
+          ],
+          "sources": [
+            {
+              "citation": "StatPearls PMCD NBK534240 & CorePendium 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-l01",
+          "type": "loadout",
+          "scenario": "28-week Rh-negative pregnant woman with blunt abdominal trauma, BP 82/48, right hemopneumothorax.",
+          "slots": [
+            {
+              "key": "pos",
+              "label": "Uterine Position During Resuscitation",
+              "options": [
+                "Manual Left Uterine Displacement",
+                "Flat supine w/ no displacement",
+                "Prone"
+              ]
+            },
+            {
+              "key": "icd",
+              "label": "Chest Drain Insertion Level",
+              "options": [
+                "1–2 intercostal spaces higher than usual",
+                "8th ICS subdiaphragmatic",
+                "Below costal margin"
+              ]
+            },
+            {
+              "key": "rh",
+              "label": "Mandatory Rh-Negative Prophylaxis",
+              "options": [
+                "Anti-D immunoglobulin (+ Kleihauer-Betke)",
+                "No prophylaxis needed",
+                "Oral iron only"
+              ]
+            }
+          ],
+          "answerMap": {
+            "pos": "Manual Left Uterine Displacement",
+            "icd": "1–2 intercostal spaces higher than usual",
+            "rh": "Anti-D immunoglobulin (+ Kleihauer-Betke)"
+          },
+          "rationale": "Exact gravid trauma adjustments (CorePendium 2026).",
+          "sources": [
+            {
+              "citation": "CorePendium Trauma in Pregnancy (Mar 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Within how many minutes of unsuccessful maternal CPR should **resuscitative hysterotomy (perimortem cesarean delivery)** be initiated when fundal height is at/above the umbilicus (`≥ 20–24 wk`)?",
+          "options": [
+            "4 minutes (aiming delivery by ~5 min, at the site of arrest)",
+            "30 minutes after ICU transfer",
+            "Only after fetal ultrasound confirms heartbeat",
+            "60 minutes"
+          ],
+          "answerIndex": 0,
+          "rationale": "Relieves aortocaval compression to restore maternal venous return while optimizing fetal survival; perform on-site without transport delay.",
+          "sources": [
+            {
+              "citation": "StatPearls NBK534240 / CorePendium 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "During emergency laparoscopy for acute unilateral pelvic pain in a 22-year-old woman, the twisted ovary appears **dark blue-black**. Correct surgical action?",
+          "options": [
+            "Routine oophorectomy because dark color proves necrosis",
+            "Detort the ovary and preserve it (drain/excise obvious cyst only)",
+            "Leave ovary twisted and close",
+            "Bilateral oophorectomy"
+          ],
+          "answerIndex": 1,
+          "rationale": "Gross dark appearance correlates poorly with true viability; detorsion preserves ovarian function in most cases.",
+          "sources": [
+            {
+              "citation": "ACOG Adnexal Torsion Principles",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Why is **manual left uterine displacement (LUD)** preferred over **left lateral table tilt** during maternal cardiac arrest?",
+          "options": [
+            "Tilt increases blood loss",
+            "LUD cures placental abruption",
+            "Left tilt reduces chest compression quality, whereas manual LUD keeps the chest supine while relieving IVC pressure",
+            "Manual LUD requires general anesthesia"
+          ],
+          "answerIndex": 2,
+          "rationale": "Manual LUD boosts cardiac output up to ~20% without compromising CPR mechanics.",
+          "sources": [
+            {
+              "citation": "StatPearls NBK534240 & CorePendium 2026",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which of the following is an **ABSOLUTE contraindication** to **methotrexate** therapy for ectopic pregnancy (ACOG Practice Bulletin 191)?",
+          "options": [
+            "Ectopic mass 2.5 cm",
+            "Initial β-hCG 2,200 mIU/mL",
+            "Absent embryonic cardiac activity",
+            "Active peptic ulcer disease (or hepatic/renal dysfunction, immunodeficiency, breastfeeding)"
+          ],
+          "answerIndex": 3,
+          "rationale": ">4 cm mass, high initial β-hCG, embryonic cardiac activity, and refusal of transfusion are relative contraindications.",
+          "sources": [
+            {
+              "citation": "ACOG Practice Bulletin No. 191",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "True or false: Can a tubal ectopic pregnancy **still rupture** after methotrexate even while serial **β-hCG levels are decreasing**?",
+          "options": [
+            "True — monitor until non-pregnant levels and counsel on rupture red flags",
+            "False — falling β-hCG eliminates rupture risk 100%",
+            "Only if β-hCG > 50,000",
+            "Only after 6 months"
+          ],
+          "answerIndex": 0,
+          "rationale": "ACOG 191 explicitly warns that rupture can occur even with decreasing or very low β-hCG levels.",
+          "sources": [
+            {
+              "citation": "ACOG Practice Bulletin No. 191",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "A **32-week pregnant** trauma patient has an ABG showing **PaCO2 = 42 mmHg** and RR 26/min. How should you interpret this PaCO2?",
+          "options": [
+            "Completely normal resting pregnancy PaCO2",
+            "Impending respiratory failure (late pregnancy baseline PaCO2 is ~27–32 mmHg)",
+            "Severe hyperventilation alkalosis",
+            "Laboratory dilution error"
+          ],
+          "answerIndex": 1,
+          "rationale": "Progesterone-driven hyperventilation lowers normal late-pregnancy PaCO2 to ~30 mmHg; 'normal' 40 mmHg signals fatigue/CO2 retention.",
+          "sources": [
+            {
+              "citation": "CorePendium Trauma in Pregnancy (Mar 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Where should a **chest tube (ICD)** be inserted in a **third-trimester pregnant** trauma patient compared with a non-pregnant adult?",
+          "options": [
+            "3 intercostal spaces lower",
+            "Directly through the 9th rib",
+            "1–2 intercostal spaces higher (because the gravid uterus elevates the diaphragm)",
+            "Subxiphoid midline"
+          ],
+          "answerIndex": 2,
+          "rationale": "Prevents inadvertent subdiaphragmatic / liver / splenic insertion.",
+          "sources": [
+            {
+              "citation": "CorePendium Trauma in Pregnancy (Mar 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Mandatory blood/immunologic order for an **Rh(D)-negative** pregnant woman presenting after blunt abdominal trauma or vaginal bleeding?",
+          "options": [
+            "IV iron sucrose alone",
+            "Immediate Rh-positive blood transfusion",
+            "Oral folic acid only",
+            "Anti-D immunoglobulin (+ Kleihauer-Betke test to quantify fetomaternal hemorrhage)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Prevents maternal Rh alloimmunization.",
+          "sources": [
+            {
+              "citation": "CorePendium Trauma in Pregnancy (Mar 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **endotracheal tube (ETT) size** adjustment is advised during intubation of a late-pregnancy trauma patient?",
+          "options": [
+            "One size smaller than standard (due to upper airway mucosal edema)",
+            "Two sizes larger",
+            "Uncuffed pediatric tube only",
+            "No change ever"
+          ],
+          "answerIndex": 0,
+          "rationale": "Vascular engorgement narrows the glottic/subglottic airway.",
+          "sources": [
+            {
+              "citation": "CorePendium Trauma in Pregnancy (Mar 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which initial test MUST be obtained in **every reproductive-age woman** presenting to surgical casualty with acute RLQ pain before scheduling appendectomy?",
+          "options": [
+            "Serum CA-125",
+            "Urine or serum β-hCG",
+            "Hysterosalpingogram",
+            "Serum prolactin"
+          ],
+          "answerIndex": 1,
+          "rationale": "Ectopic pregnancy is the single deadliest gynecologic mimic of acute appendicitis.",
+          "sources": [
+            {
+              "citation": "Bailey & Love's / Acute Abdomen Principles",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **minimum oxygen saturation (`SpO2`)** is targeted during resuscitation of a pregnant trauma patient?",
+          "options": [
+            "> 85%",
+            "> 88%",
+            "> 95%",
+            "100% on hyperbaric O2 only"
+          ],
+          "answerIndex": 2,
+          "rationale": "Fetal oxygenation falls steeply if maternal SpO2 drops below 95%.",
+          "sources": [
+            {
+              "citation": "CorePendium Trauma in Pregnancy (Mar 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "obg-surgical-abdomen-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In ACOG 191, which transvaginal ultrasound ectopic mass size is a **relative contraindication** to methotrexate therapy?",
+          "options": [
+            "> 0.5 cm",
+            "> 1.0 cm",
+            "> 2.0 cm",
+            "> 4.0 cm"
+          ],
+          "answerIndex": 3,
+          "rationale": "Mass >4 cm, fetal cardiac activity, high baseline β-hCG, and refusal of blood transfusion are relative contraindications.",
+          "sources": [
+            {
+              "citation": "ACOG Practice Bulletin No. 191",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["obg-surgical-abdomen-q01","obg-surgical-abdomen-q02","obg-surgical-abdomen-q03","obg-surgical-abdomen-q04","obg-surgical-abdomen-q05","obg-surgical-abdomen-q06","obg-surgical-abdomen-q07","obg-surgical-abdomen-q08","obg-surgical-abdomen-q09","obg-surgical-abdomen-q10","obg-surgical-abdomen-q11","obg-surgical-abdomen-q12"],
+      "testPoolIds": [
+        "obg-surgical-abdomen-q01",
+        "obg-surgical-abdomen-q02",
+        "obg-surgical-abdomen-q03",
+        "obg-surgical-abdomen-q04",
+        "obg-surgical-abdomen-q05",
+        "obg-surgical-abdomen-q06",
+        "obg-surgical-abdomen-q07",
+        "obg-surgical-abdomen-q08",
+        "obg-surgical-abdomen-q09",
+        "obg-surgical-abdomen-q10",
+        "obg-surgical-abdomen-q11",
+        "obg-surgical-abdomen-q12"
+      ],
       "phrases": [
-        {"intent": "Ask date of last menstrual period (LMP)", "lang": "Bengali", "native": "আপনার শেষ মাসিক কবে হয়েছিল?", "romanized": "Apnar shesh mashik kobe hoyechhilo?", "en": "When was your last menstrual period?", "region": "WB"},
-        {"intent": "Ask date of last menstrual period (LMP)", "lang": "Assamese", "native": "আপোনাৰ শেষ মাহেকীয়া কেতিয়া হৈছিল?", "romanized": "Apunar xex mahekiya ketiya hoisil?", "en": "When was your last menstrual period?", "region": "AS"}
+        {
+          "intent": "Ask date of last menstrual period (LMP)",
+          "lang": "Bengali",
+          "native": "আপনার শেষ মাসিক কবে হয়েছিল?",
+          "romanized": "Apnar shesh mashik kobe hoyechhilo?",
+          "en": "When was your last menstrual period?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask date of last menstrual period (LMP)",
+          "lang": "Assamese",
+          "native": "আপোনাৰ শেষ মাহেকীয়া কেতিয়া হৈছিল?",
+          "romanized": "Apunar xex mahekiya ketiya hoisil?",
+          "en": "When was your last menstrual period?",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["β-hCG mandatory in all RLQ pain F | MTX 50 mg/m² IM -> need >15% drop D4->D7", "≥20 wk trauma: Manual LUD + 1 size smaller ETT + ICD 1-2 ICS higher + Anti-D + 4-min PMCD"]}
+      "cheatCard": {
+        "quickRefs": [
+          "β-hCG mandatory in all RLQ pain F | MTX 50 mg/m² IM -> need >15% drop D4->D7",
+          "≥20 wk trauma: Manual LUD + 1 size smaller ETT + ICD 1-2 ICS higher + Anti-D + 4-min PMCD"
+        ]
+      }
     },
     {
       "id": "ent-airway-deep-neck",
@@ -130,7 +609,9 @@
       "subject": "ENT",
       "wing": "Tier 3",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 22,
       "briefing": [
         {
@@ -139,13 +620,29 @@
           "body": "~90–95% of nosebleeds arise anteriorly from **Kiesselbach's plexus (Little's area)** on the anteroinferior septum; ~5–10% arise posteriorly (**Woodruff's plexus / sphenopalatine artery**, older/hypertensive patients, brisk bilateral/pharyngeal bleeding).",
           "svgId": "svg-ent-airway-bb",
           "checklist": {
-            "steps": ["**ABC + Upright Forward Lean (Trotter's method):** Pinch the **soft lower cartilaginous alae nasi** firmly for **5–15 minutes continuously** (do NOT pinch bony nasal bridge or peek every 30 seconds!).", "**Topical Vasoconstrictor / TXA:** Apply oxymetazoline/phenylephrine OR a cotton pledget soaked with **`500–1,000 mg` of `100 mg/mL` IV tranexamic acid** (RCTs show faster cessation & lower 24–72 hr rebleeding vs vasoconstrictors alone).", "**Cautery / Packing (AAO-HNS 2020):** Cauterize only an identified bleeding vessel (**NEVER bilateral simultaneous septal cautery** → septal necrosis/perforation!). If bleeding site is obscured, use resorbable (especially on anticoagulants) or non-resorbable anterior packing.", "**Posterior Packing Safety:** Requires **intensive cardiorespiratory monitoring** (risk of hypoxia, hypoventilation, nasopulmonary reflex, and toxic shock).", "**Red-Flag Mimic:** Adolescent male with recurrent unilateral epistaxis + nasal obstruction → suspect **juvenile nasopharyngeal angiofibroma (JNA)** — **NEVER biopsy in OPD!**"]
+            "steps": [
+              "**ABC + Upright Forward Lean (Trotter's method):** Pinch the **soft lower cartilaginous alae nasi** firmly for **5–15 minutes continuously** (do NOT pinch bony nasal bridge or peek every 30 seconds!).",
+              "**Topical Vasoconstrictor / TXA:** Apply oxymetazoline/phenylephrine OR a cotton pledget soaked with **`500–1,000 mg` of `100 mg/mL` IV tranexamic acid** (RCTs show faster cessation & lower 24–72 hr rebleeding vs vasoconstrictors alone).",
+              "**Cautery / Packing (AAO-HNS 2020):** Cauterize only an identified bleeding vessel (**NEVER bilateral simultaneous septal cautery** → septal necrosis/perforation!). If bleeding site is obscured, use resorbable (especially on anticoagulants) or non-resorbable anterior packing.",
+              "**Posterior Packing Safety:** Requires **intensive cardiorespiratory monitoring** (risk of hypoxia, hypoventilation, nasopulmonary reflex, and toxic shock).",
+              "**Red-Flag Mimic:** Adolescent male with recurrent unilateral epistaxis + nasal obstruction → suspect **juvenile nasopharyngeal angiofibroma (JNA)** — **NEVER biopsy in OPD!**"
+            ]
           },
-          "qualifiers": ["Do not routinely withhold low-dose aspirin alone before packing if clinically needed; document follow-up within 30 days for non-resorbable packs per AAO-HNS."],
+          "qualifiers": [
+            "Do not routinely withhold low-dose aspirin alone before packing if clinically needed; document follow-up within 30 days for non-resorbable packs per AAO-HNS."
+          ],
           "seniorTrap": "Pinching the **upper bony nasal bridge** or tilting the head backward (causing blood aspiration/vomiting) and cauterizing **both sides of the nasal septum** at one sitting are classic casualty errors.",
           "sources": [
-            {"citation": "AAO-HNS Clinical Practice Guideline: Nosebleed (Epistaxis) (Otolaryngol Head Neck Surg 2020)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Topical Tranexamic Acid for Epistaxis Review (PMC12454552)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "AAO-HNS Clinical Practice Guideline: Nosebleed (Epistaxis) (Otolaryngol Head Neck Surg 2020)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Topical Tranexamic Acid for Epistaxis Review (PMC12454552)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         },
         {
@@ -153,19 +650,44 @@
           "title": "Deep Neck Emergencies, Cricothyroidotomy & Button Battery",
           "body": "**Button battery in the esophagus** generates an external electrolytic current creating **hydroxide-mediated liquefactive necrosis within 2 hours** — risking fatal **aorto-esophageal fistula**, tracheoesophageal fistula, and vocal cord paralysis.",
           "table": {
-            "headers": ["ENT Emergency", "Key Recognition & Immediate Action"],
+            "headers": [
+              "ENT Emergency",
+              "Key Recognition & Immediate Action"
+            ],
             "rows": [
-              ["Esophageal Button Battery (ESGE / NASPGHAN)", "**Emergent endoscopic removal (`within 2–6 hr` per ESGE)**! X-ray shows **double-halo / rim** (AP) & **step-off** (lateral). Pre-removal mitigation if `<12 hr`: **honey** (`10 mL` q10min × up to 6 doses, **age ≥ 1 yr ONLY**) or **sucralfate** (`1 g/10 mL` q10min × 3)."],
-              ["Ludwig's Angina", "Bilateral submandibular + sublingual + submental woody cellulitis (often odontogenic) pushing tongue up/back → **imminent airway obstruction**. Secure airway early (awake fiberoptic / surgical tracheostomy-cric); **NO supine sedation or blind nasal intubation**."],
-              ["Quinsy (Peritonsillar Abscess)", "Unilateral severe sore throat, **trismus**, muffled **'hot potato' voice**, **uvula deviated away**, inferomedial tonsil bulge → IV abx + needle aspiration/I&D (check carotid proximity)."],
-              ["CICO Surgical Airway", "Adult CICO: **scalpel-bougie-tube cricothyroidotomy** (`6.0 mm` cuffed ETT through cricothyroid membrane). **Avoid surgical cricothyroidotomy in young children (`< 8–12 yr`)** (cricoid is narrowest ring → subglottic stenosis; use needle/surgical tracheostomy)."]
+              [
+                "Esophageal Button Battery (ESGE / NASPGHAN)",
+                "**Emergent endoscopic removal (`within 2–6 hr` per ESGE)**! X-ray shows **double-halo / rim** (AP) & **step-off** (lateral). Pre-removal mitigation if `<12 hr`: **honey** (`10 mL` q10min × up to 6 doses, **age ≥ 1 yr ONLY**) or **sucralfate** (`1 g/10 mL` q10min × 3)."
+              ],
+              [
+                "Ludwig's Angina",
+                "Bilateral submandibular + sublingual + submental woody cellulitis (often odontogenic) pushing tongue up/back → **imminent airway obstruction**. Secure airway early (awake fiberoptic / surgical tracheostomy-cric); **NO supine sedation or blind nasal intubation**."
+              ],
+              [
+                "Quinsy (Peritonsillar Abscess)",
+                "Unilateral severe sore throat, **trismus**, muffled **'hot potato' voice**, **uvula deviated away**, inferomedial tonsil bulge → IV abx + needle aspiration/I&D (check carotid proximity)."
+              ],
+              [
+                "CICO Surgical Airway",
+                "Adult CICO: **scalpel-bougie-tube cricothyroidotomy** (`6.0 mm` cuffed ETT through cricothyroid membrane). **Avoid surgical cricothyroidotomy in young children (`< 8–12 yr`)** (cricoid is narrowest ring → subglottic stenosis; use needle/surgical tracheostomy)."
+              ]
             ]
           },
-          "qualifiers": ["Do NOT delay emergent endoscopic retrieval of an esophageal button battery waiting for NPO fasting windows or honey administration."],
+          "qualifiers": [
+            "Do NOT delay emergent endoscopic retrieval of an esophageal button battery waiting for NPO fasting windows or honey administration."
+          ],
           "seniorTrap": "Treating a child's **esophageal button battery** like a swallowed coin ('wait 24 hr to see if it passes') can erode into the thoracic aorta within hours.",
           "sources": [
-            {"citation": "ESGE / NASPGHAN Button Battery Guidelines & PMC11094668 / 2026 Timing Review", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Dhingra / ENT Emergency Airway Principles", "badge": "Textbook", "verified": true}
+            {
+              "citation": "ESGE / NASPGHAN Button Battery Guidelines & PMC11094668 / 2026 Timing Review",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Dhingra / ENT Emergency Airway Principles",
+              "badge": "Textbook",
+              "verified": true
+            }
           ]
         }
       ],
@@ -178,10 +700,32 @@
             "n1": {
               "vitals": "3-year-old boy | Drooling, dysphagia 90 min ago | AP CXR shows round object w/ double-halo rim in mid-esophagus",
               "prompt": "Mother says child swallowed a flat shiny watch battery 90 minutes ago. Intern wants to keep NPO overnight for 'routine morning endoscopy after 8-hr fast'.",
-              "meters": {"stability": 65, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 65,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Activate EMERGENT endoscopy/ENT retrieval NOW (within 2–6 hr) + give honey 10 mL q10min while prepping OT (age ≥1 yr)", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "Esophageal button batteries burn mucosa within 2 hours; honey buffers alkaline injury while mobilizing OT immediately!"},
-                {"label": "Wait 8 hours for fasting before calling endoscopy", "nextNode": "n1_fail", "delta": {"stability": -45, "trust": -40, "clockMin": 240}, "hint": "Full-thickness esophageal necrosis and fatal aorto-esophageal fistula!"}
+                {
+                  "label": "Activate EMERGENT endoscopy/ENT retrieval NOW (within 2–6 hr) + give honey 10 mL q10min while prepping OT (age ≥1 yr)",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Esophageal button batteries burn mucosa within 2 hours; honey buffers alkaline injury while mobilizing OT immediately!"
+                },
+                {
+                  "label": "Wait 8 hours for fasting before calling endoscopy",
+                  "nextNode": "n1_fail",
+                  "delta": {
+                    "stability": -45,
+                    "trust": -40,
+                    "clockMin": 240
+                  },
+                  "hint": "Full-thickness esophageal necrosis and fatal aorto-esophageal fistula!"
+                }
               ]
             },
             "n1_fail": {
@@ -193,8 +737,26 @@
               "vitals": "44M | Odontogenic floor-of-mouth brawny swelling | Tongue elevated | Stridor",
               "prompt": "Next casualty bay: Ludwig's angina with early inspiratory stridor. Junior suggests giving IV midazolam and attempting blind nasotracheal intubation.",
               "choices": [
-                {"label": "Keep upright, avoid sedatives/blind nasal tube, call ENT + anesthesia for awake fiberoptic / surgical airway readiness", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Sedation or bleeding from blind nasal passes triggers complete fatal airway collapse in Ludwig's angina."},
-                {"label": "Lay supine, push IV midazolam, and pass blind nasal tube", "nextNode": "n3_fail", "delta": {"stability": -45, "trust": -40, "clockMin": 4}, "hint": "Complete airway loss + cannot ventilate!"}
+                {
+                  "label": "Keep upright, avoid sedatives/blind nasal tube, call ENT + anesthesia for awake fiberoptic / surgical airway readiness",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Sedation or bleeding from blind nasal passes triggers complete fatal airway collapse in Ludwig's angina."
+                },
+                {
+                  "label": "Lay supine, push IV midazolam, and pass blind nasal tube",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -45,
+                    "trust": -40,
+                    "clockMin": 4
+                  },
+                  "hint": "Complete airway loss + cannot ventilate!"
+                }
               ]
             },
             "n3_fail": {
@@ -208,33 +770,399 @@
               "debrief": "Esophageal BB -> emergent scope (2-6h) + honey/sucralfate | Ludwig's -> upright + awake/surgical airway."
             }
           },
-          "sources": [{"citation": "ESGE / NASPGHAN Button Battery & ENT Airway Principles", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "ESGE / NASPGHAN Button Battery & ENT Airway Principles",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "ent-airway-deep-neck-f01", "type": "flashcard", "front": "How fast can an **esophageal button battery** cause severe mucosal injury, and what is the **ESGE retrieval window**?", "back": "Severe hydroxide liquefactive injury begins in as little as **2 hours**.\n**ESGE window:** **Emergent endoscopic removal within 2–6 hours** (pre-scope **honey** if age ≥1 yr or **sucralfate** while mobilizing).", "sources": [{"citation": "ESGE / PMC11094668 / 2026 Timing Review", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-f02", "type": "flashcard", "front": "Why must you **NEVER give honey** to a **7-month-old infant** who swallowed a button battery?", "back": "Risk of **infant botulism** under 12 months of age — use **sucralfate (`1 g/10 mL` q10min × up to 3 doses)** instead while rushing to endoscopy.", "sources": [{"citation": "NASPGHAN Button Battery Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-s01", "type": "sequence", "prompt": "Order the **AAO-HNS initial bedside steps** for active anterior epistaxis in a stable adult.", "orderedItems": ["Sit upright leaning forward (Trotter's position) & check airway/BP", "Pinch soft lower cartilaginous alae nasi continuously for 5–15 min", "Apply topical vasoconstrictor or topical TXA pledget (500–1,000 mg of 100 mg/mL)", "Inspect anterior septum; cauterize ONE side only if discrete site seen", "Place nasal packing only if active bleeding persists despite compression"], "sources": [{"citation": "AAO-HNS Epistaxis Guideline 2020 & PMC12454552", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-l01", "type": "loadout", "scenario": "Adult CICO (Cannot Intubate, Cannot Oxygenate) emergency surgical airway kit.", "slots": [{"key": "site", "label": "Anatomical Landmark", "options": ["Cricothyroid membrane", "Suprasternal notch", "Thyrohyoid membrane"]}, {"key": "tech", "label": "Recommended Adult Technique", "options": ["Scalpel-bougie-tube (6.0 mm cuffed ETT)", "Blind 22G needle alone", "Oral airway only"]}, {"key": "peds", "label": "Young Child (<8–12 yr) Modification", "options": ["Avoid surgical cric -> needle / surgical tracheostomy", "Use 9.0 mm adult ETT", "Identical adult scalpel cric"]}], "answerMap": {"site": "Cricothyroid membrane", "tech": "Scalpel-bougie-tube (6.0 mm cuffed ETT)", "peds": "Avoid surgical cric -> needle / surgical tracheostomy"}, "rationale": "Cricoid cartilage is the narrowest point in young pediatric airways, making surgical cricothyroidotomy prone to subglottic stenosis.", "sources": [{"citation": "Difficult Airway / ENT Emergency Standards", "badge": "Textbook", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q01", "type": "mcq", "testOnly": false, "prompt": "How long should **continuous digital compression** of the soft lower nasal alae be applied first-line for active epistaxis (AAO-HNS)?", "options": ["15 seconds", "5–15 minutes continuously (leaning forward)", "Pinch bony nasal bridge for 30 seconds", "Tilt head back for 2 minutes"], "answerIndex": 1, "rationale": "Direct pressure over Little's area / Kiesselbach's plexus stops many anterior bleeds without packing.", "sources": [{"citation": "AAO-HNS Epistaxis Guideline 2020 / PMC12454552", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q02", "type": "mcq", "testOnly": false, "prompt": "Recommended endoscopic removal window for an **impacted esophageal button battery** per **ESGE guidelines**?", "options": ["Within 2–6 hours (emergent)", "Wait 48 hours for spontaneous passage", "Wait 7 days", "Only if fever develops"], "answerIndex": 0, "rationale": "Electrochemical hydroxide burn causes deep necrosis within 2 hours.", "sources": [{"citation": "ESGE Guideline / PMC11094668", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q03", "type": "mcq", "testOnly": false, "prompt": "Why must you **NEVER cauterize both sides of the anterior nasal septum** during the same epistaxis visit?", "options": ["Causes anosmia immediately", "Causes bilateral septal mucoperichondrial ischemia and **septal perforation**", "Triggers hypertension", "Blocks lacrimal duct always"], "answerIndex": 1, "rationale": "Cartilage relies on overlying mucoperichondrium for blood supply.", "sources": [{"citation": "AAO-HNS Epistaxis Guideline 2020", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q04", "type": "mcq", "testOnly": true, "prompt": "A **15-year-old boy** presents with recurrent severe **unilateral epistaxis** and progressive nasal blockage. Before attempting biopsy, which vascular tumor must be excluded?", "options": ["Nasal polyp", "Allergic rhinitis", "Juvenile nasopharyngeal angiofibroma (JNA)", "Osteoma"], "answerIndex": 2, "rationale": "AAO-HNS 2020 highlights JNA in adolescent males — biopsy causes catastrophic hemorrhage.", "sources": [{"citation": "AAO-HNS Epistaxis Guideline 2020", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q05", "type": "mcq", "testOnly": true, "prompt": "Which **radiographic feature** differentiates an **esophageal button battery** from a swallowed **coin** on AP and lateral chest X-rays?", "options": ["Air bronchogram", "Double-halo / concentric ring on AP and step-off edge on lateral view", "Staghorn calculus", "Bird's beak sign"], "answerIndex": 1, "rationale": "Recognize immediately on arrival CXR so battery removal is never delayed as a 'coin'.", "sources": [{"citation": "Button Battery Imaging Standards", "badge": "Textbook", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q06", "type": "mcq", "testOnly": true, "prompt": "Why do patients receiving **posterior nasal packing** require **intensive cardiorespiratory monitoring** (AAO-HNS 2020)?", "options": ["Risk of hypoxia, hypoventilation, arrhythmias/nasopulmonary reflex, and toxic shock", "Risk of hypercalcemia", "Risk of acute appendicitis", "Zero complications ever"], "answerIndex": 0, "rationale": "Posterior packs carry major cardiopulmonary morbidity and require inpatient monitoring.", "sources": [{"citation": "AAO-HNS Epistaxis Guideline 2020", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q07", "type": "mcq", "testOnly": true, "prompt": "Classic exam triad of **quinsy (peritonsillar abscess)** distinguishing it from simple bilateral tonsillitis?", "options": ["Bilateral symmetric exudate without trismus", "Trismus, muffled 'hot potato' voice, and uvula deviated AWAY from the swollen tonsil", "Submental woody brawny edema raising tongue", "Inspiratory stridor with normal throat"], "answerIndex": 1, "rationale": "Needs antibiotics + needle aspiration/I&D (aiming superomedially away from lateral carotid).", "sources": [{"citation": "ENT Emergency Standards", "badge": "Textbook", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q08", "type": "mcq", "testOnly": true, "prompt": "What **topical tranexamic acid (TXA)** concentration/dose was most commonly effective in RCTs of anterior epistaxis (PMC12454552)?", "options": ["5 mg oral tablet", "500–1,000 mg of 100 mg/mL IV TXA solution applied on a cotton pledget", "10 g IV push", "Topical hydrogen peroxide"], "answerIndex": 1, "rationale": "Significantly shortened bleeding time and lowered 24–72 hr rebleeding vs phenylephrine-lidocaine alone.", "sources": [{"citation": "Topical TXA for Nosebleeds Review (PMC12454552)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q09", "type": "mcq", "testOnly": true, "prompt": "Which intervention is **CONTRAINDICATED** in early **Ludwig's angina** with floor-of-mouth elevation?", "options": ["Keeping patient sitting upright", "Early ENT/anesthesia awake airway consultation", "Broad-spectrum IV antibiotics", "Supine positioning with heavy IV sedation or blind nasal intubation"], "answerIndex": 3, "rationale": "Precipitates complete tongue-base airway occlusion and laryngospasm.", "sources": [{"citation": "ENT Deep Neck Space Infection Principles", "badge": "Textbook", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q10", "type": "mcq", "testOnly": true, "prompt": "Which arterial plexus supplies **90%–95%** of anterior epistaxis on the anteroinferior nasal septum?", "options": ["Kiesselbach's plexus (Little's area)", "Woodruff's plexus", "Circle of Willis", "Batson's plexus"], "answerIndex": 0, "rationale": "Anastomosis of anterior ethmoidal, sphenopalatine, greater palatine, and superior labial branches.", "sources": [{"citation": "AAO-HNS Epistaxis Guideline 2020", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q11", "type": "mcq", "testOnly": true, "prompt": "Which **endoscopic battery removal** adjunct can be given **within 12 hr** in a **4-year-old** child while mobilizing the endoscopy team (NOT in infants <1 yr)?", "options": ["Activated charcoal", "Pasteurized honey (10 mL every 10 min, up to 6 doses)", "Syrup of ipecac", "Dilute bleach"], "answerIndex": 1, "rationale": "Coats battery and neutralizes local alkaline hydroxide generation without delaying scope.", "sources": [{"citation": "NASPGHAN Button Battery Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ent-airway-deep-neck-q12", "type": "mcq", "testOnly": true, "prompt": "Why is **surgical cricothyroidotomy** avoided in young children (`< 8–12 years`) during emergency airway rescue?", "options": ["Cricoid cartilage is the narrowest part of the young pediatric airway (high risk of subglottic stenosis)", "Children lack a thyroid cartilage", "Carotid runs across midline skin", "Vocal cords sit below sternum"], "answerIndex": 0, "rationale": "Use needle cricothyroidotomy / emergent surgical tracheostomy in young children.", "sources": [{"citation": "Pediatric Airway / ATLS Principles", "badge": "Textbook", "verified": true}]}
+        {
+          "id": "ent-airway-deep-neck-f01",
+          "type": "flashcard",
+          "front": "How fast can an **esophageal button battery** cause severe mucosal injury, and what is the **ESGE retrieval window**?",
+          "back": "Severe hydroxide liquefactive injury begins in as little as **2 hours**.\n**ESGE window:** **Emergent endoscopic removal within 2–6 hours** (pre-scope **honey** if age ≥1 yr or **sucralfate** while mobilizing).",
+          "sources": [
+            {
+              "citation": "ESGE / PMC11094668 / 2026 Timing Review",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-f02",
+          "type": "flashcard",
+          "front": "Why must you **NEVER give honey** to a **7-month-old infant** who swallowed a button battery?",
+          "back": "Risk of **infant botulism** under 12 months of age — use **sucralfate (`1 g/10 mL` q10min × up to 3 doses)** instead while rushing to endoscopy.",
+          "sources": [
+            {
+              "citation": "NASPGHAN Button Battery Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-s01",
+          "type": "sequence",
+          "prompt": "Order the **AAO-HNS initial bedside steps** for active anterior epistaxis in a stable adult.",
+          "orderedItems": [
+            "Sit upright leaning forward (Trotter's position) & check airway/BP",
+            "Pinch soft lower cartilaginous alae nasi continuously for 5–15 min",
+            "Apply topical vasoconstrictor or topical TXA pledget (500–1,000 mg of 100 mg/mL)",
+            "Inspect anterior septum; cauterize ONE side only if discrete site seen",
+            "Place nasal packing only if active bleeding persists despite compression"
+          ],
+          "sources": [
+            {
+              "citation": "AAO-HNS Epistaxis Guideline 2020 & PMC12454552",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-l01",
+          "type": "loadout",
+          "scenario": "Adult CICO (Cannot Intubate, Cannot Oxygenate) emergency surgical airway kit.",
+          "slots": [
+            {
+              "key": "site",
+              "label": "Anatomical Landmark",
+              "options": [
+                "Cricothyroid membrane",
+                "Suprasternal notch",
+                "Thyrohyoid membrane"
+              ]
+            },
+            {
+              "key": "tech",
+              "label": "Recommended Adult Technique",
+              "options": [
+                "Scalpel-bougie-tube (6.0 mm cuffed ETT)",
+                "Blind 22G needle alone",
+                "Oral airway only"
+              ]
+            },
+            {
+              "key": "peds",
+              "label": "Young Child (<8–12 yr) Modification",
+              "options": [
+                "Avoid surgical cric -> needle / surgical tracheostomy",
+                "Use 9.0 mm adult ETT",
+                "Identical adult scalpel cric"
+              ]
+            }
+          ],
+          "answerMap": {
+            "site": "Cricothyroid membrane",
+            "tech": "Scalpel-bougie-tube (6.0 mm cuffed ETT)",
+            "peds": "Avoid surgical cric -> needle / surgical tracheostomy"
+          },
+          "rationale": "Cricoid cartilage is the narrowest point in young pediatric airways, making surgical cricothyroidotomy prone to subglottic stenosis.",
+          "sources": [
+            {
+              "citation": "Difficult Airway / ENT Emergency Standards",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "How long should **continuous digital compression** of the soft lower nasal alae be applied first-line for active epistaxis (AAO-HNS)?",
+          "options": [
+            "15 seconds",
+            "5–15 minutes continuously (leaning forward)",
+            "Pinch bony nasal bridge for 30 seconds",
+            "Tilt head back for 2 minutes"
+          ],
+          "answerIndex": 1,
+          "rationale": "Direct pressure over Little's area / Kiesselbach's plexus stops many anterior bleeds without packing.",
+          "sources": [
+            {
+              "citation": "AAO-HNS Epistaxis Guideline 2020 / PMC12454552",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Recommended endoscopic removal window for an **impacted esophageal button battery** per **ESGE guidelines**?",
+          "options": [
+            "Within 2–6 hours (emergent)",
+            "Wait 48 hours for spontaneous passage",
+            "Wait 7 days",
+            "Only if fever develops"
+          ],
+          "answerIndex": 0,
+          "rationale": "Electrochemical hydroxide burn causes deep necrosis within 2 hours.",
+          "sources": [
+            {
+              "citation": "ESGE Guideline / PMC11094668",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Why must you **NEVER cauterize both sides of the anterior nasal septum** during the same epistaxis visit?",
+          "options": [
+            "Causes anosmia immediately",
+            "Causes bilateral septal mucoperichondrial ischemia and **septal perforation**",
+            "Triggers hypertension",
+            "Blocks lacrimal duct always"
+          ],
+          "answerIndex": 1,
+          "rationale": "Cartilage relies on overlying mucoperichondrium for blood supply.",
+          "sources": [
+            {
+              "citation": "AAO-HNS Epistaxis Guideline 2020",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "A **15-year-old boy** presents with recurrent severe **unilateral epistaxis** and progressive nasal blockage. Before attempting biopsy, which vascular tumor must be excluded?",
+          "options": [
+            "Nasal polyp",
+            "Allergic rhinitis",
+            "Juvenile nasopharyngeal angiofibroma (JNA)",
+            "Osteoma"
+          ],
+          "answerIndex": 2,
+          "rationale": "AAO-HNS 2020 highlights JNA in adolescent males — biopsy causes catastrophic hemorrhage.",
+          "sources": [
+            {
+              "citation": "AAO-HNS Epistaxis Guideline 2020",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **radiographic feature** differentiates an **esophageal button battery** from a swallowed **coin** on AP and lateral chest X-rays?",
+          "options": [
+            "Air bronchogram",
+            "Double-halo / concentric ring on AP and step-off edge on lateral view",
+            "Staghorn calculus",
+            "Bird's beak sign"
+          ],
+          "answerIndex": 1,
+          "rationale": "Recognize immediately on arrival CXR so battery removal is never delayed as a 'coin'.",
+          "sources": [
+            {
+              "citation": "Button Battery Imaging Standards",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Why do patients receiving **posterior nasal packing** require **intensive cardiorespiratory monitoring** (AAO-HNS 2020)?",
+          "options": [
+            "Risk of hypoxia, hypoventilation, arrhythmias/nasopulmonary reflex, and toxic shock",
+            "Risk of hypercalcemia",
+            "Risk of acute appendicitis",
+            "Zero complications ever"
+          ],
+          "answerIndex": 0,
+          "rationale": "Posterior packs carry major cardiopulmonary morbidity and require inpatient monitoring.",
+          "sources": [
+            {
+              "citation": "AAO-HNS Epistaxis Guideline 2020",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Classic exam triad of **quinsy (peritonsillar abscess)** distinguishing it from simple bilateral tonsillitis?",
+          "options": [
+            "Bilateral symmetric exudate without trismus",
+            "Trismus, muffled 'hot potato' voice, and uvula deviated AWAY from the swollen tonsil",
+            "Submental woody brawny edema raising tongue",
+            "Inspiratory stridor with normal throat"
+          ],
+          "answerIndex": 1,
+          "rationale": "Needs antibiotics + needle aspiration/I&D (aiming superomedially away from lateral carotid).",
+          "sources": [
+            {
+              "citation": "ENT Emergency Standards",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **topical tranexamic acid (TXA)** concentration/dose was most commonly effective in RCTs of anterior epistaxis (PMC12454552)?",
+          "options": [
+            "5 mg oral tablet",
+            "500–1,000 mg of 100 mg/mL IV TXA solution applied on a cotton pledget",
+            "10 g IV push",
+            "Topical hydrogen peroxide"
+          ],
+          "answerIndex": 1,
+          "rationale": "Significantly shortened bleeding time and lowered 24–72 hr rebleeding vs phenylephrine-lidocaine alone.",
+          "sources": [
+            {
+              "citation": "Topical TXA for Nosebleeds Review (PMC12454552)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which intervention is **CONTRAINDICATED** in early **Ludwig's angina** with floor-of-mouth elevation?",
+          "options": [
+            "Keeping patient sitting upright",
+            "Early ENT/anesthesia awake airway consultation",
+            "Broad-spectrum IV antibiotics",
+            "Supine positioning with heavy IV sedation or blind nasal intubation"
+          ],
+          "answerIndex": 3,
+          "rationale": "Precipitates complete tongue-base airway occlusion and laryngospasm.",
+          "sources": [
+            {
+              "citation": "ENT Deep Neck Space Infection Principles",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which arterial plexus supplies **90%–95%** of anterior epistaxis on the anteroinferior nasal septum?",
+          "options": [
+            "Kiesselbach's plexus (Little's area)",
+            "Woodruff's plexus",
+            "Circle of Willis",
+            "Batson's plexus"
+          ],
+          "answerIndex": 0,
+          "rationale": "Anastomosis of anterior ethmoidal, sphenopalatine, greater palatine, and superior labial branches.",
+          "sources": [
+            {
+              "citation": "AAO-HNS Epistaxis Guideline 2020",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **endoscopic battery removal** adjunct can be given **within 12 hr** in a **4-year-old** child while mobilizing the endoscopy team (NOT in infants <1 yr)?",
+          "options": [
+            "Activated charcoal",
+            "Pasteurized honey (10 mL every 10 min, up to 6 doses)",
+            "Syrup of ipecac",
+            "Dilute bleach"
+          ],
+          "answerIndex": 1,
+          "rationale": "Coats battery and neutralizes local alkaline hydroxide generation without delaying scope.",
+          "sources": [
+            {
+              "citation": "NASPGHAN Button Battery Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ent-airway-deep-neck-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Why is **surgical cricothyroidotomy** avoided in young children (`< 8–12 years`) during emergency airway rescue?",
+          "options": [
+            "Cricoid cartilage is the narrowest part of the young pediatric airway (high risk of subglottic stenosis)",
+            "Children lack a thyroid cartilage",
+            "Carotid runs across midline skin",
+            "Vocal cords sit below sternum"
+          ],
+          "answerIndex": 0,
+          "rationale": "Use needle cricothyroidotomy / emergent surgical tracheostomy in young children.",
+          "sources": [
+            {
+              "citation": "Pediatric Airway / ATLS Principles",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["ent-airway-deep-neck-q01","ent-airway-deep-neck-q02","ent-airway-deep-neck-q03","ent-airway-deep-neck-q04","ent-airway-deep-neck-q05","ent-airway-deep-neck-q06","ent-airway-deep-neck-q07","ent-airway-deep-neck-q08","ent-airway-deep-neck-q09","ent-airway-deep-neck-q10","ent-airway-deep-neck-q11","ent-airway-deep-neck-q12"],
+      "testPoolIds": [
+        "ent-airway-deep-neck-q01",
+        "ent-airway-deep-neck-q02",
+        "ent-airway-deep-neck-q03",
+        "ent-airway-deep-neck-q04",
+        "ent-airway-deep-neck-q05",
+        "ent-airway-deep-neck-q06",
+        "ent-airway-deep-neck-q07",
+        "ent-airway-deep-neck-q08",
+        "ent-airway-deep-neck-q09",
+        "ent-airway-deep-neck-q10",
+        "ent-airway-deep-neck-q11",
+        "ent-airway-deep-neck-q12"
+      ],
       "phrases": [
-        {"intent": "Ask if patient swallowed a coin or battery", "lang": "Bengali", "native": "বাচ্চা কি কয়েন বা ছোট ব্যাটারি গিলে ফেলেছে?", "romanized": "Bachcha ki coin ba chhoto battery gile phelechhe?", "en": "Did the child swallow a coin or a small battery?", "region": "WB"},
-        {"intent": "Tell patient to lean forward & pinch soft nose", "lang": "Assamese", "native": "আগলৈ হাউলি নাকৰ কোমল অংশটো জোৰকৈ চেপি ধৰক।", "romanized": "Agoloi hauli nakor komol ongxoto zorkoi sepi dhorok.", "en": "Lean forward and pinch the soft part of your nose firmly.", "region": "AS"}
+        {
+          "intent": "Ask if patient swallowed a coin or battery",
+          "lang": "Bengali",
+          "native": "বাচ্চা কি কয়েন বা ছোট ব্যাটারি গিলে ফেলেছে?",
+          "romanized": "Bachcha ki coin ba chhoto battery gile phelechhe?",
+          "en": "Did the child swallow a coin or a small battery?",
+          "region": "WB"
+        },
+        {
+          "intent": "Tell patient to lean forward & pinch soft nose",
+          "lang": "Assamese",
+          "native": "আগলৈ হাউলি নাকৰ কোমল অংশটো জোৰকৈ চেপি ধৰক।",
+          "romanized": "Agoloi hauli nakor komol ongxoto zorkoi sepi dhorok.",
+          "en": "Lean forward and pinch the soft part of your nose firmly.",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["Epistaxis: Pinch soft alae 5–15m | Topical TXA 500–1000 mg | No bilateral septal cautery", "Esophageal battery: Emergent scope 2–6 hr + honey (≥1y) / sucralfate | Ludwig's = upright + awake airway"]}
+      "cheatCard": {
+        "quickRefs": [
+          "Epistaxis: Pinch soft alae 5–15m | Topical TXA 500–1000 mg | No bilateral septal cautery",
+          "Esophageal battery: Emergent scope 2–6 hr + honey (≥1y) / sucralfate | Ludwig's = upright + awake airway"
+        ]
+      }
     },
     {
       "id": "ortho-compartment-open-fx",
@@ -242,7 +1170,9 @@
       "subject": "Orthopedics",
       "wing": "Tier 3",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 22,
       "briefing": [
         {
@@ -251,12 +1181,23 @@
           "body": "Most common after **tibial shaft** and **forearm fractures**, crush injuries, reperfusion, or tight casts/circumferential burns. Elevated fascial pressure collapses capillary perfusion **while major arteries still pulse**.",
           "svgId": "svg-ortho-acs-gustilo",
           "checklist": {
-            "steps": ["**Earliest Clinical Clues (6 P's):** **Pain out of proportion** to the injury (not relieved by appropriate analgesia) and **pain on passive stretch** of the compartment muscles. **Paresthesia** appears early; **pulselessness, pallor, paralysis, and poikilothermia are LATE signs** of irreversible tissue necrosis!", "**Diagnostic Threshold:** Clinical diagnosis first; when measured (esp. obtunded/sedated), **Delta pressure `ΔP = Diastolic BP − Intracompartmental Pressure ≤ 30 mmHg`** indicates emergent fasciotomy.", "**Immediate Bedside Action (Before OT):** **Remove/split ALL circumferential casts, splints, and tight padding down to skin immediately** (reduces compartment pressure dramatically!) and place limb at **HEART LEVEL** (do **NOT** elevate above heart — elevation lowers arteriolar inflow!).", "**Definitive Surgery:** Emergent **4-compartment leg fasciotomy** (standard two-incision anterolateral + posteromedial technique releasing anterior, lateral, superficial posterior, and deep posterior compartments)."]
+            "steps": [
+              "**Earliest Clinical Clues (6 P's):** **Pain out of proportion** to the injury (not relieved by appropriate analgesia) and **pain on passive stretch** of the compartment muscles. **Paresthesia** appears early; **pulselessness, pallor, paralysis, and poikilothermia are LATE signs** of irreversible tissue necrosis!",
+              "**Diagnostic Threshold:** Clinical diagnosis first; when measured (esp. obtunded/sedated), **Delta pressure `ΔP = Diastolic BP − Intracompartmental Pressure ≤ 30 mmHg`** indicates emergent fasciotomy.",
+              "**Immediate Bedside Action (Before OT):** **Remove/split ALL circumferential casts, splints, and tight padding down to skin immediately** (reduces compartment pressure dramatically!) and place limb at **HEART LEVEL** (do **NOT** elevate above heart — elevation lowers arteriolar inflow!).",
+              "**Definitive Surgery:** Emergent **4-compartment leg fasciotomy** (standard two-incision anterolateral + posteromedial technique releasing anterior, lateral, superficial posterior, and deep posterior compartments)."
+            ]
           },
-          "qualifiers": ["Do NOT rely on regional nerve blocks or continuous PCA in high-risk tibial/forearm fractures if they mask rising ischemic pain — discuss analgesia plan with anesthesia/ortho."],
+          "qualifiers": [
+            "Do NOT rely on regional nerve blocks or continuous PCA in high-risk tibial/forearm fractures if they mask rising ischemic pain — discuss analgesia plan with anesthesia/ortho."
+          ],
           "seniorTrap": "Checking a palpable **dorsalis pedis pulse** and writing *'vascularity intact — observe overnight'* in a casted tibia patient with agonizing passive-toe-stretch pain costs the patient their leg.",
           "sources": [
-            {"citation": "Acute Compartment Syndrome Review (PMC4110398) & Orthobullets ACS", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "Acute Compartment Syndrome Review (PMC4110398) & Orthobullets ACS",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         },
         {
@@ -264,19 +1205,49 @@
           "title": "Gustilo-Anderson Open Fractures & Early Antibiotics",
           "body": "Final Gustilo grade is assigned **intra-operatively after debridement**, NOT merely by skin-hole size in casualty — a tiny puncture from high-energy farm trauma or arterial injury grades as **Type III**.",
           "table": {
-            "headers": ["Gustilo Type", "Wound / Energy / Vascular Feature", "Empiric IV Antibiotics (Give ASAP!)"],
+            "headers": [
+              "Gustilo Type",
+              "Wound / Energy / Vascular Feature",
+              "Empiric IV Antibiotics (Give ASAP!)"
+            ],
             "rows": [
-              ["Type I", "Clean wound **`< 1 cm`**, low energy, minimal soft-tissue damage", "1st-gen cephalosporin (**Cefazolin `2 g` IV**)"],
-              ["Type II", "Wound **`1–10 cm`**, moderate soft-tissue injury, no extensive flaps/avulsion", "1st-gen cephalosporin (**Cefazolin `2 g` IV**)"],
-              ["Type IIIA", "High-energy / segmental / gross contamination / `> 10 cm`, **adequate soft-tissue coverage**", "Cefazolin + Gram-negative coverage (**gentamicin** or **ceftriaxone** per SOP)"],
-              ["Type IIIB", "Extensive soft-tissue loss + **periosteal stripping** requiring **flap coverage**", "Cefazolin + Gram-neg (+ **penicillin/metronidazole** if soil/farm/fecal)"],
-              ["Type IIIC", "**ANY open fracture with arterial injury requiring vascular repair**", "Cefazolin + Gram-neg (+ anaerobic) + **emergent vascular/ortho repair**"]
+              [
+                "Type I",
+                "Clean wound **`< 1 cm`**, low energy, minimal soft-tissue damage",
+                "1st-gen cephalosporin (**Cefazolin `2 g` IV**)"
+              ],
+              [
+                "Type II",
+                "Wound **`1–10 cm`**, moderate soft-tissue injury, no extensive flaps/avulsion",
+                "1st-gen cephalosporin (**Cefazolin `2 g` IV**)"
+              ],
+              [
+                "Type IIIA",
+                "High-energy / segmental / gross contamination / `> 10 cm`, **adequate soft-tissue coverage**",
+                "Cefazolin + Gram-negative coverage (**gentamicin** or **ceftriaxone** per SOP)"
+              ],
+              [
+                "Type IIIB",
+                "Extensive soft-tissue loss + **periosteal stripping** requiring **flap coverage**",
+                "Cefazolin + Gram-neg (+ **penicillin/metronidazole** if soil/farm/fecal)"
+              ],
+              [
+                "Type IIIC",
+                "**ANY open fracture with arterial injury requiring vascular repair**",
+                "Cefazolin + Gram-neg (+ anaerobic) + **emergent vascular/ortho repair**"
+              ]
             ]
           },
-          "qualifiers": ["Freshwater exposure adds fluoroquinolone; saltwater adds doxycycline (JAAOS 2020). Always check **tetanus vaccine/TIG**, irrigate with sterile normal saline, splint, and obtain pre-/post-reduction neurovascular docs."],
+          "qualifiers": [
+            "Freshwater exposure adds fluoroquinolone; saltwater adds doxycycline (JAAOS 2020). Always check **tetanus vaccine/TIG**, irrigate with sterile normal saline, splint, and obtain pre-/post-reduction neurovascular docs."
+          ],
           "seniorTrap": "Delaying IV antibiotics until after X-rays and OT transfer — early intravenous antibiotic administration on casualty arrival is one of the strongest modifiable predictors against open-fracture osteomyelitis.",
           "sources": [
-            {"citation": "JAAOS 2020 Open Fracture Antibiotic Guidelines (UTHealth) & Orthobullets Gustilo (Jan 2026)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "JAAOS 2020 Open Fracture Antibiotic Guidelines (UTHealth) & Orthobullets Gustilo (Jan 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -289,10 +1260,32 @@
             "n1": {
               "vitals": "28M | 6 hr post-closed tibial shaft fracture in below-knee plaster cast | BP 118/74",
               "prompt": "Patient screams with pain despite IV morphine; passive dorsiflexion of great toe triggers severe calf agony. Dorsalis pedis pulse is still palpable. Intern elevates leg on 3 pillows and leaves cast intact.",
-              "meters": {"stability": 65, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 65,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Split & remove cast + padding down to skin NOW, place leg at HEART level, call ortho for emergent 4-compartment fasciotomy", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "Palpable pulse does NOT exclude ACS! Removing cast + heart-level positioning preserves perfusion while mobilizing OT."},
-                {"label": "Keep cast tight, elevate leg high on 3 pillows, and give higher morphine doses overnight", "nextNode": "n1_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 60}, "hint": "Elevation drops arteriolar pressure and tight plaster destroys muscle within hours!"}
+                {
+                  "label": "Split & remove cast + padding down to skin NOW, place leg at HEART level, call ortho for emergent 4-compartment fasciotomy",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Palpable pulse does NOT exclude ACS! Removing cast + heart-level positioning preserves perfusion while mobilizing OT."
+                },
+                {
+                  "label": "Keep cast tight, elevate leg high on 3 pillows, and give higher morphine doses overnight",
+                  "nextNode": "n1_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -35,
+                    "clockMin": 60
+                  },
+                  "hint": "Elevation drops arteriolar pressure and tight plaster destroys muscle within hours!"
+                }
               ]
             },
             "n1_fail": {
@@ -304,8 +1297,26 @@
               "vitals": "Next bay: 35M tractor rollover | 12 cm dirty tibial wound w/ soil contamination + cold pulseless foot",
               "prompt": "Classify this open fracture under **Gustilo-Anderson** and initiate casualty orders.",
               "choices": [
-                {"label": "Gustilo Type IIIC -> Give IV cefazolin + Gram-neg + penicillin/metronidazole ASAP, tetanus check, saline dressing, urgent ortho + vascular", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 4}, "hint": "Arterial injury requiring repair automatically defines Type IIIC; soil/farm contamination adds anaerobic/Clostridium penicillin coverage!"},
-                {"label": "Gustilo Type I -> Oral amoxicillin after X-rays tomorrow", "nextNode": "n3_warn", "delta": {"stability": -25, "trust": -30, "clockMin": 15}, "hint": "Vascular injury = IIIC limb-threatening emergency needing immediate IV antibiotics + vascular repair."}
+                {
+                  "label": "Gustilo Type IIIC -> Give IV cefazolin + Gram-neg + penicillin/metronidazole ASAP, tetanus check, saline dressing, urgent ortho + vascular",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Arterial injury requiring repair automatically defines Type IIIC; soil/farm contamination adds anaerobic/Clostridium penicillin coverage!"
+                },
+                {
+                  "label": "Gustilo Type I -> Oral amoxicillin after X-rays tomorrow",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -25,
+                    "trust": -30,
+                    "clockMin": 15
+                  },
+                  "hint": "Vascular injury = IIIC limb-threatening emergency needing immediate IV antibiotics + vascular repair."
+                }
               ]
             },
             "n3_warn": {
@@ -319,33 +1330,399 @@
               "debrief": "ACS: passive stretch pain -> cut cast + heart level + ΔP ≤30 fasciotomy | Gustilo IIIC = vascular repair."
             }
           },
-          "sources": [{"citation": "PMC4110398 ACS & JAAOS 2020 Open Fracture Guidelines", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "PMC4110398 ACS & JAAOS 2020 Open Fracture Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "ortho-compartment-open-fx-f01", "type": "flashcard", "front": "State the **Delta pressure (`ΔP`) threshold** for **acute compartment syndrome** and why a **palpable pulse** never rules it out.", "back": "`ΔP = Diastolic BP − Intracompartmental Pressure ≤ 30 mmHg`.\nTissue ischemia occurs at the **capillary** level long before systolic arterial pressure is exceeded — **pulselessness is a LATE sign**.", "sources": [{"citation": "PMC4110398 Acute Compartment Syndrome", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-f02", "type": "flashcard", "front": "What defines **Gustilo-Anderson Type IIIC** open fracture?", "back": "**ANY open fracture associated with an arterial injury requiring surgical repair**, regardless of skin wound length.", "sources": [{"citation": "Orthobullets Gustilo Classification (Jan 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-s01", "type": "sequence", "prompt": "Order the immediate steps when **acute compartment syndrome** is suspected in a **casted tibial fracture**.", "orderedItems": ["Recognize pain out of proportion & pain on passive toe stretch", "Split and remove ALL circumferential plaster/fiberglass AND cotton padding down to skin", "Place limb flat at HEART level (do NOT elevate above heart)", "Measure compartment pressure if equivocal (ΔP = DBP − ICP ≤ 30 mmHg)", "Proceed to emergent 4-compartment fasciotomy"], "sources": [{"citation": "PMC4110398 / Orthobullets ACS", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-l01", "type": "loadout", "scenario": "Adult tractor/barnyard open tibial fracture with a 14 cm wound, periosteal stripping, intact distal pulses.", "slots": [{"key": "grade", "label": "Gustilo-Anderson Grade", "options": ["Type I", "Type II", "Type IIIB (extensive soft-tissue loss/flap)"]}, {"key": "abx", "label": "Empiric IV Antibiotic Regimen", "options": ["Cefazolin + Gram-neg + high-dose Penicillin (soil/barnyard)", "Oral ciprofloxacin only", "Wait 24 hr for swab"]}, {"key": "tet", "label": "Mandatory Prophylaxis", "options": ["Tetanus toxoid / TIG check", "Routine antifungals", "No prophylaxis needed"]}], "answerMap": {"grade": "Type IIIB (extensive soft-tissue loss/flap)", "abx": "Cefazolin + Gram-neg + high-dose Penicillin (soil/barnyard)", "tet": "Tetanus toxoid / TIG check"}, "rationale": "Exact JAAOS 2020 open-fracture farm/soil coverage and Gustilo IIIB classification.", "sources": [{"citation": "JAAOS 2020 Open Fracture Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q01", "type": "mcq", "testOnly": false, "prompt": "Which two clinical findings are the **EARLIEST reliable bedside indicators** of **acute compartment syndrome**?", "options": ["Pain out of proportion to injury & pain on passive stretch of compartment muscles", "Absent dorsalis pedis pulse & cold white foot", "Complete motor paralysis", "Radiographic gas gangrene"], "answerIndex": 0, "rationale": "Pulselessness, pallor, and paralysis are late markers of established neurovascular necrosis.", "sources": [{"citation": "PMC4110398 Acute Compartment Syndrome", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q02", "type": "mcq", "testOnly": false, "prompt": "Which **Delta pressure (`ΔP = Diastolic BP − Compartment Pressure`)** threshold supports emergent **fasciotomy** in acute compartment syndrome?", "options": ["≤ 80 mmHg", "≤ 30 mmHg", "≤ 5 mmHg only", "≥ 100 mmHg"], "answerIndex": 1, "rationale": "Accounts for systemic blood pressure — hypotensive patients develop tissue ischemia at lower absolute compartment pressures.", "sources": [{"citation": "PMC4110398 Acute Compartment Syndrome", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q03", "type": "mcq", "testOnly": false, "prompt": "How should a limb with suspected **acute compartment syndrome** be positioned while awaiting OT (after removing all casts/dressings)?", "options": ["Elevated 45° above heart on pillows", "Hanging dependent off bed", "At HEART level (avoid elevation above heart)", "Packed tightly in ice compression wrap"], "answerIndex": 2, "rationale": "Elevating above heart reduces local arteriolar pressure and worsens tissue hypoxia.", "sources": [{"citation": "Orthobullets ACS Principles", "badge": "Textbook", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q04", "type": "mcq", "testOnly": true, "prompt": "A motorcyclist sustains a **2 cm** open tibial fracture with **complete popliteal artery transection** requiring surgical revascularization. Which **Gustilo-Anderson** grade applies?", "options": ["Type I", "Type II", "Type IIIA", "Type IIIC"], "answerIndex": 3, "rationale": "Any open fracture with arterial injury requiring repair is automatically Type IIIC.", "sources": [{"citation": "Orthobullets Gustilo Classification (Jan 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q05", "type": "mcq", "testOnly": true, "prompt": "Which extra antibiotic class is added for **farm, soil, or barnyard-contaminated** open fractures per **JAAOS 2020** open fracture guidelines?", "options": ["High-dose Penicillin (for Clostridium / anaerobes)", "Oral fluconazole", "Azithromycin", "Rifampicin"], "answerIndex": 0, "rationale": "Covers Clostridium perfringens / gas gangrene organisms alongside cefazolin + Gram-negative coverage.", "sources": [{"citation": "JAAOS 2020 Open Fracture Guidelines (UTHealth)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q06", "type": "mcq", "testOnly": true, "prompt": "How many anatomical fascial compartments must be released during standard **leg fasciotomy** for tibial compartment syndrome?", "options": ["1 compartment", "4 compartments (anterior, lateral, superficial posterior, deep posterior)", "2 compartments only", "Subcutaneous fat only"], "answerIndex": 1, "rationale": "Incomplete release (especially missing the deep posterior compartment) causes persistent myonecrosis.", "sources": [{"citation": "PMC4110398 Acute Compartment Syndrome", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q07", "type": "mcq", "testOnly": true, "prompt": "In a casted patient with suspected compartment syndrome, splitting ONLY the hard plaster shell while leaving **blood-soaked circular cotton padding** intact is inadequate because:", "options": ["Dry/blood-stiffened circumferential undercast padding still maintains dangerously high compartment pressure", "Plaster regrows in 10 minutes", "Padding causes allergy", "X-rays cannot penetrate cotton"], "answerIndex": 0, "rationale": "Cut and spread both plaster AND underlying padding completely down to bare skin.", "sources": [{"citation": "Orthopedic Emergency Standards", "badge": "Textbook", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q08", "type": "mcq", "testOnly": true, "prompt": "Standard initial IV antibiotic choice for a clean **Gustilo-Anderson Type I (`< 1 cm`)** open fracture in a non-allergic adult?", "options": ["Oral erythromycin only", "IV Cefazolin (1st-generation cephalosporin)", "IV amphotericin B", "No antibiotics ever"], "answerIndex": 1, "rationale": "Give immediately on arrival (clindamycin if severe penicillin allergy per institutional SOP).", "sources": [{"citation": "JAAOS 2020 / Orthobullets Jan 2026", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q09", "type": "mcq", "testOnly": true, "prompt": "Which **Gustilo Type III subtype** describes extensive soft-tissue loss with **periosteal stripping** requiring a **muscle rotation or free flap** (without arterial repair)?", "options": ["Type I", "Type II", "Type IIIB", "Type IIIA"], "answerIndex": 2, "rationale": "IIIA has adequate soft-tissue coverage; IIIB requires flap coverage; IIIC has vascular injury requiring repair.", "sources": [{"citation": "JAAOS 2020 / Orthobullets Jan 2026", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q10", "type": "mcq", "testOnly": true, "prompt": "Which additional antibiotic coverage is recommended by **JAAOS 2020** for open fractures sustained in **saltwater** vs **freshwater**?", "options": ["Saltwater: doxycycline (Vibrio) | Freshwater: fluoroquinolone (Aeromonas/Pseudomonas)", "Oral metronidazole for both only", "Vancomycin for both only", "None needed"], "answerIndex": 0, "rationale": "Targets water-specific aquatic pathogens.", "sources": [{"citation": "JAAOS 2020 Open Fracture Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q11", "type": "mcq", "testOnly": true, "prompt": "What severe systemic complication threatens the kidneys after delayed release or crush-related **myonecrosis** in compartment syndrome?", "options": ["Rhabdomyolysis with myoglobinuric acute kidney injury (and hyperkalemia)", "Isolated diabetes insipidus", "Thyroid storm", "Cholelithiasis"], "answerIndex": 0, "rationale": "Monitor urine output, CK, potassium, and aggressive IV hydration.", "sources": [{"citation": "PMC4110398 Acute Compartment Syndrome", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "ortho-compartment-open-fx-q12", "type": "mcq", "testOnly": true, "prompt": "When is the **definitive Gustilo-Anderson grade** of an open fracture formally established?", "options": ["By ambulance driver on scene", "Intra-operatively in the OT after surgical exploration and debridement", "From pre-op skin photo alone", "6 weeks later in clinic"], "answerIndex": 1, "rationale": "Deep stripping, contamination, and energy determine final grade — treat high-energy/dirty wounds aggressively upfront.", "sources": [{"citation": "Orthobullets Gustilo Classification", "badge": "Textbook", "verified": true}]}
+        {
+          "id": "ortho-compartment-open-fx-f01",
+          "type": "flashcard",
+          "front": "State the **Delta pressure (`ΔP`) threshold** for **acute compartment syndrome** and why a **palpable pulse** never rules it out.",
+          "back": "`ΔP = Diastolic BP − Intracompartmental Pressure ≤ 30 mmHg`.\nTissue ischemia occurs at the **capillary** level long before systolic arterial pressure is exceeded — **pulselessness is a LATE sign**.",
+          "sources": [
+            {
+              "citation": "PMC4110398 Acute Compartment Syndrome",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-f02",
+          "type": "flashcard",
+          "front": "What defines **Gustilo-Anderson Type IIIC** open fracture?",
+          "back": "**ANY open fracture associated with an arterial injury requiring surgical repair**, regardless of skin wound length.",
+          "sources": [
+            {
+              "citation": "Orthobullets Gustilo Classification (Jan 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-s01",
+          "type": "sequence",
+          "prompt": "Order the immediate steps when **acute compartment syndrome** is suspected in a **casted tibial fracture**.",
+          "orderedItems": [
+            "Recognize pain out of proportion & pain on passive toe stretch",
+            "Split and remove ALL circumferential plaster/fiberglass AND cotton padding down to skin",
+            "Place limb flat at HEART level (do NOT elevate above heart)",
+            "Measure compartment pressure if equivocal (ΔP = DBP − ICP ≤ 30 mmHg)",
+            "Proceed to emergent 4-compartment fasciotomy"
+          ],
+          "sources": [
+            {
+              "citation": "PMC4110398 / Orthobullets ACS",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-l01",
+          "type": "loadout",
+          "scenario": "Adult tractor/barnyard open tibial fracture with a 14 cm wound, periosteal stripping, intact distal pulses.",
+          "slots": [
+            {
+              "key": "grade",
+              "label": "Gustilo-Anderson Grade",
+              "options": [
+                "Type I",
+                "Type II",
+                "Type IIIB (extensive soft-tissue loss/flap)"
+              ]
+            },
+            {
+              "key": "abx",
+              "label": "Empiric IV Antibiotic Regimen",
+              "options": [
+                "Cefazolin + Gram-neg + high-dose Penicillin (soil/barnyard)",
+                "Oral ciprofloxacin only",
+                "Wait 24 hr for swab"
+              ]
+            },
+            {
+              "key": "tet",
+              "label": "Mandatory Prophylaxis",
+              "options": [
+                "Tetanus toxoid / TIG check",
+                "Routine antifungals",
+                "No prophylaxis needed"
+              ]
+            }
+          ],
+          "answerMap": {
+            "grade": "Type IIIB (extensive soft-tissue loss/flap)",
+            "abx": "Cefazolin + Gram-neg + high-dose Penicillin (soil/barnyard)",
+            "tet": "Tetanus toxoid / TIG check"
+          },
+          "rationale": "Exact JAAOS 2020 open-fracture farm/soil coverage and Gustilo IIIB classification.",
+          "sources": [
+            {
+              "citation": "JAAOS 2020 Open Fracture Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which two clinical findings are the **EARLIEST reliable bedside indicators** of **acute compartment syndrome**?",
+          "options": [
+            "Pain out of proportion to injury & pain on passive stretch of compartment muscles",
+            "Absent dorsalis pedis pulse & cold white foot",
+            "Complete motor paralysis",
+            "Radiographic gas gangrene"
+          ],
+          "answerIndex": 0,
+          "rationale": "Pulselessness, pallor, and paralysis are late markers of established neurovascular necrosis.",
+          "sources": [
+            {
+              "citation": "PMC4110398 Acute Compartment Syndrome",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which **Delta pressure (`ΔP = Diastolic BP − Compartment Pressure`)** threshold supports emergent **fasciotomy** in acute compartment syndrome?",
+          "options": [
+            "≤ 80 mmHg",
+            "≤ 30 mmHg",
+            "≤ 5 mmHg only",
+            "≥ 100 mmHg"
+          ],
+          "answerIndex": 1,
+          "rationale": "Accounts for systemic blood pressure — hypotensive patients develop tissue ischemia at lower absolute compartment pressures.",
+          "sources": [
+            {
+              "citation": "PMC4110398 Acute Compartment Syndrome",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "How should a limb with suspected **acute compartment syndrome** be positioned while awaiting OT (after removing all casts/dressings)?",
+          "options": [
+            "Elevated 45° above heart on pillows",
+            "Hanging dependent off bed",
+            "At HEART level (avoid elevation above heart)",
+            "Packed tightly in ice compression wrap"
+          ],
+          "answerIndex": 2,
+          "rationale": "Elevating above heart reduces local arteriolar pressure and worsens tissue hypoxia.",
+          "sources": [
+            {
+              "citation": "Orthobullets ACS Principles",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "A motorcyclist sustains a **2 cm** open tibial fracture with **complete popliteal artery transection** requiring surgical revascularization. Which **Gustilo-Anderson** grade applies?",
+          "options": [
+            "Type I",
+            "Type II",
+            "Type IIIA",
+            "Type IIIC"
+          ],
+          "answerIndex": 3,
+          "rationale": "Any open fracture with arterial injury requiring repair is automatically Type IIIC.",
+          "sources": [
+            {
+              "citation": "Orthobullets Gustilo Classification (Jan 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which extra antibiotic class is added for **farm, soil, or barnyard-contaminated** open fractures per **JAAOS 2020** open fracture guidelines?",
+          "options": [
+            "High-dose Penicillin (for Clostridium / anaerobes)",
+            "Oral fluconazole",
+            "Azithromycin",
+            "Rifampicin"
+          ],
+          "answerIndex": 0,
+          "rationale": "Covers Clostridium perfringens / gas gangrene organisms alongside cefazolin + Gram-negative coverage.",
+          "sources": [
+            {
+              "citation": "JAAOS 2020 Open Fracture Guidelines (UTHealth)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "How many anatomical fascial compartments must be released during standard **leg fasciotomy** for tibial compartment syndrome?",
+          "options": [
+            "1 compartment",
+            "4 compartments (anterior, lateral, superficial posterior, deep posterior)",
+            "2 compartments only",
+            "Subcutaneous fat only"
+          ],
+          "answerIndex": 1,
+          "rationale": "Incomplete release (especially missing the deep posterior compartment) causes persistent myonecrosis.",
+          "sources": [
+            {
+              "citation": "PMC4110398 Acute Compartment Syndrome",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In a casted patient with suspected compartment syndrome, splitting ONLY the hard plaster shell while leaving **blood-soaked circular cotton padding** intact is inadequate because:",
+          "options": [
+            "Dry/blood-stiffened circumferential undercast padding still maintains dangerously high compartment pressure",
+            "Plaster regrows in 10 minutes",
+            "Padding causes allergy",
+            "X-rays cannot penetrate cotton"
+          ],
+          "answerIndex": 0,
+          "rationale": "Cut and spread both plaster AND underlying padding completely down to bare skin.",
+          "sources": [
+            {
+              "citation": "Orthopedic Emergency Standards",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Standard initial IV antibiotic choice for a clean **Gustilo-Anderson Type I (`< 1 cm`)** open fracture in a non-allergic adult?",
+          "options": [
+            "Oral erythromycin only",
+            "IV Cefazolin (1st-generation cephalosporin)",
+            "IV amphotericin B",
+            "No antibiotics ever"
+          ],
+          "answerIndex": 1,
+          "rationale": "Give immediately on arrival (clindamycin if severe penicillin allergy per institutional SOP).",
+          "sources": [
+            {
+              "citation": "JAAOS 2020 / Orthobullets Jan 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **Gustilo Type III subtype** describes extensive soft-tissue loss with **periosteal stripping** requiring a **muscle rotation or free flap** (without arterial repair)?",
+          "options": [
+            "Type I",
+            "Type II",
+            "Type IIIB",
+            "Type IIIA"
+          ],
+          "answerIndex": 2,
+          "rationale": "IIIA has adequate soft-tissue coverage; IIIB requires flap coverage; IIIC has vascular injury requiring repair.",
+          "sources": [
+            {
+              "citation": "JAAOS 2020 / Orthobullets Jan 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which additional antibiotic coverage is recommended by **JAAOS 2020** for open fractures sustained in **saltwater** vs **freshwater**?",
+          "options": [
+            "Saltwater: doxycycline (Vibrio) | Freshwater: fluoroquinolone (Aeromonas/Pseudomonas)",
+            "Oral metronidazole for both only",
+            "Vancomycin for both only",
+            "None needed"
+          ],
+          "answerIndex": 0,
+          "rationale": "Targets water-specific aquatic pathogens.",
+          "sources": [
+            {
+              "citation": "JAAOS 2020 Open Fracture Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What severe systemic complication threatens the kidneys after delayed release or crush-related **myonecrosis** in compartment syndrome?",
+          "options": [
+            "Rhabdomyolysis with myoglobinuric acute kidney injury (and hyperkalemia)",
+            "Isolated diabetes insipidus",
+            "Thyroid storm",
+            "Cholelithiasis"
+          ],
+          "answerIndex": 0,
+          "rationale": "Monitor urine output, CK, potassium, and aggressive IV hydration.",
+          "sources": [
+            {
+              "citation": "PMC4110398 Acute Compartment Syndrome",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "ortho-compartment-open-fx-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "When is the **definitive Gustilo-Anderson grade** of an open fracture formally established?",
+          "options": [
+            "By ambulance driver on scene",
+            "Intra-operatively in the OT after surgical exploration and debridement",
+            "From pre-op skin photo alone",
+            "6 weeks later in clinic"
+          ],
+          "answerIndex": 1,
+          "rationale": "Deep stripping, contamination, and energy determine final grade — treat high-energy/dirty wounds aggressively upfront.",
+          "sources": [
+            {
+              "citation": "Orthobullets Gustilo Classification",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["ortho-compartment-open-fx-q01","ortho-compartment-open-fx-q02","ortho-compartment-open-fx-q03","ortho-compartment-open-fx-q04","ortho-compartment-open-fx-q05","ortho-compartment-open-fx-q06","ortho-compartment-open-fx-q07","ortho-compartment-open-fx-q08","ortho-compartment-open-fx-q09","ortho-compartment-open-fx-q10","ortho-compartment-open-fx-q11","ortho-compartment-open-fx-q12"],
+      "testPoolIds": [
+        "ortho-compartment-open-fx-q01",
+        "ortho-compartment-open-fx-q02",
+        "ortho-compartment-open-fx-q03",
+        "ortho-compartment-open-fx-q04",
+        "ortho-compartment-open-fx-q05",
+        "ortho-compartment-open-fx-q06",
+        "ortho-compartment-open-fx-q07",
+        "ortho-compartment-open-fx-q08",
+        "ortho-compartment-open-fx-q09",
+        "ortho-compartment-open-fx-q10",
+        "ortho-compartment-open-fx-q11",
+        "ortho-compartment-open-fx-q12"
+      ],
       "phrases": [
-        {"intent": "Ask if toes/fingers feel numb or tingly", "lang": "Bengali", "native": "হাত বা পায়ের আঙুল ঝিনঝিন করছে বা অবশ লাগছে?", "romanized": "Hat ba payer angul jhinjhin korchhe ba obosh lagchhe?", "en": "Do your fingers or toes feel tingly or numb?", "region": "WB"},
-        {"intent": "Ask if pain is getting worse inside plaster", "lang": "Assamese", "native": "প্লাষ্টাৰৰ ভিতৰত বিষ বাঢ়ি গৈছে নেকি?", "romanized": "Plaster-or bhitorot bix barhi goise neki?", "en": "Is the pain getting worse inside the plaster cast?", "region": "AS"}
+        {
+          "intent": "Ask if toes/fingers feel numb or tingly",
+          "lang": "Bengali",
+          "native": "হাত বা পায়ের আঙুল ঝিনঝিন করছে বা অবশ লাগছে?",
+          "romanized": "Hat ba payer angul jhinjhin korchhe ba obosh lagchhe?",
+          "en": "Do your fingers or toes feel tingly or numb?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask if pain is getting worse inside plaster",
+          "lang": "Assamese",
+          "native": "প্লাষ্টাৰৰ ভিতৰত বিষ বাঢ়ি গৈছে নেকি?",
+          "romanized": "Plaster-or bhitorot bix barhi goise neki?",
+          "en": "Is the pain getting worse inside the plaster cast?",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["ACS: Pain + passive stretch earliest | Pulseless = LATE | ΔP = DBP − ICP ≤30 mmHg", "Cut cast + padding to skin + HEART level | Gustilo IIIC = arterial injury"]}
+      "cheatCard": {
+        "quickRefs": [
+          "ACS: Pain + passive stretch earliest | Pulseless = LATE | ΔP = DBP − ICP ≤30 mmHg",
+          "Cut cast + padding to skin + HEART level | Gustilo IIIC = arterial injury"
+        ]
+      }
     },
     {
       "id": "psych-heme-delirium-transfusion",
@@ -353,7 +1730,9 @@
       "subject": "Psychiatry & Transfusion Medicine",
       "wing": "Tier 3",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 24,
       "briefing": [
         {
@@ -362,20 +1741,48 @@
           "body": "**Confusion Assessment Method (CAM):** Delirium requires **(1) Acute onset & fluctuating course** AND **(2) Inattention**, PLUS either **(3) Disorganized thinking** OR **(4) Altered level of consciousness**. Always rule out **hypoxia, hypoglycemia, sepsis, urinary retention/constipation, pain, electrolytes, and anticholinergic/benzo meds** first.",
           "svgId": "svg-delirium-trali-taco",
           "table": {
-            "headers": ["Syndrome / Score", "Key Threshold / Ward Rule"],
+            "headers": [
+              "Syndrome / Score",
+              "Key Threshold / Ward Rule"
+            ],
             "rows": [
-              ["Alcohol Withdrawal Timeline", "Tremors ~6–24 hr · Hallucinosis ~12–24 hr · Seizures ~24–48 hr · **Delirium Tremens (DTs)** ~48–96 hr (delirium + autonomic storm)."],
-              ["CIWA-Ar Severity", "`< 8`: mild (usually no meds) · `8–15`: moderate · **`> 15`: severe** (high seizure/DT risk)."],
-              ["Wernicke Prevention (CRITICAL)", "**Give parenteral Thiamine (`100 mg` IV/IM prophylaxis; `500 mg` IV q8h × 3–5 d if suspected Wernicke's — confusion, ataxia, nystagmus/ophthalmoplegia) BEFORE IV dextrose!** Check/replete **Mg2+**."],
-              ["Benzodiazepine Choice", "First-line for alcohol withdrawal/DTs. Prefer **Lorazepam** in **hepatic impairment / elderly** (glucuronidation only; no active metabolites vs diazepam/chlordiazepoxide)."],
-              ["Non-Alcohol Agitation", "Avoid benzos (worsen non-alcohol delirium!). Reorient, glasses/hearing aids, remove unnecessary lines; if dangerous agitation → low-dose haloperidol after **QTc check**."]
+              [
+                "Alcohol Withdrawal Timeline",
+                "Tremors ~6–24 hr · Hallucinosis ~12–24 hr · Seizures ~24–48 hr · **Delirium Tremens (DTs)** ~48–96 hr (delirium + autonomic storm)."
+              ],
+              [
+                "CIWA-Ar Severity",
+                "`< 8`: mild (usually no meds) · `8–15`: moderate · **`> 15`: severe** (high seizure/DT risk)."
+              ],
+              [
+                "Wernicke Prevention (CRITICAL)",
+                "**Give parenteral Thiamine (`100 mg` IV/IM prophylaxis; `500 mg` IV q8h × 3–5 d if suspected Wernicke's — confusion, ataxia, nystagmus/ophthalmoplegia) BEFORE IV dextrose!** Check/replete **Mg2+**."
+              ],
+              [
+                "Benzodiazepine Choice",
+                "First-line for alcohol withdrawal/DTs. Prefer **Lorazepam** in **hepatic impairment / elderly** (glucuronidation only; no active metabolites vs diazepam/chlordiazepoxide)."
+              ],
+              [
+                "Non-Alcohol Agitation",
+                "Avoid benzos (worsen non-alcohol delirium!). Reorient, glasses/hearing aids, remove unnecessary lines; if dangerous agitation → low-dose haloperidol after **QTc check**."
+              ]
             ]
           },
-          "qualifiers": ["Confirm institutional CIWA-Ar symptom-triggered vs front-loading benzodiazepine protocol and QTc cutoffs locally."],
+          "qualifiers": [
+            "Confirm institutional CIWA-Ar symptom-triggered vs front-loading benzodiazepine protocol and QTc cutoffs locally."
+          ],
           "seniorTrap": "Hanging **`5% Dextrose` first** in a malnourished alcoholic post-op patient **without parenteral thiamine** precipitates acute **Wernicke's encephalopathy**.",
           "sources": [
-            {"citation": "Delirium Tremens Assessment & Management (PMC6286444) & MDCalc CIWA-Ar", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "SA Health Acute Hospital Alcohol Withdrawal Guideline", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "Delirium Tremens Assessment & Management (PMC6286444) & MDCalc CIWA-Ar",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "SA Health Acute Hospital Alcohol Withdrawal Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         },
         {
@@ -383,23 +1790,60 @@
           "title": "Acute Transfusion Reactions — AHTR, TRALI vs TACO",
           "body": "**First move for ANY suspected transfusion reaction:** **STOP the transfusion immediately**, keep IV access patent with **0.9% normal saline** (fresh tubing), check vitals, **verify patient wristband vs blood-bag label at bedside**, and send bag/tubing + post-transfusion blood & urine to blood bank.",
           "table": {
-            "headers": ["Feature", "TRALI", "TACO (Revised ISBT 2019)"],
+            "headers": [
+              "Feature",
+              "TRALI",
+              "TACO (Revised ISBT 2019)"
+            ],
             "rows": [
-              ["Mechanism", "Non-cardiogenic neutrophil endothelial lung injury (donor anti-HLA/HNA or two-hit)", "Hydrostatic cardiogenic volume overload"],
-              ["Onset Window", "During or **within 6 hours** of transfusion", "During or **up to 12 hours** of transfusion"],
-              ["Blood Pressure & JVP", "**Hypotension**, fever, **normal/flat JVP**", "**Hypertension**, widened pulse pressure, **distended JVP**"],
-              ["BNP & Fluid Balance", "Normal/low BNP; neutral/negative balance", "**Elevated BNP (>1.5× pre-transfusion)**; positive fluid balance"],
-              ["Specific Treatment", "O2 / ventilatory support — **DO NOT give diuretics!**", "Sit upright, O2, **IV loop diuretic (furosemide)**"]
+              [
+                "Mechanism",
+                "Non-cardiogenic neutrophil endothelial lung injury (donor anti-HLA/HNA or two-hit)",
+                "Hydrostatic cardiogenic volume overload"
+              ],
+              [
+                "Onset Window",
+                "During or **within 6 hours** of transfusion",
+                "During or **up to 12 hours** of transfusion"
+              ],
+              [
+                "Blood Pressure & JVP",
+                "**Hypotension**, fever, **normal/flat JVP**",
+                "**Hypertension**, widened pulse pressure, **distended JVP**"
+              ],
+              [
+                "BNP & Fluid Balance",
+                "Normal/low BNP; neutral/negative balance",
+                "**Elevated BNP (>1.5× pre-transfusion)**; positive fluid balance"
+              ],
+              [
+                "Specific Treatment",
+                "O2 / ventilatory support — **DO NOT give diuretics!**",
+                "Sit upright, O2, **IV loop diuretic (furosemide)**"
+              ]
             ]
           },
           "checklist": {
-            "steps": ["**Acute Hemolytic Transfusion Reaction (AHTR):** Usually **ABO clerical mismatch** → fever, chills, flank/back pain, hemoglobinuria, hypotension, DIC, AKI → aggressive **0.9% NS** to maintain urine output + blood bank/ICU escalation.", "**FNHTR vs Mild Allergic:** Isolated mild urticaria/pruritus without respiratory/hemodynamic signs → pause, antihistamine, check blood bank SOP; fever + hypotension/back pain = **treat as AHTR/bacterial contamination until excluded**!"]
+            "steps": [
+              "**Acute Hemolytic Transfusion Reaction (AHTR):** Usually **ABO clerical mismatch** → fever, chills, flank/back pain, hemoglobinuria, hypotension, DIC, AKI → aggressive **0.9% NS** to maintain urine output + blood bank/ICU escalation.",
+              "**FNHTR vs Mild Allergic:** Isolated mild urticaria/pruritus without respiratory/hemodynamic signs → pause, antihistamine, check blood bank SOP; fever + hypotension/back pain = **treat as AHTR/bacterial contamination until excluded**!"
+            ]
           },
-          "qualifiers": ["Confirm hospital blood-bank reaction form, DAT/Coombs, free hemoglobin, and urine output targets locally."],
+          "qualifiers": [
+            "Confirm hospital blood-bank reaction form, DAT/Coombs, free hemoglobin, and urine output targets locally."
+          ],
           "seniorTrap": "Giving **IV furosemide** to a hypotensive **TRALI** patient thinking 'pulmonary edema = fluid overload' worsens shock and mortality.",
           "sources": [
-            {"citation": "TRALI — StatPearls (NBK507846) & PMC6324877", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "Revised International Surveillance Case Definition of TACO (ISBT/IHN/AABB 2019)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "TRALI — StatPearls (NBK507846) & PMC6324877",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "Revised International Surveillance Case Definition of TACO (ISBT/IHN/AABB 2019)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -412,24 +1856,73 @@
             "n1": {
               "vitals": "51M POD 2 laparotomy | Cirrhosis | Tremor, drenching sweats, CIWA-Ar 18 | BG 58 mg/dL",
               "prompt": "Heavy daily drinker develops severe agitation, tremor, and low blood glucose 48 hr post-op. Intern hangs `50% Dextrose` immediately without thiamine and orders diazepam.",
-              "meters": {"stability": 55, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 55,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Give IV Thiamine (100–500 mg) BEFORE/WITH dextrose + IV Lorazepam (safer in cirrhosis) + check Mg2+", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "Thiamine before glucose prevents Wernicke's encephalopathy; lorazepam avoids active metabolites in cirrhosis!"},
-                {"label": "Push 50% dextrose alone first and skip thiamine until morning", "nextNode": "n1_bad", "delta": {"stability": -30, "trust": -30, "clockMin": 10}, "hint": "Glucose load depletes remaining thiamine cofactors and triggers acute Wernicke's encephalopathy!"}
+                {
+                  "label": "Give IV Thiamine (100–500 mg) BEFORE/WITH dextrose + IV Lorazepam (safer in cirrhosis) + check Mg2+",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Thiamine before glucose prevents Wernicke's encephalopathy; lorazepam avoids active metabolites in cirrhosis!"
+                },
+                {
+                  "label": "Push 50% dextrose alone first and skip thiamine until morning",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -30,
+                    "trust": -30,
+                    "clockMin": 10
+                  },
+                  "hint": "Glucose load depletes remaining thiamine cofactors and triggers acute Wernicke's encephalopathy!"
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Senior catches the dextrose syringe — administers IV thiamine immediately and switches to lorazepam.",
               "choices": [
-                {"label": "Give IV thiamine + glucose + lorazepam + check Mg2+ & electrolytes", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 3}, "hint": "Always pair thiamine before/with dextrose in AUD."}
+                {
+                  "label": "Give IV thiamine + glucose + lorazepam + check Mg2+ & electrolytes",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 5,
+                    "clockMin": 3
+                  },
+                  "hint": "Always pair thiamine before/with dextrose in AUD."
+                }
               ]
             },
             "n2": {
               "vitals": "Next bed: 74F | 3 hr after 2nd unit PRBCs | Dyspnea, SpO2 86%, BP 178/98, JVP +6 cm, basal crackles",
               "prompt": "Chest X-ray shows bilateral pulmonary edema. Differentiate **TACO vs TRALI** and act now.",
               "choices": [
-                {"label": "STOP transfusion, keep line w/ 0.9% NS, sit upright + O2 + IV Furosemide (TACO: high BP + distended JVP + ≤12 hr)", "nextNode": "n3", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "Hypertension + raised JVP points to TACO (unlike hypotensive flat-JVP TRALI)!"},
-                {"label": "Continue transfusion fast and push 2 L normal saline bolus", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 10}, "hint": "Worsens hydrostatic pulmonary edema rapidly!"}
+                {
+                  "label": "STOP transfusion, keep line w/ 0.9% NS, sit upright + O2 + IV Furosemide (TACO: high BP + distended JVP + ≤12 hr)",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Hypertension + raised JVP points to TACO (unlike hypotensive flat-JVP TRALI)!"
+                },
+                {
+                  "label": "Continue transfusion fast and push 2 L normal saline bolus",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -35,
+                    "clockMin": 10
+                  },
+                  "hint": "Worsens hydrostatic pulmonary edema rapidly!"
+                }
               ]
             },
             "n3_fail": {
@@ -443,33 +1936,399 @@
               "debrief": "Thiamine BEFORE dextrose + lorazepam in cirrhosis | Stop transfusion first; TACO = high BP/JVP + diuretic."
             }
           },
-          "sources": [{"citation": "PMC6286444 / SA Health Alcohol Guideline & ISBT TACO 2019", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "PMC6286444 / SA Health Alcohol Guideline & ISBT TACO 2019",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "psych-heme-delirium-transfusion-f01", "type": "flashcard", "front": "State the **4 CAM (Confusion Assessment Method)** features required to diagnose delirium.", "back": "Must have **(1) Acute onset & fluctuating course** AND **(2) Inattention**, PLUS either **(3) Disorganized thinking** OR **(4) Altered level of consciousness**.", "sources": [{"citation": "Delirium Management Review (PMC6286444)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-f02", "type": "flashcard", "front": "Compare **TRALI** vs **TACO** on **onset window, BP, JVP, and diuretic use**.", "back": "**TRALI:** `≤ 6 hr`, **hypotension**, **flat/normal JVP**, normal BNP, **NO diuretics**.\n**TACO (ISBT 2019):** `≤ 12 hr`, **hypertension**, **distended JVP**, BNP >1.5× baseline, **responds to IV loop diuretic**.", "sources": [{"citation": "StatPearls TRALI NBK507846 & ISBT TACO 2019", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-s01", "type": "sequence", "prompt": "Order the immediate steps for **ANY suspected acute blood transfusion reaction**.", "orderedItems": ["STOP the blood transfusion immediately", "Keep IV line open with 0.9% normal saline (new tubing)", "Assess ABCDE vitals & check patient wristband vs blood-bag label", "Notify blood bank & send bag, tubing, post-reaction blood & urine", "Treat specific syndrome (AHTR hydration vs TACO diuretic vs TRALI O2 support)"], "sources": [{"citation": "Transfusion Safety Standards", "badge": "Textbook", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-l01", "type": "loadout", "scenario": "Malnourished cirrhotic surgical patient in severe alcohol withdrawal (CIWA-Ar 19) with capillary BG 54 mg/dL.", "slots": [{"key": "vit", "label": "Mandatory Vitamin BEFORE/WITH Dextrose", "options": ["Parenteral Thiamine (100–500 mg IV)", "Oral vitamin C only", "Skip vitamins"]}, {"key": "bzd", "label": "Preferred Benzodiazepine in Liver Failure", "options": ["Lorazepam (glucuronidation only)", "Long-acting chlordiazepoxide", "Haloperidol monotherapy"]}, {"key": "elec", "label": "Key Cofactor Electrolyte to Check/Replete", "options": ["Magnesium (Mg2+)", "Hypercalcemia induction", "Iron dextran"]}], "answerMap": {"vit": "Parenteral Thiamine (100–500 mg IV)", "bzd": "Lorazepam (glucuronidation only)", "elec": "Magnesium (Mg2+)"}, "rationale": "Exact SA Health / PMC6286444 severe alcohol withdrawal protocol in hepatic disease.", "sources": [{"citation": "PMC6286444 & SA Health Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q01", "type": "mcq", "testOnly": false, "prompt": "Why must **parenteral thiamine** be given **BEFORE (or simultaneously with) IV dextrose** in a malnourished or alcohol-dependent patient?", "options": ["Prevents precipitating acute Wernicke's encephalopathy (glucose metabolism consumes remaining thiamine)", "Prevents hyperkalemia", "Increases insulin half-life", "Prevents blood transfusion reaction"], "answerIndex": 0, "rationale": "Thiamine is an essential cofactor for pyruvate dehydrogenase and alpha-ketoglutarate dehydrogenase.", "sources": [{"citation": "SA Health Guideline / PMC6286444", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q02", "type": "mcq", "testOnly": false, "prompt": "What is the **VERY FIRST action** when a patient develops fever, flank pain, or dyspnea 10 minutes into a PRBC transfusion?", "options": ["Slow drip to half speed", "STOP the transfusion immediately and keep line open with 0.9% normal saline", "Give oral paracetamol and finish unit", "Flush remaining blood in tubing quickly"], "answerIndex": 1, "rationale": "Severity of ABO acute hemolytic reaction correlates directly with volume of incompatible blood infused.", "sources": [{"citation": "Transfusion Medicine Standards", "badge": "Textbook", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q03", "type": "mcq", "testOnly": false, "prompt": "Under the **revised ISBT/IHN/AABB (2019) surveillance definition**, within what time window after transfusion can **TACO** present?", "options": ["Only during first 5 minutes", "Strictly within 1 hour", "During or up to 12 hours after transfusion", "After 7 days only"], "answerIndex": 2, "rationale": "Revised from 6 hr to 12 hr in 2019 (whereas TRALI onset is within 6 hr).", "sources": [{"citation": "ISBT/IHN/AABB Revised TACO Definition (2019)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q04", "type": "mcq", "testOnly": true, "prompt": "Which **benzodiazepine** is preferred for **alcohol withdrawal** in patients with **significant hepatic impairment** (INR ≥ 1.5, high bilirubin, low albumin)?", "options": ["Diazepam", "Chlordiazepoxide", "Midazolam infusion", "Lorazepam (metabolized via glucuronidation without active hepatic metabolites)"], "answerIndex": 3, "rationale": "Avoids prolonged accumulation/overshoot sedation seen with long-acting oxidized benzos.", "sources": [{"citation": "SA Health Alcohol Withdrawal Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q05", "type": "mcq", "testOnly": true, "prompt": "Which **CIWA-Ar score** threshold defines **severe alcohol withdrawal** (and predicts higher risk of seizures and delirium tremens)?", "options": ["> 15", "< 3", "4–6", "0"], "answerIndex": 0, "rationale": "CIWA-Ar: <8 mild, 8–15 moderate, >15 severe.", "sources": [{"citation": "PMC6286444 / MDCalc CIWA-Ar", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q06", "type": "mcq", "testOnly": true, "prompt": "Patient develops acute hypoxia, bilateral infiltrates, **hypotension**, fever, and **flat JVP** 2 hours after plasma transfusion (**TRALI**). Why should **diuretics be AVOIDED**?", "options": ["TRALI is non-cardiogenic endothelial permeability edema — diuretics worsen hypotension/shock", "Diuretics cause ABO mismatch", "Furosemide raises BNP", "Patient is hypervolemic"], "answerIndex": 0, "rationale": "Unlike TACO, TRALI patients are not volume overloaded.", "sources": [{"citation": "StatPearls: TRALI (NBK507846)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q07", "type": "mcq", "testOnly": true, "prompt": "Which **two CAM features** are BOTH mandatory (alongside either disorganized thinking OR altered consciousness) to diagnose **delirium**?", "options": ["Hallucinations + fever", "Acute onset/fluctuating course + inattention", "Hypertension + tremor", "Elevated CRP + leukocytosis"], "answerIndex": 1, "rationale": "Feature 1 + Feature 2 + (Feature 3 or Feature 4).", "sources": [{"citation": "PMC6286444 Delirium Review", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q08", "type": "mcq", "testOnly": true, "prompt": "What **single commonest root cause** accounts for fatal **acute hemolytic transfusion reactions (AHTR)**?", "options": ["Clerical / bedside patient-identification mismatch (wrong blood to wrong patient)", "Warming blood to 37°C", "Using an 18G cannula", "Transfusing over 2 hours"], "answerIndex": 0, "rationale": "Strict two-person bedside wristband/bag verification prevents ABO incompatibility.", "sources": [{"citation": "Transfusion Safety Standards", "badge": "Textbook", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q09", "type": "mcq", "testOnly": true, "prompt": "Typical **IV thiamine regimen** used when **Wernicke's encephalopathy** is suspected (confusion, ataxia, nystagmus/ophthalmoplegia)?", "options": ["5 mg oral once", "500 mg IV three times daily (q8h) for 3–5 days", "10 mg IM weekly", "Topical cream"], "answerIndex": 1, "rationale": "Higher parenteral loading crosses the blood-brain barrier (vs 100 mg prophylaxis).", "sources": [{"citation": "SA Health Guideline / EM Cases", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q10", "type": "mcq", "testOnly": true, "prompt": "What **BNP threshold** supports **TACO** under the **ISBT 2019** revised case definition?", "options": ["Undetectable BNP = 0", "Any value < 10 pg/mL", "BNP or NT-proBNP > 1.5 times the pre-transfusion value (and above age reference)", "BNP drop of 50%"], "answerIndex": 2, "rationale": "Paired with acute respiratory distress, pulmonary edema, cardiovascular overload, and positive fluid balance.", "sources": [{"citation": "ISBT/IHN/AABB Revised TACO Definition (2019)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q11", "type": "mcq", "testOnly": true, "prompt": "Before giving **IV/IM haloperidol** for severe non-alcohol postoperative agitation threatening line removal, what ECG interval must be checked?", "options": ["PR interval only", "QRS axis only", "U wave amplitude", "QTc interval (avoid if prolonged, e.g., ≥ 500 ms, due to Torsades risk)"], "answerIndex": 3, "rationale": "Also correct hypokalemia and hypomagnesemia first.", "sources": [{"citation": "Hospital Delirium Safety Standards", "badge": "Textbook", "verified": true}]},
-        {"id": "psych-heme-delirium-transfusion-q12", "type": "mcq", "testOnly": true, "prompt": "Why should **benzodiazepines** generally be **AVOIDED** in routine **non-alcohol postoperative delirium**?", "options": ["They paradoxically worsen and prolong non-alcohol delirium", "They cure delirium permanently in 5 minutes", "They prevent wound infection", "They raise hemoglobin"], "answerIndex": 0, "rationale": "Reserve benzodiazepines for alcohol/sedative withdrawal or catatonia.", "sources": [{"citation": "ICU / Post-Op Delirium Guidelines", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "psych-heme-delirium-transfusion-f01",
+          "type": "flashcard",
+          "front": "State the **4 CAM (Confusion Assessment Method)** features required to diagnose delirium.",
+          "back": "Must have **(1) Acute onset & fluctuating course** AND **(2) Inattention**, PLUS either **(3) Disorganized thinking** OR **(4) Altered level of consciousness**.",
+          "sources": [
+            {
+              "citation": "Delirium Management Review (PMC6286444)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-f02",
+          "type": "flashcard",
+          "front": "Compare **TRALI** vs **TACO** on **onset window, BP, JVP, and diuretic use**.",
+          "back": "**TRALI:** `≤ 6 hr`, **hypotension**, **flat/normal JVP**, normal BNP, **NO diuretics**.\n**TACO (ISBT 2019):** `≤ 12 hr`, **hypertension**, **distended JVP**, BNP >1.5× baseline, **responds to IV loop diuretic**.",
+          "sources": [
+            {
+              "citation": "StatPearls TRALI NBK507846 & ISBT TACO 2019",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-s01",
+          "type": "sequence",
+          "prompt": "Order the immediate steps for **ANY suspected acute blood transfusion reaction**.",
+          "orderedItems": [
+            "STOP the blood transfusion immediately",
+            "Keep IV line open with 0.9% normal saline (new tubing)",
+            "Assess ABCDE vitals & check patient wristband vs blood-bag label",
+            "Notify blood bank & send bag, tubing, post-reaction blood & urine",
+            "Treat specific syndrome (AHTR hydration vs TACO diuretic vs TRALI O2 support)"
+          ],
+          "sources": [
+            {
+              "citation": "Transfusion Safety Standards",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-l01",
+          "type": "loadout",
+          "scenario": "Malnourished cirrhotic surgical patient in severe alcohol withdrawal (CIWA-Ar 19) with capillary BG 54 mg/dL.",
+          "slots": [
+            {
+              "key": "vit",
+              "label": "Mandatory Vitamin BEFORE/WITH Dextrose",
+              "options": [
+                "Parenteral Thiamine (100–500 mg IV)",
+                "Oral vitamin C only",
+                "Skip vitamins"
+              ]
+            },
+            {
+              "key": "bzd",
+              "label": "Preferred Benzodiazepine in Liver Failure",
+              "options": [
+                "Lorazepam (glucuronidation only)",
+                "Long-acting chlordiazepoxide",
+                "Haloperidol monotherapy"
+              ]
+            },
+            {
+              "key": "elec",
+              "label": "Key Cofactor Electrolyte to Check/Replete",
+              "options": [
+                "Magnesium (Mg2+)",
+                "Hypercalcemia induction",
+                "Iron dextran"
+              ]
+            }
+          ],
+          "answerMap": {
+            "vit": "Parenteral Thiamine (100–500 mg IV)",
+            "bzd": "Lorazepam (glucuronidation only)",
+            "elec": "Magnesium (Mg2+)"
+          },
+          "rationale": "Exact SA Health / PMC6286444 severe alcohol withdrawal protocol in hepatic disease.",
+          "sources": [
+            {
+              "citation": "PMC6286444 & SA Health Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Why must **parenteral thiamine** be given **BEFORE (or simultaneously with) IV dextrose** in a malnourished or alcohol-dependent patient?",
+          "options": [
+            "Prevents precipitating acute Wernicke's encephalopathy (glucose metabolism consumes remaining thiamine)",
+            "Prevents hyperkalemia",
+            "Increases insulin half-life",
+            "Prevents blood transfusion reaction"
+          ],
+          "answerIndex": 0,
+          "rationale": "Thiamine is an essential cofactor for pyruvate dehydrogenase and alpha-ketoglutarate dehydrogenase.",
+          "sources": [
+            {
+              "citation": "SA Health Guideline / PMC6286444",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "What is the **VERY FIRST action** when a patient develops fever, flank pain, or dyspnea 10 minutes into a PRBC transfusion?",
+          "options": [
+            "Slow drip to half speed",
+            "STOP the transfusion immediately and keep line open with 0.9% normal saline",
+            "Give oral paracetamol and finish unit",
+            "Flush remaining blood in tubing quickly"
+          ],
+          "answerIndex": 1,
+          "rationale": "Severity of ABO acute hemolytic reaction correlates directly with volume of incompatible blood infused.",
+          "sources": [
+            {
+              "citation": "Transfusion Medicine Standards",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Under the **revised ISBT/IHN/AABB (2019) surveillance definition**, within what time window after transfusion can **TACO** present?",
+          "options": [
+            "Only during first 5 minutes",
+            "Strictly within 1 hour",
+            "During or up to 12 hours after transfusion",
+            "After 7 days only"
+          ],
+          "answerIndex": 2,
+          "rationale": "Revised from 6 hr to 12 hr in 2019 (whereas TRALI onset is within 6 hr).",
+          "sources": [
+            {
+              "citation": "ISBT/IHN/AABB Revised TACO Definition (2019)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **benzodiazepine** is preferred for **alcohol withdrawal** in patients with **significant hepatic impairment** (INR ≥ 1.5, high bilirubin, low albumin)?",
+          "options": [
+            "Diazepam",
+            "Chlordiazepoxide",
+            "Midazolam infusion",
+            "Lorazepam (metabolized via glucuronidation without active hepatic metabolites)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Avoids prolonged accumulation/overshoot sedation seen with long-acting oxidized benzos.",
+          "sources": [
+            {
+              "citation": "SA Health Alcohol Withdrawal Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **CIWA-Ar score** threshold defines **severe alcohol withdrawal** (and predicts higher risk of seizures and delirium tremens)?",
+          "options": [
+            "> 15",
+            "< 3",
+            "4–6",
+            "0"
+          ],
+          "answerIndex": 0,
+          "rationale": "CIWA-Ar: <8 mild, 8–15 moderate, >15 severe.",
+          "sources": [
+            {
+              "citation": "PMC6286444 / MDCalc CIWA-Ar",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Patient develops acute hypoxia, bilateral infiltrates, **hypotension**, fever, and **flat JVP** 2 hours after plasma transfusion (**TRALI**). Why should **diuretics be AVOIDED**?",
+          "options": [
+            "TRALI is non-cardiogenic endothelial permeability edema — diuretics worsen hypotension/shock",
+            "Diuretics cause ABO mismatch",
+            "Furosemide raises BNP",
+            "Patient is hypervolemic"
+          ],
+          "answerIndex": 0,
+          "rationale": "Unlike TACO, TRALI patients are not volume overloaded.",
+          "sources": [
+            {
+              "citation": "StatPearls: TRALI (NBK507846)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **two CAM features** are BOTH mandatory (alongside either disorganized thinking OR altered consciousness) to diagnose **delirium**?",
+          "options": [
+            "Hallucinations + fever",
+            "Acute onset/fluctuating course + inattention",
+            "Hypertension + tremor",
+            "Elevated CRP + leukocytosis"
+          ],
+          "answerIndex": 1,
+          "rationale": "Feature 1 + Feature 2 + (Feature 3 or Feature 4).",
+          "sources": [
+            {
+              "citation": "PMC6286444 Delirium Review",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **single commonest root cause** accounts for fatal **acute hemolytic transfusion reactions (AHTR)**?",
+          "options": [
+            "Clerical / bedside patient-identification mismatch (wrong blood to wrong patient)",
+            "Warming blood to 37°C",
+            "Using an 18G cannula",
+            "Transfusing over 2 hours"
+          ],
+          "answerIndex": 0,
+          "rationale": "Strict two-person bedside wristband/bag verification prevents ABO incompatibility.",
+          "sources": [
+            {
+              "citation": "Transfusion Safety Standards",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Typical **IV thiamine regimen** used when **Wernicke's encephalopathy** is suspected (confusion, ataxia, nystagmus/ophthalmoplegia)?",
+          "options": [
+            "5 mg oral once",
+            "500 mg IV three times daily (q8h) for 3–5 days",
+            "10 mg IM weekly",
+            "Topical cream"
+          ],
+          "answerIndex": 1,
+          "rationale": "Higher parenteral loading crosses the blood-brain barrier (vs 100 mg prophylaxis).",
+          "sources": [
+            {
+              "citation": "SA Health Guideline / EM Cases",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **BNP threshold** supports **TACO** under the **ISBT 2019** revised case definition?",
+          "options": [
+            "Undetectable BNP = 0",
+            "Any value < 10 pg/mL",
+            "BNP or NT-proBNP > 1.5 times the pre-transfusion value (and above age reference)",
+            "BNP drop of 50%"
+          ],
+          "answerIndex": 2,
+          "rationale": "Paired with acute respiratory distress, pulmonary edema, cardiovascular overload, and positive fluid balance.",
+          "sources": [
+            {
+              "citation": "ISBT/IHN/AABB Revised TACO Definition (2019)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Before giving **IV/IM haloperidol** for severe non-alcohol postoperative agitation threatening line removal, what ECG interval must be checked?",
+          "options": [
+            "PR interval only",
+            "QRS axis only",
+            "U wave amplitude",
+            "QTc interval (avoid if prolonged, e.g., ≥ 500 ms, due to Torsades risk)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Also correct hypokalemia and hypomagnesemia first.",
+          "sources": [
+            {
+              "citation": "Hospital Delirium Safety Standards",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psych-heme-delirium-transfusion-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Why should **benzodiazepines** generally be **AVOIDED** in routine **non-alcohol postoperative delirium**?",
+          "options": [
+            "They paradoxically worsen and prolong non-alcohol delirium",
+            "They cure delirium permanently in 5 minutes",
+            "They prevent wound infection",
+            "They raise hemoglobin"
+          ],
+          "answerIndex": 0,
+          "rationale": "Reserve benzodiazepines for alcohol/sedative withdrawal or catatonia.",
+          "sources": [
+            {
+              "citation": "ICU / Post-Op Delirium Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["psych-heme-delirium-transfusion-q01","psych-heme-delirium-transfusion-q02","psych-heme-delirium-transfusion-q03","psych-heme-delirium-transfusion-q04","psych-heme-delirium-transfusion-q05","psych-heme-delirium-transfusion-q06","psych-heme-delirium-transfusion-q07","psych-heme-delirium-transfusion-q08","psych-heme-delirium-transfusion-q09","psych-heme-delirium-transfusion-q10","psych-heme-delirium-transfusion-q11","psych-heme-delirium-transfusion-q12"],
+      "testPoolIds": [
+        "psych-heme-delirium-transfusion-q01",
+        "psych-heme-delirium-transfusion-q02",
+        "psych-heme-delirium-transfusion-q03",
+        "psych-heme-delirium-transfusion-q04",
+        "psych-heme-delirium-transfusion-q05",
+        "psych-heme-delirium-transfusion-q06",
+        "psych-heme-delirium-transfusion-q07",
+        "psych-heme-delirium-transfusion-q08",
+        "psych-heme-delirium-transfusion-q09",
+        "psych-heme-delirium-transfusion-q10",
+        "psych-heme-delirium-transfusion-q11",
+        "psych-heme-delirium-transfusion-q12"
+      ],
       "phrases": [
-        {"intent": "Ask attendant about daily alcohol habit", "lang": "Bengali", "native": "উনি কি প্রতিদিন মদ খান? শেষ কবে খেয়েছেন?", "romanized": "Uni ki protidin mod khan? Shesh kobe kheyechhen?", "en": "Does he/she drink alcohol daily? When was the last drink?", "region": "WB"},
-        {"intent": "Ask patient if feeling breathless/chills during blood transfusion", "lang": "Assamese", "native": "তেজ চলি থাকোঁতে উশাহ ল'বলৈ কষ্ট বা কঁপনি উঠিছে নেকি?", "romanized": "Tez soli thakote uxah loboloi koshto ba koponi uthise neki?", "en": "Are you feeling short of breath or having chills while blood is running?", "region": "AS"}
+        {
+          "intent": "Ask attendant about daily alcohol habit",
+          "lang": "Bengali",
+          "native": "উনি কি প্রতিদিন মদ খান? শেষ কবে খেয়েছেন?",
+          "romanized": "Uni ki protidin mod khan? Shesh kobe kheyechhen?",
+          "en": "Does he/she drink alcohol daily? When was the last drink?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask patient if feeling breathless/chills during blood transfusion",
+          "lang": "Assamese",
+          "native": "তেজ চলি থাকোঁতে উশাহ ল'বলৈ কষ্ট বা কঁপনি উঠিছে নেকি?",
+          "romanized": "Tez soli thakote uxah loboloi koshto ba koponi uthise neki?",
+          "en": "Are you feeling short of breath or having chills while blood is running?",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["CAM: (1+2)+(3 or 4) | Alcohol: Thiamine BEFORE dextrose + Lorazepam in cirrhosis", "Transfusion reaction: STOP FIRST + 0.9% NS | TRALI ≤6h low BP (NO diuretic) vs TACO ≤12h high BP/JVP"]}
+      "cheatCard": {
+        "quickRefs": [
+          "CAM: (1+2)+(3 or 4) | Alcohol: Thiamine BEFORE dextrose + Lorazepam in cirrhosis",
+          "Transfusion reaction: STOP FIRST + 0.9% NS | TRALI ≤6h low BP (NO diuretic) vs TACO ≤12h high BP/JVP"
+        ]
+      }
     }
   ]
 }

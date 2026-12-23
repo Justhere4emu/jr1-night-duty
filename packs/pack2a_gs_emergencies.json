@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2a_gs_emergencies",
-  "packVersion": "1.0.0",
+  "packVersion": "1.0.2",
   "title": "P2a · Acute Abdomen & GI Emergencies",
   "priority": "P2",
   "svgLibrary": {
@@ -17,7 +17,9 @@
       "subject": "General Surgery",
       "wing": "Tier 1",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 20,
       "briefing": [
         {
@@ -26,20 +28,64 @@
           "body": "Clinical risk scores triage suspected appendicitis into low, indeterminate, and high probability — **neither score replaces examination or imaging in equivocal cases**. The **Appendicitis Inflammatory Response (AIR)** score outperforms Alvarado by adding **CRP** and graded rebound/guarding, giving higher specificity and PPV in high-risk adults (ROC ~0.96 vs ~0.82 in external validation cited by WSES).",
           "svgId": "svg-appy-scores",
           "table": {
-            "headers": ["Feature", "Alvarado / MANTRELS (0-10)", "AIR Score (0-12)"],
+            "headers": [
+              "Feature",
+              "Alvarado / MANTRELS (0-10)",
+              "AIR Score (0-12)"
+            ],
             "rows": [
-              ["Low probability", "0-4 (unlikely; safety-net)", "0-4 (outpatient follow-up if well)"],
-              ["Equivocal / indeterminate", "5-6 (observe / image)", "5-8 (image / active observation)"],
-              ["High probability", "7-8 probable / 9-10 very probable", "9-12 (high specificity ~97%, PPV ~88%)"],
-              ["Weighted +2/+3 items", "RLQ tenderness (+2), WBC >10k (+2)", "Rebound/defense (+1/+2/+3), PMN ≥85% (+2), WBC ≥15k (+2), CRP ≥50 mg/L (+2)"]
+              [
+                "Low probability",
+                "0-4 (unlikely; safety-net)",
+                "0-4 (outpatient follow-up if well)"
+              ],
+              [
+                "Equivocal / indeterminate",
+                "5-6 (observe / image)",
+                "5-8 (image / active observation)"
+              ],
+              [
+                "High probability",
+                "7-8 probable / 9-10 very probable",
+                "9-12 (high specificity ~97%, PPV ~88%)"
+              ],
+              [
+                "Weighted +2/+3 items",
+                "RLQ tenderness (+2), WBC >10k (+2)",
+                "Rebound/defense (+1/+2/+3), PMN ≥85% (+2), WBC ≥15k (+2), CRP ≥50 mg/L (+2)"
+              ]
             ]
           },
-          "qualifiers": ["In non-pregnant adults, **CT abdomen/pelvis with IV contrast** is first-line imaging (April 2026 surgical EBM summary). In children and pregnant patients, use ultrasound first and MRI/low-dose imaging per institutional protocol (confirm hospital SOP)."],
+          "qualifiers": [
+            "In non-pregnant adults, **CT abdomen/pelvis with IV contrast** is first-line imaging (April 2026 surgical EBM summary). In children and pregnant patients, use ultrasound first and MRI/low-dose imaging per institutional protocol (confirm hospital SOP)."
+          ],
           "seniorTrap": "Alvarado loses specificity in **children and reproductive-age women** — always exclude ectopic pregnancy, ovarian torsion, and PID before booking a laparotomy.",
           "sources": [
-            {"citation": "WSES Jerusalem Guidelines (World J Emerg Surg 2016/2020) & AIR Validation", "badge": "Guideline / Law", "verified": true},
-            {"citation": "ORMC Acute Appendicitis EBM Guideline (Approved Apr 2026)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Alvarado Score (Ann Emerg Med 1986) / Doctaverse", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "WSES Jerusalem Guidelines (World J Emerg Surg 2016/2020) & AIR Validation",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "ORMC Acute Appendicitis EBM Guideline (Approved Apr 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Alvarado Score (Ann Emerg Med 1986) / Doctaverse",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/appendicitis_ct.webp",
+              "alt": "Coronal CT scan demonstrating acute appendicitis with an appendicolith (circled)",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 4.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:AppendicolithPlainCT.png",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -47,12 +93,25 @@
           "title": "Operative Timing, Antibiotics & Complicated Disease",
           "body": "**Uncomplicated vs complicated:** Complicated appendicitis features **perforation** with phlegmon, abscess, or gross pneumoperitoneum / generalized peritonitis. **Laparoscopic appendectomy** is favored over open when feasible (fewer wound complications, faster oral intake, shorter LOS).",
           "checklist": {
-            "steps": ["**Timing:** When surgery is indicated, operate **within 24 hours of diagnosis** to reduce complications.", "**Uncomplicated post-op antibiotics:** **NOT required** after non-perforated appendectomy (do not improve outcomes).", "**Complicated post-op antibiotics:** With adequate source control, **3–5 days** of post-op antibiotics is sufficient.", "**Intra-abdominal drains:** **Avoid routine** intraperitoneal drains after appendectomy (no abscess reduction; may prolong stay).", "**Peri-appendiceal abscess / phlegmon:** IV antibiotics + image-guided drainage where feasible; consider **interval appendectomy** for recurrent symptoms **and patients > 40 years** (increased appendiceal neoplasm risk).", "**Non-operative option:** Antibiotics-first is an option in selected uncomplicated adults (CODA trial, NEJM 2020) with shared counseling on recurrence — confirm local SOP."]
+            "steps": [
+              "**Timing:** When surgery is indicated, operate **within 24 hours of diagnosis** to reduce complications.",
+              "**Uncomplicated post-op antibiotics:** **NOT required** after non-perforated appendectomy (do not improve outcomes).",
+              "**Complicated post-op antibiotics:** With adequate source control, **3–5 days** of post-op antibiotics is sufficient.",
+              "**Intra-abdominal drains:** **Avoid routine** intraperitoneal drains after appendectomy (no abscess reduction; may prolong stay).",
+              "**Peri-appendiceal abscess / phlegmon:** IV antibiotics + image-guided drainage where feasible; consider **interval appendectomy** for recurrent symptoms **and patients > 40 years** (increased appendiceal neoplasm risk).",
+              "**Non-operative option:** Antibiotics-first is an option in selected uncomplicated adults (CODA trial, NEJM 2020) with shared counseling on recurrence — confirm local SOP."
+            ]
           },
-          "qualifiers": ["Exact empiric antibiotic regimens depend on local hospital antibiogram and renal function — confirm hospital SOP."],
+          "qualifiers": [
+            "Exact empiric antibiotic regimens depend on local hospital antibiogram and renal function — confirm hospital SOP."
+          ],
           "seniorTrap": "Continuing **7–10 days of IV antibiotics** or leaving a pelvic drain routinely after a clean laparoscopic appendectomy adds LOS, C. diff risk, and zero protection.",
           "sources": [
-            {"citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026; citing WSES 2020, CODA 2020, WJES 2024)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026; citing WSES 2020, CODA 2020, WJES 2024)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -65,23 +124,72 @@
             "n1": {
               "vitals": "46M | Temp 38.2°C | 6-day RIF tender mass | WBC 16.4k | CRP 118 mg/L",
               "prompt": "CT shows a localized 4 cm peri-appendiceal abscess with NO free air and stable vitals. Intern wants to rush straight to open right-iliac laparotomy tonight.",
-              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 75,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "IV antibiotics + image-guided drainage; plan interval workup/appendectomy discussion (age > 40 neoplasm risk)", "nextNode": "n2", "delta": {"stability": 15, "trust": 25, "clockMin": 5}, "hint": "Non-operative drainage + antibiotics avoids morbid surgery into friable inflamed cecum; age >40 warrants neoplasm follow-up!"},
-                {"label": "Rush into open emergency appendectomy through dense phlegmon at 2 AM", "nextNode": "n1_bad", "delta": {"stability": -20, "trust": -25, "clockMin": 10}, "hint": "Operating into mature abscess/phlegmon risks cecal injury, fecal fistula, and unnecessary right hemicolectomy."}
+                {
+                  "label": "IV antibiotics + image-guided drainage; plan interval workup/appendectomy discussion (age > 40 neoplasm risk)",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 25,
+                    "clockMin": 5
+                  },
+                  "hint": "Non-operative drainage + antibiotics avoids morbid surgery into friable inflamed cecum; age >40 warrants neoplasm follow-up!"
+                },
+                {
+                  "label": "Rush into open emergency appendectomy through dense phlegmon at 2 AM",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -20,
+                    "trust": -25,
+                    "clockMin": 10
+                  },
+                  "hint": "Operating into mature abscess/phlegmon risks cecal injury, fecal fistula, and unnecessary right hemicolectomy."
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Senior Reg cancels emergency open dissection — stable localized abscess gets IV antibiotics + percutaneous drainage first.",
               "choices": [
-                {"label": "Start IV antibiotics, consult IR for drainage, schedule post-recovery neoplasm surveillance", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 4}, "hint": "Age >40 carries elevated occult appendiceal neoplasm risk."}
+                {
+                  "label": "Start IV antibiotics, consult IR for drainage, schedule post-recovery neoplasm surveillance",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 4
+                  },
+                  "hint": "Age >40 carries elevated occult appendiceal neoplasm risk."
+                }
               ]
             },
             "n2": {
               "prompt": "Next room: 22M just finished laparoscopic appendectomy for **uncomplicated non-perforated** appendicitis. Intern writes 'Inj Ceftriaxone + Metronidazole × 5 days + pelvic drain'.",
               "choices": [
-                {"label": "Cancel post-op antibiotics (none needed in uncomplicated cases) and note routine drain was properly omitted", "nextNode": "n3", "delta": {"stability": 10, "trust": 20, "clockMin": 2}, "hint": "Exact guideline call: no post-op antibiotics for non-perforated appendicitis; 3-5 days only if complicated with source control."},
-                {"label": "Keep full 5-day IV antibiotic course just to be safe", "nextNode": "n3_warn", "delta": {"stability": -5, "trust": -15, "clockMin": 3}, "hint": "Level 1 evidence shows zero benefit after uncomplicated appendectomy."}
+                {
+                  "label": "Cancel post-op antibiotics (none needed in uncomplicated cases) and note routine drain was properly omitted",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 20,
+                    "clockMin": 2
+                  },
+                  "hint": "Exact guideline call: no post-op antibiotics for non-perforated appendicitis; 3-5 days only if complicated with source control."
+                },
+                {
+                  "label": "Keep full 5-day IV antibiotic course just to be safe",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -5,
+                    "trust": -15,
+                    "clockMin": 3
+                  },
+                  "hint": "Level 1 evidence shows zero benefit after uncomplicated appendectomy."
+                }
               ]
             },
             "n3_warn": {
@@ -95,33 +203,399 @@
               "debrief": "AIR > Alvarado, CT in non-pregnant adults, no post-op abx in uncomplicated, 3-5 d in complicated, follow up age >40."
             }
           },
-          "sources": [{"citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "gs-acute-appendicitis-f01", "type": "flashcard", "front": "Which two items carry **+2 points** in the **Alvarado (MANTRELS)** score?", "back": "**RLQ Tenderness (+2)** and **Leukocytosis > 10,000/µL (+2)**. All other 6 items (M, A, N, R, E, S) score +1 each (max 10).", "sources": [{"citation": "Alvarado 1986 / Doctaverse", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-acute-appendicitis-f02", "type": "flashcard", "front": "Post-op antibiotic duration after (a) **uncomplicated** vs (b) **complicated appendectomy with source control**?", "back": "(a) **Uncomplicated:** **NO post-op antibiotics** required.\n(b) **Complicated + source control:** **3–5 days** suffices.", "sources": [{"citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-s01", "type": "sequence", "prompt": "Order the modern workup & management of a **stable 28-year-old male** with suspected acute appendicitis.", "orderedItems": ["History, exam & calculate clinical risk score (AIR preferred)", "Check CBC, CRP & urine/differential rule-outs", "Order IV-contrast CT abdomen/pelvis (non-pregnant adult)", "Book laparoscopic appendectomy within 24 hr if confirmed", "Omit post-op antibiotics & routine drain if non-perforated"], "sources": [{"citation": "ORMC Apr 2026 / WSES Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-l01", "type": "loadout", "scenario": "26M confirmed uncomplicated acute appendicitis (laparoscopic setup).", "slots": [{"key": "img", "label": "First-Line Imaging (non-pregnant adult)", "options": ["IV-contrast CT abdomen/pelvis", "Barium swallow", "Plain skull X-ray"]}, {"key": "op", "label": "Preferred Approach (when feasible)", "options": ["Laparoscopic appendectomy", "Midline vertical laparotomy", "Right hemicolectomy"]}, {"key": "abx", "label": "Post-Op Antibiotics", "options": ["None required", "14 days carbapenem", "30 days oral"]}], "answerMap": {"img": "IV-contrast CT abdomen/pelvis", "op": "Laparoscopic appendectomy", "abx": "None required"}, "rationale": "CT IV contrast confirms diagnosis; laparoscopy reduces wound complications/LOS; uncomplicated cases need zero post-op antibiotics.", "sources": [{"citation": "ORMC Apr 2026 Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q01", "type": "mcq", "testOnly": false, "prompt": "Which two laboratory parameters give the **AIR score** stronger specificity than the classic Alvarado score?", "options": ["Serum CRP and graded PMN% (plus higher WBC bands)", "Serum amylase and lipase", "Serum ferritin and TSH", "Total bilirubin and INR"], "answerIndex": 0, "rationale": "AIR adds CRP (10-49 / ≥50 mg/L), graded rebound/guarding (+1/+2/+3), PMN 70-84%/≥85%, and WBC ≥15k.", "sources": [{"citation": "WSES Jerusalem Guidelines / MDCalc AIR", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q02", "type": "mcq", "testOnly": false, "prompt": "What post-op antibiotic course suffices for **complicated (perforated) appendicitis WITH adequate source control**?", "options": ["None", "3–5 days", "14 days mandatory", "28 days"], "answerIndex": 1, "rationale": "Level 1 summary (Apr 2026): 3–5 days suffices once source control is achieved.", "sources": [{"citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q03", "type": "mcq", "testOnly": false, "prompt": "In **Alvarado / MANTRELS**, a patient has migration (+1), anorexia (+1), RLQ tenderness (+2), WBC 12.4k (+2), left shift (+1), temp 36.9°C. Total score?", "options": ["5", "6", "7 (probable appendicitis)", "9"], "answerIndex": 2, "rationale": "1 + 1 + 2 + 2 + 1 = 7 (probable appendicitis band; still interpret clinically/with imaging).", "sources": [{"citation": "Alvarado Score (Ann Emerg Med 1986)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q04", "type": "mcq", "testOnly": true, "prompt": "Why should **interval appendectomy** (or neoplasm workup) be specifically considered after successful conservative treatment of a **peri-appendiceal abscess in a 52-year-old**?", "options": ["Appendiceal antibiotics fail 100%", "To prevent gallstones", "To remove mesenteric lymph nodes", "Increased risk of occult appendiceal neoplasm over age 40"], "answerIndex": 3, "rationale": "Age >40 yr with complicated phlegmon/abscess carries higher underlying neoplasm risk.", "sources": [{"citation": "ORMC Apr 2026 / JAMA Surg 2019", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q05", "type": "mcq", "testOnly": true, "prompt": "Recommended first-line imaging for suspected acute appendicitis in a **non-pregnant adult**?", "options": ["CT abdomen/pelvis with IV contrast", "Plain erect abdomen X-ray alone", "Upper GI endoscopy", "Nuclear HIDA scan"], "answerIndex": 0, "rationale": "Highest sensitivity/specificity for diagnosis and detecting perforation/abscess.", "sources": [{"citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q06", "type": "mcq", "testOnly": true, "prompt": "Which statement matches current Level 1 evidence on **routine intraperitoneal drains** after appendectomy?", "options": ["Mandatory in every case", "Avoid routine drains — they do not cut abscess rates and may prolong stay", "Leave open for 14 days", "Insert two drains bilaterally"], "answerIndex": 1, "rationale": "Routine drainage adds morbidity and length of stay without lowering post-op abscess rates.", "sources": [{"citation": "ORMC Apr 2026 / WJES 2022", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q07", "type": "mcq", "testOnly": true, "prompt": "When appendectomy is indicated, within what target window should surgery occur to minimize complications?", "options": ["Within 2 weeks", "Within 7 days", "Within 24 hours of diagnosis", "Strictly within 30 minutes of triage"], "answerIndex": 2, "rationale": "Operating within 24 hours of diagnosis reduces avoidable progression/complications.", "sources": [{"citation": "ORMC Apr 2026 / WJES 2024", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q08", "type": "mcq", "testOnly": true, "prompt": "In **AIR scoring**, which score band classifies a patient as **high probability** (reported PPV ~88%, specificity ~97%)?", "options": ["0–2", "3–4", "5–8", "9–12"], "answerIndex": 3, "rationale": "AIR: 0–4 low, 5–8 indeterminate, 9–12 high probability.", "sources": [{"citation": "WSES Jerusalem Guidelines / PMC4737355", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q09", "type": "mcq", "testOnly": true, "prompt": "In which patient group does **Alvarado score** notably lose specificity, mandating careful pelvic/gynecologic exclusion?", "options": ["Women of reproductive age (and younger children)", "Healthy 25-year-old men", "Post-cholecystectomy adults only", "Patients on beta-blockers only"], "answerIndex": 0, "rationale": "Ectopic pregnancy, ovarian torsion, hemorrhagic cyst, and PID mimic appendicitis.", "sources": [{"citation": "Doctaverse / Alvarado Validation", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q10", "type": "mcq", "testOnly": true, "prompt": "Key finding in **appendectomy post-op orders** for a healthy adult after **non-perforated (uncomplicated)** laparoscopic appendectomy?", "options": ["7 days IV piperacillin-tazobactam", "Post-op antibiotics are NOT required", "Oral vancomycin prophylaxis", "Mandatory NPO for 5 days"], "answerIndex": 1, "rationale": "Uncomplicated appendectomy does not benefit from post-op antimicrobials.", "sources": [{"citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q11", "type": "mcq", "testOnly": true, "prompt": "Which maximum point weight belongs to **severe/strong rebound tenderness (abdominal defense)** in the **AIR score**?", "options": ["+1", "+2", "+3", "+5"], "answerIndex": 2, "rationale": "AIR grades rebound/defense as 0 (none), +1 (light), +2 (medium), +3 (strong).", "sources": [{"citation": "MDCalc AIR Score", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-acute-appendicitis-q12", "type": "mcq", "testOnly": true, "prompt": "In **WSES Jerusalem Guidelines**, what sensitivity role does **Alvarado < 5** play?", "options": ["100% confirms perforated abscess", "Replaces CT in 70-year-olds", "Predicts appendicolith always", "Sufficiently sensitive to help exclude acute appendicitis (still reassess if worsening)"], "answerIndex": 3, "rationale": "Low score helps rule out disease, though worsening serial exam always overrides a score.", "sources": [{"citation": "WSES Jerusalem Guidelines", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "gs-acute-appendicitis-f01",
+          "type": "flashcard",
+          "front": "Which two items carry **+2 points** in the **Alvarado (MANTRELS)** score?",
+          "back": "**RLQ Tenderness (+2)** and **Leukocytosis > 10,000/µL (+2)**. All other 6 items (M, A, N, R, E, S) score +1 each (max 10).",
+          "sources": [
+            {
+              "citation": "Alvarado 1986 / Doctaverse",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-f02",
+          "type": "flashcard",
+          "front": "Post-op antibiotic duration after (a) **uncomplicated** vs (b) **complicated appendectomy with source control**?",
+          "back": "(a) **Uncomplicated:** **NO post-op antibiotics** required.\n(b) **Complicated + source control:** **3–5 days** suffices.",
+          "sources": [
+            {
+              "citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-s01",
+          "type": "sequence",
+          "prompt": "Order the modern workup & management of a **stable 28-year-old male** with suspected acute appendicitis.",
+          "orderedItems": [
+            "History, exam & calculate clinical risk score (AIR preferred)",
+            "Check CBC, CRP & urine/differential rule-outs",
+            "Order IV-contrast CT abdomen/pelvis (non-pregnant adult)",
+            "Book laparoscopic appendectomy within 24 hr if confirmed",
+            "Omit post-op antibiotics & routine drain if non-perforated"
+          ],
+          "sources": [
+            {
+              "citation": "ORMC Apr 2026 / WSES Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-l01",
+          "type": "loadout",
+          "scenario": "26M confirmed uncomplicated acute appendicitis (laparoscopic setup).",
+          "slots": [
+            {
+              "key": "img",
+              "label": "First-Line Imaging (non-pregnant adult)",
+              "options": [
+                "IV-contrast CT abdomen/pelvis",
+                "Barium swallow",
+                "Plain skull X-ray"
+              ]
+            },
+            {
+              "key": "op",
+              "label": "Preferred Approach (when feasible)",
+              "options": [
+                "Laparoscopic appendectomy",
+                "Midline vertical laparotomy",
+                "Right hemicolectomy"
+              ]
+            },
+            {
+              "key": "abx",
+              "label": "Post-Op Antibiotics",
+              "options": [
+                "None required",
+                "14 days carbapenem",
+                "30 days oral"
+              ]
+            }
+          ],
+          "answerMap": {
+            "img": "IV-contrast CT abdomen/pelvis",
+            "op": "Laparoscopic appendectomy",
+            "abx": "None required"
+          },
+          "rationale": "CT IV contrast confirms diagnosis; laparoscopy reduces wound complications/LOS; uncomplicated cases need zero post-op antibiotics.",
+          "sources": [
+            {
+              "citation": "ORMC Apr 2026 Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which two laboratory parameters give the **AIR score** stronger specificity than the classic Alvarado score?",
+          "options": [
+            "Serum CRP and graded PMN% (plus higher WBC bands)",
+            "Serum amylase and lipase",
+            "Serum ferritin and TSH",
+            "Total bilirubin and INR"
+          ],
+          "answerIndex": 0,
+          "rationale": "AIR adds CRP (10-49 / ≥50 mg/L), graded rebound/guarding (+1/+2/+3), PMN 70-84%/≥85%, and WBC ≥15k.",
+          "sources": [
+            {
+              "citation": "WSES Jerusalem Guidelines / MDCalc AIR",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "What post-op antibiotic course suffices for **complicated (perforated) appendicitis WITH adequate source control**?",
+          "options": [
+            "None",
+            "3–5 days",
+            "14 days mandatory",
+            "28 days"
+          ],
+          "answerIndex": 1,
+          "rationale": "Level 1 summary (Apr 2026): 3–5 days suffices once source control is achieved.",
+          "sources": [
+            {
+              "citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "In **Alvarado / MANTRELS**, a patient has migration (+1), anorexia (+1), RLQ tenderness (+2), WBC 12.4k (+2), left shift (+1), temp 36.9°C. Total score?",
+          "options": [
+            "5",
+            "6",
+            "7 (probable appendicitis)",
+            "9"
+          ],
+          "answerIndex": 2,
+          "rationale": "1 + 1 + 2 + 2 + 1 = 7 (probable appendicitis band; still interpret clinically/with imaging).",
+          "sources": [
+            {
+              "citation": "Alvarado Score (Ann Emerg Med 1986)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Why should **interval appendectomy** (or neoplasm workup) be specifically considered after successful conservative treatment of a **peri-appendiceal abscess in a 52-year-old**?",
+          "options": [
+            "Appendiceal antibiotics fail 100%",
+            "To prevent gallstones",
+            "To remove mesenteric lymph nodes",
+            "Increased risk of occult appendiceal neoplasm over age 40"
+          ],
+          "answerIndex": 3,
+          "rationale": "Age >40 yr with complicated phlegmon/abscess carries higher underlying neoplasm risk.",
+          "sources": [
+            {
+              "citation": "ORMC Apr 2026 / JAMA Surg 2019",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Recommended first-line imaging for suspected acute appendicitis in a **non-pregnant adult**?",
+          "options": [
+            "CT abdomen/pelvis with IV contrast",
+            "Plain erect abdomen X-ray alone",
+            "Upper GI endoscopy",
+            "Nuclear HIDA scan"
+          ],
+          "answerIndex": 0,
+          "rationale": "Highest sensitivity/specificity for diagnosis and detecting perforation/abscess.",
+          "sources": [
+            {
+              "citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which statement matches current Level 1 evidence on **routine intraperitoneal drains** after appendectomy?",
+          "options": [
+            "Mandatory in every case",
+            "Avoid routine drains — they do not cut abscess rates and may prolong stay",
+            "Leave open for 14 days",
+            "Insert two drains bilaterally"
+          ],
+          "answerIndex": 1,
+          "rationale": "Routine drainage adds morbidity and length of stay without lowering post-op abscess rates.",
+          "sources": [
+            {
+              "citation": "ORMC Apr 2026 / WJES 2022",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "When appendectomy is indicated, within what target window should surgery occur to minimize complications?",
+          "options": [
+            "Within 2 weeks",
+            "Within 7 days",
+            "Within 24 hours of diagnosis",
+            "Strictly within 30 minutes of triage"
+          ],
+          "answerIndex": 2,
+          "rationale": "Operating within 24 hours of diagnosis reduces avoidable progression/complications.",
+          "sources": [
+            {
+              "citation": "ORMC Apr 2026 / WJES 2024",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In **AIR scoring**, which score band classifies a patient as **high probability** (reported PPV ~88%, specificity ~97%)?",
+          "options": [
+            "0–2",
+            "3–4",
+            "5–8",
+            "9–12"
+          ],
+          "answerIndex": 3,
+          "rationale": "AIR: 0–4 low, 5–8 indeterminate, 9–12 high probability.",
+          "sources": [
+            {
+              "citation": "WSES Jerusalem Guidelines / PMC4737355",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In which patient group does **Alvarado score** notably lose specificity, mandating careful pelvic/gynecologic exclusion?",
+          "options": [
+            "Women of reproductive age (and younger children)",
+            "Healthy 25-year-old men",
+            "Post-cholecystectomy adults only",
+            "Patients on beta-blockers only"
+          ],
+          "answerIndex": 0,
+          "rationale": "Ectopic pregnancy, ovarian torsion, hemorrhagic cyst, and PID mimic appendicitis.",
+          "sources": [
+            {
+              "citation": "Doctaverse / Alvarado Validation",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Key finding in **appendectomy post-op orders** for a healthy adult after **non-perforated (uncomplicated)** laparoscopic appendectomy?",
+          "options": [
+            "7 days IV piperacillin-tazobactam",
+            "Post-op antibiotics are NOT required",
+            "Oral vancomycin prophylaxis",
+            "Mandatory NPO for 5 days"
+          ],
+          "answerIndex": 1,
+          "rationale": "Uncomplicated appendectomy does not benefit from post-op antimicrobials.",
+          "sources": [
+            {
+              "citation": "ORMC Acute Appendicitis EBM Guideline (Apr 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which maximum point weight belongs to **severe/strong rebound tenderness (abdominal defense)** in the **AIR score**?",
+          "options": [
+            "+1",
+            "+2",
+            "+3",
+            "+5"
+          ],
+          "answerIndex": 2,
+          "rationale": "AIR grades rebound/defense as 0 (none), +1 (light), +2 (medium), +3 (strong).",
+          "sources": [
+            {
+              "citation": "MDCalc AIR Score",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-acute-appendicitis-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In **WSES Jerusalem Guidelines**, what sensitivity role does **Alvarado < 5** play?",
+          "options": [
+            "100% confirms perforated abscess",
+            "Replaces CT in 70-year-olds",
+            "Predicts appendicolith always",
+            "Sufficiently sensitive to help exclude acute appendicitis (still reassess if worsening)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Low score helps rule out disease, though worsening serial exam always overrides a score.",
+          "sources": [
+            {
+              "citation": "WSES Jerusalem Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["gs-acute-appendicitis-q01","gs-acute-appendicitis-q02","gs-acute-appendicitis-q03","gs-acute-appendicitis-q04","gs-acute-appendicitis-q05","gs-acute-appendicitis-q06","gs-acute-appendicitis-q07","gs-acute-appendicitis-q08","gs-acute-appendicitis-q09","gs-acute-appendicitis-q10","gs-acute-appendicitis-q11","gs-acute-appendicitis-q12"],
+      "testPoolIds": [
+        "gs-acute-appendicitis-q01",
+        "gs-acute-appendicitis-q02",
+        "gs-acute-appendicitis-q03",
+        "gs-acute-appendicitis-q04",
+        "gs-acute-appendicitis-q05",
+        "gs-acute-appendicitis-q06",
+        "gs-acute-appendicitis-q07",
+        "gs-acute-appendicitis-q08",
+        "gs-acute-appendicitis-q09",
+        "gs-acute-appendicitis-q10",
+        "gs-acute-appendicitis-q11",
+        "gs-acute-appendicitis-q12"
+      ],
       "phrases": [
-        {"intent": "Ask if pain started around navel and moved down right", "lang": "Bengali", "native": "ব্যথা কি নাভির কাছ থেকে ডানদিকে নিচে নেমেছে?", "romanized": "Byatha ki nabhır kachh theke dandike niche nemechhe?", "en": "Did the pain move from around the belly button down to the right side?", "region": "WB"},
-        {"intent": "Ask about loss of appetite / vomiting", "lang": "Assamese", "native": "ভোক নোহোৱা বা বমি হৈছে নেকি?", "romanized": "Bhok nohowa ba bomi hoise neki?", "en": "Have you lost your appetite or vomited?", "region": "AS"}
+        {
+          "intent": "Ask if pain started around navel and moved down right",
+          "lang": "Bengali",
+          "native": "ব্যথা কি নাভির কাছ থেকে ডানদিকে নিচে নেমেছে?",
+          "romanized": "Byatha ki nabhır kachh theke dandike niche nemechhe?",
+          "en": "Did the pain move from around the belly button down to the right side?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask about loss of appetite / vomiting",
+          "lang": "Assamese",
+          "native": "ভোক নোহোৱা বা বমি হৈছে নেকি?",
+          "romanized": "Bhok nohowa ba bomi hoise neki?",
+          "en": "Have you lost your appetite or vomited?",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["AIR > Alvarado (adds CRP + graded rebound)", "Uncomplicated: NO post-op abx | Complicated w/ source control: 3-5 d | >40 yr mass: neoplasm check"]}
+      "cheatCard": {
+        "quickRefs": [
+          "AIR > Alvarado (adds CRP + graded rebound)",
+          "Uncomplicated: NO post-op abx | Complicated w/ source control: 3-5 d | >40 yr mass: neoplasm check"
+        ]
+      }
     },
     {
       "id": "gs-bowel-obstruction",
@@ -129,7 +603,9 @@
       "subject": "General Surgery",
       "wing": "Tier 1",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 22,
       "briefing": [
         {
@@ -138,12 +614,33 @@
           "body": "Adhesive SBO presents with **colicky pain, vomiting, distension, and obstipation**. First verify clinical stability and rule out **ischemia, closed-loop obstruction, or perforation** (CT with IV contrast: **free fluid, heterogeneous wall enhancement, closed loop** → low threshold for urgent surgery!).",
           "svgId": "svg-asbo-wsc",
           "checklist": {
-            "steps": ["IV resuscitation, correct **electrolytes/AKI**, NPO, place **NG tube** (confirm placement, decompress ≥ 2 hr on suction, HOB **>30°**).", "Rule out non-adhesive causes (hernia, tumor, volvulus, intussusception) — **check every hernia orifice** clinically!", "**Water-soluble contrast (WSC) pathway** (e.g., 90 mL undiluted Gastrografin per protocol; *confirm local agent/dose SOP*): clamp/gravity 1 hr (re-suction if pain/vomiting worsens).", "Obtain **early AXR (~4 hr)** and **delayed AXR (24 hr)**: contrast reaching **cecum/colon** predicts non-operative success (remove NG, clear liquids); **no colon contrast at 24 hr** → failed trial, consider **surgery**."]
+            "steps": [
+              "IV resuscitation, correct **electrolytes/AKI**, NPO, place **NG tube** (confirm placement, decompress ≥ 2 hr on suction, HOB **>30°**).",
+              "Rule out non-adhesive causes (hernia, tumor, volvulus, intussusception) — **check every hernia orifice** clinically!",
+              "**Water-soluble contrast (WSC) pathway** (e.g., 90 mL undiluted Gastrografin per protocol; *confirm local agent/dose SOP*): clamp/gravity 1 hr (re-suction if pain/vomiting worsens).",
+              "Obtain **early AXR (~4 hr)** and **delayed AXR (24 hr)**: contrast reaching **cecum/colon** predicts non-operative success (remove NG, clear liquids); **no colon contrast at 24 hr** → failed trial, consider **surgery**."
+            ]
           },
-          "qualifiers": ["Aspiration risk requires HOB >30° and confirmed NG position before giving hyperosmolar WSC. Confirm exact WSC agent, volume, and 8 hr vs 24 hr film timing with hospital SOP."],
+          "qualifiers": [
+            "Aspiration risk requires HOB >30° and confirmed NG position before giving hyperosmolar WSC. Confirm exact WSC agent, volume, and 8 hr vs 24 hr film timing with hospital SOP."
+          ],
           "seniorTrap": "Never assume abdominal distension in an elderly woman is 'simple gas/adhesions' without lifting the sheet to palpate the **groin/femoral canals** for a tiny incarcerated **femoral hernia**.",
           "sources": [
-            {"citation": "WSES Bologna Guidelines (ASBO) & Best Practice in Surgery WSC Guideline", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "WSES Bologna Guidelines (ASBO) & Best Practice in Surgery WSC Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/sbo_upright_axr.webp",
+              "alt": "Upright abdominal X-ray demonstrating dilated small bowel loops with multiple air-fluid levels",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Upright_X-ray_demonstrating_small_bowel_obstruction.jpg",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -151,17 +648,45 @@
           "title": "Sigmoid Volvulus — WSES 2023 Consensus",
           "body": "Classic triad: **abdominal pain, constipation, and vomiting (late)**; exam shows **asymmetric gaseous distension**, empty left iliac fossa, and empty rectum on DRE. Plain AXR shows the **coffee bean sign** (*northern exposure sign*); add **CXR** to screen free air and contrast enema (*bird's beak*) if uncertain.",
           "table": {
-            "headers": ["Clinical Picture", "WSES 2023 Action"],
+            "headers": [
+              "Clinical Picture",
+              "WSES 2023 Action"
+            ],
             "rows": [
-              ["No ischemia / no perforation", "**Flexible endoscopy first-line** (60-95% effective; inspects mucosa, beats rigid sigmoidoscopy which misses ischemia in up to **24%**). Pass both transition points + leave **decompression flatus tube**."],
-              ["Post-detorsion follow-up", "Long-term recurrence runs **43%–75%** → strongly consider **operative resection during index admission or soon after**."],
-              ["Peritonitis / shock / gangrene / perforation", "**Upfront emergency surgery** (NOT endoscopic detorsion)."]
+              [
+                "No ischemia / no perforation",
+                "**Flexible endoscopy first-line** (60-95% effective; inspects mucosa, beats rigid sigmoidoscopy which misses ischemia in up to **24%**). Pass both transition points + leave **decompression flatus tube**."
+              ],
+              [
+                "Post-detorsion follow-up",
+                "Long-term recurrence runs **43%–75%** → strongly consider **operative resection during index admission or soon after**."
+              ],
+              [
+                "Peritonitis / shock / gangrene / perforation",
+                "**Upfront emergency surgery** (NOT endoscopic detorsion)."
+              ]
             ]
           },
-          "qualifiers": ["Remember: **absence of peritonitis does NOT rule out ischemia**, and ischemia can exist **without hyperlactatemia** — correlate vitals, blood gas, lactate, and mucosa inspection."],
+          "qualifiers": [
+            "Remember: **absence of peritonitis does NOT rule out ischemia**, and ischemia can exist **without hyperlactatemia** — correlate vitals, blood gas, lactate, and mucosa inspection."
+          ],
           "seniorTrap": "Discharging a fit patient after successful endoscopic detorsion **without discussing definitive sigmoid resection** invites a **43–75%** recurrence with higher perforation risk next time.",
           "sources": [
-            {"citation": "WSES Consensus Guidelines on Sigmoid Volvulus (Tian et al., WJES 2023; PMC10186802)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "WSES Consensus Guidelines on Sigmoid Volvulus (Tian et al., WJES 2023; PMC10186802)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/sigmoid_volvulus_axr.webp",
+              "alt": "Abdominal radiograph showing sigmoid volvulus with dilated inverted-U colon (coffee bean sign)",
+              "sourceName": "Wikimedia Commons (Mont4nha)",
+              "license": "CC0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Sigmoidvolvulus.jpg",
+              "preserveUncropped": true
+            }
           ]
         }
       ],
@@ -174,24 +699,73 @@
             "n1": {
               "vitals": "68M | Distended asymmetric abdomen | No peritonitis | Lactate 1.4 | Coffee-bean AXR",
               "prompt": "Elderly constipated male with classic coffee-bean sign on AXR and no free air on CXR. Vitals stable, soft abdomen.",
-              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 75,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Flexible endoscopic detorsion + inspect mucosa + leave flatus tube + plan index/early resection", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 5}, "hint": "Exact WSES 2023 first-line choice in non-ischemic sigmoid volvulus."},
-                {"label": "Give oral laxatives/enema and send home", "nextNode": "n1_bad", "delta": {"stability": -30, "trust": -30, "clockMin": 20}, "hint": "Closed-loop twist progresses to strangulation and colonic perforation!"}
+                {
+                  "label": "Flexible endoscopic detorsion + inspect mucosa + leave flatus tube + plan index/early resection",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 5
+                  },
+                  "hint": "Exact WSES 2023 first-line choice in non-ischemic sigmoid volvulus."
+                },
+                {
+                  "label": "Give oral laxatives/enema and send home",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -30,
+                    "trust": -30,
+                    "clockMin": 20
+                  },
+                  "hint": "Closed-loop twist progresses to strangulation and colonic perforation!"
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Distension spikes — senior cancels laxatives and books urgent flexible decompression.",
               "choices": [
-                {"label": "Proceed to flexible endoscopic detorsion + mucosal check + flatus tube", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 5}, "hint": "Flexible beats rigid endoscopy for lower perforation & ischemia-miss rate."}
+                {
+                  "label": "Proceed to flexible endoscopic detorsion + mucosal check + flatus tube",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 5
+                  },
+                  "hint": "Flexible beats rigid endoscopy for lower perforation & ischemia-miss rate."
+                }
               ]
             },
             "n2": {
               "vitals": "49F | Prior hysterectomy | Constant severe pain | CT: closed-loop + poor wall enhancement + free fluid",
               "prompt": "Intern suggests starting the 24-hr Gastrografin non-operative trial overnight.",
               "choices": [
-                {"label": "Skip WSC trial — take straight to emergency OT for suspected strangulation!", "nextNode": "n3", "delta": {"stability": 25, "trust": 25, "clockMin": 4}, "hint": "Closed loop + heterogeneous wall enhancement + free fluid = ischemia until disproven."},
-                {"label": "Give 90 mL Gastrografin via NG and recheck AXR tomorrow afternoon", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 240}, "hint": "Waiting 24 hr on strangulated bowel causes gangrene, perforation, and septic shock."}
+                {
+                  "label": "Skip WSC trial — take straight to emergency OT for suspected strangulation!",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Closed loop + heterogeneous wall enhancement + free fluid = ischemia until disproven."
+                },
+                {
+                  "label": "Give 90 mL Gastrografin via NG and recheck AXR tomorrow afternoon",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -35,
+                    "clockMin": 240
+                  },
+                  "hint": "Waiting 24 hr on strangulated bowel causes gangrene, perforation, and septic shock."
+                }
               ]
             },
             "n3_fail": {
@@ -205,33 +779,399 @@
               "debrief": "Stable volvulus -> flexible endoscopy + flatus tube + discuss resection. CT ischemia -> OT now."
             }
           },
-          "sources": [{"citation": "WSES 2023 Volvulus & BPS ASBO Guideline", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "WSES 2023 Volvulus & BPS ASBO Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "gs-bowel-obstruction-f01", "type": "flashcard", "front": "List the **3 CT scan findings** concerning for **bowel ischemia** in adhesive SBO.", "back": "1. **Free fluid**\n2. **Heterogeneous / reduced bowel-wall enhancement**\n3. **Closed-loop configuration** → low threshold for **urgent surgery**.", "sources": [{"citation": "BPS ASBO WSC Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-f02", "type": "flashcard", "front": "Why does **WSES 2023** favor **flexible endoscopy** over **rigid sigmoidoscopy** in sigmoid volvulus?", "back": "Lower perforation rate AND better mucosal ischemia assessment (**rigid sigmoidoscopy can miss ischemia in up to 24%** of cases).", "sources": [{"citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-s01", "type": "sequence", "prompt": "Order the **ASBO water-soluble contrast (WSC)** non-operative pathway (after excluding ischemia).", "orderedItems": ["IV resuscitation, electrolyte correction, NPO & confirm NG placement", "NG suction ≥ 2 hr with HOB > 30°", "Instill WSC per protocol via NG & clamp/gravity 1 hr", "Obtain early (~4 hr) and delayed (24 hr) upright/supine AXRs", "Colon contrast → feed; stuck in small bowel at 24 hr → consider surgery"], "sources": [{"citation": "BPS ASBO WSC Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-l01", "type": "loadout", "scenario": "Stable elderly sigmoid volvulus without peritonitis or free air.", "slots": [{"key": "xray", "label": "Classic AXR Sign", "options": ["Coffee bean sign", "Rigler's double wall only", "Steeple sign"]}, {"key": "decomp", "label": "1st-Line Decompression", "options": ["Flexible endoscopy + flatus tube", "Oral bisacodyl", "Immediate barium enema"]}, {"key": "next", "label": "Definitive Follow-Up", "options": ["Index/early resection discussion (43-75% recur)", "Never follow up", "PPI × 8 wk"]}], "answerMap": {"xray": "Coffee bean sign", "decomp": "Flexible endoscopy + flatus tube", "next": "Index/early resection discussion (43-75% recur)"}, "rationale": "Exact WSES 2023 non-ischemic sigmoid volvulus pathway.", "sources": [{"citation": "WSES 2023 Sigmoid Volvulus", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q01", "type": "mcq", "testOnly": false, "prompt": "In the **ASBO WSC pathway**, what delayed AXR result at **24 hours** indicates failure of non-operative management?", "options": ["Contrast has NOT reached the cecum/colon (still confined to small bowel)", "Contrast visible in the rectum", "Contrast visible in the ascending colon", "Complete gas clearance"], "answerIndex": 0, "rationale": "Failure of WSC to enter the colon by 24 hr favors surgical intervention.", "sources": [{"citation": "BPS ASBO WSC Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q02", "type": "mcq", "testOnly": false, "prompt": "First-line decompression for **sigmoid volvulus WITHOUT suspected ischemia or perforation** (WSES 2023)?", "options": ["Barium enema", "Flexible endoscopic detorsion + flatus tube", "Oral polyethylene glycol", "Blind bedside trocar"], "answerIndex": 1, "rationale": "Effective in 60–95% of cases with superior ischemia evaluation vs rigid endoscopy.", "sources": [{"citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q03", "type": "mcq", "testOnly": false, "prompt": "Long-term **recurrence rate** after successful **endoscopic detorsion alone** for sigmoid volvulus?", "options": ["< 2%", "5%–10%", "43%–75%", "100% within 24 hr"], "answerIndex": 2, "rationale": "High recurrence drives consideration of resection during the index admission or soon thereafter.", "sources": [{"citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q04", "type": "mcq", "testOnly": true, "prompt": "Up to what percentage of mucosal **ischemia** cases can **rigid sigmoidoscopy** miss in sigmoid volvulus?", "options": ["0%", "2%", "5%", "Up to 24%"], "answerIndex": 3, "rationale": "WSES 2023 favors flexible endoscopy for lower perforation rate and superior mucosal assessment.", "sources": [{"citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q05", "type": "mcq", "testOnly": true, "prompt": "Does a **normal serum lactate** rule out bowel ischemia in sigmoid volvulus?", "options": ["No — ischemia can occur without hyperlactatemia or frank peritonitis", "Yes — 100% excluded", "Only if WBC < 15k", "Only in men"], "answerIndex": 0, "rationale": "WSES 2023 explicitly warns neither absent peritonitis nor normal lactate excludes ischemia.", "sources": [{"citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q06", "type": "mcq", "testOnly": true, "prompt": "Classic **non-operative precaution** required BEFORE instilling hyperosmolar WSC (e.g., Gastrografin) through an NG tube?", "options": ["Lay patient completely flat", "Confirm NG placement on X-ray, decompress ≥ 2 hr & elevate HOB > 30°", "Remove NG tube first", "Feed solid meal"], "answerIndex": 1, "rationale": "Hyperosmolar WSC aspiration causes severe pneumonitis.", "sources": [{"citation": "BPS ASBO WSC Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q07", "type": "mcq", "testOnly": true, "prompt": "On the **early 4-hr AXR** after WSC administration, contrast is seen **ONLY in the bladder** (none in small bowel or colon). Likely explanation & action?", "options": ["Confirmed complete colonic cure", "Normal colonic bypass", "Improper administration/absorption issue — restart pathway properly", "Spontaneous fistula always"], "answerIndex": 2, "rationale": "Contrast absent from bowel / seen only in bladder signals failed GI delivery; confirm tube & re-administer per protocol.", "sources": [{"citation": "BPS ASBO WSC Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q08", "type": "mcq", "testOnly": true, "prompt": "What physical-exam step MUST happen in every apparent 'adhesive SBO' before assuming pure adhesions?", "options": ["Fundoscopy", "Pure tone audiometry", "Ankle-brachial index", "Inspect/palpate ALL hernia orifices (including femoral canals)"], "answerIndex": 3, "rationale": "Incarcerated femoral/inguinal/obturator hernias are frequently missed under bedsheets.", "sources": [{"citation": "Bailey & Love's Intestinal Obstruction", "badge": "Textbook", "verified": false}]},
-        {"id": "gs-bowel-obstruction-q09", "type": "mcq", "testOnly": true, "prompt": "Compared with **non-operative ASBO care**, how did **operative management** compare on hospital readmission recurrence in the classic retrospective series cited by WSES Bologna?", "options": ["Lower recurrence (~26.8% vs 40.5%) & longer interval to recurrence", "5x higher recurrence", "Identical zero recurrence", "100% immediate death"], "answerIndex": 0, "rationale": "Non-operative care shortens initial stay but carries higher recurrence/readmission rate.", "sources": [{"citation": "WSES Bologna ASBO Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q10", "type": "mcq", "testOnly": true, "prompt": "Which contrast-enema appearance confirms **sigmoid volvulus** at the point of torsion?", "options": ["String sign", "Bird's beak sign", "Apple core sign", "Target sign"], "answerIndex": 1, "rationale": "Classic tapering beak at the twist site ('coffee bean' on plain film).", "sources": [{"citation": "WSES 2023 Sigmoid Volvulus", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q11", "type": "mcq", "testOnly": true, "prompt": "Which ASBO finding demands **skipping the WSC trial** in favor of urgent operative exploration?", "options": ["Mild bloating with normal vitals", "Passed flatus 1 hour ago", "CT closed-loop configuration + heterogeneous bowel wall enhancement", "Single prior appendectomy"], "answerIndex": 2, "rationale": "Strong markers of impending or established strangulation/ischemia.", "sources": [{"citation": "BPS ASBO WSC Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-bowel-obstruction-q12", "type": "mcq", "testOnly": true, "prompt": "In WSES 2023 **sigmoid volvulus** management, what must the endoscopist do IMMEDIATELY after passing the transition points and detorsing?", "options": ["Pull scope out blindly", "Inject sclerosant", "Discharge directly from endoscopy table", "Inspect colonic mucosa viability AND place a decompression flatus tube"], "answerIndex": 3, "rationale": "Verifies viable mucosa and maintains reduction while prepping definitive resection.", "sources": [{"citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "gs-bowel-obstruction-f01",
+          "type": "flashcard",
+          "front": "List the **3 CT scan findings** concerning for **bowel ischemia** in adhesive SBO.",
+          "back": "1. **Free fluid**\n2. **Heterogeneous / reduced bowel-wall enhancement**\n3. **Closed-loop configuration** → low threshold for **urgent surgery**.",
+          "sources": [
+            {
+              "citation": "BPS ASBO WSC Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-f02",
+          "type": "flashcard",
+          "front": "Why does **WSES 2023** favor **flexible endoscopy** over **rigid sigmoidoscopy** in sigmoid volvulus?",
+          "back": "Lower perforation rate AND better mucosal ischemia assessment (**rigid sigmoidoscopy can miss ischemia in up to 24%** of cases).",
+          "sources": [
+            {
+              "citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-s01",
+          "type": "sequence",
+          "prompt": "Order the **ASBO water-soluble contrast (WSC)** non-operative pathway (after excluding ischemia).",
+          "orderedItems": [
+            "IV resuscitation, electrolyte correction, NPO & confirm NG placement",
+            "NG suction ≥ 2 hr with HOB > 30°",
+            "Instill WSC per protocol via NG & clamp/gravity 1 hr",
+            "Obtain early (~4 hr) and delayed (24 hr) upright/supine AXRs",
+            "Colon contrast → feed; stuck in small bowel at 24 hr → consider surgery"
+          ],
+          "sources": [
+            {
+              "citation": "BPS ASBO WSC Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-l01",
+          "type": "loadout",
+          "scenario": "Stable elderly sigmoid volvulus without peritonitis or free air.",
+          "slots": [
+            {
+              "key": "xray",
+              "label": "Classic AXR Sign",
+              "options": [
+                "Coffee bean sign",
+                "Rigler's double wall only",
+                "Steeple sign"
+              ]
+            },
+            {
+              "key": "decomp",
+              "label": "1st-Line Decompression",
+              "options": [
+                "Flexible endoscopy + flatus tube",
+                "Oral bisacodyl",
+                "Immediate barium enema"
+              ]
+            },
+            {
+              "key": "next",
+              "label": "Definitive Follow-Up",
+              "options": [
+                "Index/early resection discussion (43-75% recur)",
+                "Never follow up",
+                "PPI × 8 wk"
+              ]
+            }
+          ],
+          "answerMap": {
+            "xray": "Coffee bean sign",
+            "decomp": "Flexible endoscopy + flatus tube",
+            "next": "Index/early resection discussion (43-75% recur)"
+          },
+          "rationale": "Exact WSES 2023 non-ischemic sigmoid volvulus pathway.",
+          "sources": [
+            {
+              "citation": "WSES 2023 Sigmoid Volvulus",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "In the **ASBO WSC pathway**, what delayed AXR result at **24 hours** indicates failure of non-operative management?",
+          "options": [
+            "Contrast has NOT reached the cecum/colon (still confined to small bowel)",
+            "Contrast visible in the rectum",
+            "Contrast visible in the ascending colon",
+            "Complete gas clearance"
+          ],
+          "answerIndex": 0,
+          "rationale": "Failure of WSC to enter the colon by 24 hr favors surgical intervention.",
+          "sources": [
+            {
+              "citation": "BPS ASBO WSC Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "First-line decompression for **sigmoid volvulus WITHOUT suspected ischemia or perforation** (WSES 2023)?",
+          "options": [
+            "Barium enema",
+            "Flexible endoscopic detorsion + flatus tube",
+            "Oral polyethylene glycol",
+            "Blind bedside trocar"
+          ],
+          "answerIndex": 1,
+          "rationale": "Effective in 60–95% of cases with superior ischemia evaluation vs rigid endoscopy.",
+          "sources": [
+            {
+              "citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Long-term **recurrence rate** after successful **endoscopic detorsion alone** for sigmoid volvulus?",
+          "options": [
+            "< 2%",
+            "5%–10%",
+            "43%–75%",
+            "100% within 24 hr"
+          ],
+          "answerIndex": 2,
+          "rationale": "High recurrence drives consideration of resection during the index admission or soon thereafter.",
+          "sources": [
+            {
+              "citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Up to what percentage of mucosal **ischemia** cases can **rigid sigmoidoscopy** miss in sigmoid volvulus?",
+          "options": [
+            "0%",
+            "2%",
+            "5%",
+            "Up to 24%"
+          ],
+          "answerIndex": 3,
+          "rationale": "WSES 2023 favors flexible endoscopy for lower perforation rate and superior mucosal assessment.",
+          "sources": [
+            {
+              "citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Does a **normal serum lactate** rule out bowel ischemia in sigmoid volvulus?",
+          "options": [
+            "No — ischemia can occur without hyperlactatemia or frank peritonitis",
+            "Yes — 100% excluded",
+            "Only if WBC < 15k",
+            "Only in men"
+          ],
+          "answerIndex": 0,
+          "rationale": "WSES 2023 explicitly warns neither absent peritonitis nor normal lactate excludes ischemia.",
+          "sources": [
+            {
+              "citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Classic **non-operative precaution** required BEFORE instilling hyperosmolar WSC (e.g., Gastrografin) through an NG tube?",
+          "options": [
+            "Lay patient completely flat",
+            "Confirm NG placement on X-ray, decompress ≥ 2 hr & elevate HOB > 30°",
+            "Remove NG tube first",
+            "Feed solid meal"
+          ],
+          "answerIndex": 1,
+          "rationale": "Hyperosmolar WSC aspiration causes severe pneumonitis.",
+          "sources": [
+            {
+              "citation": "BPS ASBO WSC Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "On the **early 4-hr AXR** after WSC administration, contrast is seen **ONLY in the bladder** (none in small bowel or colon). Likely explanation & action?",
+          "options": [
+            "Confirmed complete colonic cure",
+            "Normal colonic bypass",
+            "Improper administration/absorption issue — restart pathway properly",
+            "Spontaneous fistula always"
+          ],
+          "answerIndex": 2,
+          "rationale": "Contrast absent from bowel / seen only in bladder signals failed GI delivery; confirm tube & re-administer per protocol.",
+          "sources": [
+            {
+              "citation": "BPS ASBO WSC Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What physical-exam step MUST happen in every apparent 'adhesive SBO' before assuming pure adhesions?",
+          "options": [
+            "Fundoscopy",
+            "Pure tone audiometry",
+            "Ankle-brachial index",
+            "Inspect/palpate ALL hernia orifices (including femoral canals)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Incarcerated femoral/inguinal/obturator hernias are frequently missed under bedsheets.",
+          "sources": [
+            {
+              "citation": "Bailey & Love's Intestinal Obstruction",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Compared with **non-operative ASBO care**, how did **operative management** compare on hospital readmission recurrence in the classic retrospective series cited by WSES Bologna?",
+          "options": [
+            "Lower recurrence (~26.8% vs 40.5%) & longer interval to recurrence",
+            "5x higher recurrence",
+            "Identical zero recurrence",
+            "100% immediate death"
+          ],
+          "answerIndex": 0,
+          "rationale": "Non-operative care shortens initial stay but carries higher recurrence/readmission rate.",
+          "sources": [
+            {
+              "citation": "WSES Bologna ASBO Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which contrast-enema appearance confirms **sigmoid volvulus** at the point of torsion?",
+          "options": [
+            "String sign",
+            "Bird's beak sign",
+            "Apple core sign",
+            "Target sign"
+          ],
+          "answerIndex": 1,
+          "rationale": "Classic tapering beak at the twist site ('coffee bean' on plain film).",
+          "sources": [
+            {
+              "citation": "WSES 2023 Sigmoid Volvulus",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which ASBO finding demands **skipping the WSC trial** in favor of urgent operative exploration?",
+          "options": [
+            "Mild bloating with normal vitals",
+            "Passed flatus 1 hour ago",
+            "CT closed-loop configuration + heterogeneous bowel wall enhancement",
+            "Single prior appendectomy"
+          ],
+          "answerIndex": 2,
+          "rationale": "Strong markers of impending or established strangulation/ischemia.",
+          "sources": [
+            {
+              "citation": "BPS ASBO WSC Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-bowel-obstruction-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In WSES 2023 **sigmoid volvulus** management, what must the endoscopist do IMMEDIATELY after passing the transition points and detorsing?",
+          "options": [
+            "Pull scope out blindly",
+            "Inject sclerosant",
+            "Discharge directly from endoscopy table",
+            "Inspect colonic mucosa viability AND place a decompression flatus tube"
+          ],
+          "answerIndex": 3,
+          "rationale": "Verifies viable mucosa and maintains reduction while prepping definitive resection.",
+          "sources": [
+            {
+              "citation": "WSES 2023 Sigmoid Volvulus (PMC10186802)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["gs-bowel-obstruction-q01","gs-bowel-obstruction-q02","gs-bowel-obstruction-q03","gs-bowel-obstruction-q04","gs-bowel-obstruction-q05","gs-bowel-obstruction-q06","gs-bowel-obstruction-q07","gs-bowel-obstruction-q08","gs-bowel-obstruction-q09","gs-bowel-obstruction-q10","gs-bowel-obstruction-q11","gs-bowel-obstruction-q12"],
+      "testPoolIds": [
+        "gs-bowel-obstruction-q01",
+        "gs-bowel-obstruction-q02",
+        "gs-bowel-obstruction-q03",
+        "gs-bowel-obstruction-q04",
+        "gs-bowel-obstruction-q05",
+        "gs-bowel-obstruction-q06",
+        "gs-bowel-obstruction-q07",
+        "gs-bowel-obstruction-q08",
+        "gs-bowel-obstruction-q09",
+        "gs-bowel-obstruction-q10",
+        "gs-bowel-obstruction-q11",
+        "gs-bowel-obstruction-q12"
+      ],
       "phrases": [
-        {"intent": "Ask when patient last passed gas or stool", "lang": "Bengali", "native": "শেষবার কবে পায়খানা বা পেট থেকে গ্যাস বেরিয়েছে?", "romanized": "Sheshbar kobe paykhana ba pet theke gas beriyechhe?", "en": "When did you last pass stool or gas?", "region": "WB"},
-        {"intent": "Ask when patient last passed gas or stool", "lang": "Assamese", "native": "শেষবাৰ কেতিয়া পায়খানা বা পেটৰ বায়ু ওলাইছে?", "romanized": "Xexbar ketiya paykhana ba petor bayu olaise?", "en": "When did you last pass stool or gas?", "region": "AS"}
+        {
+          "intent": "Ask when patient last passed gas or stool",
+          "lang": "Bengali",
+          "native": "শেষবার কবে পায়খানা বা পেট থেকে গ্যাস বেরিয়েছে?",
+          "romanized": "Sheshbar kobe paykhana ba pet theke gas beriyechhe?",
+          "en": "When did you last pass stool or gas?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask when patient last passed gas or stool",
+          "lang": "Assamese",
+          "native": "শেষবাৰ কেতিয়া পায়খানা বা পেটৰ বায়ু ওলাইছে?",
+          "romanized": "Xexbar ketiya paykhana ba petor bayu olaise?",
+          "en": "When did you last pass stool or gas?",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["ASBO: NG ≥2h + HOB >30° + WSC -> colon contrast by 24h = pass", "Volvulus: Coffee bean -> flexible endoscopy + flatus tube (43-75% recur)"]}
+      "cheatCard": {
+        "quickRefs": [
+          "ASBO: NG ≥2h + HOB >30° + WSC -> colon contrast by 24h = pass",
+          "Volvulus: Coffee bean -> flexible endoscopy + flatus tube (43-75% recur)"
+        ]
+      }
     },
     {
       "id": "gs-perforation-gi-bleed",
@@ -239,7 +1179,9 @@
       "subject": "General Surgery",
       "wing": "Tier 1",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 24,
       "briefing": [
         {
@@ -248,13 +1190,38 @@
           "body": "**Boey score (0–3 points):** 1 point each for **(1) Pre-op shock** (BP < 100 mmHg, HR > 100/min — strongest individual predictor), **(2) Delay > 24 hr** (original 1987 used >48 hr; later adapted to 24 hr), and **(3) Severe medical comorbidity**. Original 1987 mortality: **0 = 0% · 1 = 10% · 2 = 45.5% · 3 = 100%** (contemporary South Asian cohorts show lower overall mortality ~9.6%, yet Boey ≥ 2 remains a strong high-risk flag). Note: **hypoalbuminemia** is highlighted in WSES 2020 as the strongest single mortality predictor.",
           "svgId": "svg-ppu-ugib",
           "checklist": {
-            "steps": ["**Operative indications (WSES 2020):** Significant pneumoperitoneum, extraluminal contrast leak, or **peritonitis** → operate promptly (especially >70 yr or delayed); **OPEN surgery if unstable** (1D).", "**Repair (< 2 cm):** Suggest primary repair (weak rec 2C regarding whether omental patch adds further protection beyond historical standard).", "**Broad-spectrum IV antibiotics:** Start promptly against Gram-negatives, Gram-positives, and anaerobes. Avoid routine empiric **antifungals** (2C — reserve for high-risk/immunocompromised/ICU).", "**Non-operative (NOM) only if ALL 'R' criteria met:** normal vitals, no peritonitis/sepsis, **sealed ulcer** (no leak on water-soluble contrast), repeated exam/labs, monitoring, readiness to operate + NPO/IVF/NG/PPI/IV abx + follow-up scope **4–6 wk**."]
+            "steps": [
+              "**Operative indications (WSES 2020):** Significant pneumoperitoneum, extraluminal contrast leak, or **peritonitis** → operate promptly (especially >70 yr or delayed); **OPEN surgery if unstable** (1D).",
+              "**Repair (< 2 cm):** Suggest primary repair (weak rec 2C regarding whether omental patch adds further protection beyond historical standard).",
+              "**Broad-spectrum IV antibiotics:** Start promptly against Gram-negatives, Gram-positives, and anaerobes. Avoid routine empiric **antifungals** (2C — reserve for high-risk/immunocompromised/ICU).",
+              "**Non-operative (NOM) only if ALL 'R' criteria met:** normal vitals, no peritonitis/sepsis, **sealed ulcer** (no leak on water-soluble contrast), repeated exam/labs, monitoring, readiness to operate + NPO/IVF/NG/PPI/IV abx + follow-up scope **4–6 wk**."
+            ]
           },
-          "qualifiers": ["Biopsy gastric ulcer edges (and consider malignancy in large perforations) per surgical SOP. Confirm antibiotic choice with hospital antibiogram."],
+          "qualifiers": [
+            "Biopsy gastric ulcer edges (and consider malignancy in large perforations) per surgical SOP. Confirm antibiotic choice with hospital antibiogram."
+          ],
           "seniorTrap": "Attempting a **slow laparoscopic patch** on a Boey-3 patient in refractory septic shock wastes golden physiology — WSES recommends **open surgery** when unstable.",
           "sources": [
-            {"citation": "WSES Perforated & Bleeding Peptic Ulcer Guidelines (PMC6947898, 2020)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Boey Score Validation (PMC8825607; Int Surg J Aug 2025)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "WSES Perforated & Bleeding Peptic Ulcer Guidelines (PMC6947898, 2020)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Boey Score Validation (PMC8825607; Int Surg J Aug 2025)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/pneumoperitoneum_cxr.webp",
+              "alt": "Upright chest radiograph showing pneumoperitoneum (free air under the right hemidiaphragm)",
+              "sourceName": "Wikimedia Commons (Clinical_Cases)",
+              "license": "CC BY-SA 2.5",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_modification.jpg",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -262,20 +1229,48 @@
           "title": "Acute Upper GI Bleed — ACG 2021 & Baveno VII",
           "body": "Two-track triage from minute 1: calculate **Glasgow-Blatchford Score (GBS)** and separate **variceal** vs **non-variceal**. **South Asian caveat:** do **NOT** assume every variceal bleed is cirrhosis — extrahepatic portal vein obstruction (**EHPVO**) and non-cirrhotic portal hypertension are common.",
           "table": {
-            "headers": ["Domain", "Guideline Action"],
+            "headers": [
+              "Domain",
+              "Guideline Action"
+            ],
             "rows": [
-              ["GBS Disposition", "**0–1** → consider outpatient discharge (if reliable follow-up); **≥ 7** → elevated risk, inpatient/priority scope"],
-              ["RBC Transfusion", "**Restrictive: Hb < 7 g/dL** (target 7–8 g/dL in variceal; **~8 g/dL** if pre-existing CVD/ischemia). Over-transfusion worsens portal pressure!"],
-              ["Pre-Endoscopic Meds", "IV **erythromycin 250 mg** 20–90 min pre-scope (ACG 2021 conditional). *Suspected variceal (<1 hr):* **terlipressin/octreotide** (up to 5 d) + **ceftriaxone IV**."],
-              ["Endoscopy Timing", "**Non-variceal:** **within 24 hr** post-resuscitation. **Variceal:** **within 12 hr** (+ EBL)."],
-              ["Post-Scope / Failure", "High-risk ulcer: **high-dose PPI × 72 hr (3 d)**. Ulcer failure → **TAE** suggested next. High-risk variceal (Child C <14 or B + active bleed) → **pre-emptive TIPS ≤ 72 hr**."]
+              [
+                "GBS Disposition",
+                "**0–1** → consider outpatient discharge (if reliable follow-up); **≥ 7** → elevated risk, inpatient/priority scope"
+              ],
+              [
+                "RBC Transfusion",
+                "**Restrictive: Hb < 7 g/dL** (target 7–8 g/dL in variceal; **~8 g/dL** if pre-existing CVD/ischemia). Over-transfusion worsens portal pressure!"
+              ],
+              [
+                "Pre-Endoscopic Meds",
+                "IV **erythromycin 250 mg** 20–90 min pre-scope (ACG 2021 conditional). *Suspected variceal (<1 hr):* **terlipressin/octreotide** (up to 5 d) + **ceftriaxone IV**."
+              ],
+              [
+                "Endoscopy Timing",
+                "**Non-variceal:** **within 24 hr** post-resuscitation. **Variceal:** **within 12 hr** (+ EBL)."
+              ],
+              [
+                "Post-Scope / Failure",
+                "High-risk ulcer: **high-dose PPI × 72 hr (3 d)**. Ulcer failure → **TAE** suggested next. High-risk variceal (Child C <14 or B + active bleed) → **pre-emptive TIPS ≤ 72 hr**."
+              ]
             ]
           },
-          "qualifiers": ["ACG 2021 could not recommend for or against routine *pre-endoscopic* PPI for all UGIB — start high-dose PPI *after* endoscopic hemostasis of high-risk ulcers (confirm institutional GI protocol)."],
+          "qualifiers": [
+            "ACG 2021 could not recommend for or against routine *pre-endoscopic* PPI for all UGIB — start high-dose PPI *after* endoscopic hemostasis of high-risk ulcers (confirm institutional GI protocol)."
+          ],
           "seniorTrap": "Transfusing a cirrhotic variceal bleeder from **Hb 8.2 up to 11 g/dL** raises portal venous pressure and actively **re-starts variceal bleeding**.",
           "sources": [
-            {"citation": "ACG Clinical Guideline: UGIB & Ulcer Bleeding (May 2021)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Baveno VII Summary / Acute Variceal Bleeding Review (Nov 2026)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "ACG Clinical Guideline: UGIB & Ulcer Bleeding (May 2021)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Baveno VII Summary / Acute Variceal Bleeding Review (Nov 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -288,24 +1283,73 @@
             "n1": {
               "vitals": "52M known cirrhosis | Hematemesis | BP 96/62 | HR 114 | Hb 8.1 g/dL",
               "prompt": "Active variceal bleed suspected. Intern orders 3 units packed RBCs immediately to 'push Hb to 11' and waits on octreotide/antibiotics until after scoping.",
-              "meters": {"stability": 55, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 55,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Hold transfusion (threshold Hb < 7 g/dL), start octreotide/terlipressin + IV ceftriaxone NOW, scope < 12 hr", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 4}, "hint": "Restrictive transfusion protects portal pressure; vasoactive + ceftriaxone begin in the 1st hour!"},
-                {"label": "Transfuse 3 units PRBCs to Hb 11 and delay octreotide until endoscopy confirms varices", "nextNode": "n1_bad", "delta": {"stability": -30, "trust": -30, "clockMin": 20}, "hint": "Over-transfusion spikes portal pressure and triggers rebleeding; antibiotics save lives in cirrhosis!"}
+                {
+                  "label": "Hold transfusion (threshold Hb < 7 g/dL), start octreotide/terlipressin + IV ceftriaxone NOW, scope < 12 hr",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Restrictive transfusion protects portal pressure; vasoactive + ceftriaxone begin in the 1st hour!"
+                },
+                {
+                  "label": "Transfuse 3 units PRBCs to Hb 11 and delay octreotide until endoscopy confirms varices",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -30,
+                    "trust": -30,
+                    "clockMin": 20
+                  },
+                  "hint": "Over-transfusion spikes portal pressure and triggers rebleeding; antibiotics save lives in cirrhosis!"
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Rebleed hits! Senior halts excess blood and starts vasoactive + IV ceftriaxone immediately.",
               "choices": [
-                {"label": "Stabilize restrictively, protect airway if needed, book scope < 12 hr", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 5}, "hint": "Goal Hb 7-8 g/dL in variceal hemorrhage."}
+                {
+                  "label": "Stabilize restrictively, protect airway if needed, book scope < 12 hr",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 5,
+                    "clockMin": 5
+                  },
+                  "hint": "Goal Hb 7-8 g/dL in variceal hemorrhage."
+                }
               ]
             },
             "n2": {
               "vitals": "64M | Perforated DU on CT | Delay 30 hr | BP 86/52 | HR 128 | Severe COPD",
               "prompt": "Calculate **Boey score** and select the safest surgical approach (WSES 2020).",
               "choices": [
-                {"label": "Boey 3 (high mortality risk) -> Resuscitate + broad-spectrum IV abx + OPEN surgery", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 4}, "hint": "Delay >24 hr + shock + severe comorbidity = Boey 3; WSES 1D recommends open surgery when unstable."},
-                {"label": "Boey 1 -> Non-operative NPO trial overnight", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 30}, "hint": "Shock + peritonitis + delay = absolute contraindication to NOM!"}
+                {
+                  "label": "Boey 3 (high mortality risk) -> Resuscitate + broad-spectrum IV abx + OPEN surgery",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Delay >24 hr + shock + severe comorbidity = Boey 3; WSES 1D recommends open surgery when unstable."
+                },
+                {
+                  "label": "Boey 1 -> Non-operative NPO trial overnight",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -35,
+                    "clockMin": 30
+                  },
+                  "hint": "Shock + peritonitis + delay = absolute contraindication to NOM!"
+                }
               ]
             },
             "n3_fail": {
@@ -319,33 +1363,399 @@
               "debrief": "Hb <7 variceal + drugs <1h + scope <12h | Boey 3 unstable PPU = open surgery."
             }
           },
-          "sources": [{"citation": "WSES 2020 PPU & ACG 2021 / Baveno VII", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "WSES 2020 PPU & ACG 2021 / Baveno VII",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "gs-perforation-gi-bleed-f01", "type": "flashcard", "front": "3 variables of the **Boey score** (PPU) + original 1987 mortality rates?", "back": "1. **Pre-op shock** (BP<100, HR>100)\n2. **Delay > 24 hr** (orig. >48 hr)\n3. **Severe comorbidity**\nOrig. mortality: **0 = 0% · 1 = 10% · 2 = 45.5% · 3 = 100%**.", "sources": [{"citation": "Boey 1987 / PMC8825607", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-f02", "type": "flashcard", "front": "Restrictive RBC **transfusion threshold** in UGIB (general vs CVD) & why varices strictly follow it?", "back": "**Hb < 7 g/dL** (target **7–8 g/dL**; **~8 g/dL** reasonable if CVD/ischemia). Over-transfusion in varices **raises portal pressure** and drives rebleeding.", "sources": [{"citation": "ACG 2021 / Baveno VII", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-s01", "type": "sequence", "prompt": "Order the **first-12-hr acute variceal bleed** sequence (Baveno VII / ESGE).", "orderedItems": ["Airway, 2 wide-bore IVs, cross-match & GBS triage", "Start vasoactive drug (octreotide/terlipressin) + IV ceftriaxone (<1 hr)", "Restrictive PRBC transfusion (threshold Hb ~7 g/dL)", "Endoscopy within 12 hr post-resuscitation + band ligation", "Consider pre-emptive TIPS ≤ 72 hr if high-risk (Child C<14 / B+active bleed)"], "sources": [{"citation": "Baveno VII / Nov 2026 Review", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-l01", "type": "loadout", "scenario": "Admitted adult with high-risk bleeding peptic ulcer post-successful endoscopic hemostasis.", "slots": [{"key": "ppi", "label": "Post-Endoscopy PPI Duration", "options": ["High-dose PPI × 72 hr (3 days)", "Single oral dose only", "Stop PPI immediately"]}, {"key": "fail", "label": "Next Modality If Repeat Scope Fails (ACG 2021)", "options": ["Transcatheter arterial embolization (TAE)", "Oral antacid syrup", "Wait 7 days"]}, {"key": "hp", "label": "Before Discharge", "options": ["Check H. pylori status", "Start daily ibuprofen", "Routine empiric antifungal"]}], "answerMap": {"ppi": "High-dose PPI × 72 hr (3 days)", "fail": "Transcatheter arterial embolization (TAE)", "hp": "Check H. pylori status"}, "rationale": "Exact ACG 2021 post-hemostasis ulcer pathway.", "sources": [{"citation": "ACG 2021 UGIB Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q01", "type": "mcq", "testOnly": false, "prompt": "Which **Glasgow-Blatchford Score (GBS)** range identifies low-risk UGIB suitable for **outpatient management** (reliable follow-up)?", "options": ["0–1", "3–5", "7–9", "10–14"], "answerIndex": 0, "rationale": "ACG/ESGE 2021 support discharge/outpatient care at GBS 0–1 if no other admission need.", "sources": [{"citation": "ACG 2021 / ESGE 2021", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q02", "type": "mcq", "testOnly": false, "prompt": "Under **ACG 2021**, what **hemoglobin threshold** triggers RBC transfusion in a hemodynamically stable **UGIB** without cardiovascular disease?", "options": ["< 11 g/dL", "< 7 g/dL", "< 10 g/dL", "< 4 g/dL"], "answerIndex": 1, "rationale": "Restrictive policy improves survival/rebleeding (~8 g/dL reasonable in CVD/ischemia).", "sources": [{"citation": "ACG 2021 UGIB Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q03", "type": "mcq", "testOnly": false, "prompt": "Under **WSES 2020**, which operative approach is recommended for a **hemodynamically unstable** perforated peptic ulcer?", "options": ["Endoscopic stenting", "Elective robotic repair next week", "Open surgery", "Oral PPI + discharge"], "answerIndex": 2, "rationale": "Strong recommendation (1D): unstable PPU warrants open surgery.", "sources": [{"citation": "WSES 2020 PPU Guidelines (PMC6947898)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q04", "type": "mcq", "testOnly": true, "prompt": "Which single laboratory parameter is highlighted in **WSES 2020** as the **strongest single predictor of mortality** in PPU?", "options": ["Serum sodium", "Serum amylase", "Hemoglobin A1c", "Hypoalbuminemia"], "answerIndex": 3, "rationale": "Cited directly in WSES 2020 alongside PULP/ASA/Boey comparisons.", "sources": [{"citation": "WSES 2020 PPU Guidelines (PMC6947898)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q05", "type": "mcq", "testOnly": true, "prompt": "Standard endoscopy window for admitted **non-variceal UGIB** vs **suspected variceal bleed**?", "options": ["< 24 hr non-variceal | < 12 hr variceal", "< 7 days non-variceal | < 48 hr variceal", "< 2 hr for every stable case", "Never scope"], "answerIndex": 0, "rationale": "ACG/ESGE advise <24 hr after resuscitation; Baveno VII favors <12 hr for variceal bleeding.", "sources": [{"citation": "ACG 2021 / Baveno VII", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q06", "type": "mcq", "testOnly": true, "prompt": "What **prokinetic dose** before endoscopy is suggested in **ACG 2021** (conditional) to improve mucosal view in UGIB?", "options": ["Metoclopramide 100 mg oral", "IV erythromycin 250 mg (20–90 min pre-scope)", "Atropine 1 mg IV", "Domperidone 10 mg"], "answerIndex": 1, "rationale": "Clears gastric blood/clots and may reduce need for repeat endoscopy.", "sources": [{"citation": "ACG 2021 UGIB Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q07", "type": "mcq", "testOnly": true, "prompt": "Which statement matches **WSES 2020** on **empiric antifungal therapy** in routine perforated peptic ulcer?", "options": ["Mandatory for every young healthy patient", "Give amphotericin orally × 14 d", "Do NOT give routinely — reserve for high-risk (immunocompromised, elderly, prolonged ICU, unresolved sepsis)", "Replaces antibacterials"], "answerIndex": 2, "rationale": "Weak recommendation 2C against routine empiric antifungals in unselected PPU.", "sources": [{"citation": "WSES 2020 PPU Guidelines (PMC6947898)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q08", "type": "mcq", "testOnly": true, "prompt": "If **non-operative management (NOM)** succeeds in a carefully selected **sealed PPU**, when should **follow-up endoscopy** be performed?", "options": ["Never", "24 hours after arrival", "2 years later", "4–6 weeks later"], "answerIndex": 3, "rationale": "Rules out underlying malignancy/persistent ulcer once healed.", "sources": [{"citation": "WSES 2020 PPU Guidelines (PMC6947898)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q09", "type": "mcq", "testOnly": true, "prompt": "Which **high-risk variceal bleed** group qualifies for early discussion of **pre-emptive TIPS within 72 hr**?", "options": ["Child-Pugh C (<14) or Child-Pugh B with active bleeding at endoscopy", "Child-Pugh A with GBS 0", "Normal liver with Mallory-Weiss tear", "Iron-deficiency anemia only"], "answerIndex": 0, "rationale": "Lowers rebleeding and mortality in high-risk cirrhotic variceal hemorrhage.", "sources": [{"citation": "Baveno VII / Nov 2026 Review", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q10", "type": "mcq", "testOnly": true, "prompt": "What **South Asian diagnostic caution** applies to young patients presenting with **variceal bleeding**?", "options": ["Never occurs in India", "Do NOT assume cirrhosis — EHPVO / non-cirrhotic portal hypertension is common", "Avoid endoscopic banding", "Always prescribe high-dose steroids"], "answerIndex": 1, "rationale": "Cirrhosis-based scores like Child-Pugh/MELD do not apply directly to EHPVO.", "sources": [{"citation": "Acute Variceal Bleeding Review (Nov 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q11", "type": "mcq", "testOnly": true, "prompt": "How long should **high-dose PPI** continue after successful endoscopic hemostasis of a **high-risk bleeding ulcer** (ACG 2021)?", "options": ["1 hour", "12 hours", "3 days (72 hours)", "6 months IV"], "answerIndex": 2, "rationale": "Strong recommendation: continuous or intermittent high-dose PPI × 3 days post-hemostasis.", "sources": [{"citation": "ACG 2021 UGIB Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-perforation-gi-bleed-q12", "type": "mcq", "testOnly": true, "prompt": "In **Boey's score**, which **single variable** showed the strongest individual mortality association in validation studies?", "options": ["Age 25 yr", "Female sex", "WBC 11,000", "Preoperative shock"], "answerIndex": 3, "rationale": "Pre-op shock (alongside >24 hr delay and severe medical illness) drives steepest mortality jump.", "sources": [{"citation": "Boey Validation Study (May 2026 ISJ)", "badge": "Peer-Reviewed Study", "verified": true}]}
+        {
+          "id": "gs-perforation-gi-bleed-f01",
+          "type": "flashcard",
+          "front": "3 variables of the **Boey score** (PPU) + original 1987 mortality rates?",
+          "back": "1. **Pre-op shock** (BP<100, HR>100)\n2. **Delay > 24 hr** (orig. >48 hr)\n3. **Severe comorbidity**\nOrig. mortality: **0 = 0% · 1 = 10% · 2 = 45.5% · 3 = 100%**.",
+          "sources": [
+            {
+              "citation": "Boey 1987 / PMC8825607",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-f02",
+          "type": "flashcard",
+          "front": "Restrictive RBC **transfusion threshold** in UGIB (general vs CVD) & why varices strictly follow it?",
+          "back": "**Hb < 7 g/dL** (target **7–8 g/dL**; **~8 g/dL** reasonable if CVD/ischemia). Over-transfusion in varices **raises portal pressure** and drives rebleeding.",
+          "sources": [
+            {
+              "citation": "ACG 2021 / Baveno VII",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-s01",
+          "type": "sequence",
+          "prompt": "Order the **first-12-hr acute variceal bleed** sequence (Baveno VII / ESGE).",
+          "orderedItems": [
+            "Airway, 2 wide-bore IVs, cross-match & GBS triage",
+            "Start vasoactive drug (octreotide/terlipressin) + IV ceftriaxone (<1 hr)",
+            "Restrictive PRBC transfusion (threshold Hb ~7 g/dL)",
+            "Endoscopy within 12 hr post-resuscitation + band ligation",
+            "Consider pre-emptive TIPS ≤ 72 hr if high-risk (Child C<14 / B+active bleed)"
+          ],
+          "sources": [
+            {
+              "citation": "Baveno VII / Nov 2026 Review",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-l01",
+          "type": "loadout",
+          "scenario": "Admitted adult with high-risk bleeding peptic ulcer post-successful endoscopic hemostasis.",
+          "slots": [
+            {
+              "key": "ppi",
+              "label": "Post-Endoscopy PPI Duration",
+              "options": [
+                "High-dose PPI × 72 hr (3 days)",
+                "Single oral dose only",
+                "Stop PPI immediately"
+              ]
+            },
+            {
+              "key": "fail",
+              "label": "Next Modality If Repeat Scope Fails (ACG 2021)",
+              "options": [
+                "Transcatheter arterial embolization (TAE)",
+                "Oral antacid syrup",
+                "Wait 7 days"
+              ]
+            },
+            {
+              "key": "hp",
+              "label": "Before Discharge",
+              "options": [
+                "Check H. pylori status",
+                "Start daily ibuprofen",
+                "Routine empiric antifungal"
+              ]
+            }
+          ],
+          "answerMap": {
+            "ppi": "High-dose PPI × 72 hr (3 days)",
+            "fail": "Transcatheter arterial embolization (TAE)",
+            "hp": "Check H. pylori status"
+          },
+          "rationale": "Exact ACG 2021 post-hemostasis ulcer pathway.",
+          "sources": [
+            {
+              "citation": "ACG 2021 UGIB Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which **Glasgow-Blatchford Score (GBS)** range identifies low-risk UGIB suitable for **outpatient management** (reliable follow-up)?",
+          "options": [
+            "0–1",
+            "3–5",
+            "7–9",
+            "10–14"
+          ],
+          "answerIndex": 0,
+          "rationale": "ACG/ESGE 2021 support discharge/outpatient care at GBS 0–1 if no other admission need.",
+          "sources": [
+            {
+              "citation": "ACG 2021 / ESGE 2021",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Under **ACG 2021**, what **hemoglobin threshold** triggers RBC transfusion in a hemodynamically stable **UGIB** without cardiovascular disease?",
+          "options": [
+            "< 11 g/dL",
+            "< 7 g/dL",
+            "< 10 g/dL",
+            "< 4 g/dL"
+          ],
+          "answerIndex": 1,
+          "rationale": "Restrictive policy improves survival/rebleeding (~8 g/dL reasonable in CVD/ischemia).",
+          "sources": [
+            {
+              "citation": "ACG 2021 UGIB Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Under **WSES 2020**, which operative approach is recommended for a **hemodynamically unstable** perforated peptic ulcer?",
+          "options": [
+            "Endoscopic stenting",
+            "Elective robotic repair next week",
+            "Open surgery",
+            "Oral PPI + discharge"
+          ],
+          "answerIndex": 2,
+          "rationale": "Strong recommendation (1D): unstable PPU warrants open surgery.",
+          "sources": [
+            {
+              "citation": "WSES 2020 PPU Guidelines (PMC6947898)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which single laboratory parameter is highlighted in **WSES 2020** as the **strongest single predictor of mortality** in PPU?",
+          "options": [
+            "Serum sodium",
+            "Serum amylase",
+            "Hemoglobin A1c",
+            "Hypoalbuminemia"
+          ],
+          "answerIndex": 3,
+          "rationale": "Cited directly in WSES 2020 alongside PULP/ASA/Boey comparisons.",
+          "sources": [
+            {
+              "citation": "WSES 2020 PPU Guidelines (PMC6947898)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Standard endoscopy window for admitted **non-variceal UGIB** vs **suspected variceal bleed**?",
+          "options": [
+            "< 24 hr non-variceal | < 12 hr variceal",
+            "< 7 days non-variceal | < 48 hr variceal",
+            "< 2 hr for every stable case",
+            "Never scope"
+          ],
+          "answerIndex": 0,
+          "rationale": "ACG/ESGE advise <24 hr after resuscitation; Baveno VII favors <12 hr for variceal bleeding.",
+          "sources": [
+            {
+              "citation": "ACG 2021 / Baveno VII",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **prokinetic dose** before endoscopy is suggested in **ACG 2021** (conditional) to improve mucosal view in UGIB?",
+          "options": [
+            "Metoclopramide 100 mg oral",
+            "IV erythromycin 250 mg (20–90 min pre-scope)",
+            "Atropine 1 mg IV",
+            "Domperidone 10 mg"
+          ],
+          "answerIndex": 1,
+          "rationale": "Clears gastric blood/clots and may reduce need for repeat endoscopy.",
+          "sources": [
+            {
+              "citation": "ACG 2021 UGIB Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which statement matches **WSES 2020** on **empiric antifungal therapy** in routine perforated peptic ulcer?",
+          "options": [
+            "Mandatory for every young healthy patient",
+            "Give amphotericin orally × 14 d",
+            "Do NOT give routinely — reserve for high-risk (immunocompromised, elderly, prolonged ICU, unresolved sepsis)",
+            "Replaces antibacterials"
+          ],
+          "answerIndex": 2,
+          "rationale": "Weak recommendation 2C against routine empiric antifungals in unselected PPU.",
+          "sources": [
+            {
+              "citation": "WSES 2020 PPU Guidelines (PMC6947898)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "If **non-operative management (NOM)** succeeds in a carefully selected **sealed PPU**, when should **follow-up endoscopy** be performed?",
+          "options": [
+            "Never",
+            "24 hours after arrival",
+            "2 years later",
+            "4–6 weeks later"
+          ],
+          "answerIndex": 3,
+          "rationale": "Rules out underlying malignancy/persistent ulcer once healed.",
+          "sources": [
+            {
+              "citation": "WSES 2020 PPU Guidelines (PMC6947898)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **high-risk variceal bleed** group qualifies for early discussion of **pre-emptive TIPS within 72 hr**?",
+          "options": [
+            "Child-Pugh C (<14) or Child-Pugh B with active bleeding at endoscopy",
+            "Child-Pugh A with GBS 0",
+            "Normal liver with Mallory-Weiss tear",
+            "Iron-deficiency anemia only"
+          ],
+          "answerIndex": 0,
+          "rationale": "Lowers rebleeding and mortality in high-risk cirrhotic variceal hemorrhage.",
+          "sources": [
+            {
+              "citation": "Baveno VII / Nov 2026 Review",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **South Asian diagnostic caution** applies to young patients presenting with **variceal bleeding**?",
+          "options": [
+            "Never occurs in India",
+            "Do NOT assume cirrhosis — EHPVO / non-cirrhotic portal hypertension is common",
+            "Avoid endoscopic banding",
+            "Always prescribe high-dose steroids"
+          ],
+          "answerIndex": 1,
+          "rationale": "Cirrhosis-based scores like Child-Pugh/MELD do not apply directly to EHPVO.",
+          "sources": [
+            {
+              "citation": "Acute Variceal Bleeding Review (Nov 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "How long should **high-dose PPI** continue after successful endoscopic hemostasis of a **high-risk bleeding ulcer** (ACG 2021)?",
+          "options": [
+            "1 hour",
+            "12 hours",
+            "3 days (72 hours)",
+            "6 months IV"
+          ],
+          "answerIndex": 2,
+          "rationale": "Strong recommendation: continuous or intermittent high-dose PPI × 3 days post-hemostasis.",
+          "sources": [
+            {
+              "citation": "ACG 2021 UGIB Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-perforation-gi-bleed-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In **Boey's score**, which **single variable** showed the strongest individual mortality association in validation studies?",
+          "options": [
+            "Age 25 yr",
+            "Female sex",
+            "WBC 11,000",
+            "Preoperative shock"
+          ],
+          "answerIndex": 3,
+          "rationale": "Pre-op shock (alongside >24 hr delay and severe medical illness) drives steepest mortality jump.",
+          "sources": [
+            {
+              "citation": "Boey Validation Study (May 2026 ISJ)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["gs-perforation-gi-bleed-q01","gs-perforation-gi-bleed-q02","gs-perforation-gi-bleed-q03","gs-perforation-gi-bleed-q04","gs-perforation-gi-bleed-q05","gs-perforation-gi-bleed-q06","gs-perforation-gi-bleed-q07","gs-perforation-gi-bleed-q08","gs-perforation-gi-bleed-q09","gs-perforation-gi-bleed-q10","gs-perforation-gi-bleed-q11","gs-perforation-gi-bleed-q12"],
+      "testPoolIds": [
+        "gs-perforation-gi-bleed-q01",
+        "gs-perforation-gi-bleed-q02",
+        "gs-perforation-gi-bleed-q03",
+        "gs-perforation-gi-bleed-q04",
+        "gs-perforation-gi-bleed-q05",
+        "gs-perforation-gi-bleed-q06",
+        "gs-perforation-gi-bleed-q07",
+        "gs-perforation-gi-bleed-q08",
+        "gs-perforation-gi-bleed-q09",
+        "gs-perforation-gi-bleed-q10",
+        "gs-perforation-gi-bleed-q11",
+        "gs-perforation-gi-bleed-q12"
+      ],
       "phrases": [
-        {"intent": "Ask about vomiting blood or black tarry stools", "lang": "Bengali", "native": "রক্ত বমি বা কালো আলকাতরার মতো পায়খানা হয়েছে?", "romanized": "Rokto bomi ba kalo alkatrar moto paykhana hoyechhe?", "en": "Have you vomited blood or passed black tarry stools?", "region": "WB"},
-        {"intent": "Ask about vomiting blood / black stool", "lang": "Assamese", "native": "তেজ বমি বা ক'লা শৌচ হৈছে নেকি?", "romanized": "Tez bomi ba kola xous hoise neki?", "en": "Have you vomited blood or passed black stools?", "region": "AS"}
+        {
+          "intent": "Ask about vomiting blood or black tarry stools",
+          "lang": "Bengali",
+          "native": "রক্ত বমি বা কালো আলকাতরার মতো পায়খানা হয়েছে?",
+          "romanized": "Rokto bomi ba kalo alkatrar moto paykhana hoyechhe?",
+          "en": "Have you vomited blood or passed black tarry stools?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask about vomiting blood / black stool",
+          "lang": "Assamese",
+          "native": "তেজ বমি বা ক'লা শৌচ হৈছে নেকি?",
+          "romanized": "Tez bomi ba kola xous hoise neki?",
+          "en": "Have you vomited blood or passed black stools?",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["Boey: Shock + >24h + Comorbid (0=0%, 1=10%, 2=45.5%, 3=100%)", "UGIB: GBS 0-1 home | Hb <7 | Varices <1h octreo+ceftriaxone, <12h scope"]}
+      "cheatCard": {
+        "quickRefs": [
+          "Boey: Shock + >24h + Comorbid (0=0%, 1=10%, 2=45.5%, 3=100%)",
+          "UGIB: GBS 0-1 home | Hb <7 | Varices <1h octreo+ceftriaxone, <12h scope"
+        ]
+      }
     },
     {
       "id": "gs-biliary-pancreatitis",
@@ -353,7 +1763,9 @@
       "subject": "General Surgery",
       "wing": "Tier 1",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 25,
       "briefing": [
         {
@@ -362,18 +1774,54 @@
           "body": "TG18 remains the standard grading backbone — **do NOT cross-contaminate cholecystitis and cholangitis Grade II cutoffs!** Both share the **same 6 Grade III organ dysfunctions** (CVS pressor, neuro, resp P/F <300, renal Cr >2.0/oliguria, hepatic PT-INR >1.5, hematologic — *ANY 1 = Grade III*). **Imaging** is mandatory for a *definite* diagnosis in both.",
           "svgId": "svg-tg18-ap",
           "table": {
-            "headers": ["Feature", "Acute Cholecystitis (TG18)", "Acute Cholangitis (TG18)"],
+            "headers": [
+              "Feature",
+              "Acute Cholecystitis (TG18)",
+              "Acute Cholangitis (TG18)"
+            ],
             "rows": [
-              ["Grade II count rule", "**ANY 1 of 4** criteria (no organ dysfunction)", "**AT LEAST 2 of 5** criteria (no organ dysfunction)"],
-              ["Grade II WBC cutoff", "**> 18,000 / mm³**", "**> 12,000 OR < 4,000 / µL**"],
-              ["Other Grade II items", "Tender RUQ mass • **Symptoms > 72 hr** • Gangrene/emphysematous/abscess/peritonitis", "Fever **> 39°C** • Age **> 75 yr** • Bilirubin **> 5 mg/dL** • Albumin **< 2.5 g/dL**"],
-              ["Core management", "Gr I: early LC (3-7 d) if fit; Gr II: early LC if fit or drainage; Gr III: support + **early gallbladder drainage**", "Gr I: abx/fluids (drain if fails 24h); Gr II: **early drainage ≤ 48 hr**; Gr III: **emergent drainage** once stabilized"]
+              [
+                "Grade II count rule",
+                "**ANY 1 of 4** criteria (no organ dysfunction)",
+                "**AT LEAST 2 of 5** criteria (no organ dysfunction)"
+              ],
+              [
+                "Grade II WBC cutoff",
+                "**> 18,000 / mm³**",
+                "**> 12,000 OR < 4,000 / µL**"
+              ],
+              [
+                "Other Grade II items",
+                "Tender RUQ mass • **Symptoms > 72 hr** • Gangrene/emphysematous/abscess/peritonitis",
+                "Fever **> 39°C** • Age **> 75 yr** • Bilirubin **> 5 mg/dL** • Albumin **< 2.5 g/dL**"
+              ],
+              [
+                "Core management",
+                "Gr I: early LC (3-7 d) if fit; Gr II: early LC if fit or drainage; Gr III: support + **early gallbladder drainage**",
+                "Gr I: abx/fluids (drain if fails 24h); Gr II: **early drainage ≤ 48 hr**; Gr III: **emergent drainage** once stabilized"
+              ]
             ]
           },
-          "qualifiers": ["ASGE 2019 CBD-stone risk: high (>50%) -> ERCP; intermediate (10–50%) -> MRCP/EUS/IOC; low (<10%) -> proceed straight to LC. Verify exact antimicrobial agents against local antibiogram."],
+          "qualifiers": [
+            "ASGE 2019 CBD-stone risk: high (>50%) -> ERCP; intermediate (10–50%) -> MRCP/EUS/IOC; low (<10%) -> proceed straight to LC. Verify exact antimicrobial agents against local antibiogram."
+          ],
           "seniorTrap": "Under-grading cholangitis by using the `18,000` cholecystitis WBC cutoff (instead of `12,000`) delays life-saving **ERCP / PTBD drainage**.",
           "sources": [
-            {"citation": "Tokyo Guidelines 2018 (MDCalc / GastroAGI Aug 2026 / Endoscopy Campus)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "Tokyo Guidelines 2018 (MDCalc / GastroAGI Aug 2026 / Endoscopy Campus)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/cholecystitis_usg.webp",
+              "alt": "Abdominal ultrasound demonstrating acute cholecystitis with gallstone, thickened wall, and pericholecystic fluid",
+              "sourceName": "Wikimedia Commons (Mikael Häggström, M.D.)",
+              "license": "CC0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_cholecystitis.jpg",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -381,13 +1829,39 @@
           "title": "Acute Pancreatitis — Revised Atlanta, BISAP & ACG 2024",
           "body": "**Diagnosis (2 of 3):** classic epigastric pain radiating to back, amylase/lipase **≥ 3× ULN**, or imaging (**CT best staged after ~72 hr** for necrosis; do NOT trend lipase!). **Severe AP (Revised Atlanta):** persistent organ failure **> 48 hr**. **BISAP (0–5, first 24 hr):** **B**UN >25 mg/dL · **I**mpaired mental status · **S**IRS ≥2 · **A**ge >60 yr · **P**leural effusion (0–2 low <2%; 3–5 >15%).",
           "checklist": {
-            "steps": ["**Moderate LR Resuscitation (ACG 2024 / WATERFALL, NEJM 2022):** **Lactated Ringer's** over 0.9% NS — **`1.5 mL/kg/hr`** + **`10 mL/kg` bolus ONLY if hypovolemic** (reassess at 3–6 hr & 24–48 hr targeting BUN/UOP ≥0.5 mL/kg/hr/overload; aggressive 20 mL/kg + 3 mL/kg/hr raised overload aRR **2.85**!).", "**Early feeding (ACG 2024):** Start **oral low-fat solid diet** as soon as appetite returns & vomiting settles — do NOT wait for lipase to normalize! If oral fails → enteral (**NG = NJ** comparable safety/efficacy).", "**Antibiotics & necrosis:** **NO prophylactic antibiotics** in sterile necrosis. Infected necrosis (gas/cultures/deterioration) → pancreatic-penetrating IV enteric coverage (e.g., pip-tazo/carbapenem) + **delay drainage preferably ~4 weeks** using endoscopic/minimally invasive **step-up** (POINTER: 39% avoided drainage!).", "**Biliary AP:** **ERCP < 24 hr** if complicated by **cholangitis**. **Mild biliary AP → cholecystectomy BEFORE discharge** (index admission).", "**Etiology check:** Transabdominal USG (repeat if inconclusive); if no gallstones/alcohol, check **triglycerides** (etiologic **> 1,000 mg/dL**; discharge target <500). If **age > 40** & idiopathic, screen for **pancreatic tumor**."]
+            "steps": [
+              "**Moderate LR Resuscitation (ACG 2024 / WATERFALL, NEJM 2022):** **Lactated Ringer's** over 0.9% NS — **`1.5 mL/kg/hr`** + **`10 mL/kg` bolus ONLY if hypovolemic** (reassess at 3–6 hr & 24–48 hr targeting BUN/UOP ≥0.5 mL/kg/hr/overload; aggressive 20 mL/kg + 3 mL/kg/hr raised overload aRR **2.85**!).",
+              "**Early feeding (ACG 2024):** Start **oral low-fat solid diet** as soon as appetite returns & vomiting settles — do NOT wait for lipase to normalize! If oral fails → enteral (**NG = NJ** comparable safety/efficacy).",
+              "**Antibiotics & necrosis:** **NO prophylactic antibiotics** in sterile necrosis. Infected necrosis (gas/cultures/deterioration) → pancreatic-penetrating IV enteric coverage (e.g., pip-tazo/carbapenem) + **delay drainage preferably ~4 weeks** using endoscopic/minimally invasive **step-up** (POINTER: 39% avoided drainage!).",
+              "**Biliary AP:** **ERCP < 24 hr** if complicated by **cholangitis**. **Mild biliary AP → cholecystectomy BEFORE discharge** (index admission).",
+              "**Etiology check:** Transabdominal USG (repeat if inconclusive); if no gallstones/alcohol, check **triglycerides** (etiologic **> 1,000 mg/dL**; discharge target <500). If **age > 40** & idiopathic, screen for **pancreatic tumor**."
+            ]
           },
-          "qualifiers": ["Monitor cardiac/renal comorbidity closely during LR resuscitation; confirm exact institutional antibiotic choices and CT timing SOP."],
+          "qualifiers": [
+            "Monitor cardiac/renal comorbidity closely during LR resuscitation; confirm exact institutional antibiotic choices and CT timing SOP."
+          ],
           "seniorTrap": "Writing **`Inj Meropenem + NPO × 5 days + 3 mL/kg/hr aggressive NS`** for mild interstitial pancreatitis ignores every major **ACG 2024 / WATERFALL** trial shift.",
           "sources": [
-            {"citation": "ACG 2024 Acute Pancreatitis Guideline & WATERFALL (NEJM 2022)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "IAP 2025 / Cleveland Clinic AP Summary (Sep 2026) & Revised Atlanta / BISAP", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "ACG 2024 Acute Pancreatitis Guideline & WATERFALL (NEJM 2022)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "IAP 2025 / Cleveland Clinic AP Summary (Sep 2026) & Revised Atlanta / BISAP",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/pancreatitis_ct.webp",
+              "alt": "Axial CT scan showing acute exudative pancreatitis with peripancreatic fluid",
+              "sourceName": "Wikimedia Commons (Hellerhoff)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Pankreatitis_exsudativ_CT_axial.jpg",
+              "preserveUncropped": true
+            }
           ]
         }
       ],
@@ -400,24 +1874,73 @@
             "n1": {
               "vitals": "58F | 70 kg | Epigastric pain | Lipase 1,600 | Normotensive, mild tachycardia, BUN 16",
               "prompt": "First acute biliary pancreatitis episode (mild, NO cholangitis). Intern orders `3 mL/kg/hr` NS (210 mL/hr), 20 mL/kg bolus, NPO × 5 days, and prophylactic meropenem.",
-              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 75,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Switch to moderate LR (1.5 mL/kg/hr = ~105 mL/hr; bolus only if hypovolemic), early oral low-fat diet when tolerated, NO prophylactic abx, plan index-admission CCY", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Exact ACG 2024 + WATERFALL call: prevents volume overload (aRR 2.85), cuts infection, prevents recurrence!"},
-                {"label": "Keep aggressive NS, strict NPO until lipase normalizes, and 7 days meropenem", "nextNode": "n1_bad", "delta": {"stability": -20, "trust": -25, "clockMin": 10}, "hint": "Aggressive fluid overloads lungs/abdomen without improving severity; prophylactic abx fail in sterile AP."}
+                {
+                  "label": "Switch to moderate LR (1.5 mL/kg/hr = ~105 mL/hr; bolus only if hypovolemic), early oral low-fat diet when tolerated, NO prophylactic abx, plan index-admission CCY",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Exact ACG 2024 + WATERFALL call: prevents volume overload (aRR 2.85), cuts infection, prevents recurrence!"
+                },
+                {
+                  "label": "Keep aggressive NS, strict NPO until lipase normalizes, and 7 days meropenem",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -20,
+                    "trust": -25,
+                    "clockMin": 10
+                  },
+                  "hint": "Aggressive fluid overloads lungs/abdomen without improving severity; prophylactic abx fail in sterile AP."
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Crackles appear at lung bases; Senior resets order to moderate LR + early diet + zero sterile antibiotics.",
               "choices": [
-                {"label": "Follow ACG 2024 moderate LR + early oral diet + index CCY plan", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 4}, "hint": "Do not trend lipase to guide diet or discharge."}
+                {
+                  "label": "Follow ACG 2024 moderate LR + early oral diet + index CCY plan",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 4
+                  },
+                  "hint": "Do not trend lipase to guide diet or discharge."
+                }
               ]
             },
             "n2": {
               "vitals": "77M | Temp 39.4°C | Bilirubin 6.2 | WBC 13.8k | CBD 11 mm | Normal BP/Cr",
               "prompt": "Grade this **acute cholangitis** under **TG18** and time biliary drainage.",
               "choices": [
-                {"label": "Grade II (Moderate: ≥2 of 5 — age>75, T>39, Bil>5, WBC>12k) -> Early biliary drainage ≤ 48 hr + IV abx", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Nailed the TG18 asymmetry trap (cholangitis WBC >12k, 2 of 5)!"},
-                {"label": "Grade I (Mild because WBC < 18k) -> Observe with oral drugs", "nextNode": "n3_fail", "delta": {"stability": -35, "trust": -30, "clockMin": 20}, "hint": "18,000 is the cholecystitis cutoff — you just missed Grade II cholangitis requiring early drainage!"}
+                {
+                  "label": "Grade II (Moderate: ≥2 of 5 — age>75, T>39, Bil>5, WBC>12k) -> Early biliary drainage ≤ 48 hr + IV abx",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Nailed the TG18 asymmetry trap (cholangitis WBC >12k, 2 of 5)!"
+                },
+                {
+                  "label": "Grade I (Mild because WBC < 18k) -> Observe with oral drugs",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -35,
+                    "trust": -30,
+                    "clockMin": 20
+                  },
+                  "hint": "18,000 is the cholecystitis cutoff — you just missed Grade II cholangitis requiring early drainage!"
+                }
               ]
             },
             "n3_fail": {
@@ -431,33 +1954,399 @@
               "debrief": "WATERFALL moderate LR (1.5 mL/kg/hr) + early food + index CCY | TG18 cholangitis Gr II ≠ cholecystitis Gr II."
             }
           },
-          "sources": [{"citation": "TG18 & ACG 2024 / WATERFALL", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "TG18 & ACG 2024 / WATERFALL",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "gs-biliary-pancreatitis-f01", "type": "flashcard", "front": "State the **TG18 Grade II** count & **WBC cutoff** difference between **Cholecystitis** and **Cholangitis**.", "back": "**Cholecystitis Gr II:** **1 of 4** criteria; **WBC > 18,000/mm³** (plus >72 hr, RUQ mass, gangrene/abscess).\n**Cholangitis Gr II:** **2 of 5** criteria; **WBC > 12,000 or < 4,000/µL** (plus T>39°C, age>75, Bil>5, Alb<2.5).", "sources": [{"citation": "Tokyo Guidelines 2018 (GastroAGI Aug 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-f02", "type": "flashcard", "front": "Spell out **BISAP (0–5)** for early acute pancreatitis mortality stratification (first 24 hr).", "back": "**B**UN > 25 mg/dL · **I**mpaired mental status · **S**IRS ≥ 2 · **A**ge > 60 yr · **P**leural effusion.", "sources": [{"citation": "Revised Atlanta / BISAP (PMC10600632)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-s01", "type": "sequence", "prompt": "Order initial **ACG 2024 / WATERFALL** steps for mild-to-moderate **acute biliary pancreatitis** (no cholangitis).", "orderedItems": ["Confirm 2/3 Revised Atlanta criteria & rule out cholangitis", "Start moderate LR: 1.5 mL/kg/hr (+ 10 mL/kg bolus ONLY if hypovolemic)", "Reassess perfusion, BUN & fluid overload at 3–6 hr and 24–48 hr", "Initiate early oral low-fat solid diet as tolerated (do NOT wait for lipase)", "Perform cholecystectomy before discharge (index admission)"], "sources": [{"citation": "ACG 2024 & WATERFALL NEJM 2022", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-l01", "type": "loadout", "scenario": "Stable 70 kg adult admitted with mild acute pancreatitis (no hypovolemia, no cholangitis, sterile).", "slots": [{"key": "fluid", "label": "Fluid Type & Initial Rate (ACG 2024)", "options": ["LR 1.5 mL/kg/hr (~105 mL/hr)", "NS 3 mL/kg/hr + 20 mL/kg bolus", "D5W 50 mL/hr"]}, {"key": "diet", "label": "Feeding Strategy", "options": ["Early oral low-fat solid diet when tolerated", "Strict NPO until lipase normal", "Immediate TPN"]}, {"key": "abx", "label": "Prophylactic Antibiotics", "options": ["None (sterile AP)", "Meropenem × 14 d", "Vancomycin + antifungal"]}], "answerMap": {"fluid": "LR 1.5 mL/kg/hr (~105 mL/hr)", "diet": "Early oral low-fat solid diet when tolerated", "abx": "None (sterile AP)"}, "rationale": "Exact WATERFALL + ACG 2024 moderate resuscitation, early oral feeding, and antibiotic stewardship.", "sources": [{"citation": "ACG 2024 / WATERFALL NEJM 2022", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q01", "type": "mcq", "testOnly": false, "prompt": "What **Lactated Ringer's** initial maintenance rate is recommended in **ACG 2024 / WATERFALL** moderate fluid resuscitation for acute pancreatitis?", "options": ["1.5 mL/kg/hr (+ 10 mL/kg bolus ONLY if hypovolemic)", "3 mL/kg/hr + 20 mL/kg bolus routinely", "10 mL/kg/hr × 24 hr", "Zero IV fluids"], "answerIndex": 0, "rationale": "Aggressive resuscitation (20 mL/kg + 3 mL/kg/hr) increased fluid overload (adjusted RR 2.85) without reducing severe AP.", "sources": [{"citation": "WATERFALL (NEJM 2022) / ACG 2024", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q02", "type": "mcq", "testOnly": false, "prompt": "Which **symptom duration** ALONE converts otherwise mild **acute cholecystitis** to **TG18 Grade II (Moderate)**?", "options": ["> 12 hours", "> 72 hours", "> 14 days", "> 30 days"], "answerIndex": 1, "rationale": "Symptoms >72 hr is one of the 4 single criteria triggering TG18 Grade II cholecystitis.", "sources": [{"citation": "Tokyo Guidelines 2018 (PMC7649581)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q03", "type": "mcq", "testOnly": false, "prompt": "Timing of **ERCP** in **acute biliary pancreatitis complicated by acute cholangitis** (ACG 2024)?", "options": ["Wait 4 weeks", "After cholecystectomy only", "Early ERCP within 24 hours", "Never perform ERCP"], "answerIndex": 2, "rationale": "Cholangitis + biliary pancreatitis warrants ERCP within 24 hr to lower morbidity and mortality.", "sources": [{"citation": "ACG 2024 Acute Pancreatitis Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q04", "type": "mcq", "testOnly": true, "prompt": "Under **TG18**, how many Grade II criteria are needed for **moderate cholangitis** (and what is the WBC threshold)?", "options": ["1 of 4; WBC > 18,000", "3 of 3; WBC > 25,000", "5 of 5; WBC > 30,000", "At least 2 of 5; WBC > 12,000 or < 4,000/µL"], "answerIndex": 3, "rationale": "Core TG18 asymmetry: cholecystitis uses 1/4 (>18k), cholangitis uses 2/5 (>12k or <4k).", "sources": [{"citation": "Tokyo Guidelines 2018 (GastroAGI Aug 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q05", "type": "mcq", "testOnly": true, "prompt": "What **optimal CT scan timing** best stages pancreatic **necrosis** in acute pancreatitis (avoiding unnecessary Day-1 contrast scans if diagnosis is already clear)?", "options": ["After ~72 hours", "Within 10 minutes of arrival", "Only after 6 months", "Never useful"], "answerIndex": 0, "rationale": "Necrosis takes ~48–72 hr to demarcate clearly on contrast CT.", "sources": [{"citation": "IAP 2025 / ACG 2024 Summary (Sep 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q06", "type": "mcq", "testOnly": true, "prompt": "In stable patients with **pancreatic necrosis** needing intervention, how long should drainage ideally be **delayed** (ACG 2024 / POINTER)?", "options": ["Within 6 hours", "Preferably ~4 weeks (to allow wall organization; step-up approach)", "Exactly 48 hours", "Never delay"], "answerIndex": 1, "rationale": "Allows walled-off necrosis; minimally invasive/endoscopic step-up outperforms upfront open necrosectomy.", "sources": [{"citation": "ACG 2024 / POINTER Trial (NEJM 2021)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q07", "type": "mcq", "testOnly": true, "prompt": "When should **cholecystectomy** be performed after an episode of **mild acute biliary pancreatitis** (ACG 2024)?", "options": ["After 1 year", "Only after 3 recurrences", "Early — preferably before discharge (index admission)", "Never indicated"], "answerIndex": 2, "rationale": "Prevents high early recurrent biliary events.", "sources": [{"citation": "ACG 2024 Acute Pancreatitis Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q08", "type": "mcq", "testOnly": true, "prompt": "Preferred **serum triglyceride cutoff** to consider hypertriglyceridemia as the **etiology** of acute pancreatitis (no stones/alcohol)?", "options": ["> 150 mg/dL", "> 250 mg/dL", "> 400 mg/dL", "> 1,000 mg/dL"], "answerIndex": 3, "rationale": "ACG 2024 cites >1,000 mg/dL (discharge target <500 mg/dL).", "sources": [{"citation": "ACG 2024 Acute Pancreatitis Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q09", "type": "mcq", "testOnly": true, "prompt": "Which **route** is preferred if oral feeding fails in acute pancreatitis and tube **enteral nutrition** is needed (ACG 2024)?", "options": ["Nasogastric (NG) — comparable safety and efficacy to NJ", "Immediate TPN universally", "Surgical jejunostomy Day 1", "Permanent gastrostomy"], "answerIndex": 0, "rationale": "NG is easier to place and performs comparably to nasojejunal feeding.", "sources": [{"citation": "ACG 2024 Acute Pancreatitis Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q10", "type": "mcq", "testOnly": true, "prompt": "Which **Revised Atlanta** organ-failure duration classifies acute pancreatitis as **SEVERE**?", "options": ["Any transient rise < 6 hr", "Persistent organ failure > 48 hours", "Only isolated CRP > 50", "Pain lasting > 4 hr"], "answerIndex": 1, "rationale": "Transient (<48 hr) = moderately severe; persistent (>48 hr) = severe AP.", "sources": [{"citation": "Revised Atlanta 2012 / ACG 2024", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q11", "type": "mcq", "testOnly": true, "prompt": "Which **drainage timing** matches **TG18 Grade II** vs **Grade III acute cholangitis**?", "options": ["Both wait 14 days", "Neither requires drainage ever", "Gr II: early (≤ 48 hr) | Gr III: emergent once hemodynamically stabilized", "Only Gr I gets emergency drainage"], "answerIndex": 2, "rationale": "Early decompression stops progressive biliary sepsis.", "sources": [{"citation": "Tokyo Guidelines 2018 (MDCalc)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-biliary-pancreatitis-q12", "type": "mcq", "testOnly": true, "prompt": "In **idiopathic acute pancreatitis** in a patient **older than 40 years**, what key underlying cause must be actively evaluated (ACG 2024)?", "options": ["Benign lipoma", "Celiac sprue alone", "H. pylori only", "Pancreatic tumor / neoplasm"], "answerIndex": 3, "rationale": "Occult pancreatic neoplasm can present initially as unexplained acute pancreatitis >40 yr.", "sources": [{"citation": "ACG 2024 Acute Pancreatitis Guideline", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "gs-biliary-pancreatitis-f01",
+          "type": "flashcard",
+          "front": "State the **TG18 Grade II** count & **WBC cutoff** difference between **Cholecystitis** and **Cholangitis**.",
+          "back": "**Cholecystitis Gr II:** **1 of 4** criteria; **WBC > 18,000/mm³** (plus >72 hr, RUQ mass, gangrene/abscess).\n**Cholangitis Gr II:** **2 of 5** criteria; **WBC > 12,000 or < 4,000/µL** (plus T>39°C, age>75, Bil>5, Alb<2.5).",
+          "sources": [
+            {
+              "citation": "Tokyo Guidelines 2018 (GastroAGI Aug 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-f02",
+          "type": "flashcard",
+          "front": "Spell out **BISAP (0–5)** for early acute pancreatitis mortality stratification (first 24 hr).",
+          "back": "**B**UN > 25 mg/dL · **I**mpaired mental status · **S**IRS ≥ 2 · **A**ge > 60 yr · **P**leural effusion.",
+          "sources": [
+            {
+              "citation": "Revised Atlanta / BISAP (PMC10600632)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-s01",
+          "type": "sequence",
+          "prompt": "Order initial **ACG 2024 / WATERFALL** steps for mild-to-moderate **acute biliary pancreatitis** (no cholangitis).",
+          "orderedItems": [
+            "Confirm 2/3 Revised Atlanta criteria & rule out cholangitis",
+            "Start moderate LR: 1.5 mL/kg/hr (+ 10 mL/kg bolus ONLY if hypovolemic)",
+            "Reassess perfusion, BUN & fluid overload at 3–6 hr and 24–48 hr",
+            "Initiate early oral low-fat solid diet as tolerated (do NOT wait for lipase)",
+            "Perform cholecystectomy before discharge (index admission)"
+          ],
+          "sources": [
+            {
+              "citation": "ACG 2024 & WATERFALL NEJM 2022",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-l01",
+          "type": "loadout",
+          "scenario": "Stable 70 kg adult admitted with mild acute pancreatitis (no hypovolemia, no cholangitis, sterile).",
+          "slots": [
+            {
+              "key": "fluid",
+              "label": "Fluid Type & Initial Rate (ACG 2024)",
+              "options": [
+                "LR 1.5 mL/kg/hr (~105 mL/hr)",
+                "NS 3 mL/kg/hr + 20 mL/kg bolus",
+                "D5W 50 mL/hr"
+              ]
+            },
+            {
+              "key": "diet",
+              "label": "Feeding Strategy",
+              "options": [
+                "Early oral low-fat solid diet when tolerated",
+                "Strict NPO until lipase normal",
+                "Immediate TPN"
+              ]
+            },
+            {
+              "key": "abx",
+              "label": "Prophylactic Antibiotics",
+              "options": [
+                "None (sterile AP)",
+                "Meropenem × 14 d",
+                "Vancomycin + antifungal"
+              ]
+            }
+          ],
+          "answerMap": {
+            "fluid": "LR 1.5 mL/kg/hr (~105 mL/hr)",
+            "diet": "Early oral low-fat solid diet when tolerated",
+            "abx": "None (sterile AP)"
+          },
+          "rationale": "Exact WATERFALL + ACG 2024 moderate resuscitation, early oral feeding, and antibiotic stewardship.",
+          "sources": [
+            {
+              "citation": "ACG 2024 / WATERFALL NEJM 2022",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "What **Lactated Ringer's** initial maintenance rate is recommended in **ACG 2024 / WATERFALL** moderate fluid resuscitation for acute pancreatitis?",
+          "options": [
+            "1.5 mL/kg/hr (+ 10 mL/kg bolus ONLY if hypovolemic)",
+            "3 mL/kg/hr + 20 mL/kg bolus routinely",
+            "10 mL/kg/hr × 24 hr",
+            "Zero IV fluids"
+          ],
+          "answerIndex": 0,
+          "rationale": "Aggressive resuscitation (20 mL/kg + 3 mL/kg/hr) increased fluid overload (adjusted RR 2.85) without reducing severe AP.",
+          "sources": [
+            {
+              "citation": "WATERFALL (NEJM 2022) / ACG 2024",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which **symptom duration** ALONE converts otherwise mild **acute cholecystitis** to **TG18 Grade II (Moderate)**?",
+          "options": [
+            "> 12 hours",
+            "> 72 hours",
+            "> 14 days",
+            "> 30 days"
+          ],
+          "answerIndex": 1,
+          "rationale": "Symptoms >72 hr is one of the 4 single criteria triggering TG18 Grade II cholecystitis.",
+          "sources": [
+            {
+              "citation": "Tokyo Guidelines 2018 (PMC7649581)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Timing of **ERCP** in **acute biliary pancreatitis complicated by acute cholangitis** (ACG 2024)?",
+          "options": [
+            "Wait 4 weeks",
+            "After cholecystectomy only",
+            "Early ERCP within 24 hours",
+            "Never perform ERCP"
+          ],
+          "answerIndex": 2,
+          "rationale": "Cholangitis + biliary pancreatitis warrants ERCP within 24 hr to lower morbidity and mortality.",
+          "sources": [
+            {
+              "citation": "ACG 2024 Acute Pancreatitis Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Under **TG18**, how many Grade II criteria are needed for **moderate cholangitis** (and what is the WBC threshold)?",
+          "options": [
+            "1 of 4; WBC > 18,000",
+            "3 of 3; WBC > 25,000",
+            "5 of 5; WBC > 30,000",
+            "At least 2 of 5; WBC > 12,000 or < 4,000/µL"
+          ],
+          "answerIndex": 3,
+          "rationale": "Core TG18 asymmetry: cholecystitis uses 1/4 (>18k), cholangitis uses 2/5 (>12k or <4k).",
+          "sources": [
+            {
+              "citation": "Tokyo Guidelines 2018 (GastroAGI Aug 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **optimal CT scan timing** best stages pancreatic **necrosis** in acute pancreatitis (avoiding unnecessary Day-1 contrast scans if diagnosis is already clear)?",
+          "options": [
+            "After ~72 hours",
+            "Within 10 minutes of arrival",
+            "Only after 6 months",
+            "Never useful"
+          ],
+          "answerIndex": 0,
+          "rationale": "Necrosis takes ~48–72 hr to demarcate clearly on contrast CT.",
+          "sources": [
+            {
+              "citation": "IAP 2025 / ACG 2024 Summary (Sep 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In stable patients with **pancreatic necrosis** needing intervention, how long should drainage ideally be **delayed** (ACG 2024 / POINTER)?",
+          "options": [
+            "Within 6 hours",
+            "Preferably ~4 weeks (to allow wall organization; step-up approach)",
+            "Exactly 48 hours",
+            "Never delay"
+          ],
+          "answerIndex": 1,
+          "rationale": "Allows walled-off necrosis; minimally invasive/endoscopic step-up outperforms upfront open necrosectomy.",
+          "sources": [
+            {
+              "citation": "ACG 2024 / POINTER Trial (NEJM 2021)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "When should **cholecystectomy** be performed after an episode of **mild acute biliary pancreatitis** (ACG 2024)?",
+          "options": [
+            "After 1 year",
+            "Only after 3 recurrences",
+            "Early — preferably before discharge (index admission)",
+            "Never indicated"
+          ],
+          "answerIndex": 2,
+          "rationale": "Prevents high early recurrent biliary events.",
+          "sources": [
+            {
+              "citation": "ACG 2024 Acute Pancreatitis Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Preferred **serum triglyceride cutoff** to consider hypertriglyceridemia as the **etiology** of acute pancreatitis (no stones/alcohol)?",
+          "options": [
+            "> 150 mg/dL",
+            "> 250 mg/dL",
+            "> 400 mg/dL",
+            "> 1,000 mg/dL"
+          ],
+          "answerIndex": 3,
+          "rationale": "ACG 2024 cites >1,000 mg/dL (discharge target <500 mg/dL).",
+          "sources": [
+            {
+              "citation": "ACG 2024 Acute Pancreatitis Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **route** is preferred if oral feeding fails in acute pancreatitis and tube **enteral nutrition** is needed (ACG 2024)?",
+          "options": [
+            "Nasogastric (NG) — comparable safety and efficacy to NJ",
+            "Immediate TPN universally",
+            "Surgical jejunostomy Day 1",
+            "Permanent gastrostomy"
+          ],
+          "answerIndex": 0,
+          "rationale": "NG is easier to place and performs comparably to nasojejunal feeding.",
+          "sources": [
+            {
+              "citation": "ACG 2024 Acute Pancreatitis Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **Revised Atlanta** organ-failure duration classifies acute pancreatitis as **SEVERE**?",
+          "options": [
+            "Any transient rise < 6 hr",
+            "Persistent organ failure > 48 hours",
+            "Only isolated CRP > 50",
+            "Pain lasting > 4 hr"
+          ],
+          "answerIndex": 1,
+          "rationale": "Transient (<48 hr) = moderately severe; persistent (>48 hr) = severe AP.",
+          "sources": [
+            {
+              "citation": "Revised Atlanta 2012 / ACG 2024",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **drainage timing** matches **TG18 Grade II** vs **Grade III acute cholangitis**?",
+          "options": [
+            "Both wait 14 days",
+            "Neither requires drainage ever",
+            "Gr II: early (≤ 48 hr) | Gr III: emergent once hemodynamically stabilized",
+            "Only Gr I gets emergency drainage"
+          ],
+          "answerIndex": 2,
+          "rationale": "Early decompression stops progressive biliary sepsis.",
+          "sources": [
+            {
+              "citation": "Tokyo Guidelines 2018 (MDCalc)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-biliary-pancreatitis-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In **idiopathic acute pancreatitis** in a patient **older than 40 years**, what key underlying cause must be actively evaluated (ACG 2024)?",
+          "options": [
+            "Benign lipoma",
+            "Celiac sprue alone",
+            "H. pylori only",
+            "Pancreatic tumor / neoplasm"
+          ],
+          "answerIndex": 3,
+          "rationale": "Occult pancreatic neoplasm can present initially as unexplained acute pancreatitis >40 yr.",
+          "sources": [
+            {
+              "citation": "ACG 2024 Acute Pancreatitis Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["gs-biliary-pancreatitis-q01","gs-biliary-pancreatitis-q02","gs-biliary-pancreatitis-q03","gs-biliary-pancreatitis-q04","gs-biliary-pancreatitis-q05","gs-biliary-pancreatitis-q06","gs-biliary-pancreatitis-q07","gs-biliary-pancreatitis-q08","gs-biliary-pancreatitis-q09","gs-biliary-pancreatitis-q10","gs-biliary-pancreatitis-q11","gs-biliary-pancreatitis-q12"],
+      "testPoolIds": [
+        "gs-biliary-pancreatitis-q01",
+        "gs-biliary-pancreatitis-q02",
+        "gs-biliary-pancreatitis-q03",
+        "gs-biliary-pancreatitis-q04",
+        "gs-biliary-pancreatitis-q05",
+        "gs-biliary-pancreatitis-q06",
+        "gs-biliary-pancreatitis-q07",
+        "gs-biliary-pancreatitis-q08",
+        "gs-biliary-pancreatitis-q09",
+        "gs-biliary-pancreatitis-q10",
+        "gs-biliary-pancreatitis-q11",
+        "gs-biliary-pancreatitis-q12"
+      ],
       "phrases": [
-        {"intent": "Ask if belly pain radiates straight to the back", "lang": "Bengali", "native": "পেটের ব্যথাটা কি পিঠের দিকে ছড়িয়ে যাচ্ছে?", "romanized": "Peter byathata ki pither dike chhoriye jachchhe?", "en": "Does the stomach pain spread toward your back?", "region": "WB"},
-        {"intent": "Ask about alcohol intake (pancreatitis)", "lang": "Assamese", "native": "আপুনি মদ খায় নেকি?", "romanized": "Apuni mod khai neki?", "en": "Do you drink alcohol?", "region": "AS"}
+        {
+          "intent": "Ask if belly pain radiates straight to the back",
+          "lang": "Bengali",
+          "native": "পেটের ব্যথাটা কি পিঠের দিকে ছড়িয়ে যাচ্ছে?",
+          "romanized": "Peter byathata ki pither dike chhoriye jachchhe?",
+          "en": "Does the stomach pain spread toward your back?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask about alcohol intake (pancreatitis)",
+          "lang": "Assamese",
+          "native": "আপুনি মদ খায় নেকি?",
+          "romanized": "Apuni mod khai neki?",
+          "en": "Do you drink alcohol?",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["TG18 Gr II: Cholecystitis = 1/4 (>18k) | Cholangitis = 2/5 (>12k/<4k)", "ACG 2024 AP: LR 1.5 mL/kg/hr (+10 mL/kg if dry) | Early food | No sterile abx | ERCP <24h w/ cholangitis"]}
+      "cheatCard": {
+        "quickRefs": [
+          "TG18 Gr II: Cholecystitis = 1/4 (>18k) | Cholangitis = 2/5 (>12k/<4k)",
+          "ACG 2024 AP: LR 1.5 mL/kg/hr (+10 mL/kg if dry) | Early food | No sterile abx | ERCP <24h w/ cholangitis"
+        ]
+      }
     }
   ]
 }

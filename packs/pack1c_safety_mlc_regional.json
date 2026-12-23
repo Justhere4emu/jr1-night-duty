@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1c_safety_mlc_regional",
-  "packVersion": "1.0.0",
+  "packVersion": "1.0.1",
   "title": "P1c · Safety, MLC & Regional Red Flags",
   "priority": "P1",
   "svgLibrary": {
@@ -17,7 +17,9 @@
       "subject": "PSM & Infection Control",
       "wing": "Tier 1",
       "priority": "P1",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 22,
       "briefing": [
         {
@@ -26,19 +28,49 @@
           "body": "The **Bio-Medical Waste Management Rules, 2016** (G.S.R. 343(E), 28 Mar 2016) classify biomedical waste into **4 color-coded treatment streams**. The **April 2026 Amendment** (G.S.R. 293(E), dated 17 Apr 2026, Gazette 20 Apr 2026) updated Rules 11(1) and 12(6) to add **Ayush** department/representative participation—**Schedule I bin colors (Yellow, Red, White, Blue) remain unchanged**.",
           "svgId": "svg-bmw-bins",
           "table": {
-            "headers": ["Bin / Container", "Exact Waste Items (Schedule I)", "Treatment / Key Rule"],
+            "headers": [
+              "Bin / Container",
+              "Exact Waste Items (Schedule I)",
+              "Treatment / Key Rule"
+            ],
             "rows": [
-              ["Yellow", "Human/animal anatomical waste, soiled dressings/plasters/swabs, residual blood bags, expired/discarded medicines, cytotoxic drugs (separate cytotoxic handling), lab cultures/stocks, blood-contaminated linen, chemical liquid waste (separate collection)", "Incineration / plasma pyrolysis / deep burial (where permitted)"],
-              ["Red", "Contaminated recyclable plastics: tubing, IV sets/bottles, catheters, urine bags, **syringes WITHOUT needles** (and fixed-needle syringes after hub/needle separation where rules specify), vacutainers, gloves", "Autoclave/microwave/hydroclave -> shred/mutilate -> recycle"],
-              ["White (Translucent, puncture-proof)", "**Metal sharps:** needles, syringes with fixed needles, needles from tip cutter/burner, scalpels, blades", "Autoclave/dry heat -> shred/mutilate/encapsulate"],
-              ["Blue (Cardboard box / marked)", "**Glassware** (broken/discarded vials, ampoules — **NOT cytotoxic!**) & **metallic body implants**", "Detergent + sodium hypochlorite disinfection / autoclave -> recycle"]
+              [
+                "Yellow",
+                "Human/animal anatomical waste, soiled dressings/plasters/swabs, residual blood bags, expired/discarded medicines, cytotoxic drugs (separate cytotoxic handling), lab cultures/stocks, blood-contaminated linen, chemical liquid waste (separate collection)",
+                "Incineration / plasma pyrolysis / deep burial (where permitted)"
+              ],
+              [
+                "Red",
+                "Contaminated recyclable plastics: tubing, IV sets/bottles, catheters, urine bags, **syringes WITHOUT needles** (and fixed-needle syringes after hub/needle separation where rules specify), vacutainers, gloves",
+                "Autoclave/microwave/hydroclave -> shred/mutilate -> recycle"
+              ],
+              [
+                "White (Translucent, puncture-proof)",
+                "**Metal sharps:** needles, syringes with fixed needles, needles from tip cutter/burner, scalpels, blades",
+                "Autoclave/dry heat -> shred/mutilate/encapsulate"
+              ],
+              [
+                "Blue (Cardboard box / marked)",
+                "**Glassware** (broken/discarded vials, ampoules — **NOT cytotoxic!**) & **metallic body implants**",
+                "Detergent + sodium hypochlorite disinfection / autoclave -> recycle"
+              ]
             ]
           },
-          "qualifiers": ["No untreated BMW stored **> 48 hr** without SPCB intimation/reason. Maintain BMW records for **5 years**. Annual report deadlines: occupier **30 June**, prescribed authority -> CPCB **31 July**, CPCB -> MoEFCC **31 August**. Do not set up onsite treatment if a CBMWTF lies within **75 km**."],
+          "qualifiers": [
+            "No untreated BMW stored **> 48 hr** without SPCB intimation/reason. Maintain BMW records for **5 years**. Annual report deadlines: occupier **30 June**, prescribed authority -> CPCB **31 July**, CPCB -> MoEFCC **31 August**. Do not set up onsite treatment if a CBMWTF lies within **75 km**."
+          ],
           "seniorTrap": "Throwing an **empty syringe barrel into Yellow**, or a **glass antibiotic vial into White**, or **non-infectious food wrappers into Red** fails NABH/BMW audits instantly. Cytotoxic vials go **Yellow (cytotoxic)**, never Blue.",
           "sources": [
-            {"citation": "BMW Management Rules, 2016 (Schedule I) & AIIMS Salient Features", "badge": "Guideline / Law", "verified": true},
-            {"citation": "BMW Management (Amendment) Rules, 2026 — G.S.R. 293(E), Gazette 20 Apr 2026 (India Code / CPCB)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "BMW Management Rules, 2016 (Schedule I) & AIIMS Salient Features",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "BMW Management (Amendment) Rules, 2026 — G.S.R. 293(E), Gazette 20 Apr 2026 (India Code / CPCB)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         },
         {
@@ -46,13 +78,30 @@
           "title": "Occupational Needle-Stick Injury (NSI) — HIV, HBV & HCV PEP",
           "body": "Percutaneous exposure risk ranks **HBV >> HCV > HIV** (source HBsAg+ & HBeAg+: **up to ~60%**; HBsAg+ only: **up to ~30%**; HCV: **~1-7%**). **Act immediately**—do not finish a non-emergent suture list before washing and reporting.",
           "checklist": {
-            "steps": ["**Immediate wound first aid:** Wash broken skin immediately with **soap and running water**. **Do NOT scrub** and **do NOT apply bleach, chlorine, alcohol, or betadine** to the wound.", "**Eye splash:** Irrigate immediately with clean water or normal saline (**leave contact lenses in while flushing**, then remove and clean; NO soap/disinfectant). **Mouth:** spit out and rinse thoroughly with water/saline.", "**HIV PEP window:** Start as early as possible—**ideally within 2 hours**, **no later than 72 hours** (little/no benefit >72 hr). Full course: **28 days**.", "**HIV PEP regimen note (2025-2026):** Baseline **NACO 2021** lists **TDF/3TC/EFV OD x 28 d**; many Indian centers & WHO align with **TDF/3TC/DTG (TLD) OD x 28 d** where adopted. Adjust/avoid TDF in renal impairment (`eGFR <30-50 mL/min`). Baseline HIV Ag/Ab, pregnancy test, Cr, ALT/AST; follow-up HIV at 4-6 wk & 3 mo (± 6 mo).", "**HBV PEP:** Protective titer = **anti-HBs >= 10 mIU/mL** (after complete 3-dose series) -> **NO PEP needed** (source HBsAg test unnecessary). Unvaccinated + HBsAg+ source -> **HBIG x 1 + initiate HepB vaccine series** (preferably **<= 24 hr**, up to **7 days**). Completed 2 full series & still non-responder + HBsAg+ source -> **2 doses HBIG**.", "**HCV exposure:** **NO PEP exists** (IG and ribavirin ineffective). Baseline + follow-up monitoring; early DAA therapy if infection occurs."]
+            "steps": [
+              "**Immediate wound first aid:** Wash broken skin immediately with **soap and running water**. **Do NOT scrub** and **do NOT apply bleach, chlorine, alcohol, or betadine** to the wound.",
+              "**Eye splash:** Irrigate immediately with clean water or normal saline (**leave contact lenses in while flushing**, then remove and clean; NO soap/disinfectant). **Mouth:** spit out and rinse thoroughly with water/saline.",
+              "**HIV PEP window:** Start as early as possible—**ideally within 2 hours**, **no later than 72 hours** (little/no benefit >72 hr). Full course: **28 days**.",
+              "**HIV PEP regimen note (2025-2026):** Baseline **NACO 2021** lists **TDF/3TC/EFV OD x 28 d**; many Indian centers & WHO align with **TDF/3TC/DTG (TLD) OD x 28 d** where adopted. Adjust/avoid TDF in renal impairment (`eGFR <30-50 mL/min`). Baseline HIV Ag/Ab, pregnancy test, Cr, ALT/AST; follow-up HIV at 4-6 wk & 3 mo (± 6 mo).",
+              "**HBV PEP:** Protective titer = **anti-HBs >= 10 mIU/mL** (after complete 3-dose series) -> **NO PEP needed** (source HBsAg test unnecessary). Unvaccinated + HBsAg+ source -> **HBIG x 1 + initiate HepB vaccine series** (preferably **<= 24 hr**, up to **7 days**). Completed 2 full series & still non-responder + HBsAg+ source -> **2 doses HBIG**.",
+              "**HCV exposure:** **NO PEP exists** (IG and ribavirin ineffective). Baseline + follow-up monitoring; early DAA therapy if infection occurs."
+            ]
           },
-          "qualifiers": ["Verify your institution's exact nodal ART/PEP starter-pack drugs (TLD vs TDF/3TC/EFV), HBIG formulation/dose, and occupational exposure form under hospital SOP."],
+          "qualifiers": [
+            "Verify your institution's exact nodal ART/PEP starter-pack drugs (TLD vs TDF/3TC/EFV), HBIG formulation/dose, and occupational exposure form under hospital SOP."
+          ],
           "seniorTrap": "Squeezing furiously, dipping the bleeding finger in spirit/betadine, or delaying past **72 hr** because the OT list was busy are classic intern errors. Wash with soap/water immediately and walk straight to the casualty PEP nodal desk.",
           "sources": [
-            {"citation": "NACO Guidelines & Antiretroviral Therapy in India (2025) — JAPI June 2026", "badge": "Guideline / Law", "verified": true},
-            {"citation": "CDC Occupational HBV Exposure Guidance & PMC4921572", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "NACO Guidelines & Antiretroviral Therapy in India (2025) — JAPI June 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "CDC Occupational HBV Exposure Guidance & PMC4921572",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -65,23 +114,72 @@
             "n1": {
               "vitals": "Hollow-bore 18G needle prick through gloved thumb | Source status unknown",
               "prompt": "While securing an emergency laparotomy drain, an 18G needle from a patient with unknown HIV/HBV/HCV status pierces your left thumb. Intern hands you povidone-iodine and a plastic Yellow bag for the needle.",
-              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 75,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Wash thumb with soap + running water (no bleach/betadine/scrub), drop needle in WHITE puncture-proof box, report for PEP (<2 hr)", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Correct first aid + White sharps bin + fastest possible PEP triage."},
-                {"label": "Scrub hard with betadine/spirit, toss needle into Yellow bag, report tomorrow morning", "nextNode": "n1_bad", "delta": {"stability": -25, "trust": -30, "clockMin": 480}, "hint": "Caustic antiseptics damage tissue, Yellow bag risks housekeeper injury, and delaying past 2 hr slashes PEP benefit!"}
+                {
+                  "label": "Wash thumb with soap + running water (no bleach/betadine/scrub), drop needle in WHITE puncture-proof box, report for PEP (<2 hr)",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Correct first aid + White sharps bin + fastest possible PEP triage."
+                },
+                {
+                  "label": "Scrub hard with betadine/spirit, toss needle into Yellow bag, report tomorrow morning",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -25,
+                    "trust": -30,
+                    "clockMin": 480
+                  },
+                  "hint": "Caustic antiseptics damage tissue, Yellow bag risks housekeeper injury, and delaying past 2 hr slashes PEP benefit!"
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Nurse halts you before you leave: needle recovered into White container and wound washed under tap. Now triage HBV/HIV immediately.",
               "choices": [
-                {"label": "Run baseline labs, check documented HepB series/anti-HBs titer, and start HIV PEP within window", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 20}, "hint": "Always verify documented post-vaccine anti-HBs >= 10 mIU/mL."}
+                {
+                  "label": "Run baseline labs, check documented HepB series/anti-HBs titer, and start HIV PEP within window",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 20
+                  },
+                  "hint": "Always verify documented post-vaccine anti-HBs >= 10 mIU/mL."
+                }
               ]
             },
             "n2": {
               "prompt": "Source returns HBsAg-positive & anti-HCV-positive (HIV pending). You completed 3 HepB doses 2 yr ago with **documented anti-HBs = 48 mIU/mL**.",
               "choices": [
-                {"label": "No HBV PEP needed; start/continue 28-day HIV PEP pending source HIV; baseline + follow-up HCV monitoring (no HCV PEP)", "nextNode": "n3", "delta": {"stability": 15, "trust": 20, "clockMin": 15}, "hint": "anti-HBs >= 10 mIU/mL protects against HBV; HCV has zero PEP; HIV PEP continues until source/clinical rule clears it."},
-                {"label": "Demand HBIG + ribavirin for HCV and stop HIV PEP after 3 days regardless", "nextNode": "n3_warn", "delta": {"stability": -15, "trust": -20, "clockMin": 10}, "hint": "Ribavirin/IG are ineffective for HCV; responders with anti-HBs >= 10 mIU/mL do not need HBIG."}
+                {
+                  "label": "No HBV PEP needed; start/continue 28-day HIV PEP pending source HIV; baseline + follow-up HCV monitoring (no HCV PEP)",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 20,
+                    "clockMin": 15
+                  },
+                  "hint": "anti-HBs >= 10 mIU/mL protects against HBV; HCV has zero PEP; HIV PEP continues until source/clinical rule clears it."
+                },
+                {
+                  "label": "Demand HBIG + ribavirin for HCV and stop HIV PEP after 3 days regardless",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -15,
+                    "trust": -20,
+                    "clockMin": 10
+                  },
+                  "hint": "Ribavirin/IG are ineffective for HCV; responders with anti-HBs >= 10 mIU/mL do not need HBIG."
+                }
               ]
             },
             "n3_warn": {
@@ -95,30 +193,385 @@
               "debrief": "Soap+water -> White box -> HIV PEP <=2 hr (max 72 hr) x 28 d -> check anti-HBs >= 10 -> no HCV PEP."
             }
           },
-          "sources": [{"citation": "NACO / CDC HBV / BMW Rules 2016", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "NACO / CDC HBV / BMW Rules 2016",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "psm-bmw-pep-f01", "type": "flashcard", "front": "What actually changed in the **April 2026 BMW Management (Amendment) Rules** (G.S.R. 293(E))?", "back": "Added **Ayush** department/representative participation under **Rules 11(1) & 12(6)** (Gazette 20 Apr 2026). **Yellow / Red / White / Blue bin colors are UNCHANGED.**", "sources": [{"citation": "BMW (Amendment) Rules, 2026 — G.S.R. 293(E)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-f02", "type": "flashcard", "front": "Approximate percutaneous NSI transmission hierarchy for **HBV, HCV, and HIV** + HCV PEP rule?", "back": "**HBV** (up to **~30%** HBsAg+, **~60%** HBsAg+/HBeAg+) >> **HCV** (**~1-7%**) > HIV.\n**HCV has NO PEP** (IG/ribavirin ineffective — monitor & treat early if seroconversion occurs).", "sources": [{"citation": "PMC4921572 / HBV-HCV Exposure Guidance", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "psm-bmw-pep-s01", "type": "sequence", "prompt": "Order the immediate response to a hollow-bore needle-stick injury in casualty.", "orderedItems": ["Wash wound immediately with soap and running water (no scrub/bleach/alcohol)", "Discard sharp safely into White translucent puncture-proof container", "Report immediately to designated PEP nodal officer (assess source & exposure)", "Start HIV PEP ideally <= 2 hr (strictly <= 72 hr) x 28 d if eligible + HBV check", "Complete baseline labs & follow-up testing schedule"], "sources": [{"citation": "NACO / JAPI 2026 / BMW Rules", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-l01", "type": "loadout", "scenario": "Segregate 3 surgical ward items: (a) blood-soaked gauze, (b) used plastic IV tubing (no needle), (c) intact/broken non-cytotoxic glass ceftriaxone vial.", "slots": [{"key": "gauze", "label": "Blood-Soaked Gauze", "options": ["Yellow", "Red", "White", "Blue"]}, {"key": "tubing", "label": "Used Plastic IV Tubing", "options": ["Yellow", "Red", "White", "Blue"]}, {"key": "vial", "label": "Non-Cytotoxic Glass Vial", "options": ["Yellow", "Red", "White", "Blue"]}], "answerMap": {"gauze": "Yellow", "tubing": "Red", "vial": "Blue"}, "rationale": "Soiled gauze = Yellow (incinerate); contaminated plastic = Red (autoclave+shred); non-cytotoxic glass vial = Blue (disinfect+recycle).", "sources": [{"citation": "BMW Management Rules, 2016 (Schedule I)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q01", "type": "mcq", "testOnly": false, "prompt": "Under BMW Management Rules 2016 (Schedule I), where should a **used plastic syringe (needle removed)** and **blood-contaminated IV set** go?", "options": ["Red bag/container", "Yellow bag", "White translucent container", "Blue cardboard box"], "answerIndex": 0, "rationale": "Contaminated recyclable plastics (tubing, catheters, urine bags, syringes without needles, gloves) go in Red.", "sources": [{"citation": "BMW Management Rules, 2016", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q02", "type": "mcq", "testOnly": false, "prompt": "Maximum outer time limit to initiate **occupational HIV PEP** after a needle-stick exposure (greatest efficacy if begun <= 2 hr)?", "options": ["12 hours", "24 hours", "72 hours", "14 days"], "answerIndex": 2, "rationale": "PEP is ideally started within 2 hr and not later than 72 hr; duration is 28 days.", "sources": [{"citation": "NACO Guidelines / JAPI June 2026", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q03", "type": "mcq", "testOnly": false, "prompt": "Where do **discarded cytotoxic drug vials and ampoules** go under BMW Rules 2016?", "options": ["Blue box", "Yellow (cytotoxic waste, separate handling)", "White sharps container", "Black general bin"], "answerIndex": 1, "rationale": "Non-cytotoxic glass vials go Blue; **cytotoxic** vials/ampoules go to Yellow cytotoxic waste.", "sources": [{"citation": "BMW Management Rules, 2016 (AIIMS Summary)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q04", "type": "mcq", "testOnly": true, "prompt": "Which statement accurately describes the **Bio-Medical Waste Management (Amendment) Rules, 2026** (published 20 Apr 2026)?", "options": ["Eliminated White sharps containers", "Merged Red and Yellow into Green", "Banned Blue glassware disposal", "Inserted 'Ayush' participation in Rules 11(1) & 12(6); color bins unchanged"], "answerIndex": 3, "rationale": "G.S.R. 293(E) amended Rules 11(1) and 12(6) only; Schedule I Yellow/Red/White/Blue remain unchanged.", "sources": [{"citation": "BMW (Amendment) Rules, 2026 — G.S.R. 293(E)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q05", "type": "mcq", "testOnly": true, "prompt": "Maximum duration untreated biomedical waste may be stored onsite without informing the SPCB with reasons?", "options": ["48 hours", "12 hours", "7 days", "30 days"], "answerIndex": 0, "rationale": "Under BMW Rules 2016, untreated BMW cannot be stored beyond 48 hours without SPCB intimation/safeguards.", "sources": [{"citation": "BMW Management Rules, 2016", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q06", "type": "mcq", "testOnly": true, "prompt": "A resident wearing **contact lenses** gets a direct blood splash into one eye. Correct immediate first aid?", "options": ["Leave eye dry until lenses removed in lab", "Flush immediately with water/saline keeping lenses in during irrigation, then remove & clean", "Pour 70% alcohol into eye", "Wash conjunctiva with soap bar"], "answerIndex": 1, "rationale": "Immediate copious irrigation with water/NS (no soap/disinfectant); lenses act briefly as a barrier while rinsing starts.", "sources": [{"citation": "NACO Occupational PEP Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q07", "type": "mcq", "testOnly": true, "prompt": "Fully vaccinated surgeon (3-dose series) with **documented anti-HBs = 35 mIU/mL** gets a needlestick from an **HBsAg-positive** patient. Required HBV PEP?", "options": ["HBIG x 2 doses", "Full repeat 3-dose vaccine series", "No HBV PEP required", "Oral tenofovir for 1 year"], "answerIndex": 2, "rationale": "Documented vaccine responders with anti-HBs >= 10 mIU/mL require no HBV PEP regardless of source HBsAg status.", "sources": [{"citation": "CDC HBV Occupational Exposure Guidance", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q08", "type": "mcq", "testOnly": true, "prompt": "Recommended post-exposure prophylaxis for a healthcare worker stuck by an **anti-HCV-positive** needle?", "options": ["Standard immunoglobulin x 1", "Oral ribavirin x 14 days", "Double-dose TDF/3TC", "No PEP exists — baseline testing, follow-up monitoring & early DAA if infected"], "answerIndex": 3, "rationale": "Neither immunoglobulin nor ribavirin prevents HCV transmission; monitor for early curative therapy.", "sources": [{"citation": "PMC4921572 / HCV Exposure Guidance", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "psm-bmw-pep-q09", "type": "mcq", "testOnly": true, "prompt": "Unvaccinated intern has a needlestick from a confirmed **HBsAg-positive** patient. Preferred HBV PEP (ideally within 24 hr, up to 7 days)?", "options": ["HBIG x 1 dose + initiate HepB vaccine series", "Observe only for 6 months", "Single dose oral doxycycline", "Steroid pulse"], "answerIndex": 0, "rationale": "Susceptible unvaccinated HCWs need both passive (HBIG) and active (HepB vaccine) prophylaxis promptly.", "sources": [{"citation": "CDC HBV Guidance / PMC4921572", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q10", "type": "mcq", "testOnly": true, "prompt": "Where should **contaminated surgical scalpel blades** and **needles with fixed syringes** be discarded?", "options": ["Red plastic bag", "White translucent, puncture-proof, leak-proof container", "Blue glass box", "Yellow anatomical bag"], "answerIndex": 1, "rationale": "Metal sharps belong strictly in White translucent puncture-proof containers.", "sources": [{"citation": "BMW Management Rules, 2016", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q11", "type": "mcq", "testOnly": true, "prompt": "Total duration of an occupational **HIV PEP** antiretroviral course once indicated?", "options": ["7 days", "14 days", "28 days", "90 days"], "answerIndex": 2, "rationale": "Standard WHO/NACO/JAPI 2026 occupational HIV PEP duration is 28 days (4 weeks).", "sources": [{"citation": "NACO / JAPI June 2026 Review", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "psm-bmw-pep-q12", "type": "mcq", "testOnly": true, "prompt": "Which two **first-aid errors** should be avoided on a broken-skin needle-stick wound?", "options": ["Running tap water and reporting early", "Plain soap and gentle rinsing", "Checking vaccination card and baseline labs", "Scrubbing aggressively and applying bleach/alcohol/betadine"], "answerIndex": 3, "rationale": "Caustic antiseptics irritate tissue and offer no proven reduction in blood-borne virus transmission.", "sources": [{"citation": "NACO Occupational PEP Guidelines", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "psm-bmw-pep-f01",
+          "type": "flashcard",
+          "front": "What actually changed in the **April 2026 BMW Management (Amendment) Rules** (G.S.R. 293(E))?",
+          "back": "Added **Ayush** department/representative participation under **Rules 11(1) & 12(6)** (Gazette 20 Apr 2026). **Yellow / Red / White / Blue bin colors are UNCHANGED.**",
+          "sources": [
+            {
+              "citation": "BMW (Amendment) Rules, 2026 — G.S.R. 293(E)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-f02",
+          "type": "flashcard",
+          "front": "Approximate percutaneous NSI transmission hierarchy for **HBV, HCV, and HIV** + HCV PEP rule?",
+          "back": "**HBV** (up to **~30%** HBsAg+, **~60%** HBsAg+/HBeAg+) >> **HCV** (**~1-7%**) > HIV.\n**HCV has NO PEP** (IG/ribavirin ineffective — monitor & treat early if seroconversion occurs).",
+          "sources": [
+            {
+              "citation": "PMC4921572 / HBV-HCV Exposure Guidance",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-s01",
+          "type": "sequence",
+          "prompt": "Order the immediate response to a hollow-bore needle-stick injury in casualty.",
+          "orderedItems": [
+            "Wash wound immediately with soap and running water (no scrub/bleach/alcohol)",
+            "Discard sharp safely into White translucent puncture-proof container",
+            "Report immediately to designated PEP nodal officer (assess source & exposure)",
+            "Start HIV PEP ideally <= 2 hr (strictly <= 72 hr) x 28 d if eligible + HBV check",
+            "Complete baseline labs & follow-up testing schedule"
+          ],
+          "sources": [
+            {
+              "citation": "NACO / JAPI 2026 / BMW Rules",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-l01",
+          "type": "loadout",
+          "scenario": "Segregate 3 surgical ward items: (a) blood-soaked gauze, (b) used plastic IV tubing (no needle), (c) intact/broken non-cytotoxic glass ceftriaxone vial.",
+          "slots": [
+            {
+              "key": "gauze",
+              "label": "Blood-Soaked Gauze",
+              "options": [
+                "Yellow",
+                "Red",
+                "White",
+                "Blue"
+              ]
+            },
+            {
+              "key": "tubing",
+              "label": "Used Plastic IV Tubing",
+              "options": [
+                "Yellow",
+                "Red",
+                "White",
+                "Blue"
+              ]
+            },
+            {
+              "key": "vial",
+              "label": "Non-Cytotoxic Glass Vial",
+              "options": [
+                "Yellow",
+                "Red",
+                "White",
+                "Blue"
+              ]
+            }
+          ],
+          "answerMap": {
+            "gauze": "Yellow",
+            "tubing": "Red",
+            "vial": "Blue"
+          },
+          "rationale": "Soiled gauze = Yellow (incinerate); contaminated plastic = Red (autoclave+shred); non-cytotoxic glass vial = Blue (disinfect+recycle).",
+          "sources": [
+            {
+              "citation": "BMW Management Rules, 2016 (Schedule I)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Under BMW Management Rules 2016 (Schedule I), where should a **used plastic syringe (needle removed)** and **blood-contaminated IV set** go?",
+          "options": [
+            "Red bag/container",
+            "Yellow bag",
+            "White translucent container",
+            "Blue cardboard box"
+          ],
+          "answerIndex": 0,
+          "rationale": "Contaminated recyclable plastics (tubing, catheters, urine bags, syringes without needles, gloves) go in Red.",
+          "sources": [
+            {
+              "citation": "BMW Management Rules, 2016",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Maximum outer time limit to initiate **occupational HIV PEP** after a needle-stick exposure (greatest efficacy if begun <= 2 hr)?",
+          "options": [
+            "12 hours",
+            "24 hours",
+            "72 hours",
+            "14 days"
+          ],
+          "answerIndex": 2,
+          "rationale": "PEP is ideally started within 2 hr and not later than 72 hr; duration is 28 days.",
+          "sources": [
+            {
+              "citation": "NACO Guidelines / JAPI June 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Where do **discarded cytotoxic drug vials and ampoules** go under BMW Rules 2016?",
+          "options": [
+            "Blue box",
+            "Yellow (cytotoxic waste, separate handling)",
+            "White sharps container",
+            "Black general bin"
+          ],
+          "answerIndex": 1,
+          "rationale": "Non-cytotoxic glass vials go Blue; **cytotoxic** vials/ampoules go to Yellow cytotoxic waste.",
+          "sources": [
+            {
+              "citation": "BMW Management Rules, 2016 (AIIMS Summary)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which statement accurately describes the **Bio-Medical Waste Management (Amendment) Rules, 2026** (published 20 Apr 2026)?",
+          "options": [
+            "Eliminated White sharps containers",
+            "Merged Red and Yellow into Green",
+            "Banned Blue glassware disposal",
+            "Inserted 'Ayush' participation in Rules 11(1) & 12(6); color bins unchanged"
+          ],
+          "answerIndex": 3,
+          "rationale": "G.S.R. 293(E) amended Rules 11(1) and 12(6) only; Schedule I Yellow/Red/White/Blue remain unchanged.",
+          "sources": [
+            {
+              "citation": "BMW (Amendment) Rules, 2026 — G.S.R. 293(E)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Maximum duration untreated biomedical waste may be stored onsite without informing the SPCB with reasons?",
+          "options": [
+            "48 hours",
+            "12 hours",
+            "7 days",
+            "30 days"
+          ],
+          "answerIndex": 0,
+          "rationale": "Under BMW Rules 2016, untreated BMW cannot be stored beyond 48 hours without SPCB intimation/safeguards.",
+          "sources": [
+            {
+              "citation": "BMW Management Rules, 2016",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "A resident wearing **contact lenses** gets a direct blood splash into one eye. Correct immediate first aid?",
+          "options": [
+            "Leave eye dry until lenses removed in lab",
+            "Flush immediately with water/saline keeping lenses in during irrigation, then remove & clean",
+            "Pour 70% alcohol into eye",
+            "Wash conjunctiva with soap bar"
+          ],
+          "answerIndex": 1,
+          "rationale": "Immediate copious irrigation with water/NS (no soap/disinfectant); lenses act briefly as a barrier while rinsing starts.",
+          "sources": [
+            {
+              "citation": "NACO Occupational PEP Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Fully vaccinated surgeon (3-dose series) with **documented anti-HBs = 35 mIU/mL** gets a needlestick from an **HBsAg-positive** patient. Required HBV PEP?",
+          "options": [
+            "HBIG x 2 doses",
+            "Full repeat 3-dose vaccine series",
+            "No HBV PEP required",
+            "Oral tenofovir for 1 year"
+          ],
+          "answerIndex": 2,
+          "rationale": "Documented vaccine responders with anti-HBs >= 10 mIU/mL require no HBV PEP regardless of source HBsAg status.",
+          "sources": [
+            {
+              "citation": "CDC HBV Occupational Exposure Guidance",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Recommended post-exposure prophylaxis for a healthcare worker stuck by an **anti-HCV-positive** needle?",
+          "options": [
+            "Standard immunoglobulin x 1",
+            "Oral ribavirin x 14 days",
+            "Double-dose TDF/3TC",
+            "No PEP exists — baseline testing, follow-up monitoring & early DAA if infected"
+          ],
+          "answerIndex": 3,
+          "rationale": "Neither immunoglobulin nor ribavirin prevents HCV transmission; monitor for early curative therapy.",
+          "sources": [
+            {
+              "citation": "PMC4921572 / HCV Exposure Guidance",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Unvaccinated intern has a needlestick from a confirmed **HBsAg-positive** patient. Preferred HBV PEP (ideally within 24 hr, up to 7 days)?",
+          "options": [
+            "HBIG x 1 dose + initiate HepB vaccine series",
+            "Observe only for 6 months",
+            "Single dose oral doxycycline",
+            "Steroid pulse"
+          ],
+          "answerIndex": 0,
+          "rationale": "Susceptible unvaccinated HCWs need both passive (HBIG) and active (HepB vaccine) prophylaxis promptly.",
+          "sources": [
+            {
+              "citation": "CDC HBV Guidance / PMC4921572",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Where should **contaminated surgical scalpel blades** and **needles with fixed syringes** be discarded?",
+          "options": [
+            "Red plastic bag",
+            "White translucent, puncture-proof, leak-proof container",
+            "Blue glass box",
+            "Yellow anatomical bag"
+          ],
+          "answerIndex": 1,
+          "rationale": "Metal sharps belong strictly in White translucent puncture-proof containers.",
+          "sources": [
+            {
+              "citation": "BMW Management Rules, 2016",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Total duration of an occupational **HIV PEP** antiretroviral course once indicated?",
+          "options": [
+            "7 days",
+            "14 days",
+            "28 days",
+            "90 days"
+          ],
+          "answerIndex": 2,
+          "rationale": "Standard WHO/NACO/JAPI 2026 occupational HIV PEP duration is 28 days (4 weeks).",
+          "sources": [
+            {
+              "citation": "NACO / JAPI June 2026 Review",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "psm-bmw-pep-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which two **first-aid errors** should be avoided on a broken-skin needle-stick wound?",
+          "options": [
+            "Running tap water and reporting early",
+            "Plain soap and gentle rinsing",
+            "Checking vaccination card and baseline labs",
+            "Scrubbing aggressively and applying bleach/alcohol/betadine"
+          ],
+          "answerIndex": 3,
+          "rationale": "Caustic antiseptics irritate tissue and offer no proven reduction in blood-borne virus transmission.",
+          "sources": [
+            {
+              "citation": "NACO Occupational PEP Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["psm-bmw-pep-q01","psm-bmw-pep-q02","psm-bmw-pep-q03","psm-bmw-pep-q04","psm-bmw-pep-q05","psm-bmw-pep-q06","psm-bmw-pep-q07","psm-bmw-pep-q08","psm-bmw-pep-q09","psm-bmw-pep-q10","psm-bmw-pep-q11","psm-bmw-pep-q12"],
+      "testPoolIds": [
+        "psm-bmw-pep-q01",
+        "psm-bmw-pep-q02",
+        "psm-bmw-pep-q03",
+        "psm-bmw-pep-q04",
+        "psm-bmw-pep-q05",
+        "psm-bmw-pep-q06",
+        "psm-bmw-pep-q07",
+        "psm-bmw-pep-q08",
+        "psm-bmw-pep-q09",
+        "psm-bmw-pep-q10",
+        "psm-bmw-pep-q11",
+        "psm-bmw-pep-q12"
+      ],
       "phrases": [],
-      "cheatCard": {"quickRefs": ["Yellow: soiled/anat/drugs/cytotox | Red: plastics | White: metal sharps | Blue: non-cytotox glass/implants", "NSI: soap+water -> PEP <=2 hr (max 72 hr) x 28 d | Anti-HBs >=10 = safe | HCV = no PEP"]}
+      "cheatCard": {
+        "quickRefs": [
+          "Yellow: soiled/anat/drugs/cytotox | Red: plastics | White: metal sharps | Blue: non-cytotox glass/implants",
+          "NSI: soap+water -> PEP <=2 hr (max 72 hr) x 28 d | Anti-HBs >=10 = safe | HCV = no PEP"
+        ]
+      }
     },
     {
       "id": "fmt-mlc-bns-2023",
@@ -126,7 +579,9 @@
       "subject": "Forensic Medicine (FMT)",
       "wing": "Tier 1",
       "priority": "P1",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 25,
       "briefing": [
         {
@@ -135,25 +590,79 @@
           "body": "The **BNS, BNSS, and BSA 2023** came into force on **July 1, 2024**. Older printed hospital registers still cite **IPC / CrPC / IEA**, and proceedings pending before July 1, 2024 remain under old codes—keep both numbers at your fingertips. *(Note: **Sec 106(2) BNS** hit-and-run clause is NOT yet in force.)*",
           "svgId": "svg-mlc-codes",
           "table": {
-            "headers": ["Current Law (from July 1, 2024)", "Legacy Pair", "Clinical / Casualty Meaning"],
+            "headers": [
+              "Current Law (from July 1, 2024)",
+              "Legacy Pair",
+              "Clinical / Casualty Meaning"
+            ],
             "rows": [
-              ["Sec 106(1) BNS", "Sec 304A IPC", "Death by negligence: general up to **5 yr + compulsory fine**; **RMP (medical procedure)** up to **2 yr + compulsory fine** (cognizable, bailable). *Gross negligence test comes from Jacob Mathew (2005), NOT statute text.*"],
-              ["Sec 125 BNS", "Sec 336/337/338 IPC", "Rash/negligent act endangering life / causing hurt or grievous hurt (non-fatal)"],
-              ["Sec 114 / 116 BNS", "Sec 319 / 320 IPC", "Definitions of **Hurt** and **Grievous Hurt** (injury certificates)"],
-              ["Sec 26 / 27 / 28 / 30 BNS", "Sec 88 / 89 / 90 / 92 IPC", "Consent good-faith (26); child/unsound mind guardian (27); invalid consent by fear/misconception (28); **emergency act WITHOUT consent (30)**"],
-              ["Sec 397 BNSS + Sec 200 BNS", "Sec 357C CrPC + Sec 166B IPC", "**ALL public & private hospitals:** immediate **FREE** first-aid/treatment + **immediate police intimation** for BNS 64-68, 70, 71, 124(1) & **NEW: POCSO Sec 4, 6, 8, 10** (refusal: up to 1 yr / fine / both)"],
-              ["Sec 184 BNSS", "Sec 164A CrPC", "Medical examination of rape/sexual assault victim"],
-              ["Sec 194 BNSS", "Sec 174 CrPC", "Police inquest on unnatural death / suicide (incl. woman <7 yr marriage)"],
-              ["Sec 33 BNSS / Sec 239 BNS", "Sec 39 CrPC / Sec 202 IPC", "Duty to inform police of specified offences / intentional omission by bound person"],
-              ["Sec 26(a) BSA", "Sec 32(1) IEA", "**Dying declaration** clause (cause of death / circumstances of transaction)"],
-              ["Sec 63(4) BSA", "Sec 65B IEA", "**Electronic/digital records** admissibility — certificate in **BSA Schedule prescribed form** (signed by custodian + expert)"]
+              [
+                "Sec 106(1) BNS",
+                "Sec 304A IPC",
+                "Death by negligence: general up to **5 yr + compulsory fine**; **RMP (medical procedure)** up to **2 yr + compulsory fine** (cognizable, bailable). *Gross negligence test comes from Jacob Mathew (2005), NOT statute text.*"
+              ],
+              [
+                "Sec 125 BNS",
+                "Sec 336/337/338 IPC",
+                "Rash/negligent act endangering life / causing hurt or grievous hurt (non-fatal)"
+              ],
+              [
+                "Sec 114 / 116 BNS",
+                "Sec 319 / 320 IPC",
+                "Definitions of **Hurt** and **Grievous Hurt** (injury certificates)"
+              ],
+              [
+                "Sec 26 / 27 / 28 / 30 BNS",
+                "Sec 88 / 89 / 90 / 92 IPC",
+                "Consent good-faith (26); child/unsound mind guardian (27); invalid consent by fear/misconception (28); **emergency act WITHOUT consent (30)**"
+              ],
+              [
+                "Sec 397 BNSS + Sec 200 BNS",
+                "Sec 357C CrPC + Sec 166B IPC",
+                "**ALL public & private hospitals:** immediate **FREE** first-aid/treatment + **immediate police intimation** for BNS 64-68, 70, 71, 124(1) & **NEW: POCSO Sec 4, 6, 8, 10** (refusal: up to 1 yr / fine / both)"
+              ],
+              [
+                "Sec 184 BNSS",
+                "Sec 164A CrPC",
+                "Medical examination of rape/sexual assault victim"
+              ],
+              [
+                "Sec 194 BNSS",
+                "Sec 174 CrPC",
+                "Police inquest on unnatural death / suicide (incl. woman <7 yr marriage)"
+              ],
+              [
+                "Sec 33 BNSS / Sec 239 BNS",
+                "Sec 39 CrPC / Sec 202 IPC",
+                "Duty to inform police of specified offences / intentional omission by bound person"
+              ],
+              [
+                "Sec 26(a) BSA",
+                "Sec 32(1) IEA",
+                "**Dying declaration** clause (cause of death / circumstances of transaction)"
+              ],
+              [
+                "Sec 63(4) BSA",
+                "Sec 65B IEA",
+                "**Electronic/digital records** admissibility — certificate in **BSA Schedule prescribed form** (signed by custodian + expert)"
+              ]
             ]
           },
-          "qualifiers": ["RMP protection under Sec 106(1) BNS requires NMC Act 2019 recognized qualification & National/State Medical Register entry. Always check state/hospital legal SOP on complex MLC, sexual assault, and POCSO notifications."],
+          "qualifiers": [
+            "RMP protection under Sec 106(1) BNS requires NMC Act 2019 recognized qualification & National/State Medical Register entry. Always check state/hospital legal SOP on complex MLC, sexual assault, and POCSO notifications."
+          ],
           "seniorTrap": "Thinking Sec 106 BNS 'decriminalized' medical negligence or abolished FIRs against doctors is wrong — **it only kept the RMP ceiling at 2 yr (with compulsory fine)** while raising the general public ceiling to 5 yr.",
           "sources": [
-            {"citation": "BNS 2023 / UP Police Comparative Table & MedicolegalServices.in (Oct 2026)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "BNSS Sec 397 / BNS Sec 200 (CrPC2BNSS, checked Oct 2026) & BSA Sec 63 / 26(a)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "BNS 2023 / UP Police Comparative Table & MedicolegalServices.in (Oct 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "BNSS Sec 397 / BNS Sec 200 (CrPC2BNSS, checked Oct 2026) & BSA Sec 63 / 26(a)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         },
         {
@@ -161,12 +670,25 @@
           "title": "Casualty MLC Workflow, Consent, Dying Declaration & Chain of Custody",
           "body": "Clinical stabilization **ALWAYS precedes** police paperwork. Never refuse life-saving casualty care waiting for an FIR, payment, or police arrival.",
           "checklist": {
-            "steps": ["**When to register MLC:** RTA/assault, burns, poisoning/snakebite (per state SOP), sexual assault/acid attack, hanging/strangulation, self-harm, suspected abuse, firearm/penetrating injury, brought dead w/ unclear cause", "**Injury certificate:** exact date/time, identification marks (2), vitals, weapon possibility, **size/shape/margins/site/age** of every wound, opinion (simple vs grievous per **Sec 116 BNS** — keep *'under observation'* if X-ray/outcome pending!)", "**Valid informed consent:** competent adult, voluntary, procedure + material risks + alternatives + refusal consequences explained in patient's language. In **unconscious life-threatening emergency**, act under **Sec 30 BNS (92 IPC)**", "**Dying declaration (Sec 26(a) BSA):** summon **Magistrate** when time permits; if death is imminent, record directly in patient's **own words**, certify **compos mentis** (sound mind/alertness), sign with witness", "**Chain of custody:** air-dry blood-stained garments (never seal wet plastic -> mold destroys DNA), seal, label, sign, wax/tamper-evident seal; hand over ONLY against **signed receipt** recording exact time/recipient", "**Death cert (MCCD):** write causal sequence (immediate -> antecedent -> underlying disease), NEVER merely 'cardiorespiratory arrest'"]
+            "steps": [
+              "**When to register MLC:** RTA/assault, burns, poisoning/snakebite (per state SOP), sexual assault/acid attack, hanging/strangulation, self-harm, suspected abuse, firearm/penetrating injury, brought dead w/ unclear cause",
+              "**Injury certificate:** exact date/time, identification marks (2), vitals, weapon possibility, **size/shape/margins/site/age** of every wound, opinion (simple vs grievous per **Sec 116 BNS** — keep *'under observation'* if X-ray/outcome pending!)",
+              "**Valid informed consent:** competent adult, voluntary, procedure + material risks + alternatives + refusal consequences explained in patient's language. In **unconscious life-threatening emergency**, act under **Sec 30 BNS (92 IPC)**",
+              "**Dying declaration (Sec 26(a) BSA):** summon **Magistrate** when time permits; if death is imminent, record directly in patient's **own words**, certify **compos mentis** (sound mind/alertness), sign with witness",
+              "**Chain of custody:** air-dry blood-stained garments (never seal wet plastic -> mold destroys DNA), seal, label, sign, wax/tamper-evident seal; hand over ONLY against **signed receipt** recording exact time/recipient",
+              "**Death cert (MCCD):** write causal sequence (immediate -> antecedent -> underlying disease), NEVER merely 'cardiorespiratory arrest'"
+            ]
           },
-          "qualifiers": ["Specific MLC register formats, preservation boxes, and Form 4 (institutional) vs Form 4A (non-institutional) RBD Act workflows follow state/hospital SOP; confirm locally."],
+          "qualifiers": [
+            "Specific MLC register formats, preservation boxes, and Form 4 (institutional) vs Form 4A (non-institutional) RBD Act workflows follow state/hospital SOP; confirm locally."
+          ],
           "seniorTrap": "Never write **'cardiopulmonary arrest'** as the underlying cause of death, and never hand a sealed bullet/garment packet to a constable without a **signed chain-of-custody receipt**.",
           "sources": [
-            {"citation": "BSA Sec 26(a) / Standard Indian FMT & Casualty Procedures", "badge": "Textbook", "verified": false}
+            {
+              "citation": "BSA Sec 26(a) / Standard Indian FMT & Casualty Procedures",
+              "badge": "Textbook",
+              "verified": false
+            }
           ]
         }
       ],
@@ -179,10 +701,32 @@
             "n1": {
               "vitals": "16-year-old girl | Facial/eye chemical burn | Attendant says 'no money'",
               "prompt": "A minor acid-attack survivor arrives at a private hospital casualty. Reception asks whether to demand a deposit and police FIR before starting eye irrigation.",
-              "meters": {"stability": 55, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 55,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Start immediate FREE irrigation/care NOW & notify police immediately (Sec 397 BNSS)", "nextNode": "n2", "delta": {"stability": 30, "trust": 25, "clockMin": 1}, "hint": "Sec 397 BNSS covers all public AND private hospitals; denying care violates Sec 200 BNS (was 166B IPC)."},
-                {"label": "Delay until police FIR copy and deposit arrive", "nextNode": "n1_fail", "delta": {"stability": -40, "trust": -40, "clockMin": 30}, "hint": "Unlawful AND blinds the patient — up to 1 yr imprisonment / fine under Sec 200 BNS!"}
+                {
+                  "label": "Start immediate FREE irrigation/care NOW & notify police immediately (Sec 397 BNSS)",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 30,
+                    "trust": 25,
+                    "clockMin": 1
+                  },
+                  "hint": "Sec 397 BNSS covers all public AND private hospitals; denying care violates Sec 200 BNS (was 166B IPC)."
+                },
+                {
+                  "label": "Delay until police FIR copy and deposit arrive",
+                  "nextNode": "n1_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -40,
+                    "clockMin": 30
+                  },
+                  "hint": "Unlawful AND blinds the patient — up to 1 yr imprisonment / fine under Sec 200 BNS!"
+                }
               ]
             },
             "n1_fail": {
@@ -193,8 +737,26 @@
             "n2": {
               "prompt": "Later, a dying assault victim with no Magistrate reachable whispers his attacker's name while fully lucid. Next action?",
               "choices": [
-                {"label": "Certify sound mind, record exact words in presence of witnesses under Sec 26(a) BSA, sign & time-stamp", "nextNode": "n3", "delta": {"stability": 10, "trust": 20, "clockMin": 4}, "hint": "When Magistrate cannot reach in time, doctor-recorded lucid dying declaration is legally vital."},
-                {"label": "Paraphrase the story from his cousin's phone memo after death", "nextNode": "n3_warn", "delta": {"stability": -5, "trust": -25, "clockMin": 5}, "hint": "Hearsay from relatives undermines evidentiary value; exact words + mental fitness certificate matter."}
+                {
+                  "label": "Certify sound mind, record exact words in presence of witnesses under Sec 26(a) BSA, sign & time-stamp",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 20,
+                    "clockMin": 4
+                  },
+                  "hint": "When Magistrate cannot reach in time, doctor-recorded lucid dying declaration is legally vital."
+                },
+                {
+                  "label": "Paraphrase the story from his cousin's phone memo after death",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -5,
+                    "trust": -25,
+                    "clockMin": 5
+                  },
+                  "hint": "Hearsay from relatives undermines evidentiary value; exact words + mental fitness certificate matter."
+                }
               ]
             },
             "n3_warn": {
@@ -208,30 +770,382 @@
               "debrief": "Stabilize first (free under 397 BNSS / emergency under 30 BNS), preserve chain of custody, cite dual codes."
             }
           },
-          "sources": [{"citation": "BNSS Sec 397 / BNS Sec 200 / BSA Sec 26(a)", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "BNSS Sec 397 / BNS Sec 200 / BSA Sec 26(a)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "fmt-mlc-bns-2023-f01", "type": "flashcard", "front": "Pair **3 legacy IPC/CrPC/IEA sections** with their 2023 codes: `304A IPC`, `92 IPC`, `65B IEA`.", "back": "`304A IPC` → **Sec 106(1) BNS** (RMP max 2 yr + fine)\n`92 IPC` → **Sec 30 BNS** (emergency act without consent)\n`65B IEA` → **Sec 63(4) BSA** (electronic record Schedule certificate).", "sources": [{"citation": "BNS / BNSS / BSA 2023 Mapping", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-f02", "type": "flashcard", "front": "What **NEW statutory category** did **Sec 397 BNSS** explicitly add compared to legacy **Sec 357C CrPC**?", "back": "Expressly adds **POCSO Act, 2012 Sections `4, 6, 8, and 10`** alongside BNS sexual/acid-attack offences (mandatory FREE immediate treatment + police intimation by ALL public & private hospitals).", "sources": [{"citation": "BNSS Sec 397 (CrPC2BNSS, Oct 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-s01", "type": "sequence", "prompt": "Order priorities when an unconscious **road-traffic polytrauma** arrives with no accompanying relative.", "orderedItems": ["Begin immediate life-saving resuscitation under Sec 30 BNS (92 IPC)", "Register MLC and send prompt police intimation", "Document every wound, vitals, time, and ID marks accurately", "Preserve & seal torn garments/foreign bodies (air-dried, chain of custody)", "Obtain signed receipt upon handing evidence to authorized police"], "sources": [{"citation": "BNS Sec 30 / FMT Casualty Practice", "badge": "Textbook", "verified": false}]},
-        {"id": "fmt-mlc-bns-2023-l01", "type": "loadout", "scenario": "Match the 2023 statutory section for each hospital scenario.", "slots": [{"key": "neg", "label": "RMP Death by Negligence", "options": ["Sec 106(1) BNS", "Sec 200 BNS", "Sec 194 BNSS"]}, {"key": "free", "label": "Free Immediate Care (Rape/Acid/POCSO)", "options": ["Sec 63 BSA", "Sec 397 BNSS", "Sec 26(a) BSA"]}, {"key": "dd", "label": "Dying Declaration", "options": ["Sec 26(a) BSA", "Sec 114 BNS", "Sec 33 BNSS"]}], "answerMap": {"neg": "Sec 106(1) BNS", "free": "Sec 397 BNSS", "dd": "Sec 26(a) BSA"}, "rationale": "106(1) BNS = death by negligence (was 304A); 397 BNSS = free victim care (was 357C); 26(a) BSA = dying declaration (was 32(1)).", "sources": [{"citation": "BNS / BNSS / BSA 2023", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q01", "type": "mcq", "testOnly": false, "prompt": "On what date did **BNS, BNSS, and BSA 2023** come into force across India (replacing IPC, CrPC, IEA for new acts)?", "options": ["July 1, 2024", "January 26, 2024", "December 25, 2023", "April 1, 2025"], "answerIndex": 0, "rationale": "All three Acts received assent Dec 25, 2023 and entered force July 1, 2024 (Sec 106(2) BNS not yet notified).", "sources": [{"citation": "MHA Notifications Feb 2024 / Comparative Guide", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q02", "type": "mcq", "testOnly": false, "prompt": "Maximum imprisonment & fine under **Sec 106(1) BNS** specifically for a **registered medical practitioner** performing a medical procedure?", "options": ["10 yr non-bailable", "5 yr + optional fine", "Up to 2 yr + compulsory fine (bailable, cognizable)", "Complete immunity from FIR"], "answerIndex": 2, "rationale": "Sec 106(1) keeps RMP cap at 2 yr (vs 5 yr general) and makes fine compulsory; gross negligence safeguard stems from Supreme Court case law (Jacob Mathew 2005).", "sources": [{"citation": "BNS Sec 106 (MedicolegalServices, Oct 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q03", "type": "mcq", "testOnly": false, "prompt": "Which **BSA 2023** section replaced **Sec 65B IEA** for admissibility of digital/electronic records (requiring a Schedule certificate)?", "options": ["Sec 26(a) BSA", "Sec 63 BSA", "Sec 106 BSA", "Sec 194 BSA"], "answerIndex": 1, "rationale": "Sec 63(4) BSA requires the prescribed Schedule certificate signed by custodian & expert.", "sources": [{"citation": "BSA 2023 Comparative Tool", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q04", "type": "mcq", "testOnly": true, "prompt": "Under **Sec 200 BNS** (formerly **Sec 166B IPC**), punishment for a hospital in-charge denying immediate free treatment mandated by **Sec 397 BNSS**?", "options": ["No criminal sanction", "Warning letter only", "Up to 10 years non-bailable", "Imprisonment up to 1 year, or fine, or both"], "answerIndex": 3, "rationale": "Applies equally to public and private hospitals.", "sources": [{"citation": "BNSS Sec 397 / BNS Sec 200", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q05", "type": "mcq", "testOnly": true, "prompt": "Which BNS section protects a doctor acting in **good faith to save an unconscious emergency patient WITHOUT consent** (formerly Sec 92 IPC)?", "options": ["Sec 30 BNS", "Sec 28 BNS", "Sec 116 BNS", "Sec 200 BNS"], "answerIndex": 0, "rationale": "Sec 30 BNS covers acts done in good faith for benefit without consent when impossible to obtain.", "sources": [{"citation": "UP Police BNS-IPC Comparative Table", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q06", "type": "mcq", "testOnly": true, "prompt": "Which BNSS section replaced **Sec 174 CrPC** (police inquiry/inquest into unnatural death or suicide)?", "options": ["Sec 33 BNSS", "Sec 194 BNSS", "Sec 184 BNSS", "Sec 397 BNSS"], "answerIndex": 1, "rationale": "Sec 194 BNSS replaces 174 CrPC; Sec 184 BNSS replaces 164A CrPC (rape victim exam).", "sources": [{"citation": "BNSS 2023 Mapping", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q07", "type": "mcq", "testOnly": true, "prompt": "Legacy **Sec 32(1) IEA** (dying declaration) corresponds to which **BSA 2023** section?", "options": ["Sec 63 BSA", "Sec 114 BSA", "Sec 26(a) BSA", "Sec 30 BSA"], "answerIndex": 2, "rationale": "Sec 26(a) BSA carries forward the dying-declaration clause.", "sources": [{"citation": "BSA Mapping Guide (2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q08", "type": "mcq", "testOnly": true, "prompt": "Which BNS section pairs with legacy **Sec 320 IPC** defining **Grievous Hurt** for injury certificates?", "options": ["Sec 114 BNS", "Sec 200 BNS", "Sec 226 BNS", "Sec 116 BNS"], "answerIndex": 3, "rationale": "Sec 114 BNS = Hurt (was 319 IPC); Sec 116 BNS = Grievous Hurt (was 320 IPC).", "sources": [{"citation": "BNS 2023 Bare Act Mapping", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q09", "type": "mcq", "testOnly": true, "prompt": "Which pair maps **mandatory public duty to inform police** & **intentional omission by bound person**?", "options": ["Sec 33 BNSS (39 CrPC) & Sec 239 BNS (202 IPC)", "Sec 184 BNSS & Sec 125 BNS", "Sec 63 BSA & Sec 26 BNS", "Sec 194 BNSS & Sec 226 BNS"], "answerIndex": 0, "rationale": "Sec 33 BNSS = Sec 39 CrPC; Sec 239 BNS = Sec 202 IPC.", "sources": [{"citation": "BNSS / BNS Official Comparative Tables", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q10", "type": "mcq", "testOnly": true, "prompt": "Best way to handle **wet blood-stained clothing** collected as forensic MLC evidence?", "options": ["Seal tightly in airtight plastic immediately while wet", "Air-dry first, pack in paper/tamper-evident sealed packet, hand over with signed receipt", "Wash lightly with soap so it smells clean", "Give home to relative to return tomorrow"], "answerIndex": 1, "rationale": "Sealing damp garments in plastic triggers fungal degradation of DNA evidence.", "sources": [{"citation": "FMT Evidence Handling Principles", "badge": "Textbook", "verified": false}]},
-        {"id": "fmt-mlc-bns-2023-q11", "type": "mcq", "testOnly": true, "prompt": "What does **Sec 184 BNSS** (formerly **Sec 164A CrPC**) govern?", "options": ["Hit-and-run punishment", "Hospital waste audits", "Medical examination of a rape victim", "Electronic PDF certificates"], "answerIndex": 2, "rationale": "Exam of rape/sexual assault victim carried over from CrPC 164A.", "sources": [{"citation": "BNSS 2023 Mapping", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "fmt-mlc-bns-2023-q12", "type": "mcq", "testOnly": true, "prompt": "In **MCCD death certification**, which wording should NEVER stand alone as the underlying cause of death?", "options": ["Acute hemorrhagic shock from penetrating femoral injury", "Perforated duodenal ulcer with septic shock", "Severe traumatic brain injury post-RTA", "'Cardiorespiratory arrest' alone"], "answerIndex": 3, "rationale": "Cardiorespiratory arrest is a mode of dying, not an underlying cause of death.", "sources": [{"citation": "MCCD / RBD Act Teaching", "badge": "Textbook", "verified": false}]}
+        {
+          "id": "fmt-mlc-bns-2023-f01",
+          "type": "flashcard",
+          "front": "Pair **3 legacy IPC/CrPC/IEA sections** with their 2023 codes: `304A IPC`, `92 IPC`, `65B IEA`.",
+          "back": "`304A IPC` → **Sec 106(1) BNS** (RMP max 2 yr + fine)\n`92 IPC` → **Sec 30 BNS** (emergency act without consent)\n`65B IEA` → **Sec 63(4) BSA** (electronic record Schedule certificate).",
+          "sources": [
+            {
+              "citation": "BNS / BNSS / BSA 2023 Mapping",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-f02",
+          "type": "flashcard",
+          "front": "What **NEW statutory category** did **Sec 397 BNSS** explicitly add compared to legacy **Sec 357C CrPC**?",
+          "back": "Expressly adds **POCSO Act, 2012 Sections `4, 6, 8, and 10`** alongside BNS sexual/acid-attack offences (mandatory FREE immediate treatment + police intimation by ALL public & private hospitals).",
+          "sources": [
+            {
+              "citation": "BNSS Sec 397 (CrPC2BNSS, Oct 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-s01",
+          "type": "sequence",
+          "prompt": "Order priorities when an unconscious **road-traffic polytrauma** arrives with no accompanying relative.",
+          "orderedItems": [
+            "Begin immediate life-saving resuscitation under Sec 30 BNS (92 IPC)",
+            "Register MLC and send prompt police intimation",
+            "Document every wound, vitals, time, and ID marks accurately",
+            "Preserve & seal torn garments/foreign bodies (air-dried, chain of custody)",
+            "Obtain signed receipt upon handing evidence to authorized police"
+          ],
+          "sources": [
+            {
+              "citation": "BNS Sec 30 / FMT Casualty Practice",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-l01",
+          "type": "loadout",
+          "scenario": "Match the 2023 statutory section for each hospital scenario.",
+          "slots": [
+            {
+              "key": "neg",
+              "label": "RMP Death by Negligence",
+              "options": [
+                "Sec 106(1) BNS",
+                "Sec 200 BNS",
+                "Sec 194 BNSS"
+              ]
+            },
+            {
+              "key": "free",
+              "label": "Free Immediate Care (Rape/Acid/POCSO)",
+              "options": [
+                "Sec 63 BSA",
+                "Sec 397 BNSS",
+                "Sec 26(a) BSA"
+              ]
+            },
+            {
+              "key": "dd",
+              "label": "Dying Declaration",
+              "options": [
+                "Sec 26(a) BSA",
+                "Sec 114 BNS",
+                "Sec 33 BNSS"
+              ]
+            }
+          ],
+          "answerMap": {
+            "neg": "Sec 106(1) BNS",
+            "free": "Sec 397 BNSS",
+            "dd": "Sec 26(a) BSA"
+          },
+          "rationale": "106(1) BNS = death by negligence (was 304A); 397 BNSS = free victim care (was 357C); 26(a) BSA = dying declaration (was 32(1)).",
+          "sources": [
+            {
+              "citation": "BNS / BNSS / BSA 2023",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "On what date did **BNS, BNSS, and BSA 2023** come into force across India (replacing IPC, CrPC, IEA for new acts)?",
+          "options": [
+            "July 1, 2024",
+            "January 26, 2024",
+            "December 25, 2023",
+            "April 1, 2025"
+          ],
+          "answerIndex": 0,
+          "rationale": "All three Acts received assent Dec 25, 2023 and entered force July 1, 2024 (Sec 106(2) BNS not yet notified).",
+          "sources": [
+            {
+              "citation": "MHA Notifications Feb 2024 / Comparative Guide",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Maximum imprisonment & fine under **Sec 106(1) BNS** specifically for a **registered medical practitioner** performing a medical procedure?",
+          "options": [
+            "10 yr non-bailable",
+            "5 yr + optional fine",
+            "Up to 2 yr + compulsory fine (bailable, cognizable)",
+            "Complete immunity from FIR"
+          ],
+          "answerIndex": 2,
+          "rationale": "Sec 106(1) keeps RMP cap at 2 yr (vs 5 yr general) and makes fine compulsory; gross negligence safeguard stems from Supreme Court case law (Jacob Mathew 2005).",
+          "sources": [
+            {
+              "citation": "BNS Sec 106 (MedicolegalServices, Oct 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which **BSA 2023** section replaced **Sec 65B IEA** for admissibility of digital/electronic records (requiring a Schedule certificate)?",
+          "options": [
+            "Sec 26(a) BSA",
+            "Sec 63 BSA",
+            "Sec 106 BSA",
+            "Sec 194 BSA"
+          ],
+          "answerIndex": 1,
+          "rationale": "Sec 63(4) BSA requires the prescribed Schedule certificate signed by custodian & expert.",
+          "sources": [
+            {
+              "citation": "BSA 2023 Comparative Tool",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Under **Sec 200 BNS** (formerly **Sec 166B IPC**), punishment for a hospital in-charge denying immediate free treatment mandated by **Sec 397 BNSS**?",
+          "options": [
+            "No criminal sanction",
+            "Warning letter only",
+            "Up to 10 years non-bailable",
+            "Imprisonment up to 1 year, or fine, or both"
+          ],
+          "answerIndex": 3,
+          "rationale": "Applies equally to public and private hospitals.",
+          "sources": [
+            {
+              "citation": "BNSS Sec 397 / BNS Sec 200",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which BNS section protects a doctor acting in **good faith to save an unconscious emergency patient WITHOUT consent** (formerly Sec 92 IPC)?",
+          "options": [
+            "Sec 30 BNS",
+            "Sec 28 BNS",
+            "Sec 116 BNS",
+            "Sec 200 BNS"
+          ],
+          "answerIndex": 0,
+          "rationale": "Sec 30 BNS covers acts done in good faith for benefit without consent when impossible to obtain.",
+          "sources": [
+            {
+              "citation": "UP Police BNS-IPC Comparative Table",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which BNSS section replaced **Sec 174 CrPC** (police inquiry/inquest into unnatural death or suicide)?",
+          "options": [
+            "Sec 33 BNSS",
+            "Sec 194 BNSS",
+            "Sec 184 BNSS",
+            "Sec 397 BNSS"
+          ],
+          "answerIndex": 1,
+          "rationale": "Sec 194 BNSS replaces 174 CrPC; Sec 184 BNSS replaces 164A CrPC (rape victim exam).",
+          "sources": [
+            {
+              "citation": "BNSS 2023 Mapping",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Legacy **Sec 32(1) IEA** (dying declaration) corresponds to which **BSA 2023** section?",
+          "options": [
+            "Sec 63 BSA",
+            "Sec 114 BSA",
+            "Sec 26(a) BSA",
+            "Sec 30 BSA"
+          ],
+          "answerIndex": 2,
+          "rationale": "Sec 26(a) BSA carries forward the dying-declaration clause.",
+          "sources": [
+            {
+              "citation": "BSA Mapping Guide (2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which BNS section pairs with legacy **Sec 320 IPC** defining **Grievous Hurt** for injury certificates?",
+          "options": [
+            "Sec 114 BNS",
+            "Sec 200 BNS",
+            "Sec 226 BNS",
+            "Sec 116 BNS"
+          ],
+          "answerIndex": 3,
+          "rationale": "Sec 114 BNS = Hurt (was 319 IPC); Sec 116 BNS = Grievous Hurt (was 320 IPC).",
+          "sources": [
+            {
+              "citation": "BNS 2023 Bare Act Mapping",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which pair maps **mandatory public duty to inform police** & **intentional omission by bound person**?",
+          "options": [
+            "Sec 33 BNSS (39 CrPC) & Sec 239 BNS (202 IPC)",
+            "Sec 184 BNSS & Sec 125 BNS",
+            "Sec 63 BSA & Sec 26 BNS",
+            "Sec 194 BNSS & Sec 226 BNS"
+          ],
+          "answerIndex": 0,
+          "rationale": "Sec 33 BNSS = Sec 39 CrPC; Sec 239 BNS = Sec 202 IPC.",
+          "sources": [
+            {
+              "citation": "BNSS / BNS Official Comparative Tables",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Best way to handle **wet blood-stained clothing** collected as forensic MLC evidence?",
+          "options": [
+            "Seal tightly in airtight plastic immediately while wet",
+            "Air-dry first, pack in paper/tamper-evident sealed packet, hand over with signed receipt",
+            "Wash lightly with soap so it smells clean",
+            "Give home to relative to return tomorrow"
+          ],
+          "answerIndex": 1,
+          "rationale": "Sealing damp garments in plastic triggers fungal degradation of DNA evidence.",
+          "sources": [
+            {
+              "citation": "FMT Evidence Handling Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What does **Sec 184 BNSS** (formerly **Sec 164A CrPC**) govern?",
+          "options": [
+            "Hit-and-run punishment",
+            "Hospital waste audits",
+            "Medical examination of a rape victim",
+            "Electronic PDF certificates"
+          ],
+          "answerIndex": 2,
+          "rationale": "Exam of rape/sexual assault victim carried over from CrPC 164A.",
+          "sources": [
+            {
+              "citation": "BNSS 2023 Mapping",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "fmt-mlc-bns-2023-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In **MCCD death certification**, which wording should NEVER stand alone as the underlying cause of death?",
+          "options": [
+            "Acute hemorrhagic shock from penetrating femoral injury",
+            "Perforated duodenal ulcer with septic shock",
+            "Severe traumatic brain injury post-RTA",
+            "'Cardiorespiratory arrest' alone"
+          ],
+          "answerIndex": 3,
+          "rationale": "Cardiorespiratory arrest is a mode of dying, not an underlying cause of death.",
+          "sources": [
+            {
+              "citation": "MCCD / RBD Act Teaching",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["fmt-mlc-bns-2023-q01","fmt-mlc-bns-2023-q02","fmt-mlc-bns-2023-q03","fmt-mlc-bns-2023-q04","fmt-mlc-bns-2023-q05","fmt-mlc-bns-2023-q06","fmt-mlc-bns-2023-q07","fmt-mlc-bns-2023-q08","fmt-mlc-bns-2023-q09","fmt-mlc-bns-2023-q10","fmt-mlc-bns-2023-q11","fmt-mlc-bns-2023-q12"],
+      "testPoolIds": [
+        "fmt-mlc-bns-2023-q01",
+        "fmt-mlc-bns-2023-q02",
+        "fmt-mlc-bns-2023-q03",
+        "fmt-mlc-bns-2023-q04",
+        "fmt-mlc-bns-2023-q05",
+        "fmt-mlc-bns-2023-q06",
+        "fmt-mlc-bns-2023-q07",
+        "fmt-mlc-bns-2023-q08",
+        "fmt-mlc-bns-2023-q09",
+        "fmt-mlc-bns-2023-q10",
+        "fmt-mlc-bns-2023-q11",
+        "fmt-mlc-bns-2023-q12"
+      ],
       "phrases": [],
-      "cheatCard": {"quickRefs": ["106(1)<-304A (RMP 2yr+fine) | 30<-92 | 114/116<-319/320 | 200<-166B", "397 BNSS<-357C (+POCSO 4/6/8/10) | 184<-164A | 194<-174 | 26(a) BSA<-32(1) | 63 BSA<-65B"]}
+      "cheatCard": {
+        "quickRefs": [
+          "106(1)<-304A (RMP 2yr+fine) | 30<-92 | 114/116<-319/320 | 200<-166B",
+          "397 BNSS<-357C (+POCSO 4/6/8/10) | 184<-164A | 194<-174 | 26(a) BSA<-32(1) | 63 BSA<-65B"
+        ]
+      }
     },
     {
       "id": "reg-up-br-wb-acute",
@@ -239,7 +1153,12 @@
       "subject": "Regional Medicine & Surgery",
       "wing": "Regional Pack",
       "priority": "P1",
-      "regionTags": ["INDIA", "UP", "BR", "WB"],
+      "regionTags": [
+        "INDIA",
+        "UP",
+        "BR",
+        "WB"
+      ],
       "estMinutes": 22,
       "briefing": [
         {
@@ -248,20 +1167,54 @@
           "body": "UP, Bihar, and West Bengal carry among the highest **gallbladder cancer (GBC)** incidences globally—**~70% women**, with **>80% arriving Stage III/IV** at tertiary centers. **Gallstones** are the most consistent risk factor; environmental/heavy-metal pollution, arsenic, diet, and chronic typhoid carriage remain studied **suspected contributors** (not proven sole causes).",
           "svgId": "svg-regional-6state",
           "table": {
-            "headers": ["Entity (UP / BR / WB)", "Classic Red Flag / Epidemiology", "Immediate Surgical / Ward Action"],
+            "headers": [
+              "Entity (UP / BR / WB)",
+              "Classic Red Flag / Epidemiology",
+              "Immediate Surgical / Ward Action"
+            ],
             "rows": [
-              ["Gallbladder Cancer (GBC) belt", "Persistent RUQ pain, painless/obstructive jaundice, weight loss, palpable hard mass (older woman in Ganga belt)", "**NO routine asymptomatic screening**; symptomatic -> **USG abdomen first**, then staging triphasic CT"],
-              ["Chronic Arsenicosis (WB: Nadia, N. 24 Parganas, Murshidabad, Malda; BR/UP)", "WHO: >=6 mo unsafe intake. **Pigment changes ~95%** (**raindrop ~71%**), **palmoplantar keratosis ~49%** (sole earliest), **Bowen's ~21%**, SCC/BCC (~3%), lung/bladder/kidney CA, blackfoot/PVD", "Test tube-well water (FTK); never write off chronic plaques as eczema — evaluate biopsy & internal malignancy risk"],
-              ["Acute Arsenic Poisoning", "Violent vomiting, **rice-water diarrhea**, colic, cramps, seizures/shock", "Aggressive resuscitation + toxicology consult"],
-              ["Typhoid Ileal Perforation", "Week 2-3 febrile patient develops sudden acute generalized peritonitis / guarding", "Resuscitate, NGT, IV broad-spectrum abx, upright CXR/CT -> **emergent laparotomy**"]
+              [
+                "Gallbladder Cancer (GBC) belt",
+                "Persistent RUQ pain, painless/obstructive jaundice, weight loss, palpable hard mass (older woman in Ganga belt)",
+                "**NO routine asymptomatic screening**; symptomatic -> **USG abdomen first**, then staging triphasic CT"
+              ],
+              [
+                "Chronic Arsenicosis (WB: Nadia, N. 24 Parganas, Murshidabad, Malda; BR/UP)",
+                "WHO: >=6 mo unsafe intake. **Pigment changes ~95%** (**raindrop ~71%**), **palmoplantar keratosis ~49%** (sole earliest), **Bowen's ~21%**, SCC/BCC (~3%), lung/bladder/kidney CA, blackfoot/PVD",
+                "Test tube-well water (FTK); never write off chronic plaques as eczema — evaluate biopsy & internal malignancy risk"
+              ],
+              [
+                "Acute Arsenic Poisoning",
+                "Violent vomiting, **rice-water diarrhea**, colic, cramps, seizures/shock",
+                "Aggressive resuscitation + toxicology consult"
+              ],
+              [
+                "Typhoid Ileal Perforation",
+                "Week 2-3 febrile patient develops sudden acute generalized peritonitis / guarding",
+                "Resuscitate, NGT, IV broad-spectrum abx, upright CXR/CT -> **emergent laparotomy**"
+              ]
             ]
           },
-          "qualifiers": ["Do NOT tell patients that drinking Ganga water alone is *proven* to cause their individual GBC — frame environmental factors as studied risks. Confirm local typhoid perforation surgical closure/ileostomy protocol with senior surgeon."],
+          "qualifiers": [
+            "Do NOT tell patients that drinking Ganga water alone is *proven* to cause their individual GBC — frame environmental factors as studied risks. Confirm local typhoid perforation surgical closure/ileostomy protocol with senior surgeon."
+          ],
           "seniorTrap": "Treating a 52-year-old woman from Varanasi/Patna/Murshidabad with **months of 'acidity' and new mild jaundice** using empirical PPIs misses resectable GBC before Stage III/IV locks in.",
           "sources": [
-            {"citation": "Down To Earth (Dec 2025) & CION Cancer Clinics GBC Review (Oct 2026)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "WB Arsenicosis Study (JPAD) & India Water Portal FAQ (Nov 2025)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "Bailey & Love's Enteric Fever Perforation", "badge": "Textbook", "verified": false}
+            {
+              "citation": "Down To Earth (Dec 2025) & CION Cancer Clinics GBC Review (Oct 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "WB Arsenicosis Study (JPAD) & India Water Portal FAQ (Nov 2025)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "Bailey & Love's Enteric Fever Perforation",
+              "badge": "Textbook",
+              "verified": false
+            }
           ]
         },
         {
@@ -269,13 +1222,27 @@
           "title": "Bihar AES (Chamki Bukhar), UP JE & Kala-azar / PKDL",
           "body": "Acute fever with altered sensorium/seizures in **Bihar (Muzaffarpur belt, May-June peak, mostly ages 1-10 yr)** = **AES (*Chamki Bukhar*)** until disproven. **Severe hypoglycemia kills rapidly**—malnutrition, heat, missed evening meal, and litchi toxins have all been studied as contributors.",
           "checklist": {
-            "steps": ["**AES / Chamki Bukhar:** Check **point-of-care blood glucose FIRST** on arrival (treat severe hypoglycemia immediately per pediatric/ICU SOP — do NOT wait for CT/LP!). Manage airway, seizures, hydration, and fever.", "**Japanese Encephalitis (UP/Bihar/WB):** Mosquito-borne encephalitis — supportive airway/seizure/ICP control; exclude cerebral malaria & bacterial meningitis.", "**Kala-azar (VL) / PKDL (Bihar/UP/WB belt):** Prolonged fever + **massive splenomegaly** + pancytopenia/weight loss. Caution during abdominal procedures (bleeding/splenic trauma risk); verify NCVBDC/drug history."]
+            "steps": [
+              "**AES / Chamki Bukhar:** Check **point-of-care blood glucose FIRST** on arrival (treat severe hypoglycemia immediately per pediatric/ICU SOP — do NOT wait for CT/LP!). Manage airway, seizures, hydration, and fever.",
+              "**Japanese Encephalitis (UP/Bihar/WB):** Mosquito-borne encephalitis — supportive airway/seizure/ICP control; exclude cerebral malaria & bacterial meningitis.",
+              "**Kala-azar (VL) / PKDL (Bihar/UP/WB belt):** Prolonged fever + **massive splenomegaly** + pancytopenia/weight loss. Caution during abdominal procedures (bleeding/splenic trauma risk); verify NCVBDC/drug history."
+            ]
           },
-          "qualifiers": ["Exact pediatric dextrose bolus volumes and LP timing follow hospital pediatric/MoHFW AES protocols — confirm locally."],
+          "qualifiers": [
+            "Exact pediatric dextrose bolus volumes and LP timing follow hospital pediatric/MoHFW AES protocols — confirm locally."
+          ],
           "seniorTrap": "Ordering a head CT before a **2-second finger-stick glucose** in a convulsing child from Muzaffarpur during May–June costs the child's life to reversible hypoglycemia.",
           "sources": [
-            {"citation": "PMC6881881 (Recurring AES Outbreaks in Bihar) & Epidemiological Reviews", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "NCVBDC Kala-azar / JE Supportive Care Principles", "badge": "Textbook", "verified": false}
+            {
+              "citation": "PMC6881881 (Recurring AES Outbreaks in Bihar) & Epidemiological Reviews",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "NCVBDC Kala-azar / JE Supportive Care Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
           ]
         }
       ],
@@ -288,24 +1255,73 @@
             "n1": {
               "vitals": "58F from Murshidabad | Raindrop trunk spots + thick nodular soles | Non-healing ulcer",
               "prompt": "Woman drinking shallow tube-well water for 14 years presents with a bleeding hyperkeratotic plaque on her palm plus painless weight loss.",
-              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 75,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Suspect chronic arsenicosis -> rule out Bowen's/SCC (biopsy), check internal malignancy cues & test water", "nextNode": "n2", "delta": {"stability": 15, "trust": 25, "clockMin": 4}, "hint": "Raindrop pigmentation + palmoplantar keratosis flags arsenicosis (high cutaneous + lung/bladder/kidney CA risk)."},
-                {"label": "Prescribe steroid cream for 'palmar eczema' and discharge", "nextNode": "n1_bad", "delta": {"stability": -20, "trust": -25, "clockMin": 5}, "hint": "Topical steroids miss Bowen's disease / squamous cell carcinoma."}
+                {
+                  "label": "Suspect chronic arsenicosis -> rule out Bowen's/SCC (biopsy), check internal malignancy cues & test water",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Raindrop pigmentation + palmoplantar keratosis flags arsenicosis (high cutaneous + lung/bladder/kidney CA risk)."
+                },
+                {
+                  "label": "Prescribe steroid cream for 'palmar eczema' and discharge",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -20,
+                    "trust": -25,
+                    "clockMin": 5
+                  },
+                  "hint": "Topical steroids miss Bowen's disease / squamous cell carcinoma."
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Senior flags classic raindrop pigmentation & demands biopsy + water source history.",
               "choices": [
-                {"label": "Plan biopsy, systemic CA history check, and safe-water counseling", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 5}, "hint": "Always look at palms/soles in WB/Bihar/UP tube-well patients."}
+                {
+                  "label": "Plan biopsy, systemic CA history check, and safe-water counseling",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 5
+                  },
+                  "hint": "Always look at palms/soles in WB/Bihar/UP tube-well patients."
+                }
               ]
             },
             "n2": {
               "vitals": "5-year-old boy from Muzaffarpur (June) | Fever + seizures + limp",
               "prompt": "Child brought unresponsive during a summer heat wave with generalized convulsions.",
               "choices": [
-                {"label": "Check finger-stick blood glucose FIRST + secure airway + treat hypoglycemia/seizures NOW", "nextNode": "n3", "delta": {"stability": 25, "trust": 25, "clockMin": 2}, "hint": "Rapid fatal hypoglycemia is a hallmark threat in Bihar AES (Chamki Bukhar)."},
-                {"label": "Delay all intervention until CT brain and LP complete", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 25}, "hint": "Neuroglycopenic brain injury/death progresses within minutes."}
+                {
+                  "label": "Check finger-stick blood glucose FIRST + secure airway + treat hypoglycemia/seizures NOW",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 2
+                  },
+                  "hint": "Rapid fatal hypoglycemia is a hallmark threat in Bihar AES (Chamki Bukhar)."
+                },
+                {
+                  "label": "Delay all intervention until CT brain and LP complete",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -35,
+                    "clockMin": 25
+                  },
+                  "hint": "Neuroglycopenic brain injury/death progresses within minutes."
+                }
               ]
             },
             "n3_fail": {
@@ -319,34 +1335,407 @@
               "debrief": "WB/BR/UP triad: GBC red flags -> USG first | raindrop+keratosis -> arsenicosis | Chamki -> BG FIRST."
             }
           },
-          "sources": [{"citation": "JPAD WB Arsenicosis & PMC6881881", "badge": "Peer-Reviewed Study", "verified": true}]
+          "sources": [
+            {
+              "citation": "JPAD WB Arsenicosis & PMC6881881",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "reg-up-br-wb-acute-f01", "type": "flashcard", "front": "Top 2 dermatological hallmarks of chronic **arsenicosis** in West Bengal cohort data (JPAD)?", "back": "1. **Raindrop pigmentation (~71%)** (pigmentation overall ~95%)\n2. **Punctate palmoplantar keratosis (~49%)** (sole keratosis earliest sensitive marker). Bowen's disease ~21%!", "sources": [{"citation": "WB Arsenicosis Study (JPAD)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-f02", "type": "flashcard", "front": "First bedside step in a convulsing child presenting with suspected **Bihar AES (*Chamki Bukhar*)**?", "back": "**Immediate point-of-care blood glucose** alongside airway/seizure stabilization — severe sudden hypoglycemia is a major driver of death.", "sources": [{"citation": "PMC6881881 / AES Outbreak Reports", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-s01", "type": "sequence", "prompt": "Order your immediate approach to a **52-year-old woman from UP/Bihar** with persistent RUQ pain, yellow sclera, and 6 kg weight loss.", "orderedItems": ["Assess vitals, cholangitis red flags (fever/rigors) & hydration", "Send LFT (bilirubin, ALP), CBC & coagulation", "Order abdominal ultrasound (USG) FIRST", "Escalate to staging triphasic CT / senior HPB-surgical review if mass/biliary dilation", "Avoid dismissing as empirical 'gastritis' or delaying workup"], "sources": [{"citation": "CION GBC Clinical Review (Oct 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-l01", "type": "loadout", "scenario": "Match regional UP/BR/WB presentation to key first diagnostic move.", "slots": [{"key": "gbc", "label": "RUQ pain + jaundice + weight loss (UP/BR)", "options": ["USG abdomen first", "Skin punch biopsy", "Random urine FTK"]}, {"key": "ars", "label": "Raindrop spots + palmar nodules (WB tube-well)", "options": ["Topical steroid discharge", "Biopsy suspicious lesion + water testing", "Urgent appendectomy"]}, {"key": "aes", "label": "Convulsing 4 yr child in June (Muzaffarpur)", "options": ["Elective outpatient MRI", "Immediate POC blood glucose + airway", "Colonoscopy"]}], "answerMap": {"gbc": "USG abdomen first", "ars": "Biopsy suspicious lesion + water testing", "aes": "Immediate POC blood glucose + airway"}, "rationale": "Match each Gangetic belt red flag directly to its highest-yield immediate action.", "sources": [{"citation": "Verified Regional Literature", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q01", "type": "mcq", "testOnly": false, "prompt": "Approximate share of **women** and **Stage III/IV late presentations** reported in India's Gangetic gallbladder cancer (GBC) belt (Down To Earth Dec 2025)?", "options": ["~70% women; >80% arrive Stage III/IV at tertiary centers", "~10% women; 90% Stage I", "~50% men; mostly asymptomatic", "~95% men; 100% resectable"], "answerIndex": 0, "rationale": "Late recognition from vague symptoms drives poor resectability in UP, Bihar, WB, and Assam.", "sources": [{"citation": "Down To Earth (Dec 2025)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q02", "type": "mcq", "testOnly": false, "prompt": "Single commonest cutaneous sign in a West Bengal **arsenicosis** cohort (JPAD)?", "options": ["Targetoid erythema multiforme", "Raindrop pigmentation", "Silvery extensor plaques", "Vesicles in a zosteriform band"], "answerIndex": 1, "rationale": "Raindrop pigmentation (~71%), followed by punctate palmoplantar keratosis (~49%).", "sources": [{"citation": "WB Arsenicosis Study (JPAD)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q03", "type": "mcq", "testOnly": false, "prompt": "Most immediately reversible life-threatening lab abnormality to check FIRST in suspected **Bihar AES (*Chamki Bukhar*)**?", "options": ["Mild eosinophilia", "Serum uric acid", "Severe hypoglycemia (POC glucose)", "Serum cholesterol"], "answerIndex": 2, "rationale": "Rapidly correctable hypoglycemia drives fatal outcomes if missed awaiting CT/LP.", "sources": [{"citation": "AES Outbreak Literature", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q04", "type": "mcq", "testOnly": true, "prompt": "Is **routine population GBC screening** recommended for asymptomatic adults living in UP/Bihar?", "options": ["Yes, annual MRI for all adults", "Yes, prophylactic cholecystectomy at age 30", "Yes, CA 19-9 at every OPD visit", "No — symptomatic patients (persistent RUQ pain, jaundice, weight loss) get USG abdomen first"], "answerIndex": 3, "rationale": "Routine screening is not advised for asymptomatic general public even in high-rate belts.", "sources": [{"citation": "CION GBC Clinical Review (Oct 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q05", "type": "mcq", "testOnly": true, "prompt": "Which group of **internal malignancies** is strongly linked to chronic inorganic arsenic ingestion via contaminated groundwater?", "options": ["Lung, bladder, kidney (and liver angiosarcoma)", "Thyroid papillary only", "Osteosarcoma only", "Retinoblastoma"], "answerIndex": 0, "rationale": "Confirmed human carcinogen raising skin (SCC/BCC), lung, bladder, kidney, and liver cancer risk.", "sources": [{"citation": "India Water Portal Arsenic FAQ (Nov 2025)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q06", "type": "mcq", "testOnly": true, "prompt": "Distinguishing acute **arsenic poisoning** from chronic tube-well **arsenicosis** — hallmark acute presentation?", "options": ["Slow solitary plantar wart after 10 yr", "Severe vomiting, 'rice-water' diarrhea, abdominal pain, shock", "Gradual deafness only", "Isolated cataract"], "answerIndex": 1, "rationale": "Acute large-dose toxicity mimics severe choleraic gastroenteritis with collapse.", "sources": [{"citation": "India Water Portal Arsenic FAQ (Nov 2025)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q07", "type": "mcq", "testOnly": true, "prompt": "Febrile patient from eastern UP enters **Week 3 of enteric (typhoid) fever** and develops abrupt rigid board-like abdomen. Most urgent diagnosis?", "options": ["Acute migraine", "Simple constipation", "Typhoid ileal perforation peritonitis", "Benign biliary colic"], "answerIndex": 2, "rationale": "Requires rapid resuscitation, IV broad-spectrum antibiotics, imaging for pneumoperitoneum, and surgical laparotomy.", "sources": [{"citation": "Bailey & Love's Enteric Perforation", "badge": "Textbook", "verified": false}]},
-        {"id": "reg-up-br-wb-acute-q08", "type": "mcq", "testOnly": true, "prompt": "Minimum chronic groundwater arsenic exposure duration defined by the WHO working group for **arsenicosis**?", "options": ["2 days", "2 weeks", "1 month", "At least 6 months"], "answerIndex": 3, "rationale": "Skin manifestations often peak years later (~5-10 yr), though toxicity accumulates with >= 6 mo exposure above safe levels.", "sources": [{"citation": "WB Arsenicosis Study (JPAD)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q09", "type": "mcq", "testOnly": true, "prompt": "Which statement is MOST accurate regarding the link between **litchi fruit** and **Bihar Chamki Bukhar (AES)**?", "options": ["Studied as a contributing toxin factor alongside malnutrition/heat/fasting — not litchi alone in isolation", "100% impossible to occur near litchis", "Proves zero role of hypoglycemia", "Cured solely by oral antihistamines"], "answerIndex": 0, "rationale": "PMC6881881 & outbreak literature emphasize multifactorial risk (undernutrition, evening fasting, heat, fruit toxins) leading to severe hypoglycemia.", "sources": [{"citation": "PMC6881881 Bihar AES", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q10", "type": "mcq", "testOnly": true, "prompt": "Which risk factor is the **single most consistent** association seen across gallbladder cancer studies (with environment/typhoid still considered suspected contributors)?", "options": ["Childhood chickenpox", "Gallstones", "Appendectomy", "Vitamin C supplementation"], "answerIndex": 1, "rationale": "Chronic gallstone disease is the most consistent association; no single environmental agent alone explains the entire belt.", "sources": [{"citation": "CION GBC Clinical Review (Oct 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-up-br-wb-acute-q11", "type": "mcq", "testOnly": true, "prompt": "High-prevalence **Kala-azar / PKDL** patient (Bihar/eastern UP) presents for urgent surgery. Key bedside complication to screen before operating?", "options": ["Hypercalcemic crisis only", "Severe polycythemia", "Massive splenomegaly and pancytopenia (bleeding/splenic trauma risk)", "Thyroid storm"], "answerIndex": 2, "rationale": "Visceral leishmaniasis causes hypersplenism and cytopenias complicating operative hemostasis.", "sources": [{"citation": "Tropical Surgery / NCVBDC Principles", "badge": "Textbook", "verified": false}]},
-        {"id": "reg-up-br-wb-acute-q12", "type": "mcq", "testOnly": true, "prompt": "What premalignant skin lesion appeared in **~21%** of chronic arsenicosis patients in the WB JPAD cohort?", "options": ["Acne vulgaris", "Seborrheic keratosis", "Milia", "Bowen's disease (SCC in situ)"], "answerIndex": 3, "rationale": "Arsenical keratoses warrant low threshold for biopsy because Bowen's/SCC progression is common.", "sources": [{"citation": "WB Arsenicosis Study (JPAD)", "badge": "Peer-Reviewed Study", "verified": true}]}
+        {
+          "id": "reg-up-br-wb-acute-f01",
+          "type": "flashcard",
+          "front": "Top 2 dermatological hallmarks of chronic **arsenicosis** in West Bengal cohort data (JPAD)?",
+          "back": "1. **Raindrop pigmentation (~71%)** (pigmentation overall ~95%)\n2. **Punctate palmoplantar keratosis (~49%)** (sole keratosis earliest sensitive marker). Bowen's disease ~21%!",
+          "sources": [
+            {
+              "citation": "WB Arsenicosis Study (JPAD)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-f02",
+          "type": "flashcard",
+          "front": "First bedside step in a convulsing child presenting with suspected **Bihar AES (*Chamki Bukhar*)**?",
+          "back": "**Immediate point-of-care blood glucose** alongside airway/seizure stabilization — severe sudden hypoglycemia is a major driver of death.",
+          "sources": [
+            {
+              "citation": "PMC6881881 / AES Outbreak Reports",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-s01",
+          "type": "sequence",
+          "prompt": "Order your immediate approach to a **52-year-old woman from UP/Bihar** with persistent RUQ pain, yellow sclera, and 6 kg weight loss.",
+          "orderedItems": [
+            "Assess vitals, cholangitis red flags (fever/rigors) & hydration",
+            "Send LFT (bilirubin, ALP), CBC & coagulation",
+            "Order abdominal ultrasound (USG) FIRST",
+            "Escalate to staging triphasic CT / senior HPB-surgical review if mass/biliary dilation",
+            "Avoid dismissing as empirical 'gastritis' or delaying workup"
+          ],
+          "sources": [
+            {
+              "citation": "CION GBC Clinical Review (Oct 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-l01",
+          "type": "loadout",
+          "scenario": "Match regional UP/BR/WB presentation to key first diagnostic move.",
+          "slots": [
+            {
+              "key": "gbc",
+              "label": "RUQ pain + jaundice + weight loss (UP/BR)",
+              "options": [
+                "USG abdomen first",
+                "Skin punch biopsy",
+                "Random urine FTK"
+              ]
+            },
+            {
+              "key": "ars",
+              "label": "Raindrop spots + palmar nodules (WB tube-well)",
+              "options": [
+                "Topical steroid discharge",
+                "Biopsy suspicious lesion + water testing",
+                "Urgent appendectomy"
+              ]
+            },
+            {
+              "key": "aes",
+              "label": "Convulsing 4 yr child in June (Muzaffarpur)",
+              "options": [
+                "Elective outpatient MRI",
+                "Immediate POC blood glucose + airway",
+                "Colonoscopy"
+              ]
+            }
+          ],
+          "answerMap": {
+            "gbc": "USG abdomen first",
+            "ars": "Biopsy suspicious lesion + water testing",
+            "aes": "Immediate POC blood glucose + airway"
+          },
+          "rationale": "Match each Gangetic belt red flag directly to its highest-yield immediate action.",
+          "sources": [
+            {
+              "citation": "Verified Regional Literature",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Approximate share of **women** and **Stage III/IV late presentations** reported in India's Gangetic gallbladder cancer (GBC) belt (Down To Earth Dec 2025)?",
+          "options": [
+            "~70% women; >80% arrive Stage III/IV at tertiary centers",
+            "~10% women; 90% Stage I",
+            "~50% men; mostly asymptomatic",
+            "~95% men; 100% resectable"
+          ],
+          "answerIndex": 0,
+          "rationale": "Late recognition from vague symptoms drives poor resectability in UP, Bihar, WB, and Assam.",
+          "sources": [
+            {
+              "citation": "Down To Earth (Dec 2025)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Single commonest cutaneous sign in a West Bengal **arsenicosis** cohort (JPAD)?",
+          "options": [
+            "Targetoid erythema multiforme",
+            "Raindrop pigmentation",
+            "Silvery extensor plaques",
+            "Vesicles in a zosteriform band"
+          ],
+          "answerIndex": 1,
+          "rationale": "Raindrop pigmentation (~71%), followed by punctate palmoplantar keratosis (~49%).",
+          "sources": [
+            {
+              "citation": "WB Arsenicosis Study (JPAD)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Most immediately reversible life-threatening lab abnormality to check FIRST in suspected **Bihar AES (*Chamki Bukhar*)**?",
+          "options": [
+            "Mild eosinophilia",
+            "Serum uric acid",
+            "Severe hypoglycemia (POC glucose)",
+            "Serum cholesterol"
+          ],
+          "answerIndex": 2,
+          "rationale": "Rapidly correctable hypoglycemia drives fatal outcomes if missed awaiting CT/LP.",
+          "sources": [
+            {
+              "citation": "AES Outbreak Literature",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Is **routine population GBC screening** recommended for asymptomatic adults living in UP/Bihar?",
+          "options": [
+            "Yes, annual MRI for all adults",
+            "Yes, prophylactic cholecystectomy at age 30",
+            "Yes, CA 19-9 at every OPD visit",
+            "No — symptomatic patients (persistent RUQ pain, jaundice, weight loss) get USG abdomen first"
+          ],
+          "answerIndex": 3,
+          "rationale": "Routine screening is not advised for asymptomatic general public even in high-rate belts.",
+          "sources": [
+            {
+              "citation": "CION GBC Clinical Review (Oct 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which group of **internal malignancies** is strongly linked to chronic inorganic arsenic ingestion via contaminated groundwater?",
+          "options": [
+            "Lung, bladder, kidney (and liver angiosarcoma)",
+            "Thyroid papillary only",
+            "Osteosarcoma only",
+            "Retinoblastoma"
+          ],
+          "answerIndex": 0,
+          "rationale": "Confirmed human carcinogen raising skin (SCC/BCC), lung, bladder, kidney, and liver cancer risk.",
+          "sources": [
+            {
+              "citation": "India Water Portal Arsenic FAQ (Nov 2025)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Distinguishing acute **arsenic poisoning** from chronic tube-well **arsenicosis** — hallmark acute presentation?",
+          "options": [
+            "Slow solitary plantar wart after 10 yr",
+            "Severe vomiting, 'rice-water' diarrhea, abdominal pain, shock",
+            "Gradual deafness only",
+            "Isolated cataract"
+          ],
+          "answerIndex": 1,
+          "rationale": "Acute large-dose toxicity mimics severe choleraic gastroenteritis with collapse.",
+          "sources": [
+            {
+              "citation": "India Water Portal Arsenic FAQ (Nov 2025)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Febrile patient from eastern UP enters **Week 3 of enteric (typhoid) fever** and develops abrupt rigid board-like abdomen. Most urgent diagnosis?",
+          "options": [
+            "Acute migraine",
+            "Simple constipation",
+            "Typhoid ileal perforation peritonitis",
+            "Benign biliary colic"
+          ],
+          "answerIndex": 2,
+          "rationale": "Requires rapid resuscitation, IV broad-spectrum antibiotics, imaging for pneumoperitoneum, and surgical laparotomy.",
+          "sources": [
+            {
+              "citation": "Bailey & Love's Enteric Perforation",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Minimum chronic groundwater arsenic exposure duration defined by the WHO working group for **arsenicosis**?",
+          "options": [
+            "2 days",
+            "2 weeks",
+            "1 month",
+            "At least 6 months"
+          ],
+          "answerIndex": 3,
+          "rationale": "Skin manifestations often peak years later (~5-10 yr), though toxicity accumulates with >= 6 mo exposure above safe levels.",
+          "sources": [
+            {
+              "citation": "WB Arsenicosis Study (JPAD)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which statement is MOST accurate regarding the link between **litchi fruit** and **Bihar Chamki Bukhar (AES)**?",
+          "options": [
+            "Studied as a contributing toxin factor alongside malnutrition/heat/fasting — not litchi alone in isolation",
+            "100% impossible to occur near litchis",
+            "Proves zero role of hypoglycemia",
+            "Cured solely by oral antihistamines"
+          ],
+          "answerIndex": 0,
+          "rationale": "PMC6881881 & outbreak literature emphasize multifactorial risk (undernutrition, evening fasting, heat, fruit toxins) leading to severe hypoglycemia.",
+          "sources": [
+            {
+              "citation": "PMC6881881 Bihar AES",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which risk factor is the **single most consistent** association seen across gallbladder cancer studies (with environment/typhoid still considered suspected contributors)?",
+          "options": [
+            "Childhood chickenpox",
+            "Gallstones",
+            "Appendectomy",
+            "Vitamin C supplementation"
+          ],
+          "answerIndex": 1,
+          "rationale": "Chronic gallstone disease is the most consistent association; no single environmental agent alone explains the entire belt.",
+          "sources": [
+            {
+              "citation": "CION GBC Clinical Review (Oct 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "High-prevalence **Kala-azar / PKDL** patient (Bihar/eastern UP) presents for urgent surgery. Key bedside complication to screen before operating?",
+          "options": [
+            "Hypercalcemic crisis only",
+            "Severe polycythemia",
+            "Massive splenomegaly and pancytopenia (bleeding/splenic trauma risk)",
+            "Thyroid storm"
+          ],
+          "answerIndex": 2,
+          "rationale": "Visceral leishmaniasis causes hypersplenism and cytopenias complicating operative hemostasis.",
+          "sources": [
+            {
+              "citation": "Tropical Surgery / NCVBDC Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "reg-up-br-wb-acute-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What premalignant skin lesion appeared in **~21%** of chronic arsenicosis patients in the WB JPAD cohort?",
+          "options": [
+            "Acne vulgaris",
+            "Seborrheic keratosis",
+            "Milia",
+            "Bowen's disease (SCC in situ)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Arsenical keratoses warrant low threshold for biopsy because Bowen's/SCC progression is common.",
+          "sources": [
+            {
+              "citation": "WB Arsenicosis Study (JPAD)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["reg-up-br-wb-acute-q01","reg-up-br-wb-acute-q02","reg-up-br-wb-acute-q03","reg-up-br-wb-acute-q04","reg-up-br-wb-acute-q05","reg-up-br-wb-acute-q06","reg-up-br-wb-acute-q07","reg-up-br-wb-acute-q08","reg-up-br-wb-acute-q09","reg-up-br-wb-acute-q10","reg-up-br-wb-acute-q11","reg-up-br-wb-acute-q12"],
+      "testPoolIds": [
+        "reg-up-br-wb-acute-q01",
+        "reg-up-br-wb-acute-q02",
+        "reg-up-br-wb-acute-q03",
+        "reg-up-br-wb-acute-q04",
+        "reg-up-br-wb-acute-q05",
+        "reg-up-br-wb-acute-q06",
+        "reg-up-br-wb-acute-q07",
+        "reg-up-br-wb-acute-q08",
+        "reg-up-br-wb-acute-q09",
+        "reg-up-br-wb-acute-q10",
+        "reg-up-br-wb-acute-q11",
+        "reg-up-br-wb-acute-q12"
+      ],
       "phrases": [
-        {"intent": "Ask about yellow eyes / jaundice (WB)", "lang": "Bengali", "native": "চোখ হলুদ হয়েছে বা প্রস্রাব লালচে হচ্ছে?", "romanized": "Chokh holud hoyechhe ba prosrab lalche hochchhe?", "en": "Have your eyes turned yellow or your urine dark?", "region": "WB"},
-        {"intent": "Ask about drinking tube-well water (WB)", "lang": "Bengali", "native": "আপনারা কি টিউবওয়েলের জল খান?", "romanized": "Apnara ki tube-well-er jol khan?", "en": "Do you drink water from a tube-well?", "region": "WB"},
-        {"intent": "Rural Bihar/UP AES & typhoid cue", "lang": "Hindi / Bhojpuri cue", "romanized": "Chamki aa raha hai / bachcha ekdum thanda pad gaya", "en": "Seizure + lethargy/hypoglycemia cue in Bihar/UP — check POC blood glucose instantly.", "cue": "Regional rural patient-speak", "region": "BR"}
+        {
+          "intent": "Ask about yellow eyes / jaundice (WB)",
+          "lang": "Bengali",
+          "native": "চোখ হলুদ হয়েছে বা প্রস্রাব লালচে হচ্ছে?",
+          "romanized": "Chokh holud hoyechhe ba prosrab lalche hochchhe?",
+          "en": "Have your eyes turned yellow or your urine dark?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask about drinking tube-well water (WB)",
+          "lang": "Bengali",
+          "native": "আপনারা কি টিউবওয়েলের জল খান?",
+          "romanized": "Apnara ki tube-well-er jol khan?",
+          "en": "Do you drink water from a tube-well?",
+          "region": "WB"
+        },
+        {
+          "intent": "Rural Bihar/UP AES & typhoid cue",
+          "lang": "Hindi / Bhojpuri cue",
+          "romanized": "Chamki aa raha hai / bachcha ekdum thanda pad gaya",
+          "en": "Seizure + lethargy/hypoglycemia cue in Bihar/UP — check POC blood glucose instantly.",
+          "cue": "Regional rural patient-speak",
+          "region": "BR"
+        }
       ],
-      "cheatCard": {"quickRefs": ["GBC belt (UP/BR/WB): ~70% F, >80% St 3-4 -> USG first for persistent RUQ/jaundice", "WB arsenicosis: raindrop (~71%), keratosis (~49%), Bowen's (~21%) | Bihar Chamki -> BG FIRST"]}
+      "cheatCard": {
+        "quickRefs": [
+          "GBC belt (UP/BR/WB): ~70% F, >80% St 3-4 -> USG first for persistent RUQ/jaundice",
+          "WB arsenicosis: raindrop (~71%), keratosis (~49%), Bowen's (~21%) | Bihar Chamki -> BG FIRST"
+        ]
+      }
     },
     {
       "id": "reg-as-pitviper-je",
@@ -354,7 +1743,10 @@
       "subject": "Regional Emergency & Toxicology",
       "wing": "Regional Pack",
       "priority": "P1",
-      "regionTags": ["INDIA", "AS"],
+      "regionTags": [
+        "INDIA",
+        "AS"
+      ],
       "estMinutes": 20,
       "briefing": [
         {
@@ -363,19 +1755,54 @@
           "body": "Existing **Indian polyvalent ASV** targets only the **'Big Four'** (Russell's viper, spectacled cobra, common krait, saw-scaled viper) and shows **limited neutralization** against neglected NE pit vipers — notably **Pope's pit viper (*Trimeresurus popeiorum*)** and **red-tailed bamboo pit viper (*Trimeresurus erythrurus*)**.",
           "svgId": "svg-snakebite-ne",
           "table": {
-            "headers": ["Item", "Current Status (as of December 2026)"],
+            "headers": [
+              "Item",
+              "Current Status (as of December 2026)"
+            ],
             "rows": [
-              ["IASST Guwahati Bivalent Antivenom (`Bi-AV`)", "Equine `F(ab')2` vs *T. erythrurus* & *T. popeiorum* (*Int J Biol Macromol*, 22 Sep 2026; PMID `42772491`; announced 25 Nov 2026). **PRECLINICAL ONLY — NOT approved for routine patient use yet.**"],
-              ["Big Four Polyvalent ASV (MoHFW STG)", "When systemic/severe Big Four envenomation applies: **`10 vials` stat IV infusion**; NOT reliably effective against NE green pit vipers alone"],
-              ["ASV Anaphylaxis Rescue (MoHFW STG)", "**Adrenaline `0.5 mg IM`** (children **`0.01 mg/kg IM`**) immediately available at bedside"],
-              ["NAP-SE Helpline (Launched Mar 2024)", "**`15400`** — piloted in 5 states **including Assam** (goal: halve snakebite deaths/disabilities by 2030)"]
+              [
+                "IASST Guwahati Bivalent Antivenom (`Bi-AV`)",
+                "Equine `F(ab')2` vs *T. erythrurus* & *T. popeiorum* (*Int J Biol Macromol*, 22 Sep 2026; PMID `42772491`; announced 25 Nov 2026). **PRECLINICAL ONLY — NOT approved for routine patient use yet.**"
+              ],
+              [
+                "Big Four Polyvalent ASV (MoHFW STG)",
+                "When systemic/severe Big Four envenomation applies: **`10 vials` stat IV infusion**; NOT reliably effective against NE green pit vipers alone"
+              ],
+              [
+                "ASV Anaphylaxis Rescue (MoHFW STG)",
+                "**Adrenaline `0.5 mg IM`** (children **`0.01 mg/kg IM`**) immediately available at bedside"
+              ],
+              [
+                "NAP-SE Helpline (Launched Mar 2024)",
+                "**`15400`** — piloted in 5 states **including Assam** (goal: halve snakebite deaths/disabilities by 2030)"
+              ]
             ]
           },
-          "qualifiers": ["Do NOT tell patients or staff that the new IASST Guwahati bivalent antivenom is commercially stocked in Assam hospitals yet — clinical & regulatory evaluations are still pending."],
+          "qualifiers": [
+            "Do NOT tell patients or staff that the new IASST Guwahati bivalent antivenom is commercially stocked in Assam hospitals yet — clinical & regulatory evaluations are still pending."
+          ],
           "seniorTrap": "Assuming **normal initial clotting** rules out pit viper coagulopathy — venom-induced consumptive coagulopathy (VICC) can evolve hours later! Repeat **20WBCT** serially and watch for gum bleeding, hematuria, or delayed shock.",
           "sources": [
-            {"citation": "IASST / DST Release (25 Nov 2026) & PubMed 42772491 (Sep 2026)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "MoHFW NAP-SE (PIB Mar 2024) & MoHFW Snakebite STG", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "IASST / DST Release (25 Nov 2026) & PubMed 42772491 (Sep 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "MoHFW NAP-SE (PIB Mar 2024) & MoHFW Snakebite STG",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/trimeresurus_pit_viper.webp",
+              "alt": "White-lipped green pit viper (Trimeresurus albolabris), representative of Northeast India green pit vipers",
+              "sourceName": "Wikimedia Commons (Rushen)",
+              "license": "CC BY-SA 2.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Trimeresurus_albolabris,_White-lipped_pit_viper_(female)_-_Kaeng_Krachan_National_Park_(27493423545).jpg",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -383,12 +1810,23 @@
           "title": "Pit Viper Supportive Care + Assam GBC / Arsenic / JE",
           "body": "Green pit vipers typically cause marked **progressive local edema/ecchymosis**, **thrombocytopenia**, and **coagulopathy** (often with milder tissue necrosis than cobra bites, though severe swelling mimics compartment syndrome). **Never cut, suck, apply herbal pastes, or tie tight arterial tourniquets.**",
           "checklist": {
-            "steps": ["**Immobilize** bitten limb loosely at/below heart level (splint + gentle movement restriction); remove rings/bangles immediately before edema expands", "**Serial monitoring:** **20WBCT** (clean dry **glass** tube, undisturbed 20 min at room temp — watch for unclotted liquid blood!), CBC/platelets, PT/INR, renal panel, urine output", "**Compartment syndrome caution:** Intense venom edema mimics compartment syndrome — confirm elevated compartment pressure/arterial Doppler with senior surgeon before performing **fasciotomy** in a coagulopathic limb!", "**Assam belt overlaps:** Same high **GBC belt** risk (USG first for persistent RUQ pain/jaundice), Brahmaputra-basin **arsenicosis**, and seasonal **Japanese Encephalitis (JE)** (airway/seizure/ICP supportive care + rule out malaria/hypoglycemia)"]
+            "steps": [
+              "**Immobilize** bitten limb loosely at/below heart level (splint + gentle movement restriction); remove rings/bangles immediately before edema expands",
+              "**Serial monitoring:** **20WBCT** (clean dry **glass** tube, undisturbed 20 min at room temp — watch for unclotted liquid blood!), CBC/platelets, PT/INR, renal panel, urine output",
+              "**Compartment syndrome caution:** Intense venom edema mimics compartment syndrome — confirm elevated compartment pressure/arterial Doppler with senior surgeon before performing **fasciotomy** in a coagulopathic limb!",
+              "**Assam belt overlaps:** Same high **GBC belt** risk (USG first for persistent RUQ pain/jaundice), Brahmaputra-basin **arsenicosis**, and seasonal **Japanese Encephalitis (JE)** (airway/seizure/ICP supportive care + rule out malaria/hypoglycemia)"
+            ]
           },
-          "qualifiers": ["Use blood products/FFP/cryoprecipitate strictly for active major bleeding or peri-procedural need under senior hematology/SOP guidance — avoid empirical indiscriminate transfusions while circulating venom persists."],
+          "qualifiers": [
+            "Use blood products/FFP/cryoprecipitate strictly for active major bleeding or peri-procedural need under senior hematology/SOP guidance — avoid empirical indiscriminate transfusions while circulating venom persists."
+          ],
           "seniorTrap": "Performing a **premature fasciotomy** on a swollen viper-bitten forearm **without checking INR/platelets** turns survivable edema into catastrophic exsanguination.",
           "sources": [
-            {"citation": "MoHFW Snakebite STG / NAP-SE (PMC11668436) & Assam Epidemiology", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "MoHFW Snakebite STG / NAP-SE (PMC11668436) & Assam Epidemiology",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -401,23 +1839,72 @@
             "n1": {
               "vitals": "HR 106 | BP 112/72 | Tense swollen right hand + mild gingival ooze",
               "prompt": "Adult tea-garden worker arrives 2 hr after a bright-green snake bit his right hand. Family tied a tight rope around the forearm. Intern asks to order the 'new Guwahati pit viper antivenom'.",
-              "meters": {"stability": 65, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 65,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Check pulses/coag first, loosen tight tourniquet safely, immobilize, run serial 20WBCT + INR/platelets & supportive care (call 15400 guidance)", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 4}, "hint": "Correct! IASST Bi-AV is still preclinical (not stocked clinically yet), and tight ropes cause ischemia/reperfusion danger."},
-                {"label": "Chart order for IASST bivalent antivenom from pharmacy and schedule immediate hand fasciotomy", "nextNode": "n1_bad", "delta": {"stability": -30, "trust": -30, "clockMin": 12}, "hint": "Bi-AV isn't clinically approved yet, AND cutting a coagulopathic swollen viper hand causes massive hemorrhage!"}
+                {
+                  "label": "Check pulses/coag first, loosen tight tourniquet safely, immobilize, run serial 20WBCT + INR/platelets & supportive care (call 15400 guidance)",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Correct! IASST Bi-AV is still preclinical (not stocked clinically yet), and tight ropes cause ischemia/reperfusion danger."
+                },
+                {
+                  "label": "Chart order for IASST bivalent antivenom from pharmacy and schedule immediate hand fasciotomy",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -30,
+                    "trust": -30,
+                    "clockMin": 12
+                  },
+                  "hint": "Bi-AV isn't clinically approved yet, AND cutting a coagulopathic swollen viper hand causes massive hemorrhage!"
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Pharmacist confirms Bi-AV is preclinical only; senior cancels blind fasciotomy pending coagulopathy labs.",
               "choices": [
-                {"label": "Start serial 20WBCT, CBC/INR, analgesia, limb elevation/monitoring & remove jewelry", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 5}, "hint": "Supportive coagulation monitoring saves limbs and lives."}
+                {
+                  "label": "Start serial 20WBCT, CBC/INR, analgesia, limb elevation/monitoring & remove jewelry",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 5,
+                    "clockMin": 5
+                  },
+                  "hint": "Supportive coagulation monitoring saves limbs and lives."
+                }
               ]
             },
             "n2": {
               "prompt": "20WBCT returns unclotted; platelets 68,000. If you ever give Big Four ASV (for suspected Big Four systemic overlap), what rescue drug sits drawn at bedside?",
               "choices": [
-                {"label": "IM Adrenaline 0.5 mg (adult) ready immediately at bedside", "nextNode": "n3", "delta": {"stability": 15, "trust": 20, "clockMin": 2}, "hint": "Exact MoHFW STG anaphylaxis rescue dose (children: 0.01 mg/kg IM)."},
-                {"label": "Oral cetirizine only", "nextNode": "n3_warn", "delta": {"stability": -20, "trust": -25, "clockMin": 3}, "hint": "Antihistamines never stop severe ASV anaphylactic shock!"}
+                {
+                  "label": "IM Adrenaline 0.5 mg (adult) ready immediately at bedside",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 20,
+                    "clockMin": 2
+                  },
+                  "hint": "Exact MoHFW STG anaphylaxis rescue dose (children: 0.01 mg/kg IM)."
+                },
+                {
+                  "label": "Oral cetirizine only",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -20,
+                    "trust": -25,
+                    "clockMin": 3
+                  },
+                  "hint": "Antihistamines never stop severe ASV anaphylactic shock!"
+                }
               ]
             },
             "n3_warn": {
@@ -431,34 +1918,407 @@
               "debrief": "Assam pit viper = monitor coagulopathy + supportive care; Bi-AV still awaits clinical/regulatory approval."
             }
           },
-          "sources": [{"citation": "PubMed 42772491 (Sep 2026) & MoHFW STG", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "PubMed 42772491 (Sep 2026) & MoHFW STG",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "reg-as-pitviper-je-f01", "type": "flashcard", "front": "What is the clinical availability status (as of Dec 2026) of the **IASST Guwahati pit viper bivalent antivenom**?", "back": "**NOT yet approved for routine patient use.** Preclinical efficacy vs *Trimeresurus popeiorum* & *T. erythrurus* published Sep 2026 (PMID `42772491`); announced Nov 2026. Clinical & regulatory evaluation still pending.", "sources": [{"citation": "DST / IASST (25 Nov 2026) & PubMed 42772491", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-as-pitviper-je-f02", "type": "flashcard", "front": "State the MoHFW **ASV anaphylaxis adrenaline dose** (adult vs child) & the **NAP-SE snakebite helpline number**.", "back": "Adrenaline: **`0.5 mg IM`** (adult) | **`0.01 mg/kg IM`** (children).\nNAP-SE Helpline: **`15400`** (piloted in 5 states including Assam).", "sources": [{"citation": "MoHFW STG & PIB Mar 2024", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-as-pitviper-je-s01", "type": "sequence", "prompt": "Order initial bedside management of a suspected **Assam green pit viper bite**.", "orderedItems": ["Assess airway/breathing/circulation & remove tight rings/bangles", "Immobilize limb gently (avoid incisions, suction, tight arterial tourniquet)", "Check baseline & serial 20WBCT (glass tube), CBC/platelets, PT/INR, renal function", "Monitor local swelling/perfusion closely (avoid blind fasciotomy in coagulopathy)", "Provide supportive care & consult toxicology/15400 (recognizing Big Four ASV limits)"], "sources": [{"citation": "MoHFW NAP-SE / Pit Viper Literature", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-as-pitviper-je-l01", "type": "loadout", "scenario": "Adult systemic snakebite triage box in Assam casualty.", "slots": [{"key": "asv", "label": "MoHFW Big Four ASV Initial Dose (when indicated)", "options": ["1 vial IM", "10 vials stat IV infusion", "50 vials oral"]}, {"key": "anaph", "label": "Bedside ASV Anaphylaxis Drug", "options": ["Adrenaline 0.5 mg IM", "Oral cetirizine", "Paracetamol IV"]}, {"key": "test", "label": "Bedside Clotting Screen", "options": ["20WBCT in clean dry glass tube", "Urine dipstick only", "Skin prick test"]}], "answerMap": {"asv": "10 vials stat IV infusion", "anaph": "Adrenaline 0.5 mg IM", "test": "20WBCT in clean dry glass tube"}, "rationale": "MoHFW STG: 10 vials stat IV (for Big Four indications), 0.5 mg IM adrenaline ready, serial 20WBCT in clean dry glass tube.", "sources": [{"citation": "MoHFW Snakebite STG", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q01", "type": "mcq", "testOnly": false, "prompt": "Which **two Northeast Indian pit viper species** are specifically targeted by the **IASST Guwahati bivalent antivenom** announced Nov 2026?", "options": ["Trimeresurus popeiorum & Trimeresurus erythrurus", "Indian cobra & common krait", "Black mamba & king cobra", "Inland taipan & puff adder"], "answerIndex": 0, "rationale": "Pope's pit viper (T. popeiorum) and red-tailed bamboo pit viper (T. erythrurus).", "sources": [{"citation": "DST / PubMed 42772491 (Sep 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q02", "type": "mcq", "testOnly": false, "prompt": "As of **December 2026**, can Assam district hospitals routinely administer the **IASST Guwahati bivalent pit viper antivenom**?", "options": ["Yes, mandatory stocked at every PHC since 2024", "No — preclinical data only; clinical and regulatory evaluation still required", "Yes, over-the-counter oral capsules", "Discontinued permanently"], "answerIndex": 1, "rationale": "IASST explicitly confirmed clinical and regulatory evaluation is required before routine clinical use.", "sources": [{"citation": "IASST / GKToday / India Today (Nov 26, 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q03", "type": "mcq", "testOnly": false, "prompt": "India's **NAP-SE snakebite helpline** number (piloted in 5 states including Assam)?", "options": ["1098", "181", "15400", "14416"], "answerIndex": 2, "rationale": "Launched March 2024 under NAP-SE to halve snakebite deaths/disabilities by 2030.", "sources": [{"citation": "PIB / MoHFW NAP-SE (Mar 2024)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q04", "type": "mcq", "testOnly": true, "prompt": "Adult rescue dose of **adrenaline** for acute **ASV anaphylaxis** under MoHFW Standard Treatment Guidelines?", "options": ["5 mg IV bolus", "0.01 mg oral", "10 mg SC", "0.5 mg IM (children 0.01 mg/kg IM)"], "answerIndex": 3, "rationale": "Keep adrenaline immediately ready whenever infusing antivenom.", "sources": [{"citation": "MoHFW Snakebite STG (NHSRC)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q05", "type": "mcq", "testOnly": true, "prompt": "Why does **existing Indian polyvalent ASV** underperform on Assam **green pit viper** bites?", "options": ["It only raises antibodies against the 'Big Four' (Russell's, cobra, krait, saw-scaled viper), with limited cross-neutralization", "It is made for jellyfish", "It is inactivated by oxygen", "It causes instant thrombosis"], "answerIndex": 0, "rationale": "Venom composition and epitopes differ across non-Big-Four pit vipers.", "sources": [{"citation": "DST / IASST (Nov 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q06", "type": "mcq", "testOnly": true, "prompt": "Standard MoHFW STG initial dose of **polyvalent ASV** for systemic/severe Big Four envenomation (e.g., neuroparalytic)?", "options": ["1 vial stat", "10 vials stat as IV infusion", "40 vials IM", "No vials ever"], "answerIndex": 1, "rationale": "High-dose intermittent bolus starts with 10 vials IV infusion (verify local protocol for repeat doses).", "sources": [{"citation": "MoHFW Snakebite STG", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q07", "type": "mcq", "testOnly": true, "prompt": "What classic **surgical mistake** worsens mortality in a severely swollen **pit viper** forearm?", "options": ["Removing finger rings early", "Splinting the arm gently", "Performing blind fasciotomy before correcting/checking coagulopathy", "Monitoring serial platelets"], "answerIndex": 2, "rationale": "Venom edema mimics compartment syndrome; operating on an incoagulable limb causes severe hemorrhage.", "sources": [{"citation": "Snakebite Clinical Care Principles", "badge": "Textbook", "verified": false}]},
-        {"id": "reg-as-pitviper-je-q08", "type": "mcq", "testOnly": true, "prompt": "What **target year and vision** anchors India's **National Action Plan for Prevention and Control of Snakebite Envenoming (NAP-SE)**?", "options": ["Zero bites by 2026", "End all snakes by 2040", "Double antivenom price by 2035", "Halve snakebite deaths and disabilities by 2030"], "answerIndex": 3, "rationale": "Aligned with WHO's One Health snakebite goal.", "sources": [{"citation": "PIB / MoHFW NAP-SE (Mar 2024)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q09", "type": "mcq", "testOnly": true, "prompt": "Which container must be used to run a valid bedside **20-minute whole blood clotting test (20WBCT)**?", "options": ["Clean, dry **glass** test tube (undisturbed 20 min)", "Plastic EDTA purple-top tube", "Heparinized ABG syringe", "Urine sterile plastic cup"], "answerIndex": 0, "rationale": "Glass activates intrinsic clotting; plastic or anticoagulant tubes produce false 'unclotted' results.", "sources": [{"citation": "Snakebite Bedside Testing", "badge": "Textbook", "verified": false}]},
-        {"id": "reg-as-pitviper-je-q10", "type": "mcq", "testOnly": true, "prompt": "Why should **tight arterial tourniquets** NOT be applied to a viper-bitten limb in Assam?", "options": ["Neutralizes venom cleanly", "Worsens local ischemia/necrosis and triggers sudden venom-bolus shock on release", "Improves platelet count", "Required before 20WBCT"], "answerIndex": 1, "rationale": "Use gentle immobilization & prompt transport instead of tight ropes.", "sources": [{"citation": "MoHFW / WHO Snakebite First Aid", "badge": "Guideline / Law", "verified": false}]},
-        {"id": "reg-as-pitviper-je-q11", "type": "mcq", "testOnly": true, "prompt": "Besides pit vipers, which **two major Gangetic-Brahmaputra health risks** overlap directly with **Assam** surgical wards?", "options": ["Lyme disease & Ebola", "Chagas disease & altitude edema", "GBC belt & groundwater arsenicosis (plus seasonal JE)", "Yellow fever & plague"], "answerIndex": 2, "rationale": "Alluvial plains of the Brahmaputra share groundwater arsenicosis and high GBC incidence with the Ganga belt.", "sources": [{"citation": "India Water Portal (Nov 2025) & Regional Epidemiology", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-as-pitviper-je-q12", "type": "mcq", "testOnly": true, "prompt": "Approximate annual snakebite deaths estimated in India (contributing ~half of global deaths) per MoHFW NAP-SE launch note?", "options": ["~500", "~5,000", "~15,000", "~50,000"], "answerIndex": 3, "rationale": "Estimated 3-4 million bites and ~50,000 deaths annually (CBHI underreports heavily).", "sources": [{"citation": "PIB / MoHFW NAP-SE (Mar 2024)", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "reg-as-pitviper-je-f01",
+          "type": "flashcard",
+          "front": "What is the clinical availability status (as of Dec 2026) of the **IASST Guwahati pit viper bivalent antivenom**?",
+          "back": "**NOT yet approved for routine patient use.** Preclinical efficacy vs *Trimeresurus popeiorum* & *T. erythrurus* published Sep 2026 (PMID `42772491`); announced Nov 2026. Clinical & regulatory evaluation still pending.",
+          "sources": [
+            {
+              "citation": "DST / IASST (25 Nov 2026) & PubMed 42772491",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-f02",
+          "type": "flashcard",
+          "front": "State the MoHFW **ASV anaphylaxis adrenaline dose** (adult vs child) & the **NAP-SE snakebite helpline number**.",
+          "back": "Adrenaline: **`0.5 mg IM`** (adult) | **`0.01 mg/kg IM`** (children).\nNAP-SE Helpline: **`15400`** (piloted in 5 states including Assam).",
+          "sources": [
+            {
+              "citation": "MoHFW STG & PIB Mar 2024",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-s01",
+          "type": "sequence",
+          "prompt": "Order initial bedside management of a suspected **Assam green pit viper bite**.",
+          "orderedItems": [
+            "Assess airway/breathing/circulation & remove tight rings/bangles",
+            "Immobilize limb gently (avoid incisions, suction, tight arterial tourniquet)",
+            "Check baseline & serial 20WBCT (glass tube), CBC/platelets, PT/INR, renal function",
+            "Monitor local swelling/perfusion closely (avoid blind fasciotomy in coagulopathy)",
+            "Provide supportive care & consult toxicology/15400 (recognizing Big Four ASV limits)"
+          ],
+          "sources": [
+            {
+              "citation": "MoHFW NAP-SE / Pit Viper Literature",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-l01",
+          "type": "loadout",
+          "scenario": "Adult systemic snakebite triage box in Assam casualty.",
+          "slots": [
+            {
+              "key": "asv",
+              "label": "MoHFW Big Four ASV Initial Dose (when indicated)",
+              "options": [
+                "1 vial IM",
+                "10 vials stat IV infusion",
+                "50 vials oral"
+              ]
+            },
+            {
+              "key": "anaph",
+              "label": "Bedside ASV Anaphylaxis Drug",
+              "options": [
+                "Adrenaline 0.5 mg IM",
+                "Oral cetirizine",
+                "Paracetamol IV"
+              ]
+            },
+            {
+              "key": "test",
+              "label": "Bedside Clotting Screen",
+              "options": [
+                "20WBCT in clean dry glass tube",
+                "Urine dipstick only",
+                "Skin prick test"
+              ]
+            }
+          ],
+          "answerMap": {
+            "asv": "10 vials stat IV infusion",
+            "anaph": "Adrenaline 0.5 mg IM",
+            "test": "20WBCT in clean dry glass tube"
+          },
+          "rationale": "MoHFW STG: 10 vials stat IV (for Big Four indications), 0.5 mg IM adrenaline ready, serial 20WBCT in clean dry glass tube.",
+          "sources": [
+            {
+              "citation": "MoHFW Snakebite STG",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which **two Northeast Indian pit viper species** are specifically targeted by the **IASST Guwahati bivalent antivenom** announced Nov 2026?",
+          "options": [
+            "Trimeresurus popeiorum & Trimeresurus erythrurus",
+            "Indian cobra & common krait",
+            "Black mamba & king cobra",
+            "Inland taipan & puff adder"
+          ],
+          "answerIndex": 0,
+          "rationale": "Pope's pit viper (T. popeiorum) and red-tailed bamboo pit viper (T. erythrurus).",
+          "sources": [
+            {
+              "citation": "DST / PubMed 42772491 (Sep 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "As of **December 2026**, can Assam district hospitals routinely administer the **IASST Guwahati bivalent pit viper antivenom**?",
+          "options": [
+            "Yes, mandatory stocked at every PHC since 2024",
+            "No — preclinical data only; clinical and regulatory evaluation still required",
+            "Yes, over-the-counter oral capsules",
+            "Discontinued permanently"
+          ],
+          "answerIndex": 1,
+          "rationale": "IASST explicitly confirmed clinical and regulatory evaluation is required before routine clinical use.",
+          "sources": [
+            {
+              "citation": "IASST / GKToday / India Today (Nov 26, 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "India's **NAP-SE snakebite helpline** number (piloted in 5 states including Assam)?",
+          "options": [
+            "1098",
+            "181",
+            "15400",
+            "14416"
+          ],
+          "answerIndex": 2,
+          "rationale": "Launched March 2024 under NAP-SE to halve snakebite deaths/disabilities by 2030.",
+          "sources": [
+            {
+              "citation": "PIB / MoHFW NAP-SE (Mar 2024)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Adult rescue dose of **adrenaline** for acute **ASV anaphylaxis** under MoHFW Standard Treatment Guidelines?",
+          "options": [
+            "5 mg IV bolus",
+            "0.01 mg oral",
+            "10 mg SC",
+            "0.5 mg IM (children 0.01 mg/kg IM)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Keep adrenaline immediately ready whenever infusing antivenom.",
+          "sources": [
+            {
+              "citation": "MoHFW Snakebite STG (NHSRC)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Why does **existing Indian polyvalent ASV** underperform on Assam **green pit viper** bites?",
+          "options": [
+            "It only raises antibodies against the 'Big Four' (Russell's, cobra, krait, saw-scaled viper), with limited cross-neutralization",
+            "It is made for jellyfish",
+            "It is inactivated by oxygen",
+            "It causes instant thrombosis"
+          ],
+          "answerIndex": 0,
+          "rationale": "Venom composition and epitopes differ across non-Big-Four pit vipers.",
+          "sources": [
+            {
+              "citation": "DST / IASST (Nov 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Standard MoHFW STG initial dose of **polyvalent ASV** for systemic/severe Big Four envenomation (e.g., neuroparalytic)?",
+          "options": [
+            "1 vial stat",
+            "10 vials stat as IV infusion",
+            "40 vials IM",
+            "No vials ever"
+          ],
+          "answerIndex": 1,
+          "rationale": "High-dose intermittent bolus starts with 10 vials IV infusion (verify local protocol for repeat doses).",
+          "sources": [
+            {
+              "citation": "MoHFW Snakebite STG",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What classic **surgical mistake** worsens mortality in a severely swollen **pit viper** forearm?",
+          "options": [
+            "Removing finger rings early",
+            "Splinting the arm gently",
+            "Performing blind fasciotomy before correcting/checking coagulopathy",
+            "Monitoring serial platelets"
+          ],
+          "answerIndex": 2,
+          "rationale": "Venom edema mimics compartment syndrome; operating on an incoagulable limb causes severe hemorrhage.",
+          "sources": [
+            {
+              "citation": "Snakebite Clinical Care Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **target year and vision** anchors India's **National Action Plan for Prevention and Control of Snakebite Envenoming (NAP-SE)**?",
+          "options": [
+            "Zero bites by 2026",
+            "End all snakes by 2040",
+            "Double antivenom price by 2035",
+            "Halve snakebite deaths and disabilities by 2030"
+          ],
+          "answerIndex": 3,
+          "rationale": "Aligned with WHO's One Health snakebite goal.",
+          "sources": [
+            {
+              "citation": "PIB / MoHFW NAP-SE (Mar 2024)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which container must be used to run a valid bedside **20-minute whole blood clotting test (20WBCT)**?",
+          "options": [
+            "Clean, dry **glass** test tube (undisturbed 20 min)",
+            "Plastic EDTA purple-top tube",
+            "Heparinized ABG syringe",
+            "Urine sterile plastic cup"
+          ],
+          "answerIndex": 0,
+          "rationale": "Glass activates intrinsic clotting; plastic or anticoagulant tubes produce false 'unclotted' results.",
+          "sources": [
+            {
+              "citation": "Snakebite Bedside Testing",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Why should **tight arterial tourniquets** NOT be applied to a viper-bitten limb in Assam?",
+          "options": [
+            "Neutralizes venom cleanly",
+            "Worsens local ischemia/necrosis and triggers sudden venom-bolus shock on release",
+            "Improves platelet count",
+            "Required before 20WBCT"
+          ],
+          "answerIndex": 1,
+          "rationale": "Use gentle immobilization & prompt transport instead of tight ropes.",
+          "sources": [
+            {
+              "citation": "MoHFW / WHO Snakebite First Aid",
+              "badge": "Guideline / Law",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Besides pit vipers, which **two major Gangetic-Brahmaputra health risks** overlap directly with **Assam** surgical wards?",
+          "options": [
+            "Lyme disease & Ebola",
+            "Chagas disease & altitude edema",
+            "GBC belt & groundwater arsenicosis (plus seasonal JE)",
+            "Yellow fever & plague"
+          ],
+          "answerIndex": 2,
+          "rationale": "Alluvial plains of the Brahmaputra share groundwater arsenicosis and high GBC incidence with the Ganga belt.",
+          "sources": [
+            {
+              "citation": "India Water Portal (Nov 2025) & Regional Epidemiology",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-as-pitviper-je-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Approximate annual snakebite deaths estimated in India (contributing ~half of global deaths) per MoHFW NAP-SE launch note?",
+          "options": [
+            "~500",
+            "~5,000",
+            "~15,000",
+            "~50,000"
+          ],
+          "answerIndex": 3,
+          "rationale": "Estimated 3-4 million bites and ~50,000 deaths annually (CBHI underreports heavily).",
+          "sources": [
+            {
+              "citation": "PIB / MoHFW NAP-SE (Mar 2024)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["reg-as-pitviper-je-q01","reg-as-pitviper-je-q02","reg-as-pitviper-je-q03","reg-as-pitviper-je-q04","reg-as-pitviper-je-q05","reg-as-pitviper-je-q06","reg-as-pitviper-je-q07","reg-as-pitviper-je-q08","reg-as-pitviper-je-q09","reg-as-pitviper-je-q10","reg-as-pitviper-je-q11","reg-as-pitviper-je-q12"],
+      "testPoolIds": [
+        "reg-as-pitviper-je-q01",
+        "reg-as-pitviper-je-q02",
+        "reg-as-pitviper-je-q03",
+        "reg-as-pitviper-je-q04",
+        "reg-as-pitviper-je-q05",
+        "reg-as-pitviper-je-q06",
+        "reg-as-pitviper-je-q07",
+        "reg-as-pitviper-je-q08",
+        "reg-as-pitviper-je-q09",
+        "reg-as-pitviper-je-q10",
+        "reg-as-pitviper-je-q11",
+        "reg-as-pitviper-je-q12"
+      ],
       "phrases": [
-        {"intent": "Ask if bitten by a snake & what color", "lang": "Assamese", "native": "সাপে কামুৰিছেনে? সাপটো কি ৰঙৰ আছিল?", "romanized": "Xape kamurisene? Xapto ki rongor asil?", "en": "Did a snake bite you? What color was the snake?", "region": "AS"},
-        {"intent": "Ask about bleeding gums / urine", "lang": "Assamese", "native": "দাঁতৰ আলু বা প্ৰস্ৰাৱেদি তেজ ওলাইছে নেকি?", "romanized": "Dator alu ba prosrabedi tez olaise neki?", "en": "Is blood coming from your gums or in your urine?", "region": "AS"},
-        {"intent": "Tell patient not to tie tight rope/cut", "lang": "Assamese", "native": "টানকৈ বান্ধি নথ'ব আৰু ঘাঁটো নাকাটিব।", "romanized": "Tankoi bandhi nothobo aru ghato nakatibo.", "en": "Do not tie it tightly and do not cut the wound.", "region": "AS"}
+        {
+          "intent": "Ask if bitten by a snake & what color",
+          "lang": "Assamese",
+          "native": "সাপে কামুৰিছেনে? সাপটো কি ৰঙৰ আছিল?",
+          "romanized": "Xape kamurisene? Xapto ki rongor asil?",
+          "en": "Did a snake bite you? What color was the snake?",
+          "region": "AS"
+        },
+        {
+          "intent": "Ask about bleeding gums / urine",
+          "lang": "Assamese",
+          "native": "দাঁতৰ আলু বা প্ৰস্ৰাৱেদি তেজ ওলাইছে নেকি?",
+          "romanized": "Dator alu ba prosrabedi tez olaise neki?",
+          "en": "Is blood coming from your gums or in your urine?",
+          "region": "AS"
+        },
+        {
+          "intent": "Tell patient not to tie tight rope/cut",
+          "lang": "Assamese",
+          "native": "টানকৈ বান্ধি নথ'ব আৰু ঘাঁটো নাকাটিব।",
+          "romanized": "Tankoi bandhi nothobo aru ghato nakatibo.",
+          "en": "Do not tie it tightly and do not cut the wound.",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["NE Pit vipers (T. popeiorum / T. erythrurus): Big Four ASV limited | IASST Bi-AV PRECLINICAL (Nov 2026)", "NAP-SE Helpline: 15400 | ASV stat: 10 vials IV | Anaphylaxis: Adrenaline 0.5 mg IM"]}
+      "cheatCard": {
+        "quickRefs": [
+          "NE Pit vipers (T. popeiorum / T. erythrurus): Big Four ASV limited | IASST Bi-AV PRECLINICAL (Nov 2026)",
+          "NAP-SE Helpline: 15400 | ASV stat: 10 vials IV | Anaphylaxis: Adrenaline 0.5 mg IM"
+        ]
+      }
     },
     {
       "id": "reg-jh-cg-malaria-scd",
@@ -466,7 +2326,11 @@
       "subject": "Regional Surgery & Hematology",
       "wing": "Regional Pack",
       "priority": "P1",
-      "regionTags": ["INDIA", "JH", "CG"],
+      "regionTags": [
+        "INDIA",
+        "JH",
+        "CG"
+      ],
       "estMinutes": 20,
       "briefing": [
         {
@@ -474,19 +2338,44 @@
           "title": "Jharkhand Hotspots: Malaria, Splenic Rupture & Endemic Overlap",
           "body": "**West Singhbhum** remains a key **malaria hotspot** in Jharkhand (noted alongside Garhwa and regional elimination focus). In casualty surgical shifts, never assume every LUQ shock is isolated road trauma — **febrile splenomegaly** risks **spontaneous/trivial-trauma splenic rupture**.",
           "table": {
-            "headers": ["Condition (JH / Border Belt)", "Surgical / Casualty Relevance"],
+            "headers": [
+              "Condition (JH / Border Belt)",
+              "Surgical / Casualty Relevance"
+            ],
             "rows": [
-              ["Falciparum / Severe Malaria (West Singhbhum)", "Screen fever + shock / jaundice / hypoglycemia / AKI / **thrombocytopenia**; **ruptured spleen** differential in acute LUQ pain"],
-              ["Kala-azar (Bihar-Jharkhand belt)", "Chronic fever, massive splenomegaly, pancytopenia — high pre-op bleed risk"],
-              ["TB, Leprosy, Lymphatic Filariasis", "Scrofula/abdominal TB stricture & perforation; neuropathic non-healing plantar ulcers (leprosy); hydrocele/scrotal/limb lymphedema (filariasis)"],
-              ["Sickle Cell Trait Overlap", "Tribal belt overlaps Jharkhand & WB; heterozygote trait (`HbAS`) confers protection against severe *P. falciparum* malaria"]
+              [
+                "Falciparum / Severe Malaria (West Singhbhum)",
+                "Screen fever + shock / jaundice / hypoglycemia / AKI / **thrombocytopenia**; **ruptured spleen** differential in acute LUQ pain"
+              ],
+              [
+                "Kala-azar (Bihar-Jharkhand belt)",
+                "Chronic fever, massive splenomegaly, pancytopenia — high pre-op bleed risk"
+              ],
+              [
+                "TB, Leprosy, Lymphatic Filariasis",
+                "Scrofula/abdominal TB stricture & perforation; neuropathic non-healing plantar ulcers (leprosy); hydrocele/scrotal/limb lymphedema (filariasis)"
+              ],
+              [
+                "Sickle Cell Trait Overlap",
+                "Tribal belt overlaps Jharkhand & WB; heterozygote trait (`HbAS`) confers protection against severe *P. falciparum* malaria"
+              ]
             ]
           },
-          "qualifiers": ["Verify exact antimalarial regimen (ACT / IV artesunate) against current NCVBDC guidelines and hospital SOP."],
+          "qualifiers": [
+            "Verify exact antimalarial regimen (ACT / IV artesunate) against current NCVBDC guidelines and hospital SOP."
+          ],
           "seniorTrap": "Operating electively on a patient from West Singhbhum with **unrecognized malaria thrombocytopenia or occult Kala-azar hypersplenism** leads to avoidable severe hemorrhage.",
           "sources": [
-            {"citation": "APLMA Roadmap & Regional Vector-Borne Reviews (2026)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "PMC4510747 (Tribal SCD & Malaria Heterozygote Selection)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "APLMA Roadmap & Regional Vector-Borne Reviews (2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "PMC4510747 (Tribal SCD & Malaria Heterozygote Selection)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         },
         {
@@ -494,14 +2383,30 @@
           "title": "Chhattisgarh Tribal Sickle Cell Disease (SCD) & Peri-Op Crisis Prevention",
           "body": "Under the **National Sickle Cell Anaemia Elimination Mission (NSCAEM)** (launched **1 July 2023**, elimination target **2047**), **6.07 crore** individuals were screened across 17 states by July 2025 (**2.15 lakh SCD + 16.7 lakh carriers**); **Chhattisgarh** is among the 5 states carrying ~95% of confirmed cases (published studies report tribal prevalence **up to ~23%**, notably Gond, Halba, Kanwar, Binjhwar communities). **Tribal Indian SCD** is often softened by alpha-thalassemia & higher HbF, **yet severe surgical crises still occur.**",
           "checklist": {
-            "indications": ["**Surgical red flags in SCD:** **pigment gallstones / acute cholecystitis** (commonest abdominal op!), **splenic sequestration / infarction** (acute LUQ pain + rapid Hb drop), **ischemic priapism** (urologic emergency!), **osteomyelitis**, **chronic leg ulcers**, **hip AVN**"],
-            "steps": ["**Screening trap:** Bedside **solubility test** detects HbS presence ONLY — **it CANNOT tell trait (`HbAS`) from disease (`HbSS`)!** Always confirm with **HPLC or electrophoresis**.", "**Perioperative crisis prevention (PMC5937979):** Block all classic triggers — **dehydration**, **hypoxia**, **hypothermia**, **acidosis**, **vascular stasis**, **infection/stress**.", "**Active bundle:** warm pre-/intra-op IV hydration, maintain SpO2/oxygenation, active warming/normothermia, avoid tourniquets/hypoventilation, adequate multimodal pain control, **pre- & post-op incentive spirometry** (acute chest syndrome prophylaxis!)."]
+            "indications": [
+              "**Surgical red flags in SCD:** **pigment gallstones / acute cholecystitis** (commonest abdominal op!), **splenic sequestration / infarction** (acute LUQ pain + rapid Hb drop), **ischemic priapism** (urologic emergency!), **osteomyelitis**, **chronic leg ulcers**, **hip AVN**"
+            ],
+            "steps": [
+              "**Screening trap:** Bedside **solubility test** detects HbS presence ONLY — **it CANNOT tell trait (`HbAS`) from disease (`HbSS`)!** Always confirm with **HPLC or electrophoresis**.",
+              "**Perioperative crisis prevention (PMC5937979):** Block all classic triggers — **dehydration**, **hypoxia**, **hypothermia**, **acidosis**, **vascular stasis**, **infection/stress**.",
+              "**Active bundle:** warm pre-/intra-op IV hydration, maintain SpO2/oxygenation, active warming/normothermia, avoid tourniquets/hypoventilation, adequate multimodal pain control, **pre- & post-op incentive spirometry** (acute chest syndrome prophylaxis!)."
+            ]
           },
-          "qualifiers": ["Do NOT assume a patient 'migrated to the city' cannot carry SCD — ask ancestral/community history when clinically relevant. Coordinate perioperative transfusion target with hematology/anesthesia SOP."],
+          "qualifiers": [
+            "Do NOT assume a patient 'migrated to the city' cannot carry SCD — ask ancestral/community history when clinically relevant. Coordinate perioperative transfusion target with hematology/anesthesia SOP."
+          ],
           "seniorTrap": "Ordering a cold OT, letting a sickle cell patient fast **14 hours dehydrated without IV fluids**, or forgetting **incentive spirometry** post-laparotomy precipitates lethal **acute chest syndrome** or vaso-occlusive crisis.",
           "sources": [
-            {"citation": "NSCAEM Policy Update (June 2026 / PIB July 2025) & IJCMPH Tribal Burden (Oct 2024)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "PMC5937979 (Perioperative Management of SCD) & PMC4510747", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "NSCAEM Policy Update (June 2026 / PIB July 2025) & IJCMPH Tribal Burden (Oct 2024)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "PMC5937979 (Perioperative Management of SCD) & PMC4510747",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         }
       ],
@@ -514,10 +2419,32 @@
             "n1": {
               "vitals": "22M from Bastar (Gond community) | Hb 7.8 | Positive solubility card | Acute calculous cholecystitis",
               "prompt": "Patient scheduled for urgent cholecystectomy after 10 hr NPO fasting. Intern assumes 'HbS solubility positive means mild harmless trait' and leaves him off IV fluids in cold AC.",
-              "meters": {"stability": 65, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 65,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Confirm HbSS vs HbAS (HPLC/prior record), start warm IV hydration, maintain O2/warmth/pain control & alert anesthesia", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 5}, "hint": "Solubility test CANNOT distinguish trait from disease; prevent dehydration, hypoxia, hypothermia & acidosis!"},
-                {"label": "Keep NPO dry overnight in cold ward; proceed straight to laparoscopic surgery without alerting anesthesia", "nextNode": "n1_fail", "delta": {"stability": -35, "trust": -35, "clockMin": 20}, "hint": "Triggers severe vaso-occlusive crisis and post-op acute chest syndrome!"}
+                {
+                  "label": "Confirm HbSS vs HbAS (HPLC/prior record), start warm IV hydration, maintain O2/warmth/pain control & alert anesthesia",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 5
+                  },
+                  "hint": "Solubility test CANNOT distinguish trait from disease; prevent dehydration, hypoxia, hypothermia & acidosis!"
+                },
+                {
+                  "label": "Keep NPO dry overnight in cold ward; proceed straight to laparoscopic surgery without alerting anesthesia",
+                  "nextNode": "n1_fail",
+                  "delta": {
+                    "stability": -35,
+                    "trust": -35,
+                    "clockMin": 20
+                  },
+                  "hint": "Triggers severe vaso-occlusive crisis and post-op acute chest syndrome!"
+                }
               ]
             },
             "n1_fail": {
@@ -528,8 +2455,26 @@
             "n2": {
               "prompt": "HPLC history confirms HbSS; anesthesia coordinates peri-op care. Post-op day 1 key bedside order to cut acute chest syndrome risk?",
               "choices": [
-                {"label": "Frequent incentive spirometry + normothermia + adequate hydration & analgesia", "nextNode": "n3", "delta": {"stability": 15, "trust": 20, "clockMin": 2}, "hint": "Exact PMC5937979 peri-op SCD bundle."},
-                {"label": "Strict bed rest flat, withhold fluids & analgesia", "nextNode": "n3_warn", "delta": {"stability": -20, "trust": -25, "clockMin": 10}, "hint": "Atelectasis + hypoxia + pain rapidly ignite acute chest syndrome."}
+                {
+                  "label": "Frequent incentive spirometry + normothermia + adequate hydration & analgesia",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 20,
+                    "clockMin": 2
+                  },
+                  "hint": "Exact PMC5937979 peri-op SCD bundle."
+                },
+                {
+                  "label": "Strict bed rest flat, withhold fluids & analgesia",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -20,
+                    "trust": -25,
+                    "clockMin": 10
+                  },
+                  "hint": "Atelectasis + hypoxia + pain rapidly ignite acute chest syndrome."
+                }
               ]
             },
             "n3_warn": {
@@ -543,33 +2488,400 @@
               "debrief": "Solubility != HPLC; prevent dehydration/hypoxia/hypothermia/acidosis; incentive spirometry post-op."
             }
           },
-          "sources": [{"citation": "PMC5937979 & NSCAEM Operational Guidelines", "badge": "Peer-Reviewed Study", "verified": true}]
+          "sources": [
+            {
+              "citation": "PMC5937979 & NSCAEM Operational Guidelines",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "reg-jh-cg-malaria-scd-f01", "type": "flashcard", "front": "Why can't a positive **solubility test** confirm Sickle Cell **Disease (`HbSS`)**?", "back": "Solubility screening detects **presence of HbS only** — it **cannot distinguish harmless trait (`HbAS`) from disease (`HbSS`)**. Confirm with **HPLC or electrophoresis**.", "sources": [{"citation": "CION SCD Guide / PMC4510747", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-f02", "type": "flashcard", "front": "List the **4 physiological triggers** of an acute perioperative sickle cell crisis to prevent every shift (PMC5937979).", "back": "**Hypoxia** · **Hypothermia** · **Acidosis** · **Intravascular volume depletion (dehydration)** *(plus infection, pain/stress, and vascular stasis)*.", "sources": [{"citation": "PMC5937979 Perioperative SCD", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-s01", "type": "sequence", "prompt": "Order the **perioperative SCD prevention bundle** for a Chhattisgarh emergency laparotomy/cholecystectomy.", "orderedItems": ["Verify sickle status (HPLC/electrophoresis) & baseline Hb/retic/history", "Start warmed IV fluids pre-op (prevent prolonged dry fasting)", "Maintain SpO2/oxygenation, active normothermia & avoid acidosis/tourniquets", "Deliver multimodal analgesia & alert anesthesia/hematology team", "Start early post-op incentive spirometry to prevent acute chest syndrome"], "sources": [{"citation": "PMC5937979", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-l01", "type": "loadout", "scenario": "Adult SCD patient undergoing cholecystectomy in Raipur.", "slots": [{"key": "dx", "label": "Definitive Trait vs Disease Test", "options": ["Bedside solubility alone", "HPLC / Hb electrophoresis", "Urine dipstick"]}, {"key": "stone", "label": "Expected Gallstone Type", "options": ["Pigment (hemolytic) gallstones", "Pure drug crystals", "Fungal balls"]}, {"key": "postop", "label": "Key Post-Op Chest Measure", "options": ["Incentive spirometry", "Restrict breathing w/ tight binder", "Ice-cold room"]}], "answerMap": {"dx": "HPLC / Hb electrophoresis", "stone": "Pigment (hemolytic) gallstones", "postop": "Incentive spirometry"}, "rationale": "HPLC separates trait from disease; chronic hemolysis forms pigment stones; incentive spirometry lowers acute chest syndrome risk.", "sources": [{"citation": "PMC5937979 / PMC4510747", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q01", "type": "mcq", "testOnly": false, "prompt": "Under India's **National Sickle Cell Anaemia Elimination Mission (NSCAEM)**, what is the national target year to eliminate SCD as a public health problem?", "options": ["2047", "2028", "2030", "2060"], "answerIndex": 0, "rationale": "Launched 1 July 2023 targeting elimination by 2047 (6.07 crore screened by July 2025 across 17 Phase-1 states).", "sources": [{"citation": "NSCAEM Policy Update (June 2026 / PIB July 2025)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q02", "type": "mcq", "testOnly": false, "prompt": "A positive **solubility test** for sickle hemoglobin proves which of the following?", "options": ["Guaranteed homozygous HbSS disease", "Presence of HbS only — requires HPLC/electrophoresis to separate trait from disease", "Complete absence of alpha-thalassemia", "Immunity to gallstones"], "answerIndex": 1, "rationale": "Solubility is a rapid screen only; confirmatory HPLC/electrophoresis is mandatory.", "sources": [{"citation": "PMC4510747 / CION SCD Guide", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q03", "type": "mcq", "testOnly": false, "prompt": "Which **4 intraoperative factors** must be minimized to prevent a **sickle cell crisis**?", "options": ["Warmth, fluids, oxygen, pain relief", "Vitamin C, folate, hydration, early ambulation", "Hypoxia, hypothermia, acidosis, intravascular volume depletion", "Hyperoxia, analgesia, saline, incentive spirometry"], "answerIndex": 2, "rationale": "Direct core guidance from perioperative SCD review (PMC5937979).", "sources": [{"citation": "PMC5937979", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q04", "type": "mcq", "testOnly": true, "prompt": "Which **5 states** carry roughly **95%** of all confirmed SCD cases identified nationally under NSCAEM?", "options": ["Punjab, Kerala, Goa, Sikkim, Mizoram", "Tamil Nadu, Delhi, Himachal, Tripura, Manipur", "Rajasthan, UP, Haryana, J&K, Assam", "Odisha, Chhattisgarh, Madhya Pradesh, Maharashtra, Gujarat"], "answerIndex": 3, "rationale": "Central-eastern tribal belt concentrates India's confirmed SCD burden.", "sources": [{"citation": "NSCAEM Policy Update (June 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q05", "type": "mcq", "testOnly": true, "prompt": "Which **genetic modifier** commonly softens clinical severity of **tribal Indian SCD** (causing fewer painful crises than some non-tribal cohorts)?", "options": ["Co-inherited alpha-thalassemia & elevated fetal hemoglobin (HbF)", "Factor V Leiden", "Hemophilia A", "Gilbert syndrome only"], "answerIndex": 0, "rationale": "PMC4510747 highlights high alpha-thalassemia prevalence + elevated HbF — though severe crises still occur!", "sources": [{"citation": "PMC4510747", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q06", "type": "mcq", "testOnly": true, "prompt": "Which **urologic emergency** in young men from Chhattisgarh tribal belts demands urgent inquiry for sickle cell disease?", "options": ["Simple benign hydrocele", "Ischemic priapism", "Stress urinary incontinence", "Epididymal cyst"], "answerIndex": 1, "rationale": "Vaso-occlusion causes painful low-flow ischemic priapism risking permanent erectile dysfunction if delayed.", "sources": [{"citation": "SCD Surgical Complications", "badge": "Textbook", "verified": false}]},
-        {"id": "reg-jh-cg-malaria-scd-q07", "type": "mcq", "testOnly": true, "prompt": "Why does **sickle cell trait (`HbAS`)** remain so prevalent in malaria-endemic forest belts of Chhattisgarh and Jharkhand?", "options": ["Dietary iron deficiency", "Vaccine campaign effect", "Heterozygotes have selective protection against severe Plasmodium falciparum malaria", "Spontaneous adult mutation"], "answerIndex": 2, "rationale": "Classic balanced polymorphism.", "sources": [{"citation": "PMC4510747", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q08", "type": "mcq", "testOnly": true, "prompt": "Which **Jharkhand district** is repeatedly singled out in malaria control roadmaps (APLMA / 2026 reviews) as a persistent **high-burden hotspot**?", "options": ["Dhanbad urban center only", "Deoghar", "Bokaro steel city", "West Singhbhum"], "answerIndex": 3, "rationale": "West Singhbhum (alongside Garhwa deaths cited in 2026 reviews) warrants high suspicion for malarial splenomegaly/rupture & thrombocytopenia.", "sources": [{"citation": "APLMA Roadmap & 2026 Regional Review", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q09", "type": "mcq", "testOnly": true, "prompt": "Simple **post-operative breathing measure** specifically emphasized in PMC5937979 for SCD surgical patients?", "options": ["Pre- and post-operative incentive spirometry", "24-hr hyperventilation with ice pack", "Cessation of oxygen pre-op", "Tight circumferential abdominal binding"], "answerIndex": 0, "rationale": "Prevents atelectasis and reduces acute chest syndrome risk.", "sources": [{"citation": "PMC5937979", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "reg-jh-cg-malaria-scd-q10", "type": "mcq", "testOnly": true, "prompt": "Which type of **gallstones** drives the high frequency of **cholecystectomy** in sickle cell disease?", "options": ["Pure uric acid stones", "Pigment gallstones (from chronic hemolysis)", "Silica stones", "Struvite stones"], "answerIndex": 1, "rationale": "Chronic RBC breakdown floods bile with unconjugated bilirubin.", "sources": [{"citation": "PMC5937979 / Surgical Hematology", "badge": "Textbook", "verified": false}]},
-        {"id": "reg-jh-cg-malaria-scd-q11", "type": "mcq", "testOnly": true, "prompt": "In **West Singhbhum (Jharkhand)**, a patient with 5 days of high fever, minor fall, hypotension, and LUQ tenderness warrants immediate screening for:", "options": ["Acute gout", "Migraine", "Pathologic/traumatic malarial splenic rupture (+ malaria RDT/smear/platelets)", "Appendicular carcinoid"], "answerIndex": 2, "rationale": "Enlarged friable malarial spleen ruptures with minimal trauma.", "sources": [{"citation": "Tropical Surgery / Malaria Principles", "badge": "Textbook", "verified": false}]},
-        {"id": "reg-jh-cg-malaria-scd-q12", "type": "mcq", "testOnly": true, "prompt": "By **July 2025**, roughly how many individuals had been screened under **NSCAEM** toward its initial 7-crore target?", "options": ["50 lakh", "1.2 crore", "2.6 crore", "6.07 crore (2.15 lakh SCD + 16.7 lakh carriers)"], "answerIndex": 3, "rationale": "Reflects PIB / MoHFW July 2025 progress metrics.", "sources": [{"citation": "NSCAEM Policy Update (June 2026 / PIB July 2025)", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "reg-jh-cg-malaria-scd-f01",
+          "type": "flashcard",
+          "front": "Why can't a positive **solubility test** confirm Sickle Cell **Disease (`HbSS`)**?",
+          "back": "Solubility screening detects **presence of HbS only** — it **cannot distinguish harmless trait (`HbAS`) from disease (`HbSS`)**. Confirm with **HPLC or electrophoresis**.",
+          "sources": [
+            {
+              "citation": "CION SCD Guide / PMC4510747",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-f02",
+          "type": "flashcard",
+          "front": "List the **4 physiological triggers** of an acute perioperative sickle cell crisis to prevent every shift (PMC5937979).",
+          "back": "**Hypoxia** · **Hypothermia** · **Acidosis** · **Intravascular volume depletion (dehydration)** *(plus infection, pain/stress, and vascular stasis)*.",
+          "sources": [
+            {
+              "citation": "PMC5937979 Perioperative SCD",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-s01",
+          "type": "sequence",
+          "prompt": "Order the **perioperative SCD prevention bundle** for a Chhattisgarh emergency laparotomy/cholecystectomy.",
+          "orderedItems": [
+            "Verify sickle status (HPLC/electrophoresis) & baseline Hb/retic/history",
+            "Start warmed IV fluids pre-op (prevent prolonged dry fasting)",
+            "Maintain SpO2/oxygenation, active normothermia & avoid acidosis/tourniquets",
+            "Deliver multimodal analgesia & alert anesthesia/hematology team",
+            "Start early post-op incentive spirometry to prevent acute chest syndrome"
+          ],
+          "sources": [
+            {
+              "citation": "PMC5937979",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-l01",
+          "type": "loadout",
+          "scenario": "Adult SCD patient undergoing cholecystectomy in Raipur.",
+          "slots": [
+            {
+              "key": "dx",
+              "label": "Definitive Trait vs Disease Test",
+              "options": [
+                "Bedside solubility alone",
+                "HPLC / Hb electrophoresis",
+                "Urine dipstick"
+              ]
+            },
+            {
+              "key": "stone",
+              "label": "Expected Gallstone Type",
+              "options": [
+                "Pigment (hemolytic) gallstones",
+                "Pure drug crystals",
+                "Fungal balls"
+              ]
+            },
+            {
+              "key": "postop",
+              "label": "Key Post-Op Chest Measure",
+              "options": [
+                "Incentive spirometry",
+                "Restrict breathing w/ tight binder",
+                "Ice-cold room"
+              ]
+            }
+          ],
+          "answerMap": {
+            "dx": "HPLC / Hb electrophoresis",
+            "stone": "Pigment (hemolytic) gallstones",
+            "postop": "Incentive spirometry"
+          },
+          "rationale": "HPLC separates trait from disease; chronic hemolysis forms pigment stones; incentive spirometry lowers acute chest syndrome risk.",
+          "sources": [
+            {
+              "citation": "PMC5937979 / PMC4510747",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Under India's **National Sickle Cell Anaemia Elimination Mission (NSCAEM)**, what is the national target year to eliminate SCD as a public health problem?",
+          "options": [
+            "2047",
+            "2028",
+            "2030",
+            "2060"
+          ],
+          "answerIndex": 0,
+          "rationale": "Launched 1 July 2023 targeting elimination by 2047 (6.07 crore screened by July 2025 across 17 Phase-1 states).",
+          "sources": [
+            {
+              "citation": "NSCAEM Policy Update (June 2026 / PIB July 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "A positive **solubility test** for sickle hemoglobin proves which of the following?",
+          "options": [
+            "Guaranteed homozygous HbSS disease",
+            "Presence of HbS only — requires HPLC/electrophoresis to separate trait from disease",
+            "Complete absence of alpha-thalassemia",
+            "Immunity to gallstones"
+          ],
+          "answerIndex": 1,
+          "rationale": "Solubility is a rapid screen only; confirmatory HPLC/electrophoresis is mandatory.",
+          "sources": [
+            {
+              "citation": "PMC4510747 / CION SCD Guide",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which **4 intraoperative factors** must be minimized to prevent a **sickle cell crisis**?",
+          "options": [
+            "Warmth, fluids, oxygen, pain relief",
+            "Vitamin C, folate, hydration, early ambulation",
+            "Hypoxia, hypothermia, acidosis, intravascular volume depletion",
+            "Hyperoxia, analgesia, saline, incentive spirometry"
+          ],
+          "answerIndex": 2,
+          "rationale": "Direct core guidance from perioperative SCD review (PMC5937979).",
+          "sources": [
+            {
+              "citation": "PMC5937979",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **5 states** carry roughly **95%** of all confirmed SCD cases identified nationally under NSCAEM?",
+          "options": [
+            "Punjab, Kerala, Goa, Sikkim, Mizoram",
+            "Tamil Nadu, Delhi, Himachal, Tripura, Manipur",
+            "Rajasthan, UP, Haryana, J&K, Assam",
+            "Odisha, Chhattisgarh, Madhya Pradesh, Maharashtra, Gujarat"
+          ],
+          "answerIndex": 3,
+          "rationale": "Central-eastern tribal belt concentrates India's confirmed SCD burden.",
+          "sources": [
+            {
+              "citation": "NSCAEM Policy Update (June 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **genetic modifier** commonly softens clinical severity of **tribal Indian SCD** (causing fewer painful crises than some non-tribal cohorts)?",
+          "options": [
+            "Co-inherited alpha-thalassemia & elevated fetal hemoglobin (HbF)",
+            "Factor V Leiden",
+            "Hemophilia A",
+            "Gilbert syndrome only"
+          ],
+          "answerIndex": 0,
+          "rationale": "PMC4510747 highlights high alpha-thalassemia prevalence + elevated HbF — though severe crises still occur!",
+          "sources": [
+            {
+              "citation": "PMC4510747",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **urologic emergency** in young men from Chhattisgarh tribal belts demands urgent inquiry for sickle cell disease?",
+          "options": [
+            "Simple benign hydrocele",
+            "Ischemic priapism",
+            "Stress urinary incontinence",
+            "Epididymal cyst"
+          ],
+          "answerIndex": 1,
+          "rationale": "Vaso-occlusion causes painful low-flow ischemic priapism risking permanent erectile dysfunction if delayed.",
+          "sources": [
+            {
+              "citation": "SCD Surgical Complications",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Why does **sickle cell trait (`HbAS`)** remain so prevalent in malaria-endemic forest belts of Chhattisgarh and Jharkhand?",
+          "options": [
+            "Dietary iron deficiency",
+            "Vaccine campaign effect",
+            "Heterozygotes have selective protection against severe Plasmodium falciparum malaria",
+            "Spontaneous adult mutation"
+          ],
+          "answerIndex": 2,
+          "rationale": "Classic balanced polymorphism.",
+          "sources": [
+            {
+              "citation": "PMC4510747",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **Jharkhand district** is repeatedly singled out in malaria control roadmaps (APLMA / 2026 reviews) as a persistent **high-burden hotspot**?",
+          "options": [
+            "Dhanbad urban center only",
+            "Deoghar",
+            "Bokaro steel city",
+            "West Singhbhum"
+          ],
+          "answerIndex": 3,
+          "rationale": "West Singhbhum (alongside Garhwa deaths cited in 2026 reviews) warrants high suspicion for malarial splenomegaly/rupture & thrombocytopenia.",
+          "sources": [
+            {
+              "citation": "APLMA Roadmap & 2026 Regional Review",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Simple **post-operative breathing measure** specifically emphasized in PMC5937979 for SCD surgical patients?",
+          "options": [
+            "Pre- and post-operative incentive spirometry",
+            "24-hr hyperventilation with ice pack",
+            "Cessation of oxygen pre-op",
+            "Tight circumferential abdominal binding"
+          ],
+          "answerIndex": 0,
+          "rationale": "Prevents atelectasis and reduces acute chest syndrome risk.",
+          "sources": [
+            {
+              "citation": "PMC5937979",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which type of **gallstones** drives the high frequency of **cholecystectomy** in sickle cell disease?",
+          "options": [
+            "Pure uric acid stones",
+            "Pigment gallstones (from chronic hemolysis)",
+            "Silica stones",
+            "Struvite stones"
+          ],
+          "answerIndex": 1,
+          "rationale": "Chronic RBC breakdown floods bile with unconjugated bilirubin.",
+          "sources": [
+            {
+              "citation": "PMC5937979 / Surgical Hematology",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In **West Singhbhum (Jharkhand)**, a patient with 5 days of high fever, minor fall, hypotension, and LUQ tenderness warrants immediate screening for:",
+          "options": [
+            "Acute gout",
+            "Migraine",
+            "Pathologic/traumatic malarial splenic rupture (+ malaria RDT/smear/platelets)",
+            "Appendicular carcinoid"
+          ],
+          "answerIndex": 2,
+          "rationale": "Enlarged friable malarial spleen ruptures with minimal trauma.",
+          "sources": [
+            {
+              "citation": "Tropical Surgery / Malaria Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "reg-jh-cg-malaria-scd-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "By **July 2025**, roughly how many individuals had been screened under **NSCAEM** toward its initial 7-crore target?",
+          "options": [
+            "50 lakh",
+            "1.2 crore",
+            "2.6 crore",
+            "6.07 crore (2.15 lakh SCD + 16.7 lakh carriers)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Reflects PIB / MoHFW July 2025 progress metrics.",
+          "sources": [
+            {
+              "citation": "NSCAEM Policy Update (June 2026 / PIB July 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["reg-jh-cg-malaria-scd-q01","reg-jh-cg-malaria-scd-q02","reg-jh-cg-malaria-scd-q03","reg-jh-cg-malaria-scd-q04","reg-jh-cg-malaria-scd-q05","reg-jh-cg-malaria-scd-q06","reg-jh-cg-malaria-scd-q07","reg-jh-cg-malaria-scd-q08","reg-jh-cg-malaria-scd-q09","reg-jh-cg-malaria-scd-q10","reg-jh-cg-malaria-scd-q11","reg-jh-cg-malaria-scd-q12"],
+      "testPoolIds": [
+        "reg-jh-cg-malaria-scd-q01",
+        "reg-jh-cg-malaria-scd-q02",
+        "reg-jh-cg-malaria-scd-q03",
+        "reg-jh-cg-malaria-scd-q04",
+        "reg-jh-cg-malaria-scd-q05",
+        "reg-jh-cg-malaria-scd-q06",
+        "reg-jh-cg-malaria-scd-q07",
+        "reg-jh-cg-malaria-scd-q08",
+        "reg-jh-cg-malaria-scd-q09",
+        "reg-jh-cg-malaria-scd-q10",
+        "reg-jh-cg-malaria-scd-q11",
+        "reg-jh-cg-malaria-scd-q12"
+      ],
       "phrases": [
-        {"intent": "Ask about family sickle cell card (CG)", "lang": "Hindi / Chhattisgarhi cue", "romanized": "Ghar ma sickle cell / khoon ke kami wala card hawe ka?", "en": "Does anyone in the family have a sickle cell / blood-deficiency card (NSCAEM screening card)?", "cue": "Regional screening check — confirm status via HPLC", "region": "CG"},
-        {"intent": "Ask about periodic shivering fever / spleen pain (JH)", "lang": "Hindi / Jharkhand rural cue", "romanized": "Jada dekar bukhar aa raha hai / baayi taraf pet mein gaanth ya dard hai?", "en": "Fever with rigors or left upper abdomen mass/pain? Think malaria/splenomegaly/Kala-azar.", "cue": "Common rural casualty phrase", "region": "JH"}
+        {
+          "intent": "Ask about family sickle cell card (CG)",
+          "lang": "Hindi / Chhattisgarhi cue",
+          "romanized": "Ghar ma sickle cell / khoon ke kami wala card hawe ka?",
+          "en": "Does anyone in the family have a sickle cell / blood-deficiency card (NSCAEM screening card)?",
+          "cue": "Regional screening check — confirm status via HPLC",
+          "region": "CG"
+        },
+        {
+          "intent": "Ask about periodic shivering fever / spleen pain (JH)",
+          "lang": "Hindi / Jharkhand rural cue",
+          "romanized": "Jada dekar bukhar aa raha hai / baayi taraf pet mein gaanth ya dard hai?",
+          "en": "Fever with rigors or left upper abdomen mass/pain? Think malaria/splenomegaly/Kala-azar.",
+          "cue": "Common rural casualty phrase",
+          "region": "JH"
+        }
       ],
-      "cheatCard": {"quickRefs": ["NSCAEM (2047 target): solubility != HPLC | CG/OD/MP/MH/GJ ~95% cases", "Peri-op SCD: Hydrate • O2 • Warm • Avoid acidosis • Incentive spirometry", "JH West Singhbhum: fever + LUQ shock -> malarial splenic rupture + platelets"]}
+      "cheatCard": {
+        "quickRefs": [
+          "NSCAEM (2047 target): solubility != HPLC | CG/OD/MP/MH/GJ ~95% cases",
+          "Peri-op SCD: Hydrate • O2 • Warm • Avoid acidosis • Incentive spirometry",
+          "JH West Singhbhum: fever + LUQ shock -> malarial splenic rupture + platelets"
+        ]
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2b_peri_op_ot_ward",
-  "packVersion": "1.0.0",
+  "packVersion": "1.0.1",
   "title": "P2b · OT, Post-Op, Imaging & Infection",
   "priority": "P2",
   "svgLibrary": {
@@ -17,7 +17,9 @@
       "subject": "General Surgery",
       "wing": "Tier 1",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 22,
       "briefing": [
         {
@@ -26,23 +28,55 @@
           "body": "The classic **5 W's** organize fever evaluation (**Wind, Water, Wound, Walking, Wonder drugs**), but early post-op fever (typically `< 48-72 hr`) is frequently **non-infectious surgical stress** (tissue trauma releasing **DAMPs → IL-1 & IL-6**). Do **NOT** blame atelectasis automatically or order blind shotgun cultures without bedside exam.",
           "svgId": "svg-postop-eras",
           "table": {
-            "headers": ["Category", "Classic Clue / Practical Check"],
+            "headers": [
+              "Category",
+              "Classic Clue / Practical Check"
+            ],
             "rows": [
-              ["Wind (Pulmonary)", "Pneumonia (cough, purulent sputum, infiltrate, hypoxia). **Systematic review (Chest 2011; 8 studies, 998 pts):** only **1/8** linked atelectasis to fever (DOR **1.40**, 95% CI 0.92–2.12) — **no clear evidence atelectasis causes fever**."],
-              ["Water (UTI)", "Indwelling Foley / retention, dysuria, suprapubic tenderness (remove unnecessary catheters early)."],
-              ["Wound (SSI / Leak)", "Erythema, warmth, purulence, dehiscence; deep intra-abdominal abscess / **anastomotic leak** (tachycardia, ileus, SIRS)."],
-              ["Walking (VTE)", "Unilateral calf swelling (DVT), sudden pleuritic chest pain / dyspnea / hypoxia (PE)."],
-              ["Wonder drugs", "Drug fever (antibiotics, heparin, anticonvulsants), blood transfusion reaction, malignant hyperthermia."]
+              [
+                "Wind (Pulmonary)",
+                "Pneumonia (cough, purulent sputum, infiltrate, hypoxia). **Systematic review (Chest 2011; 8 studies, 998 pts):** only **1/8** linked atelectasis to fever (DOR **1.40**, 95% CI 0.92–2.12) — **no clear evidence atelectasis causes fever**."
+              ],
+              [
+                "Water (UTI)",
+                "Indwelling Foley / retention, dysuria, suprapubic tenderness (remove unnecessary catheters early)."
+              ],
+              [
+                "Wound (SSI / Leak)",
+                "Erythema, warmth, purulence, dehiscence; deep intra-abdominal abscess / **anastomotic leak** (tachycardia, ileus, SIRS)."
+              ],
+              [
+                "Walking (VTE)",
+                "Unilateral calf swelling (DVT), sudden pleuritic chest pain / dyspnea / hypoxia (PE)."
+              ],
+              [
+                "Wonder drugs",
+                "Drug fever (antibiotics, heparin, anticonvulsants), blood transfusion reaction, malignant hyperthermia."
+              ]
             ]
           },
           "checklist": {
-            "steps": ["Run rapid **ABCDE** on any unstable febrile post-op patient: target **SpO2 >96%** healthy (**88–92%** chronic CO2 retainers/COPD).", "Hypotension triggers **lactate** (VBG/ABG) + sepsis bundle; check mental status (GCS/AVPU) + blood glucose.", "**Expose fully:** inspect incision, drain fluid character, **every IV cannula site** (thrombophlebitis), Foley entry, and pressure points."]
+            "steps": [
+              "Run rapid **ABCDE** on any unstable febrile post-op patient: target **SpO2 >96%** healthy (**88–92%** chronic CO2 retainers/COPD).",
+              "Hypotension triggers **lactate** (VBG/ABG) + sepsis bundle; check mental status (GCS/AVPU) + blood glucose.",
+              "**Expose fully:** inspect incision, drain fluid character, **every IV cannula site** (thrombophlebitis), Foley entry, and pressure points."
+            ]
           },
-          "qualifiers": ["Classic textbook 'POD 1/3/5/7' day-rules overlap heavily in real wards — let history, vitals, and targeted exam guide labs/imaging."],
+          "qualifiers": [
+            "Classic textbook 'POD 1/3/5/7' day-rules overlap heavily in real wards — let history, vitals, and targeted exam guide labs/imaging."
+          ],
           "seniorTrap": "Writing **`atelectasis — incentive spirometry only`** on a tachycardic POD 3 bowel-resection patient with low-grade fever risks missing an **early anastomotic leak** or **central-line/IV thrombophlebitis**.",
           "sources": [
-            {"citation": "Postoperative Fever — StatPearls (NBK482299, updated June 17, 2026)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "Mavros/Falagas et al. — Chest 2011;140:418 (PMID 21527508) & Danger Model Viewpoint", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "Postoperative Fever — StatPearls (NBK482299, updated June 17, 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "Mavros/Falagas et al. — Chest 2011;140:418 (PMID 21527508) & Danger Model Viewpoint",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         },
         {
@@ -50,21 +84,51 @@
           "title": "ERAS Society Colorectal Guidelines (June 2025 Update)",
           "body": "Published **June 30, 2025** (*Surgery*, 4th update), the latest **ERAS Society** preoperative elective colorectal recommendations tighten several long-held ERAS habits.",
           "table": {
-            "headers": ["ERAS 2025 Item", "Current Recommendation & Change vs 2018"],
+            "headers": [
+              "ERAS 2025 Item",
+              "Current Recommendation & Change vs 2018"
+            ],
             "rows": [
-              ["Smoking & Alcohol", "Stop smoking **≥ 4 wk** pre-op (behavioral + NRT; **Strong**, moderate evidence). Stop high alcohol **4 wk** pre-op (**Weak** — downgraded from strong)."],
-              ["Prehabilitation", "**No specific regimen** recommended right now (changed from weak due to conflicting moderate–low evidence)."],
-              ["Anemia Screening & Fix", "Screen/correct **Strongly recommended** (WHO: men `<130 g/L`, women `<120 g/L`; some propose `130 g/L` for women too). Pre-op **IV iron & high-dose EPO** added (**Weak**)."],
-              ["Nutrition Screening", "Routine screening **Strong**; malnourished patients receive oral nutrition **≥ 7–10 days** pre-op (oral immunonutrition added as **Weak**)."],
-              ["MBP & Oral Antibiotics", "Avoid routine MBP in colon (**Weak** — downgraded from strong); consider in **rectal** surgery w/ diverting stoma. **If MBP used, ADD oral antibiotics.**"],
-              ["Fasting & Carb Load", "Short fasting **Strong**; **pre-op carbohydrate loading** downgraded from **Strong → Weak** (no clinical advantage over short fasting alone)."],
-              ["Sedation / PONV / VTE", "NO routine pre-anesthetic sedation (no benefit). **Multimodal PONV** (**Strong**, high-quality: aprepitant/ramosetron/granisetron/dex/ondansetron). **Multimodal VTE** (**Strong**: intraoperative **IPC** + pharmacologic + extended for high-risk)."]
+              [
+                "Smoking & Alcohol",
+                "Stop smoking **≥ 4 wk** pre-op (behavioral + NRT; **Strong**, moderate evidence). Stop high alcohol **4 wk** pre-op (**Weak** — downgraded from strong)."
+              ],
+              [
+                "Prehabilitation",
+                "**No specific regimen** recommended right now (changed from weak due to conflicting moderate–low evidence)."
+              ],
+              [
+                "Anemia Screening & Fix",
+                "Screen/correct **Strongly recommended** (WHO: men `<130 g/L`, women `<120 g/L`; some propose `130 g/L` for women too). Pre-op **IV iron & high-dose EPO** added (**Weak**)."
+              ],
+              [
+                "Nutrition Screening",
+                "Routine screening **Strong**; malnourished patients receive oral nutrition **≥ 7–10 days** pre-op (oral immunonutrition added as **Weak**)."
+              ],
+              [
+                "MBP & Oral Antibiotics",
+                "Avoid routine MBP in colon (**Weak** — downgraded from strong); consider in **rectal** surgery w/ diverting stoma. **If MBP used, ADD oral antibiotics.**"
+              ],
+              [
+                "Fasting & Carb Load",
+                "Short fasting **Strong**; **pre-op carbohydrate loading** downgraded from **Strong → Weak** (no clinical advantage over short fasting alone)."
+              ],
+              [
+                "Sedation / PONV / VTE",
+                "NO routine pre-anesthetic sedation (no benefit). **Multimodal PONV** (**Strong**, high-quality: aprepitant/ramosetron/granisetron/dex/ondansetron). **Multimodal VTE** (**Strong**: intraoperative **IPC** + pharmacologic + extended for high-risk)."
+              ]
             ]
           },
-          "qualifiers": ["Core postoperative ERAS pillars (early oral feeding, opioid-sparing multimodal analgesia, early mobilization, avoiding routine NG/drains) remain routine practice; confirm exact unit protocol and Caprini VTE scoring locally."],
+          "qualifiers": [
+            "Core postoperative ERAS pillars (early oral feeding, opioid-sparing multimodal analgesia, early mobilization, avoiding routine NG/drains) remain routine practice; confirm exact unit protocol and Caprini VTE scoring locally."
+          ],
           "seniorTrap": "Treating **routine pre-op sedatives** (benzodiazepines) as helpful in elderly elective laparotomy patients worsens **post-op delirium** without clinical benefit.",
           "sources": [
-            {"citation": "ERAS Society Elective Colorectal Preoperative Guidelines 2025 (Surgery, June 30, 2025)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "ERAS Society Elective Colorectal Preoperative Guidelines 2025 (Surgery, June 30, 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -77,23 +141,72 @@
             "n1": {
               "vitals": "58M POD 2 lap hemicolectomy | Temp 38.4°C | HR 116 | BP 100/64 | SpO2 95%",
               "prompt": "Patient has low-grade fever and new persistent tachycardia. Intern says 'it's just POD 2 atelectasis — give paracetamol + spirometry and go back to sleep'.",
-              "meters": {"stability": 65, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 65,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Run ABCDE bedside exam (wound, abdomen, IV sites, chest, urine), check lactate & inflammatory trend — don't dismiss as atelectasis!", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 5}, "hint": "Chest 2011 found no clear evidence atelectasis causes fever; persistent tachycardia flags leak/sepsis/PE!"},
-                {"label": "Accept 'atelectasis fever' label, write paracetamol PRN, skip examining abdomen/IV lines", "nextNode": "n1_bad", "delta": {"stability": -25, "trust": -30, "clockMin": 20}, "hint": "Missing purulent IV thrombophlebitis or an evolving anastomotic leak turns lethal by morning."}
+                {
+                  "label": "Run ABCDE bedside exam (wound, abdomen, IV sites, chest, urine), check lactate & inflammatory trend — don't dismiss as atelectasis!",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 5
+                  },
+                  "hint": "Chest 2011 found no clear evidence atelectasis causes fever; persistent tachycardia flags leak/sepsis/PE!"
+                },
+                {
+                  "label": "Accept 'atelectasis fever' label, write paracetamol PRN, skip examining abdomen/IV lines",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -25,
+                    "trust": -30,
+                    "clockMin": 20
+                  },
+                  "hint": "Missing purulent IV thrombophlebitis or an evolving anastomotic leak turns lethal by morning."
+                }
               ]
             },
             "n1_bad": {
               "prompt": "At 6 AM BP drops to 82/48 — abdomen is rigid! Senior orders immediate ABCDE + wound/IV/chest/lactate reassessment.",
               "choices": [
-                {"label": "Examine fully, draw lactate/cultures, escalate imaging/senior surgeon", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 10}, "hint": "Fever + HR 116 deserves eyes on the patient every single time."}
+                {
+                  "label": "Examine fully, draw lactate/cultures, escalate imaging/senior surgeon",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 10
+                  },
+                  "hint": "Fever + HR 116 deserves eyes on the patient every single time."
+                }
               ]
             },
             "n2": {
               "prompt": "Morning clinic: 62F smoker (Hb 10.2 g/dL) scheduled for elective **colon** resection in 6 weeks. Pick the **ERAS 2025** pre-op package.",
               "choices": [
-                {"label": "Smoking cessation (≥4 wk), investigate/treat anemia (oral/IV iron), nutritional screen, NO routine sedative, NO routine MBP alone", "nextNode": "n3", "delta": {"stability": 15, "trust": 20, "clockMin": 4}, "hint": "Hits every 2025 ERAS preoperative priority cleanly!"},
-                {"label": "Mandatory 24-hr clear-water fast, routine diazepam pre-op, and routine MBP without oral antibiotics", "nextNode": "n3_warn", "delta": {"stability": -10, "trust": -20, "clockMin": 5}, "hint": "Long fast increases insulin resistance, benzos worsen delirium, MBP without oral abx is outdated."}
+                {
+                  "label": "Smoking cessation (≥4 wk), investigate/treat anemia (oral/IV iron), nutritional screen, NO routine sedative, NO routine MBP alone",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 20,
+                    "clockMin": 4
+                  },
+                  "hint": "Hits every 2025 ERAS preoperative priority cleanly!"
+                },
+                {
+                  "label": "Mandatory 24-hr clear-water fast, routine diazepam pre-op, and routine MBP without oral antibiotics",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -10,
+                    "trust": -20,
+                    "clockMin": 5
+                  },
+                  "hint": "Long fast increases insulin resistance, benzos worsen delirium, MBP without oral abx is outdated."
+                }
               ]
             },
             "n3_warn": {
@@ -107,33 +220,399 @@
               "debrief": "Atelectasis ≠ proven fever cause | ERAS 2025: quit smoke ≥4 wk, fix anemia, carb load weak, MBP+oral abx only when indicated."
             }
           },
-          "sources": [{"citation": "StatPearls NBK482299 (2026) & ERAS Colorectal 2025", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "StatPearls NBK482299 (2026) & ERAS Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "gs-postop-eras-f01", "type": "flashcard", "front": "What did the **Chest 2011 systematic review** (PMID 21527508) conclude about **atelectasis causing early post-op fever**?", "back": "Across **8 studies (998 patients)**, only **1 study** showed a significant link (pooled DOR **1.40**, 95% CI 0.92–2.12). **No clear clinical evidence** proves atelectasis causes post-op fever.", "sources": [{"citation": "Chest 2011;140:418 (PMID 21527508)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-postop-eras-f02", "type": "flashcard", "front": "Name **3 key changes** in the **ERAS Society 2025 colorectal preoperative guidelines** vs 2018.", "back": "1. **Carb loading:** Strong → **Weak**\n2. **Prehabilitation:** Weak → **No specific regimen recommended**\n3. **Anemia / MBP:** Added **EPO** (weak) & changed avoid-routine-MBP from Strong → **Weak** (if MBP used, **add oral abx**).", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-s01", "type": "sequence", "prompt": "Order the **ABCDE bedside assessment** of an acute febrile, unstable postoperative patient (StatPearls 2026).", "orderedItems": ["Airway & Breathing (SpO2 >96% healthy; 88-92% COPD)", "Circulation (BP, HR, cap refill; lactate if hypotensive)", "Disability (GCS/AVPU + blood glucose)", "Exposure (wounds, drains, IV sites, catheters, pressure ulcers)", "Targeted cultures/imaging driven by exam (not blind reflex)"], "sources": [{"citation": "StatPearls NBK482299 (June 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-postop-eras-l01", "type": "loadout", "scenario": "Elective colorectal ERAS 2025 preoperative orders (fit colon cancer patient).", "slots": [{"key": "bow", "label": "Mechanical Bowel Prep (MBP)", "options": ["No routine MBP (if rectal/MBP used, add oral abx)", "Routine MBP alone with NO oral abx", "Repeat enemas × 6"]}, {"key": "carb", "label": "Fasting & Carb Loading (2025 Grade)", "options": ["Mandatory 24-hr strict NPO", "Short fast strongly rec; carb load weak rec", "High-fat meal 2 hr pre-op"]}, {"key": "vte", "label": "Thromboprophylaxis", "options": ["Multimodal: IPC + pharmacologic", "Bed rest + no prophylaxis", "Aspirin alone only"]}], "answerMap": {"bow": "No routine MBP (if rectal/MBP used, add oral abx)", "carb": "Short fast strongly rec; carb load weak rec", "vte": "Multimodal: IPC + pharmacologic"}, "rationale": "Matches exact June 2025 ERAS Society elective colorectal guideline grades.", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-q01", "type": "mcq", "testOnly": false, "prompt": "How many of **8 studies (998 patients)** in the *Chest* 2011 systematic review showed a significant link between **atelectasis** and early post-op fever?", "options": ["All 8 studies", "Only 1 of 8 studies (DOR 1.40, 95% CI 0.92–2.12)", "7 of 8 studies", "6 of 8 studies"], "answerIndex": 1, "rationale": "No clear clinical evidence supports atelectasis as a proven cause of post-op fever.", "sources": [{"citation": "Chest 2011 (PMID 21527508)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-postop-eras-q02", "type": "mcq", "testOnly": false, "prompt": "Minimum **preoperative smoking cessation** period strongly recommended by **ERAS Society 2025** colorectal guidelines?", "options": ["24 hours", "3 days", "At least 4 weeks", "6 months minimum"], "answerIndex": 2, "rationale": "Behavioral intervention + nicotine replacement ≥ 4 weeks pre-op reduces morbidity (moderate evidence).", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-q03", "type": "mcq", "testOnly": false, "prompt": "How did **ERAS Society 2025** change the recommendation grade for **preoperative carbohydrate loading** vs 2018?", "options": ["Downgraded from Strong → Weak (no clinical edge over short fasting alone)", "Banned completely", "Upgraded Weak → Strong", "Replaced with full solid breakfast"], "answerIndex": 0, "rationale": "Short preoperative fasting remains strongly recommended; carb loading offers insulin-sensitivity shift without proven clinical advantage.", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-q04", "type": "mcq", "testOnly": true, "prompt": "What is the **ERAS Society 2025** recommendation on prescribing a **specific prehabilitation regimen** before elective colorectal surgery?", "options": ["Mandatory daily HIIT × 8 wk", "Strong rec for yoga alone", "Weak rec for swimming only", "No specific regimen recommended (conflicting moderate–low evidence)"], "answerIndex": 3, "rationale": "Changed from weak recommendation in 2018 to no specific regimen in 2025.", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-q05", "type": "mcq", "testOnly": true, "prompt": "Which new adjunct was **added (weak recommendation)** alongside IV iron for **preoperative anemia** correction in ERAS 2025?", "options": ["Routine weekly whole blood", "High-dose erythropoietin (EPO)", "Oral folate alone", "IV vitamin K"], "answerIndex": 1, "rationale": "Anemia screening/treatment stays strong; IV iron and high-dose EPO carry weak recommendations.", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-q06", "type": "mcq", "testOnly": true, "prompt": "Minimum duration of **preoperative oral nutritional treatment** advised for malnourished colorectal surgery patients?", "options": ["1 single shake on morning of OT", "24 hours", "At least 7–10 days", "6 months"], "answerIndex": 2, "rationale": "Routine screening is strong; pre-op oral support ≥ 7–10 days improves outcomes (moderate evidence).", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-q07", "type": "mcq", "testOnly": true, "prompt": "ERAS 2025 evidence conclusion on routine **preanesthetic sedatives / anxiolytics** before elective colorectal surgery?", "options": ["Moderate-quality evidence showing NO benefit (avoid routinely)", "Strongly recommended for all adults", "Cuts delirium by 90%", "Required before epidural"], "answerIndex": 0, "rationale": "No change from 2018 — avoid routine preoperative sedatives.", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-q08", "type": "mcq", "testOnly": true, "prompt": "What do the **5 W's** of postoperative fever stand for?", "options": ["Wall, Wrist, Weight, Water, Wing", "Warmth, Wound, Wheeze, White count, Wire", "Wind, Water, Wound, Weather, Watch", "Wind, Water, Wound, Walking, Wonder drugs"], "answerIndex": 3, "rationale": "Pulmonary, UTI, SSI, DVT/PE, drug-related fever — useful organizing tool alongside timing and exam.", "sources": [{"citation": "StatPearls NBK482299 (June 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-postop-eras-q09", "type": "mcq", "testOnly": true, "prompt": "Under the **danger model of immunity**, which molecules from sterile **surgical tissue damage** trigger early non-infectious fever via IL-1 and IL-6?", "options": ["Bacterial LPS only", "DAMPs (e.g., uric acid, DNA, ATP)", "IgE alone", "Histamine only"], "answerIndex": 1, "rationale": "DAMPs activate innate immune receptors much like PAMPs, driving early post-op cytokine fever without infection.", "sources": [{"citation": "Danger Model Post-Op Fever Viewpoint", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-postop-eras-q10", "type": "mcq", "testOnly": true, "prompt": "When **mechanical bowel preparation (MBP)** IS used (e.g., rectal surgery with diverting stoma), what must accompany it per ERAS 2025?", "options": ["Zero antibiotics", "Oral probiotics only", "Oral antibiotics", "High-dose steroids"], "answerIndex": 2, "rationale": "Adding oral antibiotics to MBP cuts SSI compared to MBP alone.", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-postop-eras-q11", "type": "mcq", "testOnly": true, "prompt": "Target **SpO2** during rapid ABCDE evaluation of a febrile post-op patient with **chronic CO2-retaining COPD** (StatPearls 2026)?", "options": ["88%–92%", "100% strictly", "70%–75%", "> 98% on NRB"], "answerIndex": 0, "rationale": "Maintain >96% in healthy patients and 88–92% in chronic CO2 retainers.", "sources": [{"citation": "StatPearls NBK482299 (June 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-postop-eras-q12", "type": "mcq", "testOnly": true, "prompt": "Which **antithrombotic / antiemetic** combo is **strongly recommended** in ERAS 2025 colorectal care?", "options": ["Monotherapy metoclopramide + no VTE prophylaxis", "Single oral aspirin only", "Routine postoperative blood transfusion", "Multimodal PONV (e.g., dex/ondansetron/aprepitant) + intraoperative IPC & pharmacologic VTE"], "answerIndex": 3, "rationale": "Both carry strong recommendations (high-quality evidence for multimodal PONV).", "sources": [{"citation": "ERAS Society Colorectal 2025", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "gs-postop-eras-f01",
+          "type": "flashcard",
+          "front": "What did the **Chest 2011 systematic review** (PMID 21527508) conclude about **atelectasis causing early post-op fever**?",
+          "back": "Across **8 studies (998 patients)**, only **1 study** showed a significant link (pooled DOR **1.40**, 95% CI 0.92–2.12). **No clear clinical evidence** proves atelectasis causes post-op fever.",
+          "sources": [
+            {
+              "citation": "Chest 2011;140:418 (PMID 21527508)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-f02",
+          "type": "flashcard",
+          "front": "Name **3 key changes** in the **ERAS Society 2025 colorectal preoperative guidelines** vs 2018.",
+          "back": "1. **Carb loading:** Strong → **Weak**\n2. **Prehabilitation:** Weak → **No specific regimen recommended**\n3. **Anemia / MBP:** Added **EPO** (weak) & changed avoid-routine-MBP from Strong → **Weak** (if MBP used, **add oral abx**).",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-s01",
+          "type": "sequence",
+          "prompt": "Order the **ABCDE bedside assessment** of an acute febrile, unstable postoperative patient (StatPearls 2026).",
+          "orderedItems": [
+            "Airway & Breathing (SpO2 >96% healthy; 88-92% COPD)",
+            "Circulation (BP, HR, cap refill; lactate if hypotensive)",
+            "Disability (GCS/AVPU + blood glucose)",
+            "Exposure (wounds, drains, IV sites, catheters, pressure ulcers)",
+            "Targeted cultures/imaging driven by exam (not blind reflex)"
+          ],
+          "sources": [
+            {
+              "citation": "StatPearls NBK482299 (June 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-l01",
+          "type": "loadout",
+          "scenario": "Elective colorectal ERAS 2025 preoperative orders (fit colon cancer patient).",
+          "slots": [
+            {
+              "key": "bow",
+              "label": "Mechanical Bowel Prep (MBP)",
+              "options": [
+                "No routine MBP (if rectal/MBP used, add oral abx)",
+                "Routine MBP alone with NO oral abx",
+                "Repeat enemas × 6"
+              ]
+            },
+            {
+              "key": "carb",
+              "label": "Fasting & Carb Loading (2025 Grade)",
+              "options": [
+                "Mandatory 24-hr strict NPO",
+                "Short fast strongly rec; carb load weak rec",
+                "High-fat meal 2 hr pre-op"
+              ]
+            },
+            {
+              "key": "vte",
+              "label": "Thromboprophylaxis",
+              "options": [
+                "Multimodal: IPC + pharmacologic",
+                "Bed rest + no prophylaxis",
+                "Aspirin alone only"
+              ]
+            }
+          ],
+          "answerMap": {
+            "bow": "No routine MBP (if rectal/MBP used, add oral abx)",
+            "carb": "Short fast strongly rec; carb load weak rec",
+            "vte": "Multimodal: IPC + pharmacologic"
+          },
+          "rationale": "Matches exact June 2025 ERAS Society elective colorectal guideline grades.",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "How many of **8 studies (998 patients)** in the *Chest* 2011 systematic review showed a significant link between **atelectasis** and early post-op fever?",
+          "options": [
+            "All 8 studies",
+            "Only 1 of 8 studies (DOR 1.40, 95% CI 0.92–2.12)",
+            "7 of 8 studies",
+            "6 of 8 studies"
+          ],
+          "answerIndex": 1,
+          "rationale": "No clear clinical evidence supports atelectasis as a proven cause of post-op fever.",
+          "sources": [
+            {
+              "citation": "Chest 2011 (PMID 21527508)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Minimum **preoperative smoking cessation** period strongly recommended by **ERAS Society 2025** colorectal guidelines?",
+          "options": [
+            "24 hours",
+            "3 days",
+            "At least 4 weeks",
+            "6 months minimum"
+          ],
+          "answerIndex": 2,
+          "rationale": "Behavioral intervention + nicotine replacement ≥ 4 weeks pre-op reduces morbidity (moderate evidence).",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "How did **ERAS Society 2025** change the recommendation grade for **preoperative carbohydrate loading** vs 2018?",
+          "options": [
+            "Downgraded from Strong → Weak (no clinical edge over short fasting alone)",
+            "Banned completely",
+            "Upgraded Weak → Strong",
+            "Replaced with full solid breakfast"
+          ],
+          "answerIndex": 0,
+          "rationale": "Short preoperative fasting remains strongly recommended; carb loading offers insulin-sensitivity shift without proven clinical advantage.",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What is the **ERAS Society 2025** recommendation on prescribing a **specific prehabilitation regimen** before elective colorectal surgery?",
+          "options": [
+            "Mandatory daily HIIT × 8 wk",
+            "Strong rec for yoga alone",
+            "Weak rec for swimming only",
+            "No specific regimen recommended (conflicting moderate–low evidence)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Changed from weak recommendation in 2018 to no specific regimen in 2025.",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which new adjunct was **added (weak recommendation)** alongside IV iron for **preoperative anemia** correction in ERAS 2025?",
+          "options": [
+            "Routine weekly whole blood",
+            "High-dose erythropoietin (EPO)",
+            "Oral folate alone",
+            "IV vitamin K"
+          ],
+          "answerIndex": 1,
+          "rationale": "Anemia screening/treatment stays strong; IV iron and high-dose EPO carry weak recommendations.",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Minimum duration of **preoperative oral nutritional treatment** advised for malnourished colorectal surgery patients?",
+          "options": [
+            "1 single shake on morning of OT",
+            "24 hours",
+            "At least 7–10 days",
+            "6 months"
+          ],
+          "answerIndex": 2,
+          "rationale": "Routine screening is strong; pre-op oral support ≥ 7–10 days improves outcomes (moderate evidence).",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "ERAS 2025 evidence conclusion on routine **preanesthetic sedatives / anxiolytics** before elective colorectal surgery?",
+          "options": [
+            "Moderate-quality evidence showing NO benefit (avoid routinely)",
+            "Strongly recommended for all adults",
+            "Cuts delirium by 90%",
+            "Required before epidural"
+          ],
+          "answerIndex": 0,
+          "rationale": "No change from 2018 — avoid routine preoperative sedatives.",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What do the **5 W's** of postoperative fever stand for?",
+          "options": [
+            "Wall, Wrist, Weight, Water, Wing",
+            "Warmth, Wound, Wheeze, White count, Wire",
+            "Wind, Water, Wound, Weather, Watch",
+            "Wind, Water, Wound, Walking, Wonder drugs"
+          ],
+          "answerIndex": 3,
+          "rationale": "Pulmonary, UTI, SSI, DVT/PE, drug-related fever — useful organizing tool alongside timing and exam.",
+          "sources": [
+            {
+              "citation": "StatPearls NBK482299 (June 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Under the **danger model of immunity**, which molecules from sterile **surgical tissue damage** trigger early non-infectious fever via IL-1 and IL-6?",
+          "options": [
+            "Bacterial LPS only",
+            "DAMPs (e.g., uric acid, DNA, ATP)",
+            "IgE alone",
+            "Histamine only"
+          ],
+          "answerIndex": 1,
+          "rationale": "DAMPs activate innate immune receptors much like PAMPs, driving early post-op cytokine fever without infection.",
+          "sources": [
+            {
+              "citation": "Danger Model Post-Op Fever Viewpoint",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "When **mechanical bowel preparation (MBP)** IS used (e.g., rectal surgery with diverting stoma), what must accompany it per ERAS 2025?",
+          "options": [
+            "Zero antibiotics",
+            "Oral probiotics only",
+            "Oral antibiotics",
+            "High-dose steroids"
+          ],
+          "answerIndex": 2,
+          "rationale": "Adding oral antibiotics to MBP cuts SSI compared to MBP alone.",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Target **SpO2** during rapid ABCDE evaluation of a febrile post-op patient with **chronic CO2-retaining COPD** (StatPearls 2026)?",
+          "options": [
+            "88%–92%",
+            "100% strictly",
+            "70%–75%",
+            "> 98% on NRB"
+          ],
+          "answerIndex": 0,
+          "rationale": "Maintain >96% in healthy patients and 88–92% in chronic CO2 retainers.",
+          "sources": [
+            {
+              "citation": "StatPearls NBK482299 (June 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-postop-eras-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **antithrombotic / antiemetic** combo is **strongly recommended** in ERAS 2025 colorectal care?",
+          "options": [
+            "Monotherapy metoclopramide + no VTE prophylaxis",
+            "Single oral aspirin only",
+            "Routine postoperative blood transfusion",
+            "Multimodal PONV (e.g., dex/ondansetron/aprepitant) + intraoperative IPC & pharmacologic VTE"
+          ],
+          "answerIndex": 3,
+          "rationale": "Both carry strong recommendations (high-quality evidence for multimodal PONV).",
+          "sources": [
+            {
+              "citation": "ERAS Society Colorectal 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["gs-postop-eras-q01","gs-postop-eras-q02","gs-postop-eras-q03","gs-postop-eras-q04","gs-postop-eras-q05","gs-postop-eras-q06","gs-postop-eras-q07","gs-postop-eras-q08","gs-postop-eras-q09","gs-postop-eras-q10","gs-postop-eras-q11","gs-postop-eras-q12"],
+      "testPoolIds": [
+        "gs-postop-eras-q01",
+        "gs-postop-eras-q02",
+        "gs-postop-eras-q03",
+        "gs-postop-eras-q04",
+        "gs-postop-eras-q05",
+        "gs-postop-eras-q06",
+        "gs-postop-eras-q07",
+        "gs-postop-eras-q08",
+        "gs-postop-eras-q09",
+        "gs-postop-eras-q10",
+        "gs-postop-eras-q11",
+        "gs-postop-eras-q12"
+      ],
       "phrases": [
-        {"intent": "Ask if patient has passed gas after surgery", "lang": "Bengali", "native": "অপারেশনের পর পেট থেকে গ্যাস বেরিয়েছে?", "romanized": "Operation-er por pet theke gas beriyechhe?", "en": "Have you passed gas after the operation?", "region": "WB"},
-        {"intent": "Encourage walking on day after surgery", "lang": "Assamese", "native": "লাহে লাহে বিচনাৰ পৰা উঠি অলপ খোজ কাঢ়ক।", "romanized": "Lahe lahe bisnar pora uthi olop khoj karhok.", "en": "Please slowly get out of bed and walk a little.", "region": "AS"}
+        {
+          "intent": "Ask if patient has passed gas after surgery",
+          "lang": "Bengali",
+          "native": "অপারেশনের পর পেট থেকে গ্যাস বেরিয়েছে?",
+          "romanized": "Operation-er por pet theke gas beriyechhe?",
+          "en": "Have you passed gas after the operation?",
+          "region": "WB"
+        },
+        {
+          "intent": "Encourage walking on day after surgery",
+          "lang": "Assamese",
+          "native": "লাহে লাহে বিচনাৰ পৰা উঠি অলপ খোজ কাঢ়ক।",
+          "romanized": "Lahe lahe bisnar pora uthi olop khoj karhok.",
+          "en": "Please slowly get out of bed and walk a little.",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["Post-op fever ≠ atelectasis (Chest 2011 DOR 1.40) -> ABCDE + examine wound/IV/chest/urine", "ERAS 2025: quit smoke ≥4 wk | screen anemia/nutr | carb load weak | IPC + LMWH/UFH"]}
+      "cheatCard": {
+        "quickRefs": [
+          "Post-op fever ≠ atelectasis (Chest 2011 DOR 1.40) -> ABCDE + examine wound/IV/chest/urine",
+          "ERAS 2025: quit smoke ≥4 wk | screen anemia/nutr | carb load weak | IPC + LMWH/UFH"
+        ]
+      }
     },
     {
       "id": "anes-preop-airway",
@@ -141,7 +620,9 @@
       "subject": "Anesthesiology",
       "wing": "Tier 2",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 24,
       "briefing": [
         {
@@ -150,22 +631,57 @@
           "body": "Final **ASA Physical Status** is assigned **on the day of anesthesia care** by the anesthesiologist (add **`E`** for emergency). Remember: **normal uncomplicated pregnancy = ASA II** (altered physiology, not disease!).",
           "svgId": "svg-fasting-airway",
           "table": {
-            "headers": ["ASA Class / Drug", "Verified Definition / Peri-Op Rule"],
+            "headers": [
+              "ASA Class / Drug",
+              "Verified Definition / Peri-Op Rule"
+            ],
             "rows": [
-              ["ASA I / II / III", "I: Healthy non-smoker | II: Mild disease / BMI 30–40 / **normal pregnancy** | III: Severe w/ functional limit (term infant <6 wk, preeclampsia)"],
-              ["ASA IV / V / VI", "IV: **Constant threat to life** (uterine rupture, AFE) | V: **Not expected to survive w/o op** (ruptured AAA, massive ICH) | VI: Brain-dead organ donor"],
-              ["Fasting (2-4-6-8 hr)", "**Clear liquids 2 hr** (water, black tea/coffee, coconut water) · **Breast milk 4 hr** · **Formula/cow milk/light meal (poha, upma) 6 hr** · **Heavy/fried/non-veg 8 hr**"],
-              ["GLP-1 / Dual GIP RAs (2024–2026)", "Shifted from hold-all (ASA 2023) to **continue most patients** + **24-hr clear-liquid diet** & **gastric POCUS** if uncertain (GI symptoms correlate poorly!). **Emergencies = full stomach.**"],
-              ["SGLT2 Inhibitors", "**FDA:** hold **3 days** pre-op (**4 days ertugliflozin**) for euglycemic DKA risk. *JAMA Surg 2025* emergency cohort (>34k pts) showed null adjusted DKA ATE — check **capillary blood ketones**, NOT urine ketones!"],
-              ["Antiplatelets / DOAC (CHEST 2022)", "Elective noncardiac surgery: suggest **continue aspirin (ASA)** over stopping; suggest **against heparin bridging** during DOAC interruption. *Confirm exact DOAC hr / VKA day holds w/ SOP.*"]
+              [
+                "ASA I / II / III",
+                "I: Healthy non-smoker | II: Mild disease / BMI 30–40 / **normal pregnancy** | III: Severe w/ functional limit (term infant <6 wk, preeclampsia)"
+              ],
+              [
+                "ASA IV / V / VI",
+                "IV: **Constant threat to life** (uterine rupture, AFE) | V: **Not expected to survive w/o op** (ruptured AAA, massive ICH) | VI: Brain-dead organ donor"
+              ],
+              [
+                "Fasting (2-4-6-8 hr)",
+                "**Clear liquids 2 hr** (water, black tea/coffee, coconut water) · **Breast milk 4 hr** · **Formula/cow milk/light meal (poha, upma) 6 hr** · **Heavy/fried/non-veg 8 hr**"
+              ],
+              [
+                "GLP-1 / Dual GIP RAs (2024–2026)",
+                "Shifted from hold-all (ASA 2023) to **continue most patients** + **24-hr clear-liquid diet** & **gastric POCUS** if uncertain (GI symptoms correlate poorly!). **Emergencies = full stomach.**"
+              ],
+              [
+                "SGLT2 Inhibitors",
+                "**FDA:** hold **3 days** pre-op (**4 days ertugliflozin**) for euglycemic DKA risk. *JAMA Surg 2025* emergency cohort (>34k pts) showed null adjusted DKA ATE — check **capillary blood ketones**, NOT urine ketones!"
+              ],
+              [
+                "Antiplatelets / DOAC (CHEST 2022)",
+                "Elective noncardiac surgery: suggest **continue aspirin (ASA)** over stopping; suggest **against heparin bridging** during DOAC interruption. *Confirm exact DOAC hr / VKA day holds w/ SOP.*"
+              ]
             ]
           },
-          "qualifiers": ["Some pediatric fasting protocols (IAPA/ESAIC) accept **1 hr** clear fluids in low-risk kids. Confirm institutional GLP-1, SGLT2i, metformin, and warfarin/INR hold policies locally — guidelines continue evolving in 2026."],
+          "qualifiers": [
+            "Some pediatric fasting protocols (IAPA/ESAIC) accept **1 hr** clear fluids in low-risk kids. Confirm institutional GLP-1, SGLT2i, metformin, and warfarin/INR hold policies locally — guidelines continue evolving in 2026."
+          ],
           "seniorTrap": "Assuming **zero nausea on semaglutide** equals an empty stomach — delayed gastric emptying persists even without GI symptoms. Ask every pre-op patient specifically about GLP-1/weight-loss injections!",
           "sources": [
-            {"citation": "ASA Statement on Physical Status (Anesthesiology Open, April 2026) & StatPearls NBK441940", "badge": "Guideline / Law", "verified": true},
-            {"citation": "IAPA 2023 Fasting PDF / Multi-Society GLP-1 Consensus (2024–2026) & PMC12420935", "badge": "Guideline / Law", "verified": true},
-            {"citation": "FDA SGLT2i Rule / PMC12932149 (JAMA Surg 2025) & CHEST 2022 Antithrombotic Guideline", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "ASA Statement on Physical Status (Anesthesiology Open, April 2026) & StatPearls NBK441940",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "IAPA 2023 Fasting PDF / Multi-Society GLP-1 Consensus (2024–2026) & PMC12420935",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "FDA SGLT2i Rule / PMC12932149 (JAMA Surg 2025) & CHEST 2022 Antithrombotic Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         },
         {
@@ -173,13 +689,28 @@
           "title": "Airway Assessment — Mallampati, LEMON & ULBT",
           "body": "A landmark study notes **93% of difficult intubations** and **94% of difficult mask ventilations are unanticipated** — NEVER trust Modified Mallampati alone! Combine **LEMON**, **Upper Lip Bite Test (ULBT)**, and clinical pathology screens (goiter, Ludwig's, C-spine, trauma).",
           "checklist": {
-            "steps": ["**Modified Mallampati (seated, neutral, mouth wide, tongue out, NO phonation):** **0** epiglottis · **I** soft palate + uvula + pillars · **II** soft palate + uvula (no pillars) · **III** soft palate + uvula base · **IV** hard palate only.", "**LEMON:** **L**ook externally · **E**valuate **3-3-2** (**3** fingers inter-incisor, **3** fingers chin-to-hyoid **~7 cm**, **2** fingers hyoid-to-thyroid notch) · **M**allampati · **O**bstruction/Obesity · **N**eck mobility.", "**ULBT (highest bedside metrics: sens 68–93%, spec 82–97%):** Class I above vermilion border; Class II at border; **Class III cannot bite upper lip (high risk)**.", "**Difficult Airway Safety (StatPearls Mar 2026):** Prioritize oxygenation & first-pass success (videolaryngoscopy often first-line). **Avoid repeated direct laryngoscopy attempts!** Rescue with **2nd-gen SGA (w/ gastric channel)**, **continuous waveform capnography**, and **scalpel-bougie-tube eFONA** if CICO."]
+            "steps": [
+              "**Modified Mallampati (seated, neutral, mouth wide, tongue out, NO phonation):** **0** epiglottis · **I** soft palate + uvula + pillars · **II** soft palate + uvula (no pillars) · **III** soft palate + uvula base · **IV** hard palate only.",
+              "**LEMON:** **L**ook externally · **E**valuate **3-3-2** (**3** fingers inter-incisor, **3** fingers chin-to-hyoid **~7 cm**, **2** fingers hyoid-to-thyroid notch) · **M**allampati · **O**bstruction/Obesity · **N**eck mobility.",
+              "**ULBT (highest bedside metrics: sens 68–93%, spec 82–97%):** Class I above vermilion border; Class II at border; **Class III cannot bite upper lip (high risk)**.",
+              "**Difficult Airway Safety (StatPearls Mar 2026):** Prioritize oxygenation & first-pass success (videolaryngoscopy often first-line). **Avoid repeated direct laryngoscopy attempts!** Rescue with **2nd-gen SGA (w/ gastric channel)**, **continuous waveform capnography**, and **scalpel-bougie-tube eFONA** if CICO."
+            ]
           },
-          "qualifiers": ["Do not give neuromuscular blockade when mask ventilation is expected impossible without an established alternative oxygenation strategy (e.g., awake intubation / eFONA readiness)."],
+          "qualifiers": [
+            "Do not give neuromuscular blockade when mask ventilation is expected impossible without an established alternative oxygenation strategy (e.g., awake intubation / eFONA readiness)."
+          ],
           "seniorTrap": "Checking Mallampati while asking the patient to say **'Ahhh'** artificially elevates the soft palate and **under-scores** a truly difficult airway.",
           "sources": [
-            {"citation": "StatPearls: Mallampati (July 2025, NBK585119) & 3-3-2 Rule (NBK493235)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "StatPearls: Difficult Airway (updated Mar 25, 2026, NBK470224) & Medmastery LEMON", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "StatPearls: Mallampati (July 2025, NBK585119) & 3-3-2 Rule (NBK493235)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "StatPearls: Difficult Airway (updated Mar 25, 2026, NBK470224) & Medmastery LEMON",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         }
       ],
@@ -192,23 +723,72 @@
             "n1": {
               "vitals": "54F elective lap cholecystectomy | Takes weekly semaglutide + empagliflozin | Zero nausea",
               "prompt": "Patient ate poha 7 hr ago and drank black tea 3 hr ago. She has no GI symptoms. Intern clears her as 'fasted cleanly — give standard rapid induction without extra checks'.",
-              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 75,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Flag SGLT2i (FDA 3-day hold / check capillary blood ketones!) + GLP-1 residual-content risk (no symptoms ≠ empty; discuss 24-hr clear liquid / gastric POCUS w/ anesthesia)", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 4}, "hint": "Catches both silent euglycemic DKA risk AND silent delayed gastric emptying!"},
-                {"label": "Ignore empagliflozin and semaglutide because she feels fine and fasted 7 hr", "nextNode": "n1_bad", "delta": {"stability": -30, "trust": -30, "clockMin": 8}, "hint": "Zero GI symptoms does NOT rule out solid gastric contents on GLP-1 RAs, and continuing SGLT2i risks euglycemic ketoacidosis!"}
+                {
+                  "label": "Flag SGLT2i (FDA 3-day hold / check capillary blood ketones!) + GLP-1 residual-content risk (no symptoms ≠ empty; discuss 24-hr clear liquid / gastric POCUS w/ anesthesia)",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Catches both silent euglycemic DKA risk AND silent delayed gastric emptying!"
+                },
+                {
+                  "label": "Ignore empagliflozin and semaglutide because she feels fine and fasted 7 hr",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -30,
+                    "trust": -30,
+                    "clockMin": 8
+                  },
+                  "hint": "Zero GI symptoms does NOT rule out solid gastric contents on GLP-1 RAs, and continuing SGLT2i risks euglycemic ketoacidosis!"
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Anesthesiologist postpones induction after spotting empagliflozin & semaglutide on the med sheet!",
               "choices": [
-                {"label": "Check capillary blood ketones + discuss gastric ultrasound / RSI strategy with anesthesia", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 5}, "hint": "Ask EVERY pre-op patient about GLP-1 and SGLT2i drugs."}
+                {
+                  "label": "Check capillary blood ketones + discuss gastric ultrasound / RSI strategy with anesthesia",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 5
+                  },
+                  "hint": "Ask EVERY pre-op patient about GLP-1 and SGLT2i drugs."
+                }
               ]
             },
             "n2": {
               "prompt": "Later in casualty: obese patient has **ULBT Class III** (cannot bite upper lip) and **2-finger mouth opening**. First direct laryngoscopy fails. Next safe move?",
               "choices": [
-                {"label": "Do NOT repeat blind direct laryngoscopy — escalate to VL / 2nd-gen SGA / airway plan + waveform capnography & eFONA readiness", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Repeated DL causes airway edema, bleeding, and hypoxia."},
-                {"label": "Retry identical direct laryngoscopy blade 4 more times hard", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 5}, "hint": "Turns a salvageable airway into CICO!"}
+                {
+                  "label": "Do NOT repeat blind direct laryngoscopy — escalate to VL / 2nd-gen SGA / airway plan + waveform capnography & eFONA readiness",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Repeated DL causes airway edema, bleeding, and hypoxia."
+                },
+                {
+                  "label": "Retry identical direct laryngoscopy blade 4 more times hard",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -35,
+                    "clockMin": 5
+                  },
+                  "hint": "Turns a salvageable airway into CICO!"
+                }
               ]
             },
             "n3_fail": {
@@ -222,33 +802,399 @@
               "debrief": "2-4-6-8 fasting | GLP-1 = 24h liquid / POCUS | SGLT2i = 3d (4d ertugliflozin) + blood ketones | ULBT + no repeat DL."
             }
           },
-          "sources": [{"citation": "ASA 2026 / GLP-1 2025 / FDA SGLT2i / StatPearls Difficult Airway", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "ASA 2026 / GLP-1 2025 / FDA SGLT2i / StatPearls Difficult Airway",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "anes-preop-airway-f01", "type": "flashcard", "front": "State the **2-4-6-8 preoperative fasting** rule (ASA / IAPA).", "back": "**2 hr:** Clear liquids\n**4 hr:** Breast milk (incl. fortified)\n**6 hr:** Infant formula / non-human milk / light meal (poha, upma)\n**8 hr:** Heavy / fried / fatty / non-veg solid meal.", "sources": [{"citation": "IAPA 2023 / ASA Fasting Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-f02", "type": "flashcard", "front": "State the **FDA preoperative hold** for **SGLT2 inhibitors** (noting **ertugliflozin**) + preferred ketone test.", "back": "**3 days** before elective surgery (**4 days for ertugliflozin**).\nCheck **capillary blood ketones** (NOT urine ketones; treat grey zone **0.6–1.5 mmol/L**).", "sources": [{"citation": "FDA SGLT2i Guidance / PMC12932149", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-s01", "type": "sequence", "prompt": "Order the **LEMON** difficult airway bedside screen.", "orderedItems": ["L: Look externally (micrognathia, beard, trauma)", "E: Evaluate 3-3-2 rule (incisors, chin-hyoid, hyoid-thyroid)", "M: Mallampati score (seated, NO phonation)", "O: Obstruction or Obesity", "N: Neck mobility (sniffing position)"], "sources": [{"citation": "Medmastery LEMON / StatPearls 3-3-2", "badge": "Textbook", "verified": true}]},
-        {"id": "anes-preop-airway-l01", "type": "loadout", "scenario": "Elective lap hernia in a patient taking weekly semaglutide + dapagliflozin.", "slots": [{"key": "fast", "label": "Standard Fasting (no GLP-1)", "options": ["6 hr light meal / 2 hr clear liquids", "24 hr no water", "Eat 1 hr pre-op"]}, {"key": "glp1", "label": "2024–2026 GLP-1 Mitigation", "options": ["Continue; 24-hr clear liquid diet + gastric US", "Zero fasting needed", "Give heavy meal 4 hr prior"]}, {"key": "sglt2", "label": "FDA Dapagliflozin Hold", "options": ["Hold 3 days pre-op (4 d ertugliflozin) per FDA", "Double dose morning of OT", "Take with milk"]}], "answerMap": {"fast": "6 hr light meal / 2 hr clear liquids", "glp1": "Continue; 24-hr clear liquid diet + gastric US", "sglt2": "Hold 3 days pre-op (4 d ertugliflozin) per FDA"}, "rationale": "Matches current 2024–2026 multi-society GLP-1 mitigation and FDA SGLT2i hold.", "sources": [{"citation": "PMC12420935 / FDA SGLT2i", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-q01", "type": "mcq", "testOnly": false, "prompt": "What **ASA Physical Status** class is assigned to a healthy woman with an **uncomplicated normal pregnancy** (ASA Statement, April 2026)?", "options": ["ASA II", "ASA I", "ASA III", "ASA IV"], "answerIndex": 0, "rationale": "Pregnancy significantly alters physiology, assigning ASA PS II even though it is not a disease.", "sources": [{"citation": "ASA Statement (Anesthesiology Open, Apr 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-q02", "type": "mcq", "testOnly": false, "prompt": "Minimum elective preoperative fasting time for **breast milk** (plain or fortified) per ASA/IAPA?", "options": ["1 hour", "2 hours", "4 hours", "8 hours"], "answerIndex": 2, "rationale": "Clear liquids 2 hr, breast milk 4 hr, formula/non-human milk/light meal 6 hr, heavy/fried meal 8 hr.", "sources": [{"citation": "IAPA 2023 / ASA Fasting", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-q03", "type": "mcq", "testOnly": false, "prompt": "Which **SGLT2 inhibitor** requires a **4-day** FDA preoperative hold instead of **3 days**?", "options": ["Empagliflozin", "Ertugliflozin", "Dapagliflozin", "Canagliflozin"], "answerIndex": 1, "rationale": "FDA advises stopping most SGLT2is 3 days pre-op and ertugliflozin 4 days pre-op.", "sources": [{"citation": "FDA SGLT2i Guidance (NYSORA)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-q04", "type": "mcq", "testOnly": true, "prompt": "Which single bedside airway test shows the **highest overall diagnostic performance** (sens 68–93%, spec 82–97%) per StatPearls (Mar 2026)?", "options": ["Phonation during Mallampati", "Chest expansion", "Neck circumference alone", "Upper Lip Bite Test (ULBT)"], "answerIndex": 3, "rationale": "ULBT Class III (lower incisors cannot bite upper lip) strongly flags difficult laryngoscopy.", "sources": [{"citation": "StatPearls: Difficult Airway (Mar 2026)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "anes-preop-airway-q05", "type": "mcq", "testOnly": true, "prompt": "Approximately what percentage of **difficult intubations** and **difficult mask ventilations** are **unanticipated** despite bedside screening?", "options": ["93% difficult intubation / 94% difficult mask ventilation", "5% / 10%", "20% / 20%", "50% / 50%"], "answerIndex": 0, "rationale": "Reason to always keep backup airway devices ready even with Mallampati I.", "sources": [{"citation": "StatPearls: Mallampati Score (July 2025)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "anes-preop-airway-q06", "type": "mcq", "testOnly": true, "prompt": "Which **Modified Mallampati** class allows visualization of **only the hard palate** (soft palate and uvula hidden)?", "options": ["Class I", "Class II", "Class IV", "Class 0"], "answerIndex": 2, "rationale": "I = full view; II = no pillars; III = soft palate + uvula base; IV = hard palate only.", "sources": [{"citation": "StatPearls: Mallampati (July 2025)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "anes-preop-airway-q07", "type": "mcq", "testOnly": true, "prompt": "In the **3-3-2 airway rule**, what does the **middle '3'** (~7 cm) measure?", "options": ["Teeth width", "Anterior tip of mandible (chin) to hyoid bone (submandibular space)", "Tracheal diameter", "Sternum to umbilicus"], "answerIndex": 1, "rationale": "3 fingers inter-incisor, 3 fingers chin-to-hyoid (~7 cm), 2 fingers hyoid-to-thyroid notch.", "sources": [{"citation": "StatPearls: 3-3-2 Rule (NBK493235)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "anes-preop-airway-q08", "type": "mcq", "testOnly": true, "prompt": "Which **ASA class** describes a patient with severe systemic disease that is a **constant threat to life** (e.g., uterine rupture, AFE)?", "options": ["ASA I", "ASA II", "ASA III", "ASA IV"], "answerIndex": 3, "rationale": "ASA V = moribund, not expected to survive without operation; ASA VI = brain-dead organ donor.", "sources": [{"citation": "ASA Statement (Apr 2026) / StatPearls", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-q09", "type": "mcq", "testOnly": true, "prompt": "Core shift in **2024–2026 multi-society GLP-1 RA** perioperative guidance vs ASA's June 2023 'hold-all' statement?", "options": ["Continue most patients + mitigate with 24-hr clear-liquid diet / gastric POCUS (emergencies = full stomach)", "Double dose before OT", "Never fast on GLP-1", "Hold 6 months pre-op"], "answerIndex": 0, "rationale": "Preserves cardiometabolic benefit while mitigating delayed gastric emptying (even without GI symptoms).", "sources": [{"citation": "Multi-Society / SPAQI / ANZ 2025 Consensus (PMC12420935)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-q10", "type": "mcq", "testOnly": true, "prompt": "Which **ketone test** is preferred perioperatively to monitor **SGLT2i euglycemic ketoacidosis** (PMC12932149)?", "options": ["Dipstick urine ketones alone", "Lipase", "Capillary blood ketones (treat grey zone 0.6–1.5 mmol/L)", "Stool occult blood"], "answerIndex": 2, "rationale": "Urine ketones are unreliable in SGLT2i physiology; monitor capillary blood ketones early.", "sources": [{"citation": "PMC12932149 SGLT2i Checklist", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "anes-preop-airway-q11", "type": "mcq", "testOnly": true, "prompt": "Under **CHEST 2022** perioperative antithrombotic guidelines, what is suggested for **aspirin (ASA)** and **DOAC heparin bridging** in elective noncardiac surgery?", "options": ["Stop aspirin always + bridge every DOAC with LMWH", "Continue aspirin (ASA) over stopping; do NOT routinely bridge DOACs with heparin", "Give warfarin loading day of surgery", "Triple antiplatelet therapy"], "answerIndex": 1, "rationale": "Confirm exact drug-specific stop hours/days against hospital anesthesia/cardiology SOP.", "sources": [{"citation": "CHEST 2022 Perioperative Antithrombotic Guideline", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "anes-preop-airway-q12", "type": "mcq", "testOnly": true, "prompt": "Which **airway rescue tool** and **eFONA technique** are endorsed by modern difficult airway guidelines (StatPearls Mar 2026)?", "options": ["1st-gen SGA + blind nasal intubation", "Repeated direct laryngoscopy × 6", "Airway exchange wire without O2", "2nd-gen SGA (w/ gastric port) + scalpel-bougie-tube eFONA + waveform capnography"], "answerIndex": 3, "rationale": "Avoid repeated DL trauma; maintain oxygenation continuously.", "sources": [{"citation": "StatPearls: Difficult Airway (Mar 2026)", "badge": "Peer-Reviewed Study", "verified": true}]}
+        {
+          "id": "anes-preop-airway-f01",
+          "type": "flashcard",
+          "front": "State the **2-4-6-8 preoperative fasting** rule (ASA / IAPA).",
+          "back": "**2 hr:** Clear liquids\n**4 hr:** Breast milk (incl. fortified)\n**6 hr:** Infant formula / non-human milk / light meal (poha, upma)\n**8 hr:** Heavy / fried / fatty / non-veg solid meal.",
+          "sources": [
+            {
+              "citation": "IAPA 2023 / ASA Fasting Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-f02",
+          "type": "flashcard",
+          "front": "State the **FDA preoperative hold** for **SGLT2 inhibitors** (noting **ertugliflozin**) + preferred ketone test.",
+          "back": "**3 days** before elective surgery (**4 days for ertugliflozin**).\nCheck **capillary blood ketones** (NOT urine ketones; treat grey zone **0.6–1.5 mmol/L**).",
+          "sources": [
+            {
+              "citation": "FDA SGLT2i Guidance / PMC12932149",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-s01",
+          "type": "sequence",
+          "prompt": "Order the **LEMON** difficult airway bedside screen.",
+          "orderedItems": [
+            "L: Look externally (micrognathia, beard, trauma)",
+            "E: Evaluate 3-3-2 rule (incisors, chin-hyoid, hyoid-thyroid)",
+            "M: Mallampati score (seated, NO phonation)",
+            "O: Obstruction or Obesity",
+            "N: Neck mobility (sniffing position)"
+          ],
+          "sources": [
+            {
+              "citation": "Medmastery LEMON / StatPearls 3-3-2",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-l01",
+          "type": "loadout",
+          "scenario": "Elective lap hernia in a patient taking weekly semaglutide + dapagliflozin.",
+          "slots": [
+            {
+              "key": "fast",
+              "label": "Standard Fasting (no GLP-1)",
+              "options": [
+                "6 hr light meal / 2 hr clear liquids",
+                "24 hr no water",
+                "Eat 1 hr pre-op"
+              ]
+            },
+            {
+              "key": "glp1",
+              "label": "2024–2026 GLP-1 Mitigation",
+              "options": [
+                "Continue; 24-hr clear liquid diet + gastric US",
+                "Zero fasting needed",
+                "Give heavy meal 4 hr prior"
+              ]
+            },
+            {
+              "key": "sglt2",
+              "label": "FDA Dapagliflozin Hold",
+              "options": [
+                "Hold 3 days pre-op (4 d ertugliflozin) per FDA",
+                "Double dose morning of OT",
+                "Take with milk"
+              ]
+            }
+          ],
+          "answerMap": {
+            "fast": "6 hr light meal / 2 hr clear liquids",
+            "glp1": "Continue; 24-hr clear liquid diet + gastric US",
+            "sglt2": "Hold 3 days pre-op (4 d ertugliflozin) per FDA"
+          },
+          "rationale": "Matches current 2024–2026 multi-society GLP-1 mitigation and FDA SGLT2i hold.",
+          "sources": [
+            {
+              "citation": "PMC12420935 / FDA SGLT2i",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "What **ASA Physical Status** class is assigned to a healthy woman with an **uncomplicated normal pregnancy** (ASA Statement, April 2026)?",
+          "options": [
+            "ASA II",
+            "ASA I",
+            "ASA III",
+            "ASA IV"
+          ],
+          "answerIndex": 0,
+          "rationale": "Pregnancy significantly alters physiology, assigning ASA PS II even though it is not a disease.",
+          "sources": [
+            {
+              "citation": "ASA Statement (Anesthesiology Open, Apr 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Minimum elective preoperative fasting time for **breast milk** (plain or fortified) per ASA/IAPA?",
+          "options": [
+            "1 hour",
+            "2 hours",
+            "4 hours",
+            "8 hours"
+          ],
+          "answerIndex": 2,
+          "rationale": "Clear liquids 2 hr, breast milk 4 hr, formula/non-human milk/light meal 6 hr, heavy/fried meal 8 hr.",
+          "sources": [
+            {
+              "citation": "IAPA 2023 / ASA Fasting",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which **SGLT2 inhibitor** requires a **4-day** FDA preoperative hold instead of **3 days**?",
+          "options": [
+            "Empagliflozin",
+            "Ertugliflozin",
+            "Dapagliflozin",
+            "Canagliflozin"
+          ],
+          "answerIndex": 1,
+          "rationale": "FDA advises stopping most SGLT2is 3 days pre-op and ertugliflozin 4 days pre-op.",
+          "sources": [
+            {
+              "citation": "FDA SGLT2i Guidance (NYSORA)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which single bedside airway test shows the **highest overall diagnostic performance** (sens 68–93%, spec 82–97%) per StatPearls (Mar 2026)?",
+          "options": [
+            "Phonation during Mallampati",
+            "Chest expansion",
+            "Neck circumference alone",
+            "Upper Lip Bite Test (ULBT)"
+          ],
+          "answerIndex": 3,
+          "rationale": "ULBT Class III (lower incisors cannot bite upper lip) strongly flags difficult laryngoscopy.",
+          "sources": [
+            {
+              "citation": "StatPearls: Difficult Airway (Mar 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Approximately what percentage of **difficult intubations** and **difficult mask ventilations** are **unanticipated** despite bedside screening?",
+          "options": [
+            "93% difficult intubation / 94% difficult mask ventilation",
+            "5% / 10%",
+            "20% / 20%",
+            "50% / 50%"
+          ],
+          "answerIndex": 0,
+          "rationale": "Reason to always keep backup airway devices ready even with Mallampati I.",
+          "sources": [
+            {
+              "citation": "StatPearls: Mallampati Score (July 2025)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **Modified Mallampati** class allows visualization of **only the hard palate** (soft palate and uvula hidden)?",
+          "options": [
+            "Class I",
+            "Class II",
+            "Class IV",
+            "Class 0"
+          ],
+          "answerIndex": 2,
+          "rationale": "I = full view; II = no pillars; III = soft palate + uvula base; IV = hard palate only.",
+          "sources": [
+            {
+              "citation": "StatPearls: Mallampati (July 2025)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In the **3-3-2 airway rule**, what does the **middle '3'** (~7 cm) measure?",
+          "options": [
+            "Teeth width",
+            "Anterior tip of mandible (chin) to hyoid bone (submandibular space)",
+            "Tracheal diameter",
+            "Sternum to umbilicus"
+          ],
+          "answerIndex": 1,
+          "rationale": "3 fingers inter-incisor, 3 fingers chin-to-hyoid (~7 cm), 2 fingers hyoid-to-thyroid notch.",
+          "sources": [
+            {
+              "citation": "StatPearls: 3-3-2 Rule (NBK493235)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **ASA class** describes a patient with severe systemic disease that is a **constant threat to life** (e.g., uterine rupture, AFE)?",
+          "options": [
+            "ASA I",
+            "ASA II",
+            "ASA III",
+            "ASA IV"
+          ],
+          "answerIndex": 3,
+          "rationale": "ASA V = moribund, not expected to survive without operation; ASA VI = brain-dead organ donor.",
+          "sources": [
+            {
+              "citation": "ASA Statement (Apr 2026) / StatPearls",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Core shift in **2024–2026 multi-society GLP-1 RA** perioperative guidance vs ASA's June 2023 'hold-all' statement?",
+          "options": [
+            "Continue most patients + mitigate with 24-hr clear-liquid diet / gastric POCUS (emergencies = full stomach)",
+            "Double dose before OT",
+            "Never fast on GLP-1",
+            "Hold 6 months pre-op"
+          ],
+          "answerIndex": 0,
+          "rationale": "Preserves cardiometabolic benefit while mitigating delayed gastric emptying (even without GI symptoms).",
+          "sources": [
+            {
+              "citation": "Multi-Society / SPAQI / ANZ 2025 Consensus (PMC12420935)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **ketone test** is preferred perioperatively to monitor **SGLT2i euglycemic ketoacidosis** (PMC12932149)?",
+          "options": [
+            "Dipstick urine ketones alone",
+            "Lipase",
+            "Capillary blood ketones (treat grey zone 0.6–1.5 mmol/L)",
+            "Stool occult blood"
+          ],
+          "answerIndex": 2,
+          "rationale": "Urine ketones are unreliable in SGLT2i physiology; monitor capillary blood ketones early.",
+          "sources": [
+            {
+              "citation": "PMC12932149 SGLT2i Checklist",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Under **CHEST 2022** perioperative antithrombotic guidelines, what is suggested for **aspirin (ASA)** and **DOAC heparin bridging** in elective noncardiac surgery?",
+          "options": [
+            "Stop aspirin always + bridge every DOAC with LMWH",
+            "Continue aspirin (ASA) over stopping; do NOT routinely bridge DOACs with heparin",
+            "Give warfarin loading day of surgery",
+            "Triple antiplatelet therapy"
+          ],
+          "answerIndex": 1,
+          "rationale": "Confirm exact drug-specific stop hours/days against hospital anesthesia/cardiology SOP.",
+          "sources": [
+            {
+              "citation": "CHEST 2022 Perioperative Antithrombotic Guideline",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "anes-preop-airway-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **airway rescue tool** and **eFONA technique** are endorsed by modern difficult airway guidelines (StatPearls Mar 2026)?",
+          "options": [
+            "1st-gen SGA + blind nasal intubation",
+            "Repeated direct laryngoscopy × 6",
+            "Airway exchange wire without O2",
+            "2nd-gen SGA (w/ gastric port) + scalpel-bougie-tube eFONA + waveform capnography"
+          ],
+          "answerIndex": 3,
+          "rationale": "Avoid repeated DL trauma; maintain oxygenation continuously.",
+          "sources": [
+            {
+              "citation": "StatPearls: Difficult Airway (Mar 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["anes-preop-airway-q01","anes-preop-airway-q02","anes-preop-airway-q03","anes-preop-airway-q04","anes-preop-airway-q05","anes-preop-airway-q06","anes-preop-airway-q07","anes-preop-airway-q08","anes-preop-airway-q09","anes-preop-airway-q10","anes-preop-airway-q11","anes-preop-airway-q12"],
+      "testPoolIds": [
+        "anes-preop-airway-q01",
+        "anes-preop-airway-q02",
+        "anes-preop-airway-q03",
+        "anes-preop-airway-q04",
+        "anes-preop-airway-q05",
+        "anes-preop-airway-q06",
+        "anes-preop-airway-q07",
+        "anes-preop-airway-q08",
+        "anes-preop-airway-q09",
+        "anes-preop-airway-q10",
+        "anes-preop-airway-q11",
+        "anes-preop-airway-q12"
+      ],
       "phrases": [
-        {"intent": "Ask when patient last ate or drank anything", "lang": "Bengali", "native": "শেষবার কখন কিছু খেয়েছেন বা জল পান করেছেন?", "romanized": "Sheshbar kokhon kichhu kheyechhen ba jol pan korechhen?", "en": "When did you last eat anything or drink water?", "region": "WB"},
-        {"intent": "Ask to open mouth wide & stick tongue out", "lang": "Assamese", "native": "মুখখন ডাঙৰকৈ মেলক আৰু জিভাখন উলিয়াই দিয়ক।", "romanized": "Mukhkhon dangorkoi melok aru jibhakhon uliyai diyok.", "en": "Open your mouth wide and stick your tongue out.", "region": "AS"}
+        {
+          "intent": "Ask when patient last ate or drank anything",
+          "lang": "Bengali",
+          "native": "শেষবার কখন কিছু খেয়েছেন বা জল পান করেছেন?",
+          "romanized": "Sheshbar kokhon kichhu kheyechhen ba jol pan korechhen?",
+          "en": "When did you last eat anything or drink water?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask to open mouth wide & stick tongue out",
+          "lang": "Assamese",
+          "native": "মুখখন ডাঙৰকৈ মেলক আৰু জিভাখন উলিয়াই দিয়ক।",
+          "romanized": "Mukhkhon dangorkoi melok aru jibhakhon uliyai diyok.",
+          "en": "Open your mouth wide and stick your tongue out.",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["Fasting: 2 clear / 4 breast milk / 6 formula or light / 8 heavy", "GLP-1: continue + 24h liquid | SGLT2i: 3d (4d ertugliflozin) | ULBT + no repeat DL"]}
+      "cheatCard": {
+        "quickRefs": [
+          "Fasting: 2 clear / 4 breast milk / 6 formula or light / 8 heavy",
+          "GLP-1: continue + 24h liquid | SGLT2i: 3d (4d ertugliflozin) | ULBT + no repeat DL"
+        ]
+      }
     },
     {
       "id": "micro-ssi-prophylaxis",
@@ -256,7 +1202,9 @@
       "subject": "Microbiology & Infection Control",
       "wing": "Tier 2",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 22,
       "briefing": [
         {
@@ -265,20 +1213,48 @@
           "body": "Four surgical prophylaxis levers carry most of the infection protection: **agent, weight-based dose, pre-incision timing, and stopping at closure**. Most clean/clean-contaminated cases need **no post-op doses** even with drains or steroids in place.",
           "svgId": "svg-ssi-sap",
           "table": {
-            "headers": ["Lever", "Guideline Standard"],
+            "headers": [
+              "Lever",
+              "Guideline Standard"
+            ],
             "rows": [
-              ["Timing", "Start within **60 min** before incision; **120 min** for **vancomycin & fluoroquinolones** (slow infusion). **Cesarean:** BEFORE skin incision (not after cord clamping)."],
-              ["Adult Dosing", "**Cefazolin `2 g` IV** (`<120 kg`), **`3 g` IV** (`≥120 kg`), peds `30–40 mg/kg`. Vancomycin `15 mg/kg`. Gentamicin `5 mg/kg` adult (`2.5 mg/kg` peds)."],
-              ["Intra-Op Redose", "At **2 half-lives** from pre-op dose (**`4 hr` for cefazolin**) OR **blood loss `> 1,500 mL`**."],
-              ["Post-Op Stop", "**STOP after incision closure** in clean / clean-contaminated ops — **even with drains**! (Meta-analysis: 52 RCTs, 19,273 pts showed no benefit to continuing.)"],
-              ["Beta-Lactam Allergy (SHC 2025)", "**Cefazolin is SAFE in type I IgE penicillin allergy** (anaphylaxis/hives)! Interrogate allergy labels; avoid in **severe delayed non-IgE** (SJS/TEN/DRESS/AIN)."]
+              [
+                "Timing",
+                "Start within **60 min** before incision; **120 min** for **vancomycin & fluoroquinolones** (slow infusion). **Cesarean:** BEFORE skin incision (not after cord clamping)."
+              ],
+              [
+                "Adult Dosing",
+                "**Cefazolin `2 g` IV** (`<120 kg`), **`3 g` IV** (`≥120 kg`), peds `30–40 mg/kg`. Vancomycin `15 mg/kg`. Gentamicin `5 mg/kg` adult (`2.5 mg/kg` peds)."
+              ],
+              [
+                "Intra-Op Redose",
+                "At **2 half-lives** from pre-op dose (**`4 hr` for cefazolin**) OR **blood loss `> 1,500 mL`**."
+              ],
+              [
+                "Post-Op Stop",
+                "**STOP after incision closure** in clean / clean-contaminated ops — **even with drains**! (Meta-analysis: 52 RCTs, 19,273 pts showed no benefit to continuing.)"
+              ],
+              [
+                "Beta-Lactam Allergy (SHC 2025)",
+                "**Cefazolin is SAFE in type I IgE penicillin allergy** (anaphylaxis/hives)! Interrogate allergy labels; avoid in **severe delayed non-IgE** (SJS/TEN/DRESS/AIN)."
+              ]
             ]
           },
-          "qualifiers": ["Withhold prophylactic antibiotics temporarily if obtaining intra-op diagnostic cultures in non-septic cases per surgical SOP. Confirm local hospital antibiogram & transplant/cardiac <24-hr exceptions."],
+          "qualifiers": [
+            "Withhold prophylactic antibiotics temporarily if obtaining intra-op diagnostic cultures in non-septic cases per surgical SOP. Confirm local hospital antibiogram & transplant/cardiac <24-hr exceptions."
+          ],
           "seniorTrap": "Writing **`Inj Cefazolin TDS × 5 days until drain removed`** does NOT prevent SSI — it drives **C. diff, AKI, and MDR selection**.",
           "sources": [
-            {"citation": "ASHP Therapeutic Guidelines & SHC Surgical Prophylaxis (updated July 2, 2025)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Surgical Antibiotic Prophylaxis Synthesis (Medaptly; CDC 2017 / Cochrane)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "ASHP Therapeutic Guidelines & SHC Surgical Prophylaxis (updated July 2, 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Surgical Antibiotic Prophylaxis Synthesis (Medaptly; CDC 2017 / Cochrane)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         },
         {
@@ -286,21 +1262,52 @@
           "title": "CDC 2017 (Rev. Nov 2026), WHO 2018 & Wound Classes",
           "body": "WHO estimates SSI rates of **1.2–5.2%** (high-income) up to **23.6%** (LMICs), with roughly **55%** preventable. CDC 2017 core measures (**reviewed Nov 23, 2026**) stay active.",
           "table": {
-            "headers": ["CDC / WHO Measure", "Exact Rule (Strength)"],
+            "headers": [
+              "CDC / WHO Measure",
+              "Exact Rule (Strength)"
+            ],
             "rows": [
-              ["Glycemic Control", "Target **blood glucose < 200 mg/dL** (≤200) peri-op in **both diabetic AND non-diabetic** patients (Category IA)."],
-              ["Normothermia", "Maintain normal core temp peri-op (Category IA)."],
-              ["Skin Prep & Bath", "**Alcohol-based antiseptic** intra-op unless contraindicated (IA). Full-body shower night before w/ soap or antiseptic (IB)."],
-              ["Hair Removal (WHO/NICE)", "**Do NOT remove routinely**; **NO razors** (micro-cuts)! If needed, **electric clippers** on day of surgery (WHO meta-analysis clippers vs razor **OR 0.51**)."],
-              ["High FiO2 Note", "CDC 2017 (IA): increased FiO2 intubated GA normal lungs (+ post-extubation); note **WHO 2018** revised its 80% FiO2 recommendation."],
-              ["Wound Classes (I–IV)", "I Clean (`<2%`) · II Clean-Contam (`<10%`) · III Contaminated (`~13–30%`) · IV Dirty/Infected (`~40%`, perforated/pus/old >24h trauma)."]
+              [
+                "Glycemic Control",
+                "Target **blood glucose < 200 mg/dL** (≤200) peri-op in **both diabetic AND non-diabetic** patients (Category IA)."
+              ],
+              [
+                "Normothermia",
+                "Maintain normal core temp peri-op (Category IA)."
+              ],
+              [
+                "Skin Prep & Bath",
+                "**Alcohol-based antiseptic** intra-op unless contraindicated (IA). Full-body shower night before w/ soap or antiseptic (IB)."
+              ],
+              [
+                "Hair Removal (WHO/NICE)",
+                "**Do NOT remove routinely**; **NO razors** (micro-cuts)! If needed, **electric clippers** on day of surgery (WHO meta-analysis clippers vs razor **OR 0.51**)."
+              ],
+              [
+                "High FiO2 Note",
+                "CDC 2017 (IA): increased FiO2 intubated GA normal lungs (+ post-extubation); note **WHO 2018** revised its 80% FiO2 recommendation."
+              ],
+              [
+                "Wound Classes (I–IV)",
+                "I Clean (`<2%`) · II Clean-Contam (`<10%`) · III Contaminated (`~13–30%`) · IV Dirty/Infected (`~40%`, perforated/pus/old >24h trauma)."
+              ]
             ]
           },
-          "qualifiers": ["Do NOT apply topical antibiotic ointments/powders/sealants to incisions (CDC 2017). **A stitch abscess alone is NOT classified as an SSI** (StatPearls NBK560533)."],
+          "qualifiers": [
+            "Do NOT apply topical antibiotic ointments/powders/sealants to incisions (CDC 2017). **A stitch abscess alone is NOT classified as an SSI** (StatPearls NBK560533)."
+          ],
           "seniorTrap": "Sending the ward barber to dry-shave an abdomen with a **razor the evening before OT** creates micro-lacerations that nearly double SSI odds vs clippers/no removal.",
           "sources": [
-            {"citation": "CDC SSI Prevention Guideline 2017 (reviewed Nov 23, 2026; JAMA Surg 152:784)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "WHO Global Guidelines for SSI Prevention (2018; Appendix 7) & StatPearls NBK560533", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "CDC SSI Prevention Guideline 2017 (reviewed Nov 23, 2026; JAMA Surg 152:784)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "WHO Global Guidelines for SSI Prevention (2018; Appendix 7) & StatPearls NBK560533",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -313,23 +1320,72 @@
             "n1": {
               "vitals": "132 kg adult | History of hives to amoxicillin 10 yr ago | Planned 5-hr ventral hernia + mesh",
               "prompt": "Intern orders `Cefazolin 1 g` given at incision time, dry-shaves the abdomen with a razor, and asks to switch to clindamycin because of the hives label.",
-              "meters": {"stability": 75, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 75,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Use Cefazolin 3 g IV (<60 min pre-cut; safe in type I IgE PCN allergy!), redose at 4 hr / >1.5 L, electric clippers only if needed", "nextNode": "n2", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Hits weight-based 3 g (>=120 kg), 4-hr redose, IgE allergy myth-bust, and WHO clipper rule!"},
-                {"label": "Shave with razor, give 1 g cefazolin after skin cut, never redose, leave antibiotics 5 days post-op", "nextNode": "n1_bad", "delta": {"stability": -25, "trust": -30, "clockMin": 8}, "hint": "Under-dosed, wrong timing, razor micro-cuts, missed 4-hr redose, unnecessary post-op doses!"}
+                {
+                  "label": "Use Cefazolin 3 g IV (<60 min pre-cut; safe in type I IgE PCN allergy!), redose at 4 hr / >1.5 L, electric clippers only if needed",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Hits weight-based 3 g (>=120 kg), 4-hr redose, IgE allergy myth-bust, and WHO clipper rule!"
+                },
+                {
+                  "label": "Shave with razor, give 1 g cefazolin after skin cut, never redose, leave antibiotics 5 days post-op",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -25,
+                    "trust": -30,
+                    "clockMin": 8
+                  },
+                  "hint": "Under-dosed, wrong timing, razor micro-cuts, missed 4-hr redose, unnecessary post-op doses!"
+                }
               ]
             },
             "n1_bad": {
               "prompt": "OT nurse flags the 132 kg weight, hives history & 5-hr case length — fix orders before incision!",
               "choices": [
-                {"label": "Give cefazolin 3 g IV inside 60 min pre-cut, clippers only, schedule 4-hr redose", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 2}, "hint": "Timer starts at pre-op infusion, not skin incision."}
+                {
+                  "label": "Give cefazolin 3 g IV inside 60 min pre-cut, clippers only, schedule 4-hr redose",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 2
+                  },
+                  "hint": "Timer starts at pre-op infusion, not skin incision."
+                }
               ]
             },
             "n2": {
               "prompt": "At closure (a closed-suction drain sits in the subcutaneous plane), BP/temp normal, BG `238 mg/dL`. Your post-op orders?",
               "choices": [
-                {"label": "STOP prophylactic antibiotics at closure (drain does NOT justify continuing!) & correct BG < 200 mg/dL", "nextNode": "n3", "delta": {"stability": 20, "trust": 20, "clockMin": 2}, "hint": "Exact CDC 2017 Category IA glycemic control + stop-at-closure rule."},
-                {"label": "Continue cefazolin for 7 days until drain removed; leave BG 238 alone (not diabetic)", "nextNode": "n3_warn", "delta": {"stability": -15, "trust": -20, "clockMin": 5}, "hint": "CDC 2017 applies BG <200 mg/dL to BOTH diabetic AND non-diabetic patients!"}
+                {
+                  "label": "STOP prophylactic antibiotics at closure (drain does NOT justify continuing!) & correct BG < 200 mg/dL",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 20,
+                    "clockMin": 2
+                  },
+                  "hint": "Exact CDC 2017 Category IA glycemic control + stop-at-closure rule."
+                },
+                {
+                  "label": "Continue cefazolin for 7 days until drain removed; leave BG 238 alone (not diabetic)",
+                  "nextNode": "n3_warn",
+                  "delta": {
+                    "stability": -15,
+                    "trust": -20,
+                    "clockMin": 5
+                  },
+                  "hint": "CDC 2017 applies BG <200 mg/dL to BOTH diabetic AND non-diabetic patients!"
+                }
               ]
             },
             "n3_warn": {
@@ -343,33 +1399,399 @@
               "debrief": "Cefazolin 2g/3g (<60m) | Redose 4h/>1.5L | Safe w/ IgE PCN allergy | Clippers | Stop at closure | BG <200."
             }
           },
-          "sources": [{"citation": "CDC 2017 (Rev. Nov 2026), ASHP & SHC July 2025", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "CDC 2017 (Rev. Nov 2026), ASHP & SHC July 2025",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "micro-ssi-prophylaxis-f01", "type": "flashcard", "front": "State the **2 pre-incision timing windows** for surgical prophylaxis (`cefazolin` vs `vancomycin/fluoroquinolones`).", "back": "**Cefazolin (most agents):** within **60 min** before incision.\n**Vancomycin & Fluoroquinolones:** within **120 min (2 hr)** (slower infusion).", "sources": [{"citation": "ASHP / Medaptly SAP Review", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-f02", "type": "flashcard", "front": "List the **4 CDC Surgical Wound Classes (I–IV)** and approximate baseline SSI risk.", "back": "I **Clean:** `< 2%` (no viscus)\nII **Clean-Contaminated:** `< 10%` (controlled entry)\nIII **Contaminated:** `~13–30%` (spill/break/acute non-purulent)\nIV **Dirty/Infected:** `~40%` (pus/perforation/>24h necrotic trauma).", "sources": [{"citation": "CDC Wound Classification / Woundcare.ie", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-s01", "type": "sequence", "prompt": "Order the **SSI prevention workflow** across pre-op → closure for a clean elective adult surgery.", "orderedItems": ["Full-body shower night before w/ soap or antiseptic", "Do NOT shave with razor (clippers day-of ONLY if needed)", "Give weight-based IV cefazolin within 60 min before incision", "Alcohol-based skin prep + normothermia + BG < 200 mg/dL", "Redose at 4 hr / >1,500 mL EBL — then STOP at skin closure"], "sources": [{"citation": "CDC 2017 / WHO 2018 / ASHP", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-l01", "type": "loadout", "scenario": "126 kg adult undergoing 5-hour clean abdominal wall surgery with 1 subcutaneous drain.", "slots": [{"key": "drug", "label": "Cefazolin Weight-Based Dose", "options": ["Cefazolin 1 g IV", "Cefazolin 2 g IV", "Cefazolin 3 g IV (≥ 120 kg)"]}, {"key": "timing", "label": "Timing & Redose Rule", "options": ["Within 60 min before incision; redose at 4 hr", "Give after skin closure only", "Redose every 12 hr"]}, {"key": "stop", "label": "Post-Op Prophylaxis Duration", "options": ["Continue 7 d until drain out", "Stop after skin closure (even with drain)", "Oral for 14 d"]}], "answerMap": {"drug": "Cefazolin 3 g IV (≥ 120 kg)", "timing": "Within 60 min before incision; redose at 4 hr", "stop": "Stop after skin closure (even with drain)"}, "rationale": "Exact ASHP + CDC 2017 guideline compliance.", "sources": [{"citation": "ASHP / CDC 2017", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q01", "type": "mcq", "testOnly": false, "prompt": "Pre-incision infusion window specifically required for **vancomycin** or **fluoroquinolones** (slower infusion)?", "options": ["Within 5 minutes", "Within 120 minutes (2 hours) before incision", "After skin closure", "At 24 hr post-op"], "answerIndex": 1, "rationale": "Standard agents use 60 min; vancomycin and fluoroquinolones need 120 min to finish infusion prior to cut.", "sources": [{"citation": "ASHP / SAP Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q02", "type": "mcq", "testOnly": false, "prompt": "Which **two intra-operative triggers** prompt **re-dosing IV cefazolin** during surgery?", "options": ["BMI > 20 or age > 30", "Skin closure alone", "4 hours from pre-op dose (2 half-lives) OR blood loss > 1,500 mL", "Any urine output > 50 mL/hr"], "answerIndex": 2, "rationale": "Maintains therapeutic tissue concentration during long or bloody operations.", "sources": [{"citation": "ASHP Therapeutic Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q03", "type": "mcq", "testOnly": false, "prompt": "Perioperative **blood glucose target** recommended by **CDC 2017 (Category IA)** for **BOTH diabetic and non-diabetic** patients?", "options": ["< 200 mg/dL (≤ 200 mg/dL)", "< 400 mg/dL", "60–80 mg/dL", "Only treat diabetic patients > 350"], "answerIndex": 0, "rationale": "Applies equally to patients with and without diabetes; tighter targets (<200) lack CDC rec.", "sources": [{"citation": "CDC SSI Guideline 2017 (rev. Nov 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q04", "type": "mcq", "testOnly": true, "prompt": "A perforated colon with gross fecal peritonitis (or old devitalized trauma >24 hr) belongs to which **CDC wound class** (~40% SSI risk)?", "options": ["Class I Clean", "Class II Clean-Contaminated", "Class III Contaminated", "Class IV Dirty / Infected"], "answerIndex": 3, "rationale": "Perforated viscera, purulent tissue, and necrotic old trauma are Class IV.", "sources": [{"citation": "StatPearls NBK560533 / Woundcare.ie", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q05", "type": "mcq", "testOnly": true, "prompt": "CDC 2017 rule on continuing **parenteral prophylactic antibiotics** after incision closure when a **clean surgical drain** is left in place?", "options": ["Continue 72 hr routinely", "Do NOT administer additional prophylactic doses after closure (even w/ drains)", "Continue until drain removed (even 10 days)", "Switch to oral for 2 wk"], "answerIndex": 1, "rationale": "Pooled 52 RCTs (19,273 pts) confirm continuing post-closure adds toxicity/resistance with zero SSI gain.", "sources": [{"citation": "CDC SSI Guideline 2017 (rev. Nov 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q06", "type": "mcq", "testOnly": true, "prompt": "WHO meta-analysis odds ratio for SSI with **electric clippers vs razor shaving**?", "options": ["OR 0.51 (nearly halves SSI odds vs razor)", "OR 4.20 (razors far safer)", "No difference ever", "OR 10.0"], "answerIndex": 0, "rationale": "OR 0.51 (95% CI 0.29–0.91); avoid routine hair removal unless needed, never shave with razors.", "sources": [{"citation": "WHO SSI Web Appendix 7 (2018)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q07", "type": "mcq", "testOnly": true, "prompt": "Recommended adult prophylactic **IV cefazolin dose** for a patient weighing **128 kg**?", "options": ["500 mg", "1 g", "3 g (threshold ≥ 120 kg)", "6 g"], "answerIndex": 2, "rationale": "ASHP/IDSA: 2 g up to 120 kg, 3 g at ≥ 120 kg (30–40 mg/kg pediatric).", "sources": [{"citation": "ASHP Therapeutic Guidelines", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q08", "type": "mcq", "testOnly": true, "prompt": "Optimal timing for prophylactic antibiotics in **cesarean delivery** per CDC 2017 / ASHP?", "options": ["Only after uterine closure", "At discharge", "3 days post-op", "Before skin incision (not after cord clamping)"], "answerIndex": 3, "rationale": "Pre-incision dosing lowers maternal infectious morbidity.", "sources": [{"citation": "CDC SSI Guideline 2017", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q09", "type": "mcq", "testOnly": true, "prompt": "Which statement matches **SHC July 2025** guidance on **cefazolin** in a patient with **hives/anaphylaxis (Type I IgE)** to penicillin?", "options": ["Absolutely fatal — never use", "Cefazolin is acceptable in Type I IgE PCN allergy (avoid in severe delayed non-IgE like SJS/TEN/DRESS)", "Use cefazolin double dose", "Switch every patient to oral doxycycline"], "answerIndex": 1, "rationale": "Cefazolin lacks shared R1 side chains with penicillin — interrogate allergy labels!", "sources": [{"citation": "SHC Surgical Prophylaxis Guideline (July 2025)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q10", "type": "mcq", "testOnly": true, "prompt": "Preferred **intraoperative skin antiseptic** class (Category IA, CDC 2017) unless contraindicated?", "options": ["Alcohol-based antiseptic agent", "Plain tap water", "Hydrogen peroxide foam", "Topical neomycin ointment"], "answerIndex": 0, "rationale": "High-quality evidence supports alcohol-based prep (let dry fully before cautery!).", "sources": [{"citation": "CDC SSI Guideline 2017 (rev. Nov 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q11", "type": "mcq", "testOnly": true, "prompt": "Which postoperative wound finding is **NOT** by itself classified as a surgical site infection (StatPearls NBK560533)?", "options": ["Purulent deep fascial drainage", "CT-proven intra-abdominal abscess", "Isolated stitch abscess alone", "Dehiscence w/ positive deep culture"], "answerIndex": 2, "rationale": "Localized stitch abscess, simple cellulitis alone, or infected stab site is excluded from formal SSI counts.", "sources": [{"citation": "StatPearls: Postoperative Wound Infections", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "micro-ssi-prophylaxis-q12", "type": "mcq", "testOnly": true, "prompt": "Estimated share of **SSIs** considered **preventable** with evidence-based bundles (and WHO LMIC upper range)?", "options": ["5% preventable; LMIC 1%", "10% preventable; LMIC 2%", "100% impossible to prevent", "~55% preventable; LMIC up to 23.6% (vs 1.2–5.2% HIC)"], "answerIndex": 3, "rationale": "High-impact prevention focus for Indian surgical wards.", "sources": [{"citation": "APIC/CDC 2017 & WHO Estimates (2026 IJMEDPH)", "badge": "Peer-Reviewed Study", "verified": true}]}
+        {
+          "id": "micro-ssi-prophylaxis-f01",
+          "type": "flashcard",
+          "front": "State the **2 pre-incision timing windows** for surgical prophylaxis (`cefazolin` vs `vancomycin/fluoroquinolones`).",
+          "back": "**Cefazolin (most agents):** within **60 min** before incision.\n**Vancomycin & Fluoroquinolones:** within **120 min (2 hr)** (slower infusion).",
+          "sources": [
+            {
+              "citation": "ASHP / Medaptly SAP Review",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-f02",
+          "type": "flashcard",
+          "front": "List the **4 CDC Surgical Wound Classes (I–IV)** and approximate baseline SSI risk.",
+          "back": "I **Clean:** `< 2%` (no viscus)\nII **Clean-Contaminated:** `< 10%` (controlled entry)\nIII **Contaminated:** `~13–30%` (spill/break/acute non-purulent)\nIV **Dirty/Infected:** `~40%` (pus/perforation/>24h necrotic trauma).",
+          "sources": [
+            {
+              "citation": "CDC Wound Classification / Woundcare.ie",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-s01",
+          "type": "sequence",
+          "prompt": "Order the **SSI prevention workflow** across pre-op → closure for a clean elective adult surgery.",
+          "orderedItems": [
+            "Full-body shower night before w/ soap or antiseptic",
+            "Do NOT shave with razor (clippers day-of ONLY if needed)",
+            "Give weight-based IV cefazolin within 60 min before incision",
+            "Alcohol-based skin prep + normothermia + BG < 200 mg/dL",
+            "Redose at 4 hr / >1,500 mL EBL — then STOP at skin closure"
+          ],
+          "sources": [
+            {
+              "citation": "CDC 2017 / WHO 2018 / ASHP",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-l01",
+          "type": "loadout",
+          "scenario": "126 kg adult undergoing 5-hour clean abdominal wall surgery with 1 subcutaneous drain.",
+          "slots": [
+            {
+              "key": "drug",
+              "label": "Cefazolin Weight-Based Dose",
+              "options": [
+                "Cefazolin 1 g IV",
+                "Cefazolin 2 g IV",
+                "Cefazolin 3 g IV (≥ 120 kg)"
+              ]
+            },
+            {
+              "key": "timing",
+              "label": "Timing & Redose Rule",
+              "options": [
+                "Within 60 min before incision; redose at 4 hr",
+                "Give after skin closure only",
+                "Redose every 12 hr"
+              ]
+            },
+            {
+              "key": "stop",
+              "label": "Post-Op Prophylaxis Duration",
+              "options": [
+                "Continue 7 d until drain out",
+                "Stop after skin closure (even with drain)",
+                "Oral for 14 d"
+              ]
+            }
+          ],
+          "answerMap": {
+            "drug": "Cefazolin 3 g IV (≥ 120 kg)",
+            "timing": "Within 60 min before incision; redose at 4 hr",
+            "stop": "Stop after skin closure (even with drain)"
+          },
+          "rationale": "Exact ASHP + CDC 2017 guideline compliance.",
+          "sources": [
+            {
+              "citation": "ASHP / CDC 2017",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Pre-incision infusion window specifically required for **vancomycin** or **fluoroquinolones** (slower infusion)?",
+          "options": [
+            "Within 5 minutes",
+            "Within 120 minutes (2 hours) before incision",
+            "After skin closure",
+            "At 24 hr post-op"
+          ],
+          "answerIndex": 1,
+          "rationale": "Standard agents use 60 min; vancomycin and fluoroquinolones need 120 min to finish infusion prior to cut.",
+          "sources": [
+            {
+              "citation": "ASHP / SAP Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which **two intra-operative triggers** prompt **re-dosing IV cefazolin** during surgery?",
+          "options": [
+            "BMI > 20 or age > 30",
+            "Skin closure alone",
+            "4 hours from pre-op dose (2 half-lives) OR blood loss > 1,500 mL",
+            "Any urine output > 50 mL/hr"
+          ],
+          "answerIndex": 2,
+          "rationale": "Maintains therapeutic tissue concentration during long or bloody operations.",
+          "sources": [
+            {
+              "citation": "ASHP Therapeutic Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Perioperative **blood glucose target** recommended by **CDC 2017 (Category IA)** for **BOTH diabetic and non-diabetic** patients?",
+          "options": [
+            "< 200 mg/dL (≤ 200 mg/dL)",
+            "< 400 mg/dL",
+            "60–80 mg/dL",
+            "Only treat diabetic patients > 350"
+          ],
+          "answerIndex": 0,
+          "rationale": "Applies equally to patients with and without diabetes; tighter targets (<200) lack CDC rec.",
+          "sources": [
+            {
+              "citation": "CDC SSI Guideline 2017 (rev. Nov 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "A perforated colon with gross fecal peritonitis (or old devitalized trauma >24 hr) belongs to which **CDC wound class** (~40% SSI risk)?",
+          "options": [
+            "Class I Clean",
+            "Class II Clean-Contaminated",
+            "Class III Contaminated",
+            "Class IV Dirty / Infected"
+          ],
+          "answerIndex": 3,
+          "rationale": "Perforated viscera, purulent tissue, and necrotic old trauma are Class IV.",
+          "sources": [
+            {
+              "citation": "StatPearls NBK560533 / Woundcare.ie",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "CDC 2017 rule on continuing **parenteral prophylactic antibiotics** after incision closure when a **clean surgical drain** is left in place?",
+          "options": [
+            "Continue 72 hr routinely",
+            "Do NOT administer additional prophylactic doses after closure (even w/ drains)",
+            "Continue until drain removed (even 10 days)",
+            "Switch to oral for 2 wk"
+          ],
+          "answerIndex": 1,
+          "rationale": "Pooled 52 RCTs (19,273 pts) confirm continuing post-closure adds toxicity/resistance with zero SSI gain.",
+          "sources": [
+            {
+              "citation": "CDC SSI Guideline 2017 (rev. Nov 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "WHO meta-analysis odds ratio for SSI with **electric clippers vs razor shaving**?",
+          "options": [
+            "OR 0.51 (nearly halves SSI odds vs razor)",
+            "OR 4.20 (razors far safer)",
+            "No difference ever",
+            "OR 10.0"
+          ],
+          "answerIndex": 0,
+          "rationale": "OR 0.51 (95% CI 0.29–0.91); avoid routine hair removal unless needed, never shave with razors.",
+          "sources": [
+            {
+              "citation": "WHO SSI Web Appendix 7 (2018)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Recommended adult prophylactic **IV cefazolin dose** for a patient weighing **128 kg**?",
+          "options": [
+            "500 mg",
+            "1 g",
+            "3 g (threshold ≥ 120 kg)",
+            "6 g"
+          ],
+          "answerIndex": 2,
+          "rationale": "ASHP/IDSA: 2 g up to 120 kg, 3 g at ≥ 120 kg (30–40 mg/kg pediatric).",
+          "sources": [
+            {
+              "citation": "ASHP Therapeutic Guidelines",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Optimal timing for prophylactic antibiotics in **cesarean delivery** per CDC 2017 / ASHP?",
+          "options": [
+            "Only after uterine closure",
+            "At discharge",
+            "3 days post-op",
+            "Before skin incision (not after cord clamping)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Pre-incision dosing lowers maternal infectious morbidity.",
+          "sources": [
+            {
+              "citation": "CDC SSI Guideline 2017",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which statement matches **SHC July 2025** guidance on **cefazolin** in a patient with **hives/anaphylaxis (Type I IgE)** to penicillin?",
+          "options": [
+            "Absolutely fatal — never use",
+            "Cefazolin is acceptable in Type I IgE PCN allergy (avoid in severe delayed non-IgE like SJS/TEN/DRESS)",
+            "Use cefazolin double dose",
+            "Switch every patient to oral doxycycline"
+          ],
+          "answerIndex": 1,
+          "rationale": "Cefazolin lacks shared R1 side chains with penicillin — interrogate allergy labels!",
+          "sources": [
+            {
+              "citation": "SHC Surgical Prophylaxis Guideline (July 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Preferred **intraoperative skin antiseptic** class (Category IA, CDC 2017) unless contraindicated?",
+          "options": [
+            "Alcohol-based antiseptic agent",
+            "Plain tap water",
+            "Hydrogen peroxide foam",
+            "Topical neomycin ointment"
+          ],
+          "answerIndex": 0,
+          "rationale": "High-quality evidence supports alcohol-based prep (let dry fully before cautery!).",
+          "sources": [
+            {
+              "citation": "CDC SSI Guideline 2017 (rev. Nov 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which postoperative wound finding is **NOT** by itself classified as a surgical site infection (StatPearls NBK560533)?",
+          "options": [
+            "Purulent deep fascial drainage",
+            "CT-proven intra-abdominal abscess",
+            "Isolated stitch abscess alone",
+            "Dehiscence w/ positive deep culture"
+          ],
+          "answerIndex": 2,
+          "rationale": "Localized stitch abscess, simple cellulitis alone, or infected stab site is excluded from formal SSI counts.",
+          "sources": [
+            {
+              "citation": "StatPearls: Postoperative Wound Infections",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "micro-ssi-prophylaxis-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Estimated share of **SSIs** considered **preventable** with evidence-based bundles (and WHO LMIC upper range)?",
+          "options": [
+            "5% preventable; LMIC 1%",
+            "10% preventable; LMIC 2%",
+            "100% impossible to prevent",
+            "~55% preventable; LMIC up to 23.6% (vs 1.2–5.2% HIC)"
+          ],
+          "answerIndex": 3,
+          "rationale": "High-impact prevention focus for Indian surgical wards.",
+          "sources": [
+            {
+              "citation": "APIC/CDC 2017 & WHO Estimates (2026 IJMEDPH)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["micro-ssi-prophylaxis-q01","micro-ssi-prophylaxis-q02","micro-ssi-prophylaxis-q03","micro-ssi-prophylaxis-q04","micro-ssi-prophylaxis-q05","micro-ssi-prophylaxis-q06","micro-ssi-prophylaxis-q07","micro-ssi-prophylaxis-q08","micro-ssi-prophylaxis-q09","micro-ssi-prophylaxis-q10","micro-ssi-prophylaxis-q11","micro-ssi-prophylaxis-q12"],
+      "testPoolIds": [
+        "micro-ssi-prophylaxis-q01",
+        "micro-ssi-prophylaxis-q02",
+        "micro-ssi-prophylaxis-q03",
+        "micro-ssi-prophylaxis-q04",
+        "micro-ssi-prophylaxis-q05",
+        "micro-ssi-prophylaxis-q06",
+        "micro-ssi-prophylaxis-q07",
+        "micro-ssi-prophylaxis-q08",
+        "micro-ssi-prophylaxis-q09",
+        "micro-ssi-prophylaxis-q10",
+        "micro-ssi-prophylaxis-q11",
+        "micro-ssi-prophylaxis-q12"
+      ],
       "phrases": [
-        {"intent": "Ask about any drug or antibiotic allergy", "lang": "Bengali", "native": "কোনো ওষুধে আপনার অ্যালার্জি আছে?", "romanized": "Kono oshudhe apnar allergy achhe?", "en": "Do you have an allergy to any medicine?", "region": "WB"},
-        {"intent": "Ask about any drug allergy", "lang": "Assamese", "native": "কোনো দৰৱত আপোনাৰ এলাৰ্জি আছে নেকি?", "romanized": "Kono dorobot apunar allergy ase neki?", "en": "Do you have an allergy to any medicine?", "region": "AS"}
+        {
+          "intent": "Ask about any drug or antibiotic allergy",
+          "lang": "Bengali",
+          "native": "কোনো ওষুধে আপনার অ্যালার্জি আছে?",
+          "romanized": "Kono oshudhe apnar allergy achhe?",
+          "en": "Do you have an allergy to any medicine?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask about any drug allergy",
+          "lang": "Assamese",
+          "native": "কোনো দৰৱত আপোনাৰ এলাৰ্জি আছে নেকি?",
+          "romanized": "Kono dorobot apunar allergy ase neki?",
+          "en": "Do you have an allergy to any medicine?",
+          "region": "AS"
+        }
       ],
-      "cheatCard": {"quickRefs": ["Cefazolin 2g (<120kg) / 3g (≥120kg) | <60m (Vanc/FQ <120m) | Redose 4h / >1.5L | STOP at closure", "CDC 2017: BG <200 ALL pts | Normothermia | Alcohol prep | Clippers not razor"]}
+      "cheatCard": {
+        "quickRefs": [
+          "Cefazolin 2g (<120kg) / 3g (≥120kg) | <60m (Vanc/FQ <120m) | Redose 4h / >1.5L | STOP at closure",
+          "CDC 2017: BG <200 ALL pts | Normothermia | Alcohol prep | Clippers not razor"
+        ]
+      }
     },
     {
       "id": "rad-acute-abdomen",
@@ -377,7 +1799,9 @@
       "subject": "Radiology",
       "wing": "Tier 2",
       "priority": "P2",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 20,
       "briefing": [
         {
@@ -386,20 +1810,74 @@
           "body": "Request an **erect chest X-ray (CXR)** first-line when bowel perforation is suspected — as little as **`~1 mL`** of free intraperitoneal gas collects beneath the diaphragm (**note:** post-laparoscopy CO2 insufflation looks **identical**!).",
           "svgId": "svg-rad-abdomen",
           "table": {
-            "headers": ["Sign / Rule", "Plain-Film Appearance / Meaning"],
+            "headers": [
+              "Sign / Rule",
+              "Plain-Film Appearance / Meaning"
+            ],
             "rows": [
-              ["3-6-9 Bowel Rule", "Upper normal diameters: **Small bowel 3 cm** (central, **valvulae conniventes** cross *full* lumen) · **Colon 6 cm** (peripheral, **haustra** *partial*, mottled stool) · **Cecum 9 cm**."],
-              ["Rigler's (Double-Wall)", "Gas inside AND outside bowel wall makes **both sides** sharply visible (free air on supine AXR)."],
-              ["Falciform / Football / Cupola", "**Falciform:** vertical linear ligament outlined. **Football:** large oval gas outlining supine abdomen. **Cupola:** gas arch under central tendon of diaphragm on supine film (sole sign in 3/6 cases!)."],
-              ["Doge's Cap / Inverted V / Triangle", "**Doge's cap:** Morison's pouch triangle. **Inverted V:** lateral umbilical ligaments. **Telltale triangle:** pocket between 3 loops."],
-              ["Pseudopneumoperitoneum", "**Chilaiditi syndrome** (colon interposed under right diaphragm!), basal linear atelectasis, subdiaphragmatic fat, diaphragmatic undulations, skin folds."]
+              [
+                "3-6-9 Bowel Rule",
+                "Upper normal diameters: **Small bowel 3 cm** (central, **valvulae conniventes** cross *full* lumen) · **Colon 6 cm** (peripheral, **haustra** *partial*, mottled stool) · **Cecum 9 cm**."
+              ],
+              [
+                "Rigler's (Double-Wall)",
+                "Gas inside AND outside bowel wall makes **both sides** sharply visible (free air on supine AXR)."
+              ],
+              [
+                "Falciform / Football / Cupola",
+                "**Falciform:** vertical linear ligament outlined. **Football:** large oval gas outlining supine abdomen. **Cupola:** gas arch under central tendon of diaphragm on supine film (sole sign in 3/6 cases!)."
+              ],
+              [
+                "Doge's Cap / Inverted V / Triangle",
+                "**Doge's cap:** Morison's pouch triangle. **Inverted V:** lateral umbilical ligaments. **Telltale triangle:** pocket between 3 loops."
+              ],
+              [
+                "Pseudopneumoperitoneum",
+                "**Chilaiditi syndrome** (colon interposed under right diaphragm!), basal linear atelectasis, subdiaphragmatic fat, diaphragmatic undulations, skin folds."
+              ]
             ]
           },
-          "qualifiers": ["Small free air can still be missed on plain radiography — CT abdomen/pelvis is far more sensitive when diagnostic doubt persists."],
+          "qualifiers": [
+            "Small free air can still be missed on plain radiography — CT abdomen/pelvis is far more sensitive when diagnostic doubt persists."
+          ],
           "seniorTrap": "Calling **Chilaiditi sign** (visible haustra inside gas under the right hemidiaphragm!) a perforated duodenal ulcer leads to a **completely unnecessary laparotomy**.",
           "sources": [
-            {"citation": "Radiology Masterclass (Bowel Gas & Free Air) & EPOS ECR 2024", "badge": "Textbook", "verified": true},
-            {"citation": "Sureka et al. ILBS New Delhi (PMC4535122) & Mindelzun Cupola Sign (PMID 3743953)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "Radiology Masterclass (Bowel Gas & Free Air) & EPOS ECR 2024",
+              "badge": "Textbook",
+              "verified": true
+            },
+            {
+              "citation": "Sureka et al. ILBS New Delhi (PMC4535122) & Mindelzun Cupola Sign (PMID 3743953)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/pneumoperitoneum_cxr.webp",
+              "alt": "Upright chest radiograph showing pneumoperitoneum (free air under the right hemidiaphragm)",
+              "sourceName": "Wikimedia Commons (Clinical_Cases)",
+              "license": "CC BY-SA 2.5",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Pneumoperitoneum_modification.jpg",
+              "preserveUncropped": true
+            },
+            {
+              "src": "./images/sbo_upright_axr.webp",
+              "alt": "Upright abdominal X-ray demonstrating dilated small bowel loops with multiple air-fluid levels",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Upright_X-ray_demonstrating_small_bowel_obstruction.jpg",
+              "preserveUncropped": true
+            },
+            {
+              "src": "./images/sigmoid_volvulus_axr.webp",
+              "alt": "Abdominal radiograph showing sigmoid volvulus with dilated inverted-U colon (coffee bean sign)",
+              "sourceName": "Wikimedia Commons (Mont4nha)",
+              "license": "CC0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Sigmoidvolvulus.jpg",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -407,18 +1885,39 @@
           "title": "ACR-NKF Iodinated Contrast & Gadolinium Safety",
           "body": "Older observational studies overstated contrast-induced AKI (**'renalism'**). Do **NOT** delay or withhold a clinically vital, life-saving contrast CT solely over mild-to-moderate CKD.",
           "table": {
-            "headers": ["eGFR (mL/min/1.73 m²)", "ACR-NKF IV Iodinated Contrast Action"],
+            "headers": [
+              "eGFR (mL/min/1.73 m²)",
+              "ACR-NKF IV Iodinated Contrast Action"
+            ],
             "rows": [
-              ["≥ 45 (G1–G3a)", "No special preparation needed."],
-              ["30–44 (G3b)", "0.9% NS prophylaxis optional / clinician discretion (recent trial eGFR 30–59 showed similar AKI + **higher HF risk** w/ excess saline!)."],
-              ["< 30 (G4–G5, non-dialysis)", "**0.9% NS prophylaxis indicated** if no equal non-contrast alternative; use smallest diagnostic volume; weigh benefits/risks."],
-              ["Solitary Kidney / MRI Gd", "**Solitary kidney alone ≠ independent risk factor.** **Group II gadolinium MRI** carries minimal NSF risk (**0–0.07%**) even at eGFR `< 30`!"]
+              [
+                "≥ 45 (G1–G3a)",
+                "No special preparation needed."
+              ],
+              [
+                "30–44 (G3b)",
+                "0.9% NS prophylaxis optional / clinician discretion (recent trial eGFR 30–59 showed similar AKI + **higher HF risk** w/ excess saline!)."
+              ],
+              [
+                "< 30 (G4–G5, non-dialysis)",
+                "**0.9% NS prophylaxis indicated** if no equal non-contrast alternative; use smallest diagnostic volume; weigh benefits/risks."
+              ],
+              [
+                "Solitary Kidney / MRI Gd",
+                "**Solitary kidney alone ≠ independent risk factor.** **Group II gadolinium MRI** carries minimal NSF risk (**0–0.07%**) even at eGFR `< 30`!"
+              ]
             ]
           },
-          "qualifiers": ["Arterial-phase first-pass renal angiography carries distinct risk vs routine IV CT. Screen renal function selectively (known CKD / acute illness); manage metformin at eGFR 30–59 case-by-case per hospital radiology SOP."],
+          "qualifiers": [
+            "Arterial-phase first-pass renal angiography carries distinct risk vs routine IV CT. Screen renal function selectively (known CKD / acute illness); manage metformin at eGFR 30–59 case-by-case per hospital radiology SOP."
+          ],
           "seniorTrap": "Refusing IV contrast in a septic patient with suspected **mesenteric ischemia** solely because serum Cr bumped slightly from dehydration misses dead bowel while delaying care.",
           "sources": [
-            {"citation": "ACR Manual on Contrast Media / ACR-NKF Consensus (ACC July 2025 & ContrastConnect July 2026)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "ACR Manual on Contrast Media / ACR-NKF Consensus (ACC July 2025 & ContrastConnect July 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -431,24 +1930,73 @@
             "n1": {
               "vitals": "71M | Mild cough, soft painless abdomen | Haustral gas crescent under right diaphragm",
               "prompt": "Intern spots gas under the right hemidiaphragm and books an emergent laparotomy for 'perforated DU' without checking vitals or looking for haustra.",
-              "meters": {"stability": 85, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 85,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Spot haustral folds + soft abdomen = suspect Chilaiditi sign/pseudopneumoperitoneum; verify w/ CT before cutting!", "nextNode": "n2", "delta": {"stability": 10, "trust": 25, "clockMin": 5}, "hint": "Always look for haustra & examine the patient before declaring a perforation!"},
-                {"label": "Wheel soft painless patient straight to OT for emergency midline laparotomy", "nextNode": "n1_bad", "delta": {"stability": -30, "trust": -35, "clockMin": 15}, "hint": "Unnecessary negative laparotomy in a 71-year-old!"}
+                {
+                  "label": "Spot haustral folds + soft abdomen = suspect Chilaiditi sign/pseudopneumoperitoneum; verify w/ CT before cutting!",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 25,
+                    "clockMin": 5
+                  },
+                  "hint": "Always look for haustra & examine the patient before declaring a perforation!"
+                },
+                {
+                  "label": "Wheel soft painless patient straight to OT for emergency midline laparotomy",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -30,
+                    "trust": -35,
+                    "clockMin": 15
+                  },
+                  "hint": "Unnecessary negative laparotomy in a 71-year-old!"
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Senior spots colonic haustra under the diaphragm & stops OT booking — examine first, image smart.",
               "choices": [
-                {"label": "Confirm Chilaiditi sign clinically/CT; cancel unnecessary laparotomy", "nextNode": "n2", "delta": {"stability": 10, "trust": 5, "clockMin": 5}, "hint": "Pseudopneumoperitoneum spares the patient an avoidable laparotomy."}
+                {
+                  "label": "Confirm Chilaiditi sign clinically/CT; cancel unnecessary laparotomy",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 10,
+                    "trust": 5,
+                    "clockMin": 5
+                  },
+                  "hint": "Pseudopneumoperitoneum spares the patient an avoidable laparotomy."
+                }
               ]
             },
             "n2": {
               "vitals": "64F | Sudden severe abdominal pain | AF | eGFR 49 | Lactate 4.2",
               "prompt": "Radiology desk hesitates over IV contrast for CT angiogram ('eGFR is 49!'). Your call?",
               "choices": [
-                {"label": "Proceed immediately — ACR-NKF requires NO special prep at eGFR ≥45; vital CT beats 'renalism'!", "nextNode": "n3", "delta": {"stability": 20, "trust": 25, "clockMin": 3}, "hint": "Mesenteric ischemia kills fast; ACR-NKF gives green light ≥45 without delaying for saline."},
-                {"label": "Cancel IV contrast permanently and wait 3 days for non-contrast scan", "nextNode": "n3_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 60}, "hint": "Non-contrast CT misses SMA occlusion while bowel infarcts!"}
+                {
+                  "label": "Proceed immediately — ACR-NKF requires NO special prep at eGFR ≥45; vital CT beats 'renalism'!",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Mesenteric ischemia kills fast; ACR-NKF gives green light ≥45 without delaying for saline."
+                },
+                {
+                  "label": "Cancel IV contrast permanently and wait 3 days for non-contrast scan",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -35,
+                    "clockMin": 60
+                  },
+                  "hint": "Non-contrast CT misses SMA occlusion while bowel infarcts!"
+                }
               ]
             },
             "n3_fail": {
@@ -462,30 +2010,382 @@
               "debrief": "Check haustra/post-lap CO2 before cutting free air; ACR-NKF: ≥45 no prep, <30 NS prophylaxis."
             }
           },
-          "sources": [{"citation": "PMC4535122 & ACR-NKF Contrast Guidelines (2025–2026)", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "PMC4535122 & ACR-NKF Contrast Guidelines (2025–2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "rad-acute-abdomen-f01", "type": "flashcard", "front": "State the **3-6-9 rule** and the fold difference between **small bowel** and **colon** on plain AXR.", "back": "**3 cm** small bowel (central, **valvulae conniventes** cross *full* width)\n**6 cm** colon (peripheral, **haustra** *partial*, mottled stool)\n**9 cm** cecum.", "sources": [{"citation": "Radiology Masterclass / EPOS ECR 2024", "badge": "Textbook", "verified": true}]},
-        {"id": "rad-acute-abdomen-f02", "type": "flashcard", "front": "Name **4 supine AXR signs** of pneumoperitoneum (plus the **classic mimic** under right diaphragm).", "back": "**Rigler's** (double wall) · **Cupola** · **Football** · **Falciform ligament** *(also Doge's cap, Inverted V, Telltale triangle)*.\n**Mimic:** **Chilaiditi syndrome** (colon under right diaphragm) + post-laparoscopy CO2.", "sources": [{"citation": "PMC4535122 / PMID 3743953", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "rad-acute-abdomen-s01", "type": "sequence", "prompt": "Order your systematic plain-film review for **suspected bowel perforation / obstruction**.", "orderedItems": ["Verify patient identity, date, erect vs supine marker & recent laparoscopy history", "Check erect CXR beneath both hemidiaphragms for crescent free air (~1 mL)", "Scan supine AXR for Rigler's, Cupola, Football, Falciform & exclude Chilaiditi haustra", "Measure loops using 3-6-9 rule (central valvulae vs peripheral haustra)", "Decide IV-contrast CT (no prep needed if eGFR ≥45; NS prophylaxis if <30)"], "sources": [{"citation": "Radiology Masterclass / ACR-NKF", "badge": "Textbook", "verified": true}]},
-        {"id": "rad-acute-abdomen-l01", "type": "loadout", "scenario": "Suspected perforated ulcer / obstruction workup in a patient with eGFR 52 mL/min/1.73m².", "slots": [{"key": "freeair", "label": "Best Plain Film for Free Air", "options": ["Erect CXR (~1 mL gas detectable)", "Supine pelvic X-ray", "Lateral neck X-ray"]}, {"key": "ct", "label": "IV Contrast Decision (eGFR 52)", "options": ["Withhold forever", "Proceed — Group/ACR says no prep needed >=45", "Immediate dialysis required"]}, {"key": "sbo", "label": "Dilated SBO Pattern", "options": ["Central valvulae conniventes, >3 cm", "Peripheral haustra, >15 cm only", "Always inside rectum"]}], "answerMap": {"freeair": "Erect CXR (~1 mL gas detectable)", "ct": "Proceed — Group/ACR says no prep needed >=45", "sbo": "Central valvulae conniventes, >3 cm"}, "rationale": "Erect CXR detects ~1 mL; ACR-NKF needs no prep at eGFR ≥45; SBO dilates central loops >3 cm.", "sources": [{"citation": "Radiology Masterclass / ACR-NKF 2026", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "rad-acute-abdomen-q01", "type": "mcq", "testOnly": false, "prompt": "What upper-normal bowel diameter cutoffs define the **3-6-9 rule** on plain abdominal X-ray?", "options": ["Small bowel 6, colon 9, cecum 12", "Small bowel 3 cm, colon 6 cm, cecum 9 cm", "Small bowel 1, colon 3, cecum 6", "Rectum 3, stomach 6, jejunum 9"], "answerIndex": 1, "rationale": "Standard approximate upper limits of normal.", "sources": [{"citation": "Radiology Masterclass", "badge": "Textbook", "verified": true}]},
-        {"id": "rad-acute-abdomen-q02", "type": "mcq", "testOnly": false, "prompt": "What plain-film finding defines **Rigler's sign** of pneumoperitoneum?", "options": ["Isolated gallstone", "Stool in rectum", "Gas visible on BOTH inner and outer sides of the bowel wall ('double wall')", "Absent psoas shadow"], "answerIndex": 2, "rationale": "Extraluminal free gas outlines the outer serosal margin alongside intraluminal gas.", "sources": [{"citation": "Radiology Masterclass / EPOS 2024", "badge": "Textbook", "verified": true}]},
-        {"id": "rad-acute-abdomen-q03", "type": "mcq", "testOnly": false, "prompt": "Approximately how little **free intraperitoneal air** can a good-quality **erect chest X-ray** detect beneath the diaphragm?", "options": ["As little as ~1 mL", "500 mL minimum", "2 L minimum", "50 mL minimum"], "answerIndex": 0, "rationale": "Erect CXR is much more sensitive than supine AXR for small pneumoperitoneum.", "sources": [{"citation": "Radiology Masterclass", "badge": "Textbook", "verified": true}]},
-        {"id": "rad-acute-abdomen-q04", "type": "mcq", "testOnly": true, "prompt": "Which **pseudopneumoperitoneum mimic** shows **large bowel interposed between liver and right hemidiaphragm** (often with visible haustra)?", "options": ["Cupola sign", "Doge's cap sign", "Rigler's sign", "Chilaiditi syndrome"], "answerIndex": 3, "rationale": "Recognizing colonic haustra avoids an unnecessary laparotomy.", "sources": [{"citation": "ILBS New Delhi (PMC4535122)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "rad-acute-abdomen-q05", "type": "mcq", "testOnly": true, "prompt": "What is the **Cupola sign** on a supine radiograph (Mindelzun & McCort, 1986)?", "options": ["Fecal impaction in sigmoid", "Arcuate free gas trapped under central tendon of diaphragm (seen in 6/100; sole sign in 3)", "Air inside gallbladder wall", "Fluid meniscus in left lung"], "answerIndex": 1, "rationale": "Valuable supine marker when upright films cannot be taken.", "sources": [{"citation": "Mindelzun & McCort (PMID 3743953)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "rad-acute-abdomen-q06", "type": "mcq", "testOnly": true, "prompt": "Which plain-film fold pattern distinguishes **dilated small bowel** from **large bowel**?", "options": ["Haustra always cross full width", "Large bowel has zero folds", "Valvulae conniventes pass across the FULL width of small bowel lumen (central)", "Small bowel contains mottled feces peripherally"], "answerIndex": 2, "rationale": "Colon sits peripherally with partial haustral indentations.", "sources": [{"citation": "Radiology Masterclass / EPOS 2024", "badge": "Textbook", "verified": true}]},
-        {"id": "rad-acute-abdomen-q07", "type": "mcq", "testOnly": true, "prompt": "Under **ACR-NKF** IV iodinated contrast guidelines, when is **0.9% normal saline prophylaxis** clearly indicated (and is a **solitary kidney** an independent risk factor)?", "options": ["eGFR < 30 (non-dialysis); solitary kidney alone is NOT an independent risk factor", "Every eGFR < 90; solitary kidney bans contrast", "Only after 5 scans", "Always give mannitol instead"], "answerIndex": 0, "rationale": "eGFR ≥45 needs no prep; eGFR 30–44 is discretionary/individualized.", "sources": [{"citation": "ACR-NKF Consensus (ContrastConnect July 2026)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "rad-acute-abdomen-q08", "type": "mcq", "testOnly": true, "prompt": "Estimated **nephrogenic systemic fibrosis (NSF)** risk of modern **Group II gadolinium MRI** contrast even at **eGFR < 30** (ACC July 2025)?", "options": ["50%", "25%", "10%", "0%–0.07% (rarely withhold needed MRI)"], "answerIndex": 3, "rationale": "Older linear agents drove historical NSF cases; Group II agents carry minimal risk.", "sources": [{"citation": "ACC Contrast Review (July 2025)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "rad-acute-abdomen-q09", "type": "mcq", "testOnly": true, "prompt": "Massive free intraperitoneal gas outlining the oval peritoneal cavity on a **supine abdominal X-ray** is called the:", "options": ["Apple core sign", "Football sign", "String sign", "Target sign"], "answerIndex": 1, "rationale": "Common in massive perforation (often paired with Rigler's/falciform sign).", "sources": [{"citation": "Radiology Masterclass / EPOS 2024", "badge": "Textbook", "verified": true}]},
-        {"id": "rad-acute-abdomen-q10", "type": "mcq", "testOnly": true, "prompt": "Which supine pneumoperitoneum sign represents a **triangular gas pocket in Morison's pouch** (and which outlines the **lateral umbilical ligaments**)?", "options": ["Cupola / Football", "Target / Apple core", "Doge's cap sign / Inverted V sign", "Double bubble / Bird's beak"], "answerIndex": 2, "rationale": "Classic named supine free-air signs reviewed by Sureka et al. (ILBS).", "sources": [{"citation": "ILBS New Delhi (PMC4535122)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "rad-acute-abdomen-q11", "type": "mcq", "testOnly": true, "prompt": "Patient 24 hr after **routine laparoscopic cholecystectomy** has a thin crescent of air under the right diaphragm on erect CXR, soft abdomen, normal vitals. Why check operative history first?", "options": ["Post-laparoscopy CO2 insufflation looks IDENTICAL to bowel perforation on CXR", "Air always equals stomach tear", "CXR cannot see CO2", "Proves cholecystitis returned"], "answerIndex": 0, "rationale": "Residual benign CO2 pneumoperitoneum mimics perforation radiographically — correlate clinically!", "sources": [{"citation": "Radiology Masterclass", "badge": "Textbook", "verified": true}]},
-        {"id": "rad-acute-abdomen-q12", "type": "mcq", "testOnly": true, "prompt": "What did a recent randomized trial cited by **ACC (July 2025)** find for **saline prophylaxis in eGFR 30–59** patients receiving IV contrast?", "options": ["100% eliminated AKI", "Made contrast radioactive", "Cut hospital stay by 10 days", "Similar AKI rates with increased risk of heart failure"], "answerIndex": 3, "rationale": "Reason not to flood every borderline-CKD/cardiac patient blindly.", "sources": [{"citation": "ACC Contrast Review (July 2025)", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "rad-acute-abdomen-f01",
+          "type": "flashcard",
+          "front": "State the **3-6-9 rule** and the fold difference between **small bowel** and **colon** on plain AXR.",
+          "back": "**3 cm** small bowel (central, **valvulae conniventes** cross *full* width)\n**6 cm** colon (peripheral, **haustra** *partial*, mottled stool)\n**9 cm** cecum.",
+          "sources": [
+            {
+              "citation": "Radiology Masterclass / EPOS ECR 2024",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-f02",
+          "type": "flashcard",
+          "front": "Name **4 supine AXR signs** of pneumoperitoneum (plus the **classic mimic** under right diaphragm).",
+          "back": "**Rigler's** (double wall) · **Cupola** · **Football** · **Falciform ligament** *(also Doge's cap, Inverted V, Telltale triangle)*.\n**Mimic:** **Chilaiditi syndrome** (colon under right diaphragm) + post-laparoscopy CO2.",
+          "sources": [
+            {
+              "citation": "PMC4535122 / PMID 3743953",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-s01",
+          "type": "sequence",
+          "prompt": "Order your systematic plain-film review for **suspected bowel perforation / obstruction**.",
+          "orderedItems": [
+            "Verify patient identity, date, erect vs supine marker & recent laparoscopy history",
+            "Check erect CXR beneath both hemidiaphragms for crescent free air (~1 mL)",
+            "Scan supine AXR for Rigler's, Cupola, Football, Falciform & exclude Chilaiditi haustra",
+            "Measure loops using 3-6-9 rule (central valvulae vs peripheral haustra)",
+            "Decide IV-contrast CT (no prep needed if eGFR ≥45; NS prophylaxis if <30)"
+          ],
+          "sources": [
+            {
+              "citation": "Radiology Masterclass / ACR-NKF",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-l01",
+          "type": "loadout",
+          "scenario": "Suspected perforated ulcer / obstruction workup in a patient with eGFR 52 mL/min/1.73m².",
+          "slots": [
+            {
+              "key": "freeair",
+              "label": "Best Plain Film for Free Air",
+              "options": [
+                "Erect CXR (~1 mL gas detectable)",
+                "Supine pelvic X-ray",
+                "Lateral neck X-ray"
+              ]
+            },
+            {
+              "key": "ct",
+              "label": "IV Contrast Decision (eGFR 52)",
+              "options": [
+                "Withhold forever",
+                "Proceed — Group/ACR says no prep needed >=45",
+                "Immediate dialysis required"
+              ]
+            },
+            {
+              "key": "sbo",
+              "label": "Dilated SBO Pattern",
+              "options": [
+                "Central valvulae conniventes, >3 cm",
+                "Peripheral haustra, >15 cm only",
+                "Always inside rectum"
+              ]
+            }
+          ],
+          "answerMap": {
+            "freeair": "Erect CXR (~1 mL gas detectable)",
+            "ct": "Proceed — Group/ACR says no prep needed >=45",
+            "sbo": "Central valvulae conniventes, >3 cm"
+          },
+          "rationale": "Erect CXR detects ~1 mL; ACR-NKF needs no prep at eGFR ≥45; SBO dilates central loops >3 cm.",
+          "sources": [
+            {
+              "citation": "Radiology Masterclass / ACR-NKF 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "What upper-normal bowel diameter cutoffs define the **3-6-9 rule** on plain abdominal X-ray?",
+          "options": [
+            "Small bowel 6, colon 9, cecum 12",
+            "Small bowel 3 cm, colon 6 cm, cecum 9 cm",
+            "Small bowel 1, colon 3, cecum 6",
+            "Rectum 3, stomach 6, jejunum 9"
+          ],
+          "answerIndex": 1,
+          "rationale": "Standard approximate upper limits of normal.",
+          "sources": [
+            {
+              "citation": "Radiology Masterclass",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "What plain-film finding defines **Rigler's sign** of pneumoperitoneum?",
+          "options": [
+            "Isolated gallstone",
+            "Stool in rectum",
+            "Gas visible on BOTH inner and outer sides of the bowel wall ('double wall')",
+            "Absent psoas shadow"
+          ],
+          "answerIndex": 2,
+          "rationale": "Extraluminal free gas outlines the outer serosal margin alongside intraluminal gas.",
+          "sources": [
+            {
+              "citation": "Radiology Masterclass / EPOS 2024",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Approximately how little **free intraperitoneal air** can a good-quality **erect chest X-ray** detect beneath the diaphragm?",
+          "options": [
+            "As little as ~1 mL",
+            "500 mL minimum",
+            "2 L minimum",
+            "50 mL minimum"
+          ],
+          "answerIndex": 0,
+          "rationale": "Erect CXR is much more sensitive than supine AXR for small pneumoperitoneum.",
+          "sources": [
+            {
+              "citation": "Radiology Masterclass",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **pseudopneumoperitoneum mimic** shows **large bowel interposed between liver and right hemidiaphragm** (often with visible haustra)?",
+          "options": [
+            "Cupola sign",
+            "Doge's cap sign",
+            "Rigler's sign",
+            "Chilaiditi syndrome"
+          ],
+          "answerIndex": 3,
+          "rationale": "Recognizing colonic haustra avoids an unnecessary laparotomy.",
+          "sources": [
+            {
+              "citation": "ILBS New Delhi (PMC4535122)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What is the **Cupola sign** on a supine radiograph (Mindelzun & McCort, 1986)?",
+          "options": [
+            "Fecal impaction in sigmoid",
+            "Arcuate free gas trapped under central tendon of diaphragm (seen in 6/100; sole sign in 3)",
+            "Air inside gallbladder wall",
+            "Fluid meniscus in left lung"
+          ],
+          "answerIndex": 1,
+          "rationale": "Valuable supine marker when upright films cannot be taken.",
+          "sources": [
+            {
+              "citation": "Mindelzun & McCort (PMID 3743953)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which plain-film fold pattern distinguishes **dilated small bowel** from **large bowel**?",
+          "options": [
+            "Haustra always cross full width",
+            "Large bowel has zero folds",
+            "Valvulae conniventes pass across the FULL width of small bowel lumen (central)",
+            "Small bowel contains mottled feces peripherally"
+          ],
+          "answerIndex": 2,
+          "rationale": "Colon sits peripherally with partial haustral indentations.",
+          "sources": [
+            {
+              "citation": "Radiology Masterclass / EPOS 2024",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Under **ACR-NKF** IV iodinated contrast guidelines, when is **0.9% normal saline prophylaxis** clearly indicated (and is a **solitary kidney** an independent risk factor)?",
+          "options": [
+            "eGFR < 30 (non-dialysis); solitary kidney alone is NOT an independent risk factor",
+            "Every eGFR < 90; solitary kidney bans contrast",
+            "Only after 5 scans",
+            "Always give mannitol instead"
+          ],
+          "answerIndex": 0,
+          "rationale": "eGFR ≥45 needs no prep; eGFR 30–44 is discretionary/individualized.",
+          "sources": [
+            {
+              "citation": "ACR-NKF Consensus (ContrastConnect July 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Estimated **nephrogenic systemic fibrosis (NSF)** risk of modern **Group II gadolinium MRI** contrast even at **eGFR < 30** (ACC July 2025)?",
+          "options": [
+            "50%",
+            "25%",
+            "10%",
+            "0%–0.07% (rarely withhold needed MRI)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Older linear agents drove historical NSF cases; Group II agents carry minimal risk.",
+          "sources": [
+            {
+              "citation": "ACC Contrast Review (July 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Massive free intraperitoneal gas outlining the oval peritoneal cavity on a **supine abdominal X-ray** is called the:",
+          "options": [
+            "Apple core sign",
+            "Football sign",
+            "String sign",
+            "Target sign"
+          ],
+          "answerIndex": 1,
+          "rationale": "Common in massive perforation (often paired with Rigler's/falciform sign).",
+          "sources": [
+            {
+              "citation": "Radiology Masterclass / EPOS 2024",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which supine pneumoperitoneum sign represents a **triangular gas pocket in Morison's pouch** (and which outlines the **lateral umbilical ligaments**)?",
+          "options": [
+            "Cupola / Football",
+            "Target / Apple core",
+            "Doge's cap sign / Inverted V sign",
+            "Double bubble / Bird's beak"
+          ],
+          "answerIndex": 2,
+          "rationale": "Classic named supine free-air signs reviewed by Sureka et al. (ILBS).",
+          "sources": [
+            {
+              "citation": "ILBS New Delhi (PMC4535122)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Patient 24 hr after **routine laparoscopic cholecystectomy** has a thin crescent of air under the right diaphragm on erect CXR, soft abdomen, normal vitals. Why check operative history first?",
+          "options": [
+            "Post-laparoscopy CO2 insufflation looks IDENTICAL to bowel perforation on CXR",
+            "Air always equals stomach tear",
+            "CXR cannot see CO2",
+            "Proves cholecystitis returned"
+          ],
+          "answerIndex": 0,
+          "rationale": "Residual benign CO2 pneumoperitoneum mimics perforation radiographically — correlate clinically!",
+          "sources": [
+            {
+              "citation": "Radiology Masterclass",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "rad-acute-abdomen-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What did a recent randomized trial cited by **ACC (July 2025)** find for **saline prophylaxis in eGFR 30–59** patients receiving IV contrast?",
+          "options": [
+            "100% eliminated AKI",
+            "Made contrast radioactive",
+            "Cut hospital stay by 10 days",
+            "Similar AKI rates with increased risk of heart failure"
+          ],
+          "answerIndex": 3,
+          "rationale": "Reason not to flood every borderline-CKD/cardiac patient blindly.",
+          "sources": [
+            {
+              "citation": "ACC Contrast Review (July 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["rad-acute-abdomen-q01","rad-acute-abdomen-q02","rad-acute-abdomen-q03","rad-acute-abdomen-q04","rad-acute-abdomen-q05","rad-acute-abdomen-q06","rad-acute-abdomen-q07","rad-acute-abdomen-q08","rad-acute-abdomen-q09","rad-acute-abdomen-q10","rad-acute-abdomen-q11","rad-acute-abdomen-q12"],
+      "testPoolIds": [
+        "rad-acute-abdomen-q01",
+        "rad-acute-abdomen-q02",
+        "rad-acute-abdomen-q03",
+        "rad-acute-abdomen-q04",
+        "rad-acute-abdomen-q05",
+        "rad-acute-abdomen-q06",
+        "rad-acute-abdomen-q07",
+        "rad-acute-abdomen-q08",
+        "rad-acute-abdomen-q09",
+        "rad-acute-abdomen-q10",
+        "rad-acute-abdomen-q11",
+        "rad-acute-abdomen-q12"
+      ],
       "phrases": [],
-      "cheatCard": {"quickRefs": ["3-6-9 cm: SB (valvulae, central) | Colon (haustra, peripheral) | Cecum", "Erect CXR ~1 mL free air | ACR-NKF: >=45 no prep, <30 NS prophylaxis, Gd Gr II 0-0.07%"]}
+      "cheatCard": {
+        "quickRefs": [
+          "3-6-9 cm: SB (valvulae, central) | Colon (haustra, peripheral) | Cecum",
+          "Erect CXR ~1 mL free air | ACR-NKF: >=45 no prep, <30 NS prophylaxis, Gd Gr II 0-0.07%"
+        ]
+      }
     }
   ]
 }

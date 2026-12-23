@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1b_trauma_critcare",
-  "packVersion": "1.0.0",
+  "packVersion": "1.0.2",
   "title": "P1b · Trauma, Shock & ABG",
   "priority": "P1",
   "svgLibrary": {
@@ -17,7 +17,9 @@
       "subject": "General Surgery",
       "wing": "Tier 1",
       "priority": "P1",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 25,
       "briefing": [
         {
@@ -26,21 +28,62 @@
           "body": "Launched in **July 2025**, ATLS 11th ed. moves **exsanguinating external hemorrhage (`x`)** ahead of airway. Resuscitation runs concurrently with the survey rather than afterward. Key structural shifts from 10e: hypothermia/environmental injury moved into **`E`**, head & spine injuries combined under **`D`**, and stronger emphasis on resuscitating hypotensive patients **before** administering intubation drugs.",
           "svgId": "svg-xabcde-flow",
           "table": {
-            "headers": ["Step", "Core Bedside Priority"],
+            "headers": [
+              "Step",
+              "Core Bedside Priority"
+            ],
             "rows": [
-              ["x", "Immediate direct pressure, hemostatic wound packing, windlass tourniquet high & tight on limb arterial bleed, early pelvic binder if pelvic ring mechanism suspected"],
-              ["A", "Airway with inline cervical spine motion restriction (jaw thrust in blunt trauma; talking patient signals currently patent airway)"],
-              ["B", "Breathing & ventilation: expose chest, inspect/palpate/percuss/auscultate, O2, decompress tension PTX immediately"],
-              ["C", "Circulation: two large-bore PIVs, cross-match/CBC/coags/metabolic panel, minimize crystalloids, pivot early to balanced blood / MTP, hunt 'floor + 4 more'"],
-              ["D", "Disability: head & spine combined — GCS (E/V/M), pupils, lateralizing deficits, and bedside blood glucose"],
-              ["E", "Exposure & environment: undress fully, log-roll to inspect back/perineum/exit wounds, actively rewarm with blankets & warmed fluids"]
+              [
+                "x",
+                "Immediate direct pressure, hemostatic wound packing, windlass tourniquet high & tight on limb arterial bleed, early pelvic binder if pelvic ring mechanism suspected"
+              ],
+              [
+                "A",
+                "Airway with inline cervical spine motion restriction (jaw thrust in blunt trauma; talking patient signals currently patent airway)"
+              ],
+              [
+                "B",
+                "Breathing & ventilation: expose chest, inspect/palpate/percuss/auscultate, O2, decompress tension PTX immediately"
+              ],
+              [
+                "C",
+                "Circulation: two large-bore PIVs, cross-match/CBC/coags/metabolic panel, minimize crystalloids, pivot early to balanced blood / MTP, hunt 'floor + 4 more'"
+              ],
+              [
+                "D",
+                "Disability: head & spine combined — GCS (E/V/M), pupils, lateralizing deficits, and bedside blood glucose"
+              ],
+              [
+                "E",
+                "Exposure & environment: undress fully, log-roll to inspect back/perineum/exit wounds, actively rewarm with blankets & warmed fluids"
+              ]
             ]
           },
-          "qualifiers": ["ATLS 11e specifics above are summarized from secondary reviews of the July 2025 launch (confirm exact phrasing/adjunct protocols against the official ACS ATLS 11e manual and local trauma SOP)."],
+          "qualifiers": [
+            "ATLS 11e specifics above are summarized from secondary reviews of the July 2025 launch (confirm exact phrasing/adjunct protocols against the official ACS ATLS 11e manual and local trauma SOP)."
+          ],
           "seniorTrap": "Do not burn minutes hunting for a laryngoscope while a femoral bleed floods the stretcher — contain catastrophic external hemorrhage (`x`) first.",
           "sources": [
-            {"citation": "ATLS 11th ed. (July 2025) — Secondary Curriculum Summaries (Injury / JournalFeed Mar 2026)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Bailey & Love's 28e / Sabiston 22e Trauma Principles", "badge": "Textbook", "verified": false}
+            {
+              "citation": "ATLS 11th ed. (July 2025) — Secondary Curriculum Summaries (Injury / JournalFeed Mar 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Bailey & Love's 28e / Sabiston 22e Trauma Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/fast_morison_fluid.webp",
+              "alt": "Abdominal ultrasound showing free fluid in Morison's pouch (hepatorenal recess) from ruptured ectopic pregnancy",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:FluidMorisonsPouchEctop.PNG",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -48,23 +91,77 @@
           "title": "Chest Life-Threats, Damage Control & TXA",
           "body": "Occult hemorrhage mnemonic (**'one on the floor, four more'**): one extremity ('floor') plus **thorax**, **peritoneum**, **pelvis/retroperitoneum**, and **soft tissues/long bones**. Adjuncts include pulse ox, capnography, ECG, **eFAST** (pericardial, perihepatic, perisplenic, pelvic + lung windows), CXR, and pelvic X-ray.",
           "table": {
-            "headers": ["Entity", "Neck Veins / Trachea", "Breath Sounds / Percussion", "Immediate First Move"],
+            "headers": [
+              "Entity",
+              "Neck Veins / Trachea",
+              "Breath Sounds / Percussion",
+              "Immediate First Move"
+            ],
             "rows": [
-              ["Tension PTX", "Distended JVP; trachea away (late)", "Absent / hyperresonant", "Adult finger thoracostomy (4th-5th ICS ant. to MAL); pediatric 2nd ICS MCL; then ICD"],
-              ["Open PTX", "Variable", "Sucking wound; reduced air entry", "3-sided occlusive dressing, then ICD (separate site)"],
-              ["Massive Hemothorax (>1,500 mL or >1/3 BV)", "Often flat JVP if hypovolemic", "Absent / dull", "Resuscitate + 28-32 Fr surgical ICD; urgent thoracotomy criteria below"],
-              ["Cardiac Tamponade", "Distended JVP (Beck's triad)", "Equal bilaterally / resonant", "eFAST (~95% sensitive per ATLS), preload support + urgent thoracic/surgical thoracotomy"]
+              [
+                "Tension PTX",
+                "Distended JVP; trachea away (late)",
+                "Absent / hyperresonant",
+                "Adult finger thoracostomy (4th-5th ICS ant. to MAL); pediatric 2nd ICS MCL; then ICD"
+              ],
+              [
+                "Open PTX",
+                "Variable",
+                "Sucking wound; reduced air entry",
+                "3-sided occlusive dressing, then ICD (separate site)"
+              ],
+              [
+                "Massive Hemothorax (>1,500 mL or >1/3 BV)",
+                "Often flat JVP if hypovolemic",
+                "Absent / dull",
+                "Resuscitate + 28-32 Fr surgical ICD; urgent thoracotomy criteria below"
+              ],
+              [
+                "Cardiac Tamponade",
+                "Distended JVP (Beck's triad)",
+                "Equal bilaterally / resonant",
+                "eFAST (~95% sensitive per ATLS), preload support + urgent thoracic/surgical thoracotomy"
+              ]
             ]
           },
           "checklist": {
-            "steps": ["**Urgent thoracotomy triggers (ATLS):** prompt drainage of **>1,500 mL blood** (or >1/3 circulating volume), **>200 mL/hr for 2-4 hr**, or continued blood transfusion requirement", "**Damage-control resuscitation (ATLS 11e):** permissive hypotension until bleeding control (avoid in TBI — adult isolated TBI **SBP <110 mmHg** linked to higher mortality!), minimize crystalloids as bridging fluid, early MTP with **1:1:1** component therapy or low-titer O-negative whole blood", "**TXA (CRASH-2 / ATLS 11e):** administer within **3 hr** for significant hemorrhage (**1 g IV over 10 min, then 1 g over 8 hr**); ATLS 11e reviews also note a **2 g bolus** option supported in TBI — verify local trauma SOP", "**Lethal Diamond (Ditzel 2020):** hypothermia, acidosis, coagulopathy, and **hypocalcemia** (can appear even *before* blood transfusion and worsens with citrate in stored blood)"]
+            "steps": [
+              "**Urgent thoracotomy triggers (ATLS):** prompt drainage of **>1,500 mL blood** (or >1/3 circulating volume), **>200 mL/hr for 2-4 hr**, or continued blood transfusion requirement",
+              "**Damage-control resuscitation (ATLS 11e):** permissive hypotension until bleeding control (avoid in TBI — adult isolated TBI **SBP <110 mmHg** linked to higher mortality!), minimize crystalloids as bridging fluid, early MTP with **1:1:1** component therapy or low-titer O-negative whole blood",
+              "**TXA (CRASH-2 / ATLS 11e):** administer within **3 hr** for significant hemorrhage (**1 g IV over 10 min, then 1 g over 8 hr**); ATLS 11e reviews also note a **2 g bolus** option supported in TBI — verify local trauma SOP",
+              "**Lethal Diamond (Ditzel 2020):** hypothermia, acidosis, coagulopathy, and **hypocalcemia** (can appear even *before* blood transfusion and worsens with citrate in stored blood)"
+            ]
           },
-          "qualifiers": ["In peri-arrest tension pneumothorax, finger thoracostomy is favored over needle decompression (RCEM/trauma review). Confirm institutional MTP ratios, TXA TBI protocol, and calcium dosing SOP."],
+          "qualifiers": [
+            "In peri-arrest tension pneumothorax, finger thoracostomy is favored over needle decompression (RCEM/trauma review). Confirm institutional MTP ratios, TXA TBI protocol, and calcium dosing SOP."
+          ],
           "seniorTrap": "Sending an unstable blunt-trauma patient with positive **eFAST** free fluid to CT instead of straight to OT risks arrest on the scanner table.",
           "sources": [
-            {"citation": "CRASH-2 Trial (Lancet 2010; PubMed 23477634) & ATLS 11e Review (JournalFeed Mar 2026)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "Ditzel et al. (2020) / Long & Gottlieb (Am J Emerg Med 2021; PubMed 33421674)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "RCEMLearning Thoracic Trauma (ATLS thresholds) & J Neurotrauma 2021 (PubMed 33107386)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "CRASH-2 Trial (Lancet 2010; PubMed 23477634) & ATLS 11e Review (JournalFeed Mar 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "Ditzel et al. (2020) / Long & Gottlieb (Am J Emerg Med 2021; PubMed 33421674)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "RCEMLearning Thoracic Trauma (ATLS thresholds) & J Neurotrauma 2021 (PubMed 33107386)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/pneumothorax_cxr.webp",
+              "alt": "Chest radiograph showing a large left pneumothorax with collapsed lung edge (note: do not delay decompression for CXR if tension physiology)",
+              "sourceName": "Wikimedia Commons (Clinical_Cases)",
+              "license": "CC BY-SA 2.5",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Pneumothorax_CXR.jpg",
+              "preserveUncropped": true
+            }
           ]
         }
       ],
@@ -77,24 +174,73 @@
             "n1": {
               "vitals": "HR 132 | BP 78/48 | RR 30 | SpO2 90%",
               "prompt": "Adult rider arrives talking in short gasps with bright pulsatile bleeding from an open right thigh wound and bruising over left abdomen.",
-              "meters": {"stability": 45, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 45,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Apply direct pressure / windlass tourniquet high & tight right now (`x`)", "nextNode": "n2", "delta": {"stability": 20, "trust": 20, "clockMin": 1}, "hint": "Controlling exsanguinating external hemorrhage precedes airway under ATLS 11e xABCDE."},
-                {"label": "Skip thigh bleed briefly and run rapid-sequence intubation immediately", "nextNode": "n1_bad", "delta": {"stability": -25, "trust": -25, "clockMin": 4}, "hint": "Patient is still talking (airway currently patent), AND inducing a hypotensive trauma patient before resuscitation triggers peri-intubation arrest."}
+                {
+                  "label": "Apply direct pressure / windlass tourniquet high & tight right now (`x`)",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 20,
+                    "clockMin": 1
+                  },
+                  "hint": "Controlling exsanguinating external hemorrhage precedes airway under ATLS 11e xABCDE."
+                },
+                {
+                  "label": "Skip thigh bleed briefly and run rapid-sequence intubation immediately",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -25,
+                    "trust": -25,
+                    "clockMin": 4
+                  },
+                  "hint": "Patient is still talking (airway currently patent), AND inducing a hypotensive trauma patient before resuscitation triggers peri-intubation arrest."
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Pool of blood triples while prepping airway drugs! Senior Reg yells to slap on a tourniquet and resuscitate BEFORE induction.",
               "choices": [
-                {"label": "Apply tourniquet, note time, start resuscitation, reassess A/B/C", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 2}, "hint": "Record tourniquet time visibly on skin/chart."}
+                {
+                  "label": "Apply tourniquet, note time, start resuscitation, reassess A/B/C",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 5,
+                    "clockMin": 2
+                  },
+                  "hint": "Record tourniquet time visibly on skin/chart."
+                }
               ]
             },
             "n2": {
               "vitals": "HR 126 | BP 80/50 | SpO2 92%",
               "prompt": "External bleed controlled; airway clear; bilateral breath sounds equal. Two 16G IVs running; early blood ordered. Bedside eFAST shows large free fluid in Morison's pouch (RUQ).",
               "choices": [
-                {"label": "Send patient for whole-body CT first to grade solid-organ injury", "nextNode": "n3_fail", "delta": {"stability": -35, "trust": -30, "clockMin": 12}, "hint": "Hemodynamically unstable + positive eFAST free fluid should go to OT, not CT."},
-                {"label": "Activate balanced MTP (1:1:1 / whole blood), TXA (<3 hr), rewarm, watch iCa2+, roll to OT", "nextNode": "n3", "delta": {"stability": 25, "trust": 25, "clockMin": 4}, "hint": "Damage-control resuscitation + operative hemorrhage control."}
+                {
+                  "label": "Send patient for whole-body CT first to grade solid-organ injury",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -35,
+                    "trust": -30,
+                    "clockMin": 12
+                  },
+                  "hint": "Hemodynamically unstable + positive eFAST free fluid should go to OT, not CT."
+                },
+                {
+                  "label": "Activate balanced MTP (1:1:1 / whole blood), TXA (<3 hr), rewarm, watch iCa2+, roll to OT",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Damage-control resuscitation + operative hemorrhage control."
+                }
               ]
             },
             "n3_fail": {
@@ -108,34 +254,409 @@
               "debrief": "x (tourniquet + time) -> A/B/C (resuscitate before induction) -> unstable FAST+ -> OT."
             }
           },
-          "sources": [{"citation": "ATLS 11e Primary Survey Review & CRASH-2", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "ATLS 11e Primary Survey Review & CRASH-2",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "gs-trauma-xabcde-f01", "type": "flashcard", "front": "List the 'one on the floor, four more' trauma bleeding sites.", "back": "**Floor:** external extremity bleed.\n**Four more:** **thorax**, **peritoneum**, **pelvis/retroperitoneum**, **soft tissues/long bones**.", "sources": [{"citation": "ATLS 11th ed. Summary", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-trauma-xabcde-f02", "type": "flashcard", "front": "What are the 4 elements of the trauma **Lethal Diamond**?", "back": "**Hypothermia** · **Acidosis** · **Coagulopathy** · **Hypocalcemia** (occurs from trauma itself AND citrate in stored blood).", "sources": [{"citation": "Ditzel 2020 / Long & Gottlieb 2021 (PubMed 33421674)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-trauma-xabcde-s01", "type": "sequence", "prompt": "Order the primary survey priorities in ATLS 11e xABCDE.", "orderedItems": ["x: Exsanguinating external hemorrhage control", "A: Airway with inline C-spine control", "B: Breathing and ventilation", "C: Circulation with hemorrhage control & blood", "D: Disability (head/spine, GCS, pupils, glucose)", "E: Exposure and active hypothermia prevention"], "sources": [{"citation": "ATLS 11th ed. (July 2025)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-trauma-xabcde-l01", "type": "loadout", "scenario": "Adult blunt trauma <2 hr ago, open right thigh arterial bleed, HR 138, BP 74/40, positive RUQ eFAST.", "slots": [{"key": "first", "label": "Immediate First Step", "options": ["Full C-spine X-ray", "Tourniquet + record time", "Elective contrast CT"]}, {"key": "txa", "label": "Major Hemorrhage TXA Regimen", "options": ["1 g IV over 10 min, then 1 g over 8 hr", "50 mg oral daily", "Wait until 12 hr post-injury"]}, {"key": "dest", "label": "Disposition", "options": ["General ward observation", "Contrast CT abdomen first", "Emergent OT + balanced MTP"]}], "answerMap": {"first": "Tourniquet + record time", "txa": "1 g IV over 10 min, then 1 g over 8 hr", "dest": "Emergent OT + balanced MTP"}, "rationale": "x first, early TXA within 3 hr (CRASH-2), unstable FAST+ goes straight to OT with balanced blood.", "sources": [{"citation": "ATLS 11e Review & CRASH-2 Trial", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q01", "type": "mcq", "testOnly": false, "prompt": "An alert trauma patient speaks clearly while bright arterial blood spurts from a thigh wound. Under ATLS 11e xABCDE, what comes FIRST?", "options": ["Control the exsanguinating external hemorrhage", "Rapid-sequence intubation", "Portable chest X-ray", "Log-roll and inspect spine"], "answerIndex": 0, "rationale": "ATLS 11th ed. (July 2025) places catastrophic external hemorrhage control (`x`) ahead of airway.", "sources": [{"citation": "ATLS 11th ed. (July 2025)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q02", "type": "mcq", "testOnly": false, "prompt": "Which four hidden internal compartments correspond to the 'four more' in trauma hemorrhage?", "options": ["Scalp, orbits, neck, hands", "Thorax, peritoneum, pelvis/retroperitoneum, soft tissues/long bones", "Pleura, pericardium, CSF, knee joint", "Liver, spleen, pancreas, thyroid"], "answerIndex": 1, "rationale": "Major blood loss hides inside these four areas with minimal surface sign.", "sources": [{"citation": "ATLS 11th ed. Summary", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q03", "type": "mcq", "testOnly": false, "prompt": "Adult blunt trauma arrives with HR 132/min, BP 76/48 mmHg, and large RUQ free fluid on eFAST. Best next move?", "options": ["Repeat FAST in 6 hours", "Send to CT scanner first", "Transfer to OT for emergent laparotomy while resuscitating", "Discharge on oral analgesia"], "answerIndex": 2, "rationale": "Unstable blunt abdominal trauma with positive eFAST requires operative hemorrhage control, not CT delay.", "sources": [{"citation": "ATLS Trauma Principles", "badge": "Textbook", "verified": false}]},
-        {"id": "gs-trauma-xabcde-q04", "type": "mcq", "testOnly": true, "prompt": "Which factor expands the classic lethal triad into the trauma **Lethal Diamond**?", "options": ["Hypernatremia", "Hyperglycemia", "Hypokalemia", "Hypocalcemia"], "answerIndex": 3, "rationale": "Trauma itself and citrate in stored blood reduce ionized Ca2+, compounding coagulopathy and shock.", "sources": [{"citation": "Ditzel 2020 / PubMed 33421674", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q05", "type": "mcq", "testOnly": true, "prompt": "Key chest exam finding helping separate **massive hemothorax** from **tension pneumothorax**?", "options": ["Dullness to percussion (with flat neck veins if hypovolemic)", "Hyperresonance to percussion", "Normal bilateral breath sounds", "Stridor alone"], "answerIndex": 0, "rationale": "Both reduce breath sounds unilaterally; blood produces dull percussion while trapped air produces hyperresonance.", "sources": [{"citation": "RCEMLearning Thoracic Trauma", "badge": "Textbook", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q06", "type": "mcq", "testOnly": true, "prompt": "Temporary casualty dressing for an **open sucking chest wound** prior to formal chest drain placement?", "options": ["Circumferential airtight plastic wrap", "3-sided occlusive dressing", "Unsterile cotton plug", "Tight circular elastic binder"], "answerIndex": 1, "rationale": "Three taped edges create a flutter valve letting air escape on expiration without trapping tension.", "sources": [{"citation": "RCEMLearning Thoracic Trauma", "badge": "Textbook", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q07", "type": "mcq", "testOnly": true, "prompt": "Preferred initial **finger thoracostomy** site in adults (vs 2nd ICS MCL in children) for peri-arrest tension pneumothorax?", "options": ["Subxiphoid midline", "8th ICS posterior scapular line", "4th or 5th ICS just anterior to mid-axillary line", "Supraclavicular fossa"], "answerIndex": 2, "rationale": "Adult finger thoracostomy targets 4th/5th ICS just anterior to mid-axillary line; children commonly retain 2nd ICS MCL.", "sources": [{"citation": "RCEMLearning Thoracic Trauma", "badge": "Textbook", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q08", "type": "mcq", "testOnly": true, "prompt": "Which ATLS threshold immediately after chest drain insertion is an indication for **urgent thoracotomy**?", "options": ["> 250 mL blood immediately", "> 500 mL blood immediately", "> 100 mL serosanguinous fluid in 6 hr", "> 1,500 mL blood immediately (or > 1/3 circulating volume) or > 200 mL/hr for 2-4 hr"], "answerIndex": 3, "rationale": "Standard ATLS massive hemothorax thoracotomy criteria alongside continued transfusion need.", "sources": [{"citation": "RCEMLearning / ATLS Thoracic Trauma", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q09", "type": "mcq", "testOnly": true, "prompt": "Standard **CRASH-2** tranexamic acid (TXA) dosing for major bleeding trauma within the early treatment window (<3 hr)?", "options": ["1 g IV over 10 min, then 1 g IV over 8 hr", "100 mg oral q8h", "5 g bolus push over 30 sec", "Only after 12 hours post-injury"], "answerIndex": 0, "rationale": "CRASH-2 trial established 1 g over 10 min + 1 g over 8 hr; contemporary trauma guidelines advise as early as possible and within 3 hr (2 g bolus also noted for TBI in ATLS 11e reviews).", "sources": [{"citation": "CRASH-2 Trial (PubMed 23477634) & ATLS 11e Review", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q10", "type": "mcq", "testOnly": true, "prompt": "In **adult isolated traumatic brain injury (TBI)**, cohort evidence links which systolic BP cutoff with higher in-hospital mortality (explaining why permissive hypotension is avoided)?", "options": ["SBP < 150 mmHg", "SBP < 110 mmHg", "SBP < 180 mmHg", "SBP < 200 mmHg"], "answerIndex": 1, "rationale": "SBP >= 110 mmHg was associated with lower in-hospital mortality vs 90-109 mmHg across adult age groups in isolated TBI.", "sources": [{"citation": "J Neurotrauma 2021 (PubMed 33107386)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q11", "type": "mcq", "testOnly": true, "prompt": "Which four views form baseline **FAST** ultrasound in trauma?", "options": ["Epigastrium, umbilical, flank, carotid", "Right flank, left iliac, thyroid, popliteal", "Pericardial, perihepatic, perisplenic, pelvic", "Subclavian, aortic arch, renal, femoral"], "answerIndex": 2, "rationale": "eFAST adds thoracic windows to assess pneumothorax/hemothorax; highly sensitive (~95%) for pericardial tamponade per ATLS.", "sources": [{"citation": "ATLS 11th ed. / RCEMLearning", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-trauma-xabcde-q12", "type": "mcq", "testOnly": true, "prompt": "Where does **ATLS 11th edition** explicitly recommend managing **hypothermia** in the primary survey (and what new caution precedes intubation drugs)?", "options": ["Delayed until ICU day 2; intubate before fluids", "In secondary survey only; give propofol before IV access", "Omitted from primary survey", "Moved into Exposure (`E`); resuscitate hypotensive patients before intubation drugs"], "answerIndex": 3, "rationale": "ATLS 11e integrates hypothermia/environmental care into `E` and stresses pre-intubation hemodynamic resuscitation.", "sources": [{"citation": "ATLS 11th ed. Summary (July 2025)", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "gs-trauma-xabcde-f01",
+          "type": "flashcard",
+          "front": "List the 'one on the floor, four more' trauma bleeding sites.",
+          "back": "**Floor:** external extremity bleed.\n**Four more:** **thorax**, **peritoneum**, **pelvis/retroperitoneum**, **soft tissues/long bones**.",
+          "sources": [
+            {
+              "citation": "ATLS 11th ed. Summary",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-f02",
+          "type": "flashcard",
+          "front": "What are the 4 elements of the trauma **Lethal Diamond**?",
+          "back": "**Hypothermia** · **Acidosis** · **Coagulopathy** · **Hypocalcemia** (occurs from trauma itself AND citrate in stored blood).",
+          "sources": [
+            {
+              "citation": "Ditzel 2020 / Long & Gottlieb 2021 (PubMed 33421674)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-s01",
+          "type": "sequence",
+          "prompt": "Order the primary survey priorities in ATLS 11e xABCDE.",
+          "orderedItems": [
+            "x: Exsanguinating external hemorrhage control",
+            "A: Airway with inline C-spine control",
+            "B: Breathing and ventilation",
+            "C: Circulation with hemorrhage control & blood",
+            "D: Disability (head/spine, GCS, pupils, glucose)",
+            "E: Exposure and active hypothermia prevention"
+          ],
+          "sources": [
+            {
+              "citation": "ATLS 11th ed. (July 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-l01",
+          "type": "loadout",
+          "scenario": "Adult blunt trauma <2 hr ago, open right thigh arterial bleed, HR 138, BP 74/40, positive RUQ eFAST.",
+          "slots": [
+            {
+              "key": "first",
+              "label": "Immediate First Step",
+              "options": [
+                "Full C-spine X-ray",
+                "Tourniquet + record time",
+                "Elective contrast CT"
+              ]
+            },
+            {
+              "key": "txa",
+              "label": "Major Hemorrhage TXA Regimen",
+              "options": [
+                "1 g IV over 10 min, then 1 g over 8 hr",
+                "50 mg oral daily",
+                "Wait until 12 hr post-injury"
+              ]
+            },
+            {
+              "key": "dest",
+              "label": "Disposition",
+              "options": [
+                "General ward observation",
+                "Contrast CT abdomen first",
+                "Emergent OT + balanced MTP"
+              ]
+            }
+          ],
+          "answerMap": {
+            "first": "Tourniquet + record time",
+            "txa": "1 g IV over 10 min, then 1 g over 8 hr",
+            "dest": "Emergent OT + balanced MTP"
+          },
+          "rationale": "x first, early TXA within 3 hr (CRASH-2), unstable FAST+ goes straight to OT with balanced blood.",
+          "sources": [
+            {
+              "citation": "ATLS 11e Review & CRASH-2 Trial",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "An alert trauma patient speaks clearly while bright arterial blood spurts from a thigh wound. Under ATLS 11e xABCDE, what comes FIRST?",
+          "options": [
+            "Control the exsanguinating external hemorrhage",
+            "Rapid-sequence intubation",
+            "Portable chest X-ray",
+            "Log-roll and inspect spine"
+          ],
+          "answerIndex": 0,
+          "rationale": "ATLS 11th ed. (July 2025) places catastrophic external hemorrhage control (`x`) ahead of airway.",
+          "sources": [
+            {
+              "citation": "ATLS 11th ed. (July 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which four hidden internal compartments correspond to the 'four more' in trauma hemorrhage?",
+          "options": [
+            "Scalp, orbits, neck, hands",
+            "Thorax, peritoneum, pelvis/retroperitoneum, soft tissues/long bones",
+            "Pleura, pericardium, CSF, knee joint",
+            "Liver, spleen, pancreas, thyroid"
+          ],
+          "answerIndex": 1,
+          "rationale": "Major blood loss hides inside these four areas with minimal surface sign.",
+          "sources": [
+            {
+              "citation": "ATLS 11th ed. Summary",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Adult blunt trauma arrives with HR 132/min, BP 76/48 mmHg, and large RUQ free fluid on eFAST. Best next move?",
+          "options": [
+            "Repeat FAST in 6 hours",
+            "Send to CT scanner first",
+            "Transfer to OT for emergent laparotomy while resuscitating",
+            "Discharge on oral analgesia"
+          ],
+          "answerIndex": 2,
+          "rationale": "Unstable blunt abdominal trauma with positive eFAST requires operative hemorrhage control, not CT delay.",
+          "sources": [
+            {
+              "citation": "ATLS Trauma Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which factor expands the classic lethal triad into the trauma **Lethal Diamond**?",
+          "options": [
+            "Hypernatremia",
+            "Hyperglycemia",
+            "Hypokalemia",
+            "Hypocalcemia"
+          ],
+          "answerIndex": 3,
+          "rationale": "Trauma itself and citrate in stored blood reduce ionized Ca2+, compounding coagulopathy and shock.",
+          "sources": [
+            {
+              "citation": "Ditzel 2020 / PubMed 33421674",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Key chest exam finding helping separate **massive hemothorax** from **tension pneumothorax**?",
+          "options": [
+            "Dullness to percussion (with flat neck veins if hypovolemic)",
+            "Hyperresonance to percussion",
+            "Normal bilateral breath sounds",
+            "Stridor alone"
+          ],
+          "answerIndex": 0,
+          "rationale": "Both reduce breath sounds unilaterally; blood produces dull percussion while trapped air produces hyperresonance.",
+          "sources": [
+            {
+              "citation": "RCEMLearning Thoracic Trauma",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Temporary casualty dressing for an **open sucking chest wound** prior to formal chest drain placement?",
+          "options": [
+            "Circumferential airtight plastic wrap",
+            "3-sided occlusive dressing",
+            "Unsterile cotton plug",
+            "Tight circular elastic binder"
+          ],
+          "answerIndex": 1,
+          "rationale": "Three taped edges create a flutter valve letting air escape on expiration without trapping tension.",
+          "sources": [
+            {
+              "citation": "RCEMLearning Thoracic Trauma",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Preferred initial **finger thoracostomy** site in adults (vs 2nd ICS MCL in children) for peri-arrest tension pneumothorax?",
+          "options": [
+            "Subxiphoid midline",
+            "8th ICS posterior scapular line",
+            "4th or 5th ICS just anterior to mid-axillary line",
+            "Supraclavicular fossa"
+          ],
+          "answerIndex": 2,
+          "rationale": "Adult finger thoracostomy targets 4th/5th ICS just anterior to mid-axillary line; children commonly retain 2nd ICS MCL.",
+          "sources": [
+            {
+              "citation": "RCEMLearning Thoracic Trauma",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which ATLS threshold immediately after chest drain insertion is an indication for **urgent thoracotomy**?",
+          "options": [
+            "> 250 mL blood immediately",
+            "> 500 mL blood immediately",
+            "> 100 mL serosanguinous fluid in 6 hr",
+            "> 1,500 mL blood immediately (or > 1/3 circulating volume) or > 200 mL/hr for 2-4 hr"
+          ],
+          "answerIndex": 3,
+          "rationale": "Standard ATLS massive hemothorax thoracotomy criteria alongside continued transfusion need.",
+          "sources": [
+            {
+              "citation": "RCEMLearning / ATLS Thoracic Trauma",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Standard **CRASH-2** tranexamic acid (TXA) dosing for major bleeding trauma within the early treatment window (<3 hr)?",
+          "options": [
+            "1 g IV over 10 min, then 1 g IV over 8 hr",
+            "100 mg oral q8h",
+            "5 g bolus push over 30 sec",
+            "Only after 12 hours post-injury"
+          ],
+          "answerIndex": 0,
+          "rationale": "CRASH-2 trial established 1 g over 10 min + 1 g over 8 hr; contemporary trauma guidelines advise as early as possible and within 3 hr (2 g bolus also noted for TBI in ATLS 11e reviews).",
+          "sources": [
+            {
+              "citation": "CRASH-2 Trial (PubMed 23477634) & ATLS 11e Review",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In **adult isolated traumatic brain injury (TBI)**, cohort evidence links which systolic BP cutoff with higher in-hospital mortality (explaining why permissive hypotension is avoided)?",
+          "options": [
+            "SBP < 150 mmHg",
+            "SBP < 110 mmHg",
+            "SBP < 180 mmHg",
+            "SBP < 200 mmHg"
+          ],
+          "answerIndex": 1,
+          "rationale": "SBP >= 110 mmHg was associated with lower in-hospital mortality vs 90-109 mmHg across adult age groups in isolated TBI.",
+          "sources": [
+            {
+              "citation": "J Neurotrauma 2021 (PubMed 33107386)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which four views form baseline **FAST** ultrasound in trauma?",
+          "options": [
+            "Epigastrium, umbilical, flank, carotid",
+            "Right flank, left iliac, thyroid, popliteal",
+            "Pericardial, perihepatic, perisplenic, pelvic",
+            "Subclavian, aortic arch, renal, femoral"
+          ],
+          "answerIndex": 2,
+          "rationale": "eFAST adds thoracic windows to assess pneumothorax/hemothorax; highly sensitive (~95%) for pericardial tamponade per ATLS.",
+          "sources": [
+            {
+              "citation": "ATLS 11th ed. / RCEMLearning",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-trauma-xabcde-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Where does **ATLS 11th edition** explicitly recommend managing **hypothermia** in the primary survey (and what new caution precedes intubation drugs)?",
+          "options": [
+            "Delayed until ICU day 2; intubate before fluids",
+            "In secondary survey only; give propofol before IV access",
+            "Omitted from primary survey",
+            "Moved into Exposure (`E`); resuscitate hypotensive patients before intubation drugs"
+          ],
+          "answerIndex": 3,
+          "rationale": "ATLS 11e integrates hypothermia/environmental care into `E` and stresses pre-intubation hemodynamic resuscitation.",
+          "sources": [
+            {
+              "citation": "ATLS 11th ed. Summary (July 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["gs-trauma-xabcde-q01","gs-trauma-xabcde-q02","gs-trauma-xabcde-q03","gs-trauma-xabcde-q04","gs-trauma-xabcde-q05","gs-trauma-xabcde-q06","gs-trauma-xabcde-q07","gs-trauma-xabcde-q08","gs-trauma-xabcde-q09","gs-trauma-xabcde-q10","gs-trauma-xabcde-q11","gs-trauma-xabcde-q12"],
+      "testPoolIds": [
+        "gs-trauma-xabcde-q01",
+        "gs-trauma-xabcde-q02",
+        "gs-trauma-xabcde-q03",
+        "gs-trauma-xabcde-q04",
+        "gs-trauma-xabcde-q05",
+        "gs-trauma-xabcde-q06",
+        "gs-trauma-xabcde-q07",
+        "gs-trauma-xabcde-q08",
+        "gs-trauma-xabcde-q09",
+        "gs-trauma-xabcde-q10",
+        "gs-trauma-xabcde-q11",
+        "gs-trauma-xabcde-q12"
+      ],
       "phrases": [
-        {"intent": "Ask if patient can breathe well", "lang": "Bengali", "native": "শ্বাস নিতে কষ্ট হচ্ছে?", "romanized": "Shwash nite koshto hochchhe?", "en": "Are you having difficulty breathing?", "region": "WB"},
-        {"intent": "Ask if patient can breathe well", "lang": "Assamese", "native": "উশাহ ল'বলৈ কষ্ট হৈছে নেকি?", "romanized": "Uxah loboloi koshto hoise neki?", "en": "Are you having difficulty breathing?", "region": "AS"},
-        {"intent": "Ask about chest pain", "lang": "Bengali", "native": "বুকে ব্যথা হচ্ছে?", "romanized": "Buke byatha hochchhe?", "en": "Do you have pain in your chest?", "region": "WB"}
+        {
+          "intent": "Ask if patient can breathe well",
+          "lang": "Bengali",
+          "native": "শ্বাস নিতে কষ্ট হচ্ছে?",
+          "romanized": "Shwash nite koshto hochchhe?",
+          "en": "Are you having difficulty breathing?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask if patient can breathe well",
+          "lang": "Assamese",
+          "native": "উশাহ ল'বলৈ কষ্ট হৈছে নেকি?",
+          "romanized": "Uxah loboloi koshto hoise neki?",
+          "en": "Are you having difficulty breathing?",
+          "region": "AS"
+        },
+        {
+          "intent": "Ask about chest pain",
+          "lang": "Bengali",
+          "native": "বুকে ব্যথা হচ্ছে?",
+          "romanized": "Buke byatha hochchhe?",
+          "en": "Do you have pain in your chest?",
+          "region": "WB"
+        }
       ],
-      "cheatCard": {"quickRefs": ["x -> A -> B -> C -> D (head/spine, GCS, glucose) -> E (rewarm)", "Floor + 4: thorax, peritoneum, pelvis/retroperitoneum, long bones", "TXA <3 hr: 1 g/10 min + 1 g/8 hr (2 g TBI option) | Confirm trauma SOP"]}
+      "cheatCard": {
+        "quickRefs": [
+          "x -> A -> B -> C -> D (head/spine, GCS, glucose) -> E (rewarm)",
+          "Floor + 4: thorax, peritoneum, pelvis/retroperitoneum, long bones",
+          "TXA <3 hr: 1 g/10 min + 1 g/8 hr (2 g TBI option) | Confirm trauma SOP"
+        ]
+      }
     },
     {
       "id": "gs-shock-resus",
@@ -143,7 +664,9 @@
       "subject": "General Surgery",
       "wing": "Tier 1",
       "priority": "P1",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 24,
       "briefing": [
         {
@@ -152,20 +675,60 @@
           "body": "Shock reflects inadequate tissue oxygen delivery or utilization — **hypotension is often late**. Calculate **`Shock Index = HR / SBP`** (normal adult **`0.5-0.7`**; **`≥ 0.9`** flags higher trauma/MTP risk; **`≥ 1.0`** signals high-risk shock physiology even when SBP is near 100).",
           "svgId": "svg-shock-profiles",
           "table": {
-            "headers": ["Type", "Typical JVP / Preload", "Bedside Clue", "First Priority"],
+            "headers": [
+              "Type",
+              "Typical JVP / Preload",
+              "Bedside Clue",
+              "First Priority"
+            ],
             "rows": [
-              ["Hypovolemic / Hemorrhagic", "Low / flat", "Cool, clammy, tachycardia (narrow PP)", "Stop bleed + blood/balanced resuscitation"],
-              ["Cardiogenic", "High / distended", "Cool, clammy, crackles/S3", "Fix pump/arrhythmia; cautious fluids"],
-              ["Distributive — Septic", "Low / variable", "Warm early, cold late; high HR", "SSC 2026 bundle + source control"],
-              ["Distributive — Neurogenic", "Low", "Warm + **hypotension with bradycardia**", "Spine injury (~above T6); still rule out bleed"],
-              ["Obstructive", "High / distended", "Tension PTX, tamponade, massive PE", "Decompress/relieve obstruction immediately"]
+              [
+                "Hypovolemic / Hemorrhagic",
+                "Low / flat",
+                "Cool, clammy, tachycardia (narrow PP)",
+                "Stop bleed + blood/balanced resuscitation"
+              ],
+              [
+                "Cardiogenic",
+                "High / distended",
+                "Cool, clammy, crackles/S3",
+                "Fix pump/arrhythmia; cautious fluids"
+              ],
+              [
+                "Distributive — Septic",
+                "Low / variable",
+                "Warm early, cold late; high HR",
+                "SSC 2026 bundle + source control"
+              ],
+              [
+                "Distributive — Neurogenic",
+                "Low",
+                "Warm + **hypotension with bradycardia**",
+                "Spine injury (~above T6); still rule out bleed"
+              ],
+              [
+                "Obstructive",
+                "High / distended",
+                "Tension PTX, tamponade, massive PE",
+                "Decompress/relieve obstruction immediately"
+              ]
             ]
           },
-          "qualifiers": ["Pediatric SI thresholds differ by age — use age-adjusted SIPA (`>1.22` ages 4-6; `>1.0` ages 7-12; `>0.9` ages 13-16). Do not confuse neurogenic shock (hemodynamic) with spinal shock (transient reflex loss)."],
+          "qualifiers": [
+            "Pediatric SI thresholds differ by age — use age-adjusted SIPA (`>1.22` ages 4-6; `>1.0` ages 7-12; `>0.9` ages 13-16). Do not confuse neurogenic shock (hemodynamic) with spinal shock (transient reflex loss)."
+          ],
           "seniorTrap": "Older adults on **beta-blockers** can mask hemorrhage behind a calm heart rate — track pulse pressure, capillary refill, urine output, mentation, and lactate.",
           "sources": [
-            {"citation": "Shock Index ED Review (PMC6698590)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "Sabiston 22e / Bailey & Love's 28e Shock Principles", "badge": "Textbook", "verified": false}
+            {
+              "citation": "Shock Index ED Review (PMC6698590)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "Sabiston 22e / Bailey & Love's 28e Shock Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
           ]
         },
         {
@@ -173,22 +736,56 @@
           "title": "Sepsis-3 & Surviving Sepsis Campaign 2026 Updates",
           "body": "**Sepsis-3 (2016):** Sepsis = acute **SOFA rise ≥ 2** points (~10% mortality); **Septic shock** = vasopressor needed for **MAP ≥ 65 mmHg AND lactate > 2 mmol/L** despite adequate volume (>40% hospital mortality). **SSC 2026** (published March 2026) updated several bedside targets.",
           "table": {
-            "headers": ["SSC 2026 Domain", "Current Recommendation / Remark"],
+            "headers": [
+              "SSC 2026 Domain",
+              "Current Recommendation / Remark"
+            ],
             "rows": [
-              ["Antimicrobials (Strong)", "Immediately — **ideally within 1 hr** for **both** septic shock AND probable/definite sepsis without shock"],
-              ["Initial Fluid Volume (Conditional)", "Suggest at least **30 mL/kg IV crystalloid in first 3 hr**; use **adjusted/ideal body weight if BMI > 30 kg/m2** + frequent reassessment"],
-              ["Fluid Choice (Conditional)", "Balanced crystalloids suggested over 0.9% saline — **exception: sepsis + TBI -> suggest 0.9% saline**"],
-              ["MAP Target (Strong / NEW 2026)", "Initial **MAP 65 mmHg**; **NEW 2026: age >= 65 yr -> suggest 60-65 mmHg** over higher ranges"],
-              ["1st-Line Vasopressor (Strong)", "**Norepinephrine** over dopamine/epi/selepressin; **start peripherally** rather than delaying for CVC!"],
-              ["Cardiac Dysfunction (Conditional)", "Norepinephrine OR epinephrine (epi favored if bradyarrhythmia; norepi if tachyarrhythmia)"],
-              ["Albumin / Terlipressin", "Crystalloids alone over routine albumin (consider albumin if large crystalloid vol / cirrhosis); suggest *against* terlipressin"]
+              [
+                "Antimicrobials (Strong)",
+                "Immediately — **ideally within 1 hr** for **both** septic shock AND probable/definite sepsis without shock"
+              ],
+              [
+                "Initial Fluid Volume (Conditional)",
+                "Suggest at least **30 mL/kg IV crystalloid in first 3 hr**; use **adjusted/ideal body weight if BMI > 30 kg/m2** + frequent reassessment"
+              ],
+              [
+                "Fluid Choice (Conditional)",
+                "Balanced crystalloids suggested over 0.9% saline — **exception: sepsis + TBI -> suggest 0.9% saline**"
+              ],
+              [
+                "MAP Target (Strong / NEW 2026)",
+                "Initial **MAP 65 mmHg**; **NEW 2026: age >= 65 yr -> suggest 60-65 mmHg** over higher ranges"
+              ],
+              [
+                "1st-Line Vasopressor (Strong)",
+                "**Norepinephrine** over dopamine/epi/selepressin; **start peripherally** rather than delaying for CVC!"
+              ],
+              [
+                "Cardiac Dysfunction (Conditional)",
+                "Norepinephrine OR epinephrine (epi favored if bradyarrhythmia; norepi if tachyarrhythmia)"
+              ],
+              [
+                "Albumin / Terlipressin",
+                "Crystalloids alone over routine albumin (consider albumin if large crystalloid vol / cirrhosis); suggest *against* terlipressin"
+              ]
             ]
           },
-          "qualifiers": ["Perforated peritonitis, cholangitis, or NSTI requires **urgent surgical/interventional source control** alongside SSC bundle. Confirm local ICU peripheral-vasopressor line rules (proximal vein, frequent checks, short duration)."],
+          "qualifiers": [
+            "Perforated peritonitis, cholangitis, or NSTI requires **urgent surgical/interventional source control** alongside SSC bundle. Confirm local ICU peripheral-vasopressor line rules (proximal vein, frequent checks, short duration)."
+          ],
           "seniorTrap": "Wait for a central line before starting norepinephrine and the patient crashes — **SSC 2026 backs starting peripheral vasopressors short-term** in a reliable upper-limb proximal vein to restore MAP quickly.",
           "sources": [
-            {"citation": "Surviving Sepsis Campaign International Guidelines 2026 (SCCM / PMC13268726)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Sepsis-3 Consensus (Singer et al., JAMA 2016; PMC4968574)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "Surviving Sepsis Campaign International Guidelines 2026 (SCCM / PMC13268726)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Sepsis-3 Consensus (Singer et al., JAMA 2016; PMC4968574)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -201,24 +798,73 @@
             "n1": {
               "vitals": "HR 54 | BP 78/46 | Warm dry skin | Legs flaccid",
               "prompt": "Fall onto upper back. Alert, warm skin, bradycardic 54/min, BP 78/46, sensory loss below nipple line.",
-              "meters": {"stability": 55, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 55,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Suspect neurogenic shock (still rule out occult bleed via FAST) + cautious fluids/pressor", "nextNode": "n2", "delta": {"stability": 20, "trust": 20, "clockMin": 3}, "hint": "Warm + hypotension + bradycardia suggests sympathetic disruption — still exclude hemorrhage."},
-                {"label": "Assume pure hemorrhage and flood 4 L uncrossmatched crystalloid blindly", "nextNode": "n1_bad", "delta": {"stability": -20, "trust": -25, "clockMin": 8}, "hint": "Blind crystalloid floods lungs and worsens coagulopathy."}
+                {
+                  "label": "Suspect neurogenic shock (still rule out occult bleed via FAST) + cautious fluids/pressor",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 20,
+                    "trust": 20,
+                    "clockMin": 3
+                  },
+                  "hint": "Warm + hypotension + bradycardia suggests sympathetic disruption — still exclude hemorrhage."
+                },
+                {
+                  "label": "Assume pure hemorrhage and flood 4 L uncrossmatched crystalloid blindly",
+                  "nextNode": "n1_bad",
+                  "delta": {
+                    "stability": -20,
+                    "trust": -25,
+                    "clockMin": 8
+                  },
+                  "hint": "Blind crystalloid floods lungs and worsens coagulopathy."
+                }
               ]
             },
             "n1_bad": {
               "prompt": "Senior stops the 3rd liter — match HR, skin warmth, and neuro exam first.",
               "choices": [
-                {"label": "Reassess with FAST, immobilize spine, prep vasopressor", "nextNode": "n2", "delta": {"stability": 15, "trust": 5, "clockMin": 4}, "hint": "Always exclude occult bleed even when neurogenic shock fits."}
+                {
+                  "label": "Reassess with FAST, immobilize spine, prep vasopressor",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 15,
+                    "trust": 5,
+                    "clockMin": 4
+                  },
+                  "hint": "Always exclude occult bleed even when neurogenic shock fits."
+                }
               ]
             },
             "n2": {
               "vitals": "Age 69 | HR 118 | BP 74/46 | Lactate 4.6 mmol/L | No CVC yet",
               "prompt": "69-year-old diabetic with gangrenous foot abscess in septic shock after initial fluid bolus. Intern says 'wait for CVC before norepi'.",
               "choices": [
-                {"label": "IV abx (<1 hr) + start peripheral norepinephrine (target MAP 60-65 mmHg) + emergent OT source control", "nextNode": "n3", "delta": {"stability": 25, "trust": 25, "clockMin": 5}, "hint": "Exact SSC 2026 call: early abx, peripheral pressor instead of CVC delay, 60-65 mmHg option at age >=65, urgent source control."},
-                {"label": "Hold vasopressors 45 min until central line is placed; schedule debridement tomorrow", "nextNode": "n3_fail", "delta": {"stability": -35, "trust": -30, "clockMin": 20}, "hint": "Delaying pressor and source control drives severe organ failure."}
+                {
+                  "label": "IV abx (<1 hr) + start peripheral norepinephrine (target MAP 60-65 mmHg) + emergent OT source control",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 5
+                  },
+                  "hint": "Exact SSC 2026 call: early abx, peripheral pressor instead of CVC delay, 60-65 mmHg option at age >=65, urgent source control."
+                },
+                {
+                  "label": "Hold vasopressors 45 min until central line is placed; schedule debridement tomorrow",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -35,
+                    "trust": -30,
+                    "clockMin": 20
+                  },
+                  "hint": "Delaying pressor and source control drives severe organ failure."
+                }
               ]
             },
             "n3_fail": {
@@ -232,34 +878,407 @@
               "debrief": "Warm + bradycardic = think neurogenic. Age >=65 septic shock = <1 hr abx + peripheral norepi (MAP 60-65) + source control."
             }
           },
-          "sources": [{"citation": "SSC 2026 Guidelines (PMC13268726)", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "SSC 2026 Guidelines (PMC13268726)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "gs-shock-resus-f01", "type": "flashcard", "front": "State the **Shock Index** formula and adult cutoff signaling higher trauma/MTP risk.", "back": "`SI = HR / SBP`.\nNormal ~`0.5-0.7`; **`≥ 0.9`** increases trauma/MTP risk; **`≥ 1.0`** signals high-risk shock physiology.", "sources": [{"citation": "Shock Index Review (PMC6698590)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-shock-resus-f02", "type": "flashcard", "front": "Three headline changes/updates in **SSC 2026** vs older sepsis rules?", "back": "1. **1-hr antimicrobials** (strong) for *both* septic shock AND probable/definite sepsis without shock.\n2. **Age ≥ 65 yr:** initial **MAP 60-65 mmHg** option.\n3. **BMI > 30:** use adjusted/ideal BW for 30 mL/kg fluid benchmark. *(Plus **0.9% saline** if sepsis + TBI!)*", "sources": [{"citation": "Surviving Sepsis Campaign 2026 (SCCM)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-s01", "type": "sequence", "prompt": "Order priorities for an adult with surgical **septic shock** (e.g., perforated viscus).", "orderedItems": ["Rapid exam, lactate & IV access", "Obtain blood cultures quickly without delaying treatment", "Give broad-spectrum IV antibiotics ideally within 1 hr", "Balanced crystalloid (~30 mL/kg w/ reassessment) + norepinephrine (peripheral ok initially)", "Urgent surgical/interventional source control"], "sources": [{"citation": "Surviving Sepsis Campaign 2026", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-l01", "type": "loadout", "scenario": "Adult 52 yr septic shock from obstructing cholangitis (BP 76/46, NO TBI, NO central line yet).", "slots": [{"key": "pressor", "label": "1st-Line Vasopressor Route", "options": ["Oral midodrine", "Norepinephrine (start peripherally if CVC delayed)", "Terlipressin"]}, {"key": "fluid", "label": "Preferred Crystalloid", "options": ["Balanced crystalloid (e.g. RL)", "Routine albumin + starch", "D5W alone"]}, {"key": "target", "label": "Initial MAP Target", "options": ["MAP >= 45 mmHg", "MAP 65 mmHg", "MAP >= 95 mmHg"]}], "answerMap": {"pressor": "Norepinephrine (start peripherally if CVC delayed)", "fluid": "Balanced crystalloid (e.g. RL)", "target": "MAP 65 mmHg"}, "rationale": "SSC 2026: balanced crystalloids (no TBI), peripheral norepinephrine without waiting for CVC, initial MAP 65 mmHg (<65 yr).", "sources": [{"citation": "Surviving Sepsis Campaign 2026", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-q01", "type": "mcq", "testOnly": false, "prompt": "Calculate **Shock Index** for an adult trauma patient with HR 120/min and BP 96/64 mmHg.", "options": ["0.80", "1.25", "0.53", "1.88"], "answerIndex": 1, "rationale": "120 / 96 = 1.25 (> 1.0 high-risk shock physiology despite SBP near 100).", "sources": [{"citation": "Shock Index Review (PMC6698590)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "gs-shock-resus-q02", "type": "mcq", "testOnly": false, "prompt": "Which shock subtype typically shows **hypotension, bradycardia, and warm skin**?", "options": ["Cardiogenic", "Hypovolemic", "Neurogenic", "Obstructive"], "answerIndex": 2, "rationale": "Loss of sympathetic outflow leaves unopposed vagal tone and vasodilation.", "sources": [{"citation": "Trauma Shock Principles", "badge": "Textbook", "verified": false}]},
-        {"id": "gs-shock-resus-q03", "type": "mcq", "testOnly": false, "prompt": "Under **SSC 2026**, which IV crystalloid is **suggested specifically** when sepsis coexists with **traumatic brain injury (TBI)**?", "options": ["Hypotonic 0.45% saline", "D5W", "Ringer's lactate over saline", "0.9% normal saline"], "answerIndex": 3, "rationale": "SSC 2026 remarks specifically suggest 0.9% saline (avoiding relatively hypotonic balanced solutions) for sepsis + TBI.", "sources": [{"citation": "Surviving Sepsis Campaign 2026 (SCCM)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-q04", "type": "mcq", "testOnly": true, "prompt": "First-line vasopressor strongly recommended in adult septic shock by **SSC 2026** (over dopamine/epinephrine/selepressin)?", "options": ["Norepinephrine", "Dopamine", "Phenylephrine", "Terlipressin"], "answerIndex": 0, "rationale": "Norepinephrine is strong first-line; SSC 2026 explicitly suggests against terlipressin.", "sources": [{"citation": "Surviving Sepsis Campaign 2026 (SCCM)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-q05", "type": "mcq", "testOnly": true, "prompt": "New **SSC 2026** initial MAP target suggestion specifically for adults aged **65 years or older** with septic shock?", "options": ["MAP >= 85 mmHg", "MAP 60-65 mmHg", "MAP 50-55 mmHg", "MAP >= 95 mmHg"], "answerIndex": 1, "rationale": "Conditional recommendation in SSC 2026 favoring 60-65 mmHg over higher ranges in age >= 65.", "sources": [{"citation": "Surviving Sepsis Campaign 2026 (PMC13268726)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-q06", "type": "mcq", "testOnly": true, "prompt": "How does **SSC 2026** advise calculating the **30 mL/kg** crystalloid benchmark when a patient has **BMI > 30 kg/m2**?", "options": ["Double actual body weight", "Fix every adult at 6 L", "Use adjusted or ideal body weight with ongoing reassessment", "Give zero fluids"], "answerIndex": 2, "rationale": "Avoids severe fluid overload in obesity while tracking dynamic response.", "sources": [{"citation": "Surviving Sepsis Campaign 2026 (PMC13268726)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-q07", "type": "mcq", "testOnly": true, "prompt": "Under **Sepsis-3**, which bedside pair identifies **septic shock** despite adequate volume resuscitation?", "options": ["WBC > 12,000 + temp > 38°C", "Fever + oliguria", "HR > 90 + RR > 20", "Vasopressor needed for MAP >= 65 mmHg AND lactate > 2 mmol/L"], "answerIndex": 3, "rationale": "Carries >40% hospital mortality.", "sources": [{"citation": "Sepsis-3 (Singer et al., JAMA 2016; PMC4968574)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-q08", "type": "mcq", "testOnly": true, "prompt": "Under **SSC 2026**, if central venous access is NOT yet placed in a patient with septic shock, what should you do?", "options": ["Start vasopressor peripherally rather than delaying initiation for CVC", "Wait indefinitely for ICU central line", "Give oral midodrine", "Stop antibiotics until CVC"], "answerIndex": 0, "rationale": "Prompt short-term peripheral initiation in an appropriate upper-limb vein restores MAP sooner.", "sources": [{"citation": "Surviving Sepsis Campaign 2026 (PMC13268726)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-q09", "type": "mcq", "testOnly": true, "prompt": "In **SSC 2026**, what is the recommended antimicrobial timing for **probable or definite sepsis WITHOUT shock**?", "options": ["Wait 24 hr for all culture finalizations", "Immediately, ideally within 1 hr of recognition", "Delay 6 hr routinely", "Oral therapy after discharge"], "answerIndex": 1, "rationale": "SSC 2026 recommends immediate, ideally <=1 hr antimicrobials for both septic shock and probable/definite sepsis without shock.", "sources": [{"citation": "Surviving Sepsis Campaign 2026 (SCCM)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "gs-shock-resus-q10", "type": "mcq", "testOnly": true, "prompt": "Post-MI patient has cold clammy skin, BP 74/50 mmHg, distended JVP, and basal crackles. Likely shock class?", "options": ["Neurogenic", "Hypovolemic", "Cardiogenic", "Anaphylactic"], "answerIndex": 2, "rationale": "Elevated preload with pulmonary congestion warns against blind large-volume fluid boluses.", "sources": [{"citation": "Harrison's / Critical Care Principles", "badge": "Textbook", "verified": false}]},
-        {"id": "gs-shock-resus-q11", "type": "mcq", "testOnly": true, "prompt": "Which group most easily hides moderate hemorrhage behind a reassuring heart rate?", "options": ["Healthy toddlers", "Febrile patients", "Anxious teens", "Older adults on beta-blockers"], "answerIndex": 3, "rationale": "Beta-blockade blunts tachycardic compensation.", "sources": [{"citation": "ATLS Geriatric Trauma", "badge": "Textbook", "verified": false}]},
-        {"id": "gs-shock-resus-q12", "type": "mcq", "testOnly": true, "prompt": "What **SIPA** (pediatric age-adjusted Shock Index) cutoff flags concern in a **10-year-old** child (ages 7-12)?", "options": ["> 1.0", "> 0.5", "> 2.5", "> 3.0"], "answerIndex": 0, "rationale": "PMC6698590 SIPA cutoffs: ages 4-6 > 1.22, ages 7-12 > 1.0, ages 13-16 > 0.9.", "sources": [{"citation": "Shock Index Review (PMC6698590)", "badge": "Peer-Reviewed Study", "verified": true}]}
+        {
+          "id": "gs-shock-resus-f01",
+          "type": "flashcard",
+          "front": "State the **Shock Index** formula and adult cutoff signaling higher trauma/MTP risk.",
+          "back": "`SI = HR / SBP`.\nNormal ~`0.5-0.7`; **`≥ 0.9`** increases trauma/MTP risk; **`≥ 1.0`** signals high-risk shock physiology.",
+          "sources": [
+            {
+              "citation": "Shock Index Review (PMC6698590)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-f02",
+          "type": "flashcard",
+          "front": "Three headline changes/updates in **SSC 2026** vs older sepsis rules?",
+          "back": "1. **1-hr antimicrobials** (strong) for *both* septic shock AND probable/definite sepsis without shock.\n2. **Age ≥ 65 yr:** initial **MAP 60-65 mmHg** option.\n3. **BMI > 30:** use adjusted/ideal BW for 30 mL/kg fluid benchmark. *(Plus **0.9% saline** if sepsis + TBI!)*",
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026 (SCCM)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-s01",
+          "type": "sequence",
+          "prompt": "Order priorities for an adult with surgical **septic shock** (e.g., perforated viscus).",
+          "orderedItems": [
+            "Rapid exam, lactate & IV access",
+            "Obtain blood cultures quickly without delaying treatment",
+            "Give broad-spectrum IV antibiotics ideally within 1 hr",
+            "Balanced crystalloid (~30 mL/kg w/ reassessment) + norepinephrine (peripheral ok initially)",
+            "Urgent surgical/interventional source control"
+          ],
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-l01",
+          "type": "loadout",
+          "scenario": "Adult 52 yr septic shock from obstructing cholangitis (BP 76/46, NO TBI, NO central line yet).",
+          "slots": [
+            {
+              "key": "pressor",
+              "label": "1st-Line Vasopressor Route",
+              "options": [
+                "Oral midodrine",
+                "Norepinephrine (start peripherally if CVC delayed)",
+                "Terlipressin"
+              ]
+            },
+            {
+              "key": "fluid",
+              "label": "Preferred Crystalloid",
+              "options": [
+                "Balanced crystalloid (e.g. RL)",
+                "Routine albumin + starch",
+                "D5W alone"
+              ]
+            },
+            {
+              "key": "target",
+              "label": "Initial MAP Target",
+              "options": [
+                "MAP >= 45 mmHg",
+                "MAP 65 mmHg",
+                "MAP >= 95 mmHg"
+              ]
+            }
+          ],
+          "answerMap": {
+            "pressor": "Norepinephrine (start peripherally if CVC delayed)",
+            "fluid": "Balanced crystalloid (e.g. RL)",
+            "target": "MAP 65 mmHg"
+          },
+          "rationale": "SSC 2026: balanced crystalloids (no TBI), peripheral norepinephrine without waiting for CVC, initial MAP 65 mmHg (<65 yr).",
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Calculate **Shock Index** for an adult trauma patient with HR 120/min and BP 96/64 mmHg.",
+          "options": [
+            "0.80",
+            "1.25",
+            "0.53",
+            "1.88"
+          ],
+          "answerIndex": 1,
+          "rationale": "120 / 96 = 1.25 (> 1.0 high-risk shock physiology despite SBP near 100).",
+          "sources": [
+            {
+              "citation": "Shock Index Review (PMC6698590)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which shock subtype typically shows **hypotension, bradycardia, and warm skin**?",
+          "options": [
+            "Cardiogenic",
+            "Hypovolemic",
+            "Neurogenic",
+            "Obstructive"
+          ],
+          "answerIndex": 2,
+          "rationale": "Loss of sympathetic outflow leaves unopposed vagal tone and vasodilation.",
+          "sources": [
+            {
+              "citation": "Trauma Shock Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Under **SSC 2026**, which IV crystalloid is **suggested specifically** when sepsis coexists with **traumatic brain injury (TBI)**?",
+          "options": [
+            "Hypotonic 0.45% saline",
+            "D5W",
+            "Ringer's lactate over saline",
+            "0.9% normal saline"
+          ],
+          "answerIndex": 3,
+          "rationale": "SSC 2026 remarks specifically suggest 0.9% saline (avoiding relatively hypotonic balanced solutions) for sepsis + TBI.",
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026 (SCCM)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "First-line vasopressor strongly recommended in adult septic shock by **SSC 2026** (over dopamine/epinephrine/selepressin)?",
+          "options": [
+            "Norepinephrine",
+            "Dopamine",
+            "Phenylephrine",
+            "Terlipressin"
+          ],
+          "answerIndex": 0,
+          "rationale": "Norepinephrine is strong first-line; SSC 2026 explicitly suggests against terlipressin.",
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026 (SCCM)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "New **SSC 2026** initial MAP target suggestion specifically for adults aged **65 years or older** with septic shock?",
+          "options": [
+            "MAP >= 85 mmHg",
+            "MAP 60-65 mmHg",
+            "MAP 50-55 mmHg",
+            "MAP >= 95 mmHg"
+          ],
+          "answerIndex": 1,
+          "rationale": "Conditional recommendation in SSC 2026 favoring 60-65 mmHg over higher ranges in age >= 65.",
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026 (PMC13268726)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "How does **SSC 2026** advise calculating the **30 mL/kg** crystalloid benchmark when a patient has **BMI > 30 kg/m2**?",
+          "options": [
+            "Double actual body weight",
+            "Fix every adult at 6 L",
+            "Use adjusted or ideal body weight with ongoing reassessment",
+            "Give zero fluids"
+          ],
+          "answerIndex": 2,
+          "rationale": "Avoids severe fluid overload in obesity while tracking dynamic response.",
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026 (PMC13268726)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Under **Sepsis-3**, which bedside pair identifies **septic shock** despite adequate volume resuscitation?",
+          "options": [
+            "WBC > 12,000 + temp > 38°C",
+            "Fever + oliguria",
+            "HR > 90 + RR > 20",
+            "Vasopressor needed for MAP >= 65 mmHg AND lactate > 2 mmol/L"
+          ],
+          "answerIndex": 3,
+          "rationale": "Carries >40% hospital mortality.",
+          "sources": [
+            {
+              "citation": "Sepsis-3 (Singer et al., JAMA 2016; PMC4968574)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Under **SSC 2026**, if central venous access is NOT yet placed in a patient with septic shock, what should you do?",
+          "options": [
+            "Start vasopressor peripherally rather than delaying initiation for CVC",
+            "Wait indefinitely for ICU central line",
+            "Give oral midodrine",
+            "Stop antibiotics until CVC"
+          ],
+          "answerIndex": 0,
+          "rationale": "Prompt short-term peripheral initiation in an appropriate upper-limb vein restores MAP sooner.",
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026 (PMC13268726)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In **SSC 2026**, what is the recommended antimicrobial timing for **probable or definite sepsis WITHOUT shock**?",
+          "options": [
+            "Wait 24 hr for all culture finalizations",
+            "Immediately, ideally within 1 hr of recognition",
+            "Delay 6 hr routinely",
+            "Oral therapy after discharge"
+          ],
+          "answerIndex": 1,
+          "rationale": "SSC 2026 recommends immediate, ideally <=1 hr antimicrobials for both septic shock and probable/definite sepsis without shock.",
+          "sources": [
+            {
+              "citation": "Surviving Sepsis Campaign 2026 (SCCM)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Post-MI patient has cold clammy skin, BP 74/50 mmHg, distended JVP, and basal crackles. Likely shock class?",
+          "options": [
+            "Neurogenic",
+            "Hypovolemic",
+            "Cardiogenic",
+            "Anaphylactic"
+          ],
+          "answerIndex": 2,
+          "rationale": "Elevated preload with pulmonary congestion warns against blind large-volume fluid boluses.",
+          "sources": [
+            {
+              "citation": "Harrison's / Critical Care Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which group most easily hides moderate hemorrhage behind a reassuring heart rate?",
+          "options": [
+            "Healthy toddlers",
+            "Febrile patients",
+            "Anxious teens",
+            "Older adults on beta-blockers"
+          ],
+          "answerIndex": 3,
+          "rationale": "Beta-blockade blunts tachycardic compensation.",
+          "sources": [
+            {
+              "citation": "ATLS Geriatric Trauma",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "gs-shock-resus-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **SIPA** (pediatric age-adjusted Shock Index) cutoff flags concern in a **10-year-old** child (ages 7-12)?",
+          "options": [
+            "> 1.0",
+            "> 0.5",
+            "> 2.5",
+            "> 3.0"
+          ],
+          "answerIndex": 0,
+          "rationale": "PMC6698590 SIPA cutoffs: ages 4-6 > 1.22, ages 7-12 > 1.0, ages 13-16 > 0.9.",
+          "sources": [
+            {
+              "citation": "Shock Index Review (PMC6698590)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["gs-shock-resus-q01","gs-shock-resus-q02","gs-shock-resus-q03","gs-shock-resus-q04","gs-shock-resus-q05","gs-shock-resus-q06","gs-shock-resus-q07","gs-shock-resus-q08","gs-shock-resus-q09","gs-shock-resus-q10","gs-shock-resus-q11","gs-shock-resus-q12"],
+      "testPoolIds": [
+        "gs-shock-resus-q01",
+        "gs-shock-resus-q02",
+        "gs-shock-resus-q03",
+        "gs-shock-resus-q04",
+        "gs-shock-resus-q05",
+        "gs-shock-resus-q06",
+        "gs-shock-resus-q07",
+        "gs-shock-resus-q08",
+        "gs-shock-resus-q09",
+        "gs-shock-resus-q10",
+        "gs-shock-resus-q11",
+        "gs-shock-resus-q12"
+      ],
       "phrases": [
-        {"intent": "Ask about dizziness / blackouts", "lang": "Bengali", "native": "মাথা ঘুরছে বা চোখে অন্ধকার দেখছেন?", "romanized": "Matha ghurchhe ba chokhe ondhokar dekhchhen?", "en": "Are you feeling dizzy or seeing darkness?", "region": "WB"},
-        {"intent": "Ask about dizziness", "lang": "Assamese", "native": "মূৰ ঘূৰাইছে নেকি?", "romanized": "Mur ghuraise neki?", "en": "Are you feeling dizzy?", "region": "AS"},
-        {"intent": "Orthostatic collapse cue", "lang": "Hindi (patient-speak)", "romanized": "Aankhon ke aage andhera chha gaya / ghabrahat ho rahi hai", "en": "Presyncope / impending shock cue — recheck BP, HR, cap refill, and bleed source.", "cue": "Common casualty phrase", "region": "INDIA"}
+        {
+          "intent": "Ask about dizziness / blackouts",
+          "lang": "Bengali",
+          "native": "মাথা ঘুরছে বা চোখে অন্ধকার দেখছেন?",
+          "romanized": "Matha ghurchhe ba chokhe ondhokar dekhchhen?",
+          "en": "Are you feeling dizzy or seeing darkness?",
+          "region": "WB"
+        },
+        {
+          "intent": "Ask about dizziness",
+          "lang": "Assamese",
+          "native": "মূৰ ঘূৰাইছে নেকি?",
+          "romanized": "Mur ghuraise neki?",
+          "en": "Are you feeling dizzy?",
+          "region": "AS"
+        },
+        {
+          "intent": "Orthostatic collapse cue",
+          "lang": "Hindi (patient-speak)",
+          "romanized": "Aankhon ke aage andhera chha gaya / ghabrahat ho rahi hai",
+          "en": "Presyncope / impending shock cue — recheck BP, HR, cap refill, and bleed source.",
+          "cue": "Common casualty phrase",
+          "region": "INDIA"
+        }
       ],
-      "cheatCard": {"quickRefs": ["SI = HR/SBP (>=0.9 trauma flag | >=1.0 high risk)", "SSC 2026: Abx <=1 hr | 30 mL/kg (adj BW if BMI>30) | Norepi peripheral OK | Age >=65 MAP 60-65 | TBI = 0.9% NS"]}
+      "cheatCard": {
+        "quickRefs": [
+          "SI = HR/SBP (>=0.9 trauma flag | >=1.0 high risk)",
+          "SSC 2026: Abx <=1 hr | 30 mL/kg (adj BW if BMI>30) | Norepi peripheral OK | Age >=65 MAP 60-65 | TBI = 0.9% NS"
+        ]
+      }
     },
     {
       "id": "biochem-abg-interp",
@@ -267,7 +1286,9 @@
       "subject": "Biochemistry",
       "wing": "Tier 1",
       "priority": "P1",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 25,
       "briefing": [
         {
@@ -276,25 +1297,77 @@
           "body": "Run the same 6 steps consistently to catch **mixed disorders**. Typical adult ranges (check lab printout): `pH 7.35-7.45`, `PaCO2 35-45 mmHg`, `HCO3- 22-26 mEq/L`, `PaO2 ~80-100 mmHg` (room air).",
           "svgId": "svg-abg-tree",
           "table": {
-            "headers": ["Disorder / Oxygenation", "Formula or 2024 Global ARDS Criterion"],
+            "headers": [
+              "Disorder / Oxygenation",
+              "Formula or 2024 Global ARDS Criterion"
+            ],
             "rows": [
-              ["Metabolic Acidosis (Winter's)", "Expected PaCO2 = (1.5 × HCO3-) + 8 ± 2 mmHg"],
-              ["Metabolic Alkalosis", "Expected PaCO2 ≈ 0.7 × (HCO3- − 24) + 40 ± 2 mmHg"],
-              ["Acute / Chronic Resp. Acidosis", "ΔHCO3- ≈ +1 (acute) vs +3.5-4 (chronic) per +10 mmHg ΔPaCO2"],
-              ["Acute / Chronic Resp. Alkalosis", "ΔHCO3- ≈ −2 (acute) vs −4-5 (chronic) per −10 mmHg ΔPaCO2"],
-              ["Global ARDS Oxygenation (2024)", "**PaO2/FiO2 <= 300 mmHg** OR **SpO2/FiO2 <= 315** *(valid ONLY if SpO2 <= 97%!)*"],
-              ["Global ARDS Additions (2024)", "Includes **HFNO >= 30 L/min**, lung **ultrasound** bilateral B-lines/consolidation, and resource-limited category (no ABG/PEEP required)"]
+              [
+                "Metabolic Acidosis (Winter's)",
+                "Expected PaCO2 = (1.5 × HCO3-) + 8 ± 2 mmHg"
+              ],
+              [
+                "Metabolic Alkalosis",
+                "Expected PaCO2 ≈ 0.7 × (HCO3- − 24) + 40 ± 2 mmHg"
+              ],
+              [
+                "Acute / Chronic Resp. Acidosis",
+                "ΔHCO3- ≈ +1 (acute) vs +3.5-4 (chronic) per +10 mmHg ΔPaCO2"
+              ],
+              [
+                "Acute / Chronic Resp. Alkalosis",
+                "ΔHCO3- ≈ −2 (acute) vs −4-5 (chronic) per −10 mmHg ΔPaCO2"
+              ],
+              [
+                "Global ARDS Oxygenation (2024)",
+                "**PaO2/FiO2 <= 300 mmHg** OR **SpO2/FiO2 <= 315** *(valid ONLY if SpO2 <= 97%!)*"
+              ],
+              [
+                "Global ARDS Additions (2024)",
+                "Includes **HFNO >= 30 L/min**, lung **ultrasound** bilateral B-lines/consolidation, and resource-limited category (no ABG/PEEP required)"
+              ]
             ]
           },
           "checklist": {
-            "steps": ["**1. Consistency:** `[H+] = 24 × PaCO2 / HCO3-` (`40 nEq/L ≈ pH 7.40`)", "**2. Primary:** `pH < 7.35` acidemia, `> 7.45` alkalemia (normal pH with abnormal CO2/HCO3- flags a **mixed** disorder)", "**3. Anion Gap + Albumin (Figge):** `AG = Na+ − (Cl− + HCO3−)` (typical analyzer-dependent range ~3-12 mEq/L without K+; add **`2.5 × (4.0 − albumin g/dL)`**)", "**4. Compensation:** Physiologic compensation typically does not overcorrect pH past normal", "**5. Delta Ratio (in HAGMA):** `(AG − 12) / (24 − HCO3-)`: `<1` +NAGMA, `~1-2` pure HAGMA, `>2` +metabolic alkalosis or chronic resp. acidosis", "**6. Oxygenation (Global ARDS 2024):** Check `P/F <= 300` or `S/F <= 315` (SpO2 `<= 97%`, exclude methemoglobinemia/COHb); >1,000 m altitude requires barometric correction (`× P_bar/760`)"]
+            "steps": [
+              "**1. Consistency:** `[H+] = 24 × PaCO2 / HCO3-` (`40 nEq/L ≈ pH 7.40`)",
+              "**2. Primary:** `pH < 7.35` acidemia, `> 7.45` alkalemia (normal pH with abnormal CO2/HCO3- flags a **mixed** disorder)",
+              "**3. Anion Gap + Albumin (Figge):** `AG = Na+ − (Cl− + HCO3−)` (typical analyzer-dependent range ~3-12 mEq/L without K+; add **`2.5 × (4.0 − albumin g/dL)`**)",
+              "**4. Compensation:** Physiologic compensation typically does not overcorrect pH past normal",
+              "**5. Delta Ratio (in HAGMA):** `(AG − 12) / (24 − HCO3-)`: `<1` +NAGMA, `~1-2` pure HAGMA, `>2` +metabolic alkalosis or chronic resp. acidosis",
+              "**6. Oxygenation (Global ARDS 2024):** Check `P/F <= 300` or `S/F <= 315` (SpO2 `<= 97%`, exclude methemoglobinemia/COHb); >1,000 m altitude requires barometric correction (`× P_bar/760`)"
+            ]
           },
-          "qualifiers": ["Some research papers reference normal albumin as 4.4 g/dL (44 g/L); 4.0 g/dL is standard at the bedside. Confirm analyzer AG range and FiO2 estimates (`0.21 + 0.03 × O2 L/min` in resource-limited ARDS criteria)."],
+          "qualifiers": [
+            "Some research papers reference normal albumin as 4.4 g/dL (44 g/L); 4.0 g/dL is standard at the bedside. Confirm analyzer AG range and FiO2 estimates (`0.21 + 0.03 × O2 L/min` in resource-limited ARDS criteria)."
+          ],
           "seniorTrap": "An albumin of `2.0 g/dL` masks **`+5 mEq/L`** of hidden organic acid — hypoalbuminemia frequently hides septic lactic acidosis unless you correct the AG.",
           "sources": [
-            {"citation": "New Global Definition of ARDS (AJRCCM 2024; globalardsdefinition.org)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "Figge Albumin-Corrected AG / Analyzer Range (Yashoda / PMC12863766)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "Henderson / Winter's Acid-Base Physiology", "badge": "Textbook", "verified": false}
+            {
+              "citation": "New Global Definition of ARDS (AJRCCM 2024; globalardsdefinition.org)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "Figge Albumin-Corrected AG / Analyzer Range (Yashoda / PMC12863766)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "Henderson / Winter's Acid-Base Physiology",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/ards_cxr.webp",
+              "alt": "Chest radiograph showing diffuse bilateral infiltrates consistent with ARDS",
+              "sourceName": "Wikimedia Commons (James Heilman, MD)",
+              "license": "CC BY-SA 3.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:ARDS.png",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -302,17 +1375,36 @@
           "title": "Surgical Acid-Base Causes & Worked Example",
           "body": "**HAGMA (`GOLDMARK`):** Glycols, Oxoproline, L-lactate (shock, **mesenteric ischemia**), D-lactate, Methanol, Aspirin, **Renal failure**, **Ketoacidosis**.\n**NAGMA:** GI HCO3- loss (**diarrhea, pancreatic/biliary fistula, high-output ileostomy**), RTA, ureterosigmoidostomy, **large-volume 0.9% NS**.\n**Metabolic Alkalosis:** Vomiting / **high NG suction** (gastric outlet obstruction → hypochloremic hypokalemic alkalosis), loop/thiazide diuretics.",
           "table": {
-            "headers": ["Worked Check", "ABG: pH 7.26 | PaCO2 40 | HCO3- 18 | Na 140 | Cl 100 | Alb 4.0"],
+            "headers": [
+              "Worked Check",
+              "ABG: pH 7.26 | PaCO2 40 | HCO3- 18 | Na 140 | Cl 100 | Alb 4.0"
+            ],
             "rows": [
-              ["Consistency", "[H+] = 24 × 40 ÷ 18 = 53.3 (~pH 7.27 -> consistent)"],
-              ["AG", "140 − (100 + 18) = 22 (High-AG metabolic acidosis)"],
-              ["Winter's", "(1.5 × 18) + 8 = 35 ± 2 (33-37). Measured 40 > 37 -> **+Resp. Acidosis**!"],
-              ["Delta Ratio", "(22 − 12) ÷ (24 − 18) = 10 ÷ 6 = 1.67 (~1-2 -> single HAGMA process)"]
+              [
+                "Consistency",
+                "[H+] = 24 × 40 ÷ 18 = 53.3 (~pH 7.27 -> consistent)"
+              ],
+              [
+                "AG",
+                "140 − (100 + 18) = 22 (High-AG metabolic acidosis)"
+              ],
+              [
+                "Winter's",
+                "(1.5 × 18) + 8 = 35 ± 2 (33-37). Measured 40 > 37 -> **+Resp. Acidosis**!"
+              ],
+              [
+                "Delta Ratio",
+                "(22 − 12) ÷ (24 − 18) = 10 ÷ 6 = 1.67 (~1-2 -> single HAGMA process)"
+              ]
             ]
           },
           "seniorTrap": "A **'normal' PaCO2 of `40 mmHg`** during severe metabolic acidosis (`HCO3- 14`) indicates **impending ventilatory failure** — Winter's calls for hyperventilation down to `27-31 mmHg`.",
           "sources": [
-            {"citation": "Clinical Acid-Base Textbook Principles", "badge": "Textbook", "verified": false}
+            {
+              "citation": "Clinical Acid-Base Textbook Principles",
+              "badge": "Textbook",
+              "verified": false
+            }
           ]
         }
       ],
@@ -325,10 +1417,32 @@
             "n1": {
               "vitals": "RR 12 (opioids) | pH 7.22 | PaCO2 40 | HCO3- 14 | Na 136 | Cl 104 | Alb 2.0",
               "prompt": "Day-2 bowel-resection patient is drowsy on PCA morphine. Junior glances at uncorrected AG (12) and PaCO2 (40), calls it 'simple mild acidosis'.",
-              "meters": {"stability": 50, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 50,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Correct AG for albumin (12 + 5 = 17) AND check Winter's (27-31 -> PaCO2 40 = resp. acidosis!)", "nextNode": "n2", "delta": {"stability": 25, "trust": 25, "clockMin": 3}, "hint": "Caught occult HAGMA (sepsis/leak/ischemia) + opioid hypoventilation in 30 seconds."},
-                {"label": "Agree and order 1 L of 0.9% NS + recheck tomorrow", "nextNode": "n1_fail", "delta": {"stability": -30, "trust": -30, "clockMin": 15}, "hint": "Missed rising lactate/leak AND missed respiratory depression."}
+                {
+                  "label": "Correct AG for albumin (12 + 5 = 17) AND check Winter's (27-31 -> PaCO2 40 = resp. acidosis!)",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 3
+                  },
+                  "hint": "Caught occult HAGMA (sepsis/leak/ischemia) + opioid hypoventilation in 30 seconds."
+                },
+                {
+                  "label": "Agree and order 1 L of 0.9% NS + recheck tomorrow",
+                  "nextNode": "n1_fail",
+                  "delta": {
+                    "stability": -30,
+                    "trust": -30,
+                    "clockMin": 15
+                  },
+                  "hint": "Missed rising lactate/leak AND missed respiratory depression."
+                }
               ]
             },
             "n1_fail": {
@@ -342,30 +1456,382 @@
               "debrief": "Corrected AG unmasks HAGMA; 'normal' PaCO2 40 in acidosis exposes respiratory failure."
             }
           },
-          "sources": [{"citation": "Acid-Base Bedside Interpretation", "badge": "Textbook", "verified": false}]
+          "sources": [
+            {
+              "citation": "Acid-Base Bedside Interpretation",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "biochem-abg-interp-f01", "type": "flashcard", "front": "State Winter's formula AND albumin-corrected AG formula.", "back": "**Winter's:** `Expected PaCO2 = (1.5 × HCO3-) + 8 ± 2 mmHg`\n**Corrected AG:** `Measured AG + 2.5 × (4.0 − Albumin g/dL)`.", "sources": [{"citation": "Classic Acid-Base Equations", "badge": "Textbook", "verified": true}]},
-        {"id": "biochem-abg-interp-f02", "type": "flashcard", "front": "What are the two key **non-ABG oxygenation/imaging updates** in the **2024 Global Definition of ARDS**?", "back": "1. **`SpO2/FiO2 ≤ 315`** (valid ONLY when **`SpO2 ≤ 97%`**)\n2. **Lung ultrasound** bilateral B-lines and/or consolidation (alongside CXR/CT) + **HFNO ≥ 30 L/min**.", "sources": [{"citation": "New Global Definition of ARDS (AJRCCM 2024)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "biochem-abg-interp-s01", "type": "sequence", "prompt": "Order the systematic 6-step ABG interpretation flow.", "orderedItems": ["Verify internal consistency ([H+] = 24 × PaCO2 / HCO3-)", "Check pH & primary metabolic vs respiratory shift", "Calculate Anion Gap and correct for albumin", "Check compensation (e.g., Winter's formula)", "Compute Delta ratio (if HAGMA) & oxygenation (P/F or S/F)"], "sources": [{"citation": "Bedside ABG System", "badge": "Textbook", "verified": true}]},
-        {"id": "biochem-abg-interp-l01", "type": "loadout", "scenario": "Na 138, Cl 102, HCO3- 14, PaCO2 29, Albumin 2.0 g/dL, pH 7.28.", "slots": [{"key": "ag", "label": "Albumin-Corrected AG", "options": ["12", "22", "27"]}, {"key": "comp", "label": "Respiratory Compensation (Winter's 27-31)", "options": ["Appropriate compensation", "Concurrent resp. acidosis", "Concurrent resp. alkalosis"]}, {"key": "cat", "label": "Primary Metabolic Class", "options": ["Pure NAGMA", "High-AG metabolic acidosis (HAGMA)", "Metabolic alkalosis"]}], "answerMap": {"ag": "27", "comp": "Appropriate compensation", "cat": "High-AG metabolic acidosis (HAGMA)"}, "rationale": "Raw AG = 138-(102+14) = 22. Corrected = 22 + 2.5×(4-2) = 27. Winter's = 1.5×14+8 = 29±2 -> 29 fits!", "sources": [{"citation": "Acid-Base Arithmetic", "badge": "Textbook", "verified": true}]},
-        {"id": "biochem-abg-interp-q01", "type": "mcq", "testOnly": false, "prompt": "ABG shows pH 7.22, HCO3- 14 mEq/L, PaCO2 40 mmHg. By Winter's formula, interpret the PaCO2.", "options": ["Expected full compensation", "Concurrent respiratory acidosis (failure to hyperventilate)", "Concurrent respiratory alkalosis", "Metabolic alkalosis"], "answerIndex": 1, "rationale": "Winter's = (1.5×14)+8 = 29 ± 2 (27-31 mmHg). Measured 40 > 31 -> concurrent respiratory acidosis.", "sources": [{"citation": "Winter's Formula", "badge": "Textbook", "verified": true}]},
-        {"id": "biochem-abg-interp-q02", "type": "mcq", "testOnly": false, "prompt": "Na 136, Cl 104, HCO3- 20 mEq/L, albumin 2.0 g/dL. What is the **albumin-corrected** anion gap?", "options": ["12 mEq/L", "14 mEq/L", "17 mEq/L (high AG)", "22 mEq/L"], "answerIndex": 2, "rationale": "Raw AG = 136-(104+20) = 12. Add 2.5×(4.0-2.0) = +5 -> 17 mEq/L.", "sources": [{"citation": "Figge Albumin Correction", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-abg-interp-q03", "type": "mcq", "testOnly": false, "prompt": "Which large-volume fluid commonly drives **hyperchloremic non-anion-gap metabolic acidosis (NAGMA)**?", "options": ["0.9% normal saline", "5% albumin", "Packed RBCs only", "Balanced Ringer's lactate"], "answerIndex": 0, "rationale": "High chloride load in 0.9% NS contributes to hyperchloremic NAGMA at large volumes.", "sources": [{"citation": "Critical Care Fluid Physiology", "badge": "Textbook", "verified": false}]},
-        {"id": "biochem-abg-interp-q04", "type": "mcq", "testOnly": true, "prompt": "Under the **2024 Global Definition of ARDS**, when is the `SpO2/FiO2` ratio (`<= 315`) valid for identifying hypoxemia?", "options": ["Any SpO2 including 100%", "Only when SpO2 is >= 99%", "Only on invasive ventilation", "Only when SpO2 is <= 97% (with reliable waveform; avoid if metHb/COHb suspected)"], "answerIndex": 3, "rationale": "Above 97%, the oxyhemoglobin dissociation curve flattens, invalidating S/F surrogates.", "sources": [{"citation": "New Global Definition of ARDS (AJRCCM 2024)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "biochem-abg-interp-q05", "type": "mcq", "testOnly": true, "prompt": "In HAGMA, a **Delta ratio (ΔAG / ΔHCO3-)** of **0.5** (baseline AG 12, HCO3- 24) indicates:", "options": ["Concurrent non-AG metabolic acidosis (NAGMA)", "Pure HAGMA", "Concurrent metabolic alkalosis", "Automatic lab swap"], "answerIndex": 0, "rationale": "HCO3- fell twice as much as AG rose -> additional NAGMA process present.", "sources": [{"citation": "Delta Ratio Interpretation", "badge": "Textbook", "verified": true}]},
-        {"id": "biochem-abg-interp-q06", "type": "mcq", "testOnly": true, "prompt": "Classic acid-base/electrolyte pattern after prolonged vomiting in **gastric outlet obstruction**?", "options": ["Hyperkalemic hyperchloremic acidosis", "Hypochloremic hypokalemic metabolic alkalosis", "Pure respiratory acidosis", "Hyperkalemic NAGMA"], "answerIndex": 1, "rationale": "Gastric HCl loss + volume contraction activating RAAS with renal K+/H+ wasting.", "sources": [{"citation": "Surgical Biochemistry", "badge": "Textbook", "verified": false}]},
-        {"id": "biochem-abg-interp-q07", "type": "mcq", "testOnly": true, "prompt": "High-output pancreatic or small-bowel ileostomy fistula typically produces which acid-base shift?", "options": ["Metabolic alkalosis", "Respiratory alkalosis", "Non-anion-gap metabolic acidosis (NAGMA)", "High-AG ketoacidosis"], "answerIndex": 2, "rationale": "Bicarbonate-rich lower GI fluid losses deplete serum HCO3-.", "sources": [{"citation": "Surgical Physiology", "badge": "Textbook", "verified": false}]},
-        {"id": "biochem-abg-interp-q08", "type": "mcq", "testOnly": true, "prompt": "Patient on FiO2 0.50 has PaO2 75 mmHg. Calculate **P/F ratio**.", "options": ["37.5", "75", "300", "150"], "answerIndex": 3, "rationale": "75 / 0.50 = 150 mmHg (moderate hypoxemia band).", "sources": [{"citation": "Oxygenation Index Math", "badge": "Textbook", "verified": true}]},
-        {"id": "biochem-abg-interp-q09", "type": "mcq", "testOnly": true, "prompt": "ABG reads pH 7.40, PaCO2 24 mmHg, HCO3- 14 mEq/L, AG 24. Most accurate interpretation of the **normal pH**?", "options": ["Mixed disorder (e.g., HAGMA + concurrent respiratory alkalosis)", "Completely normal ABG", "Laboratory error automatically", "Mild isolated anxiety"], "answerIndex": 0, "rationale": "Physiologic compensation rarely returns pH squarely to 7.40 alongside markedly abnormal PaCO2 & HCO3-.", "sources": [{"citation": "Acid-Base Rules", "badge": "Textbook", "verified": true}]},
-        {"id": "biochem-abg-interp-q10", "type": "mcq", "testOnly": true, "prompt": "Henderson check (`[H+] = 24 × PaCO2 / HCO3-`) for `PaCO2 40` and `HCO3- 24`?", "options": ["24 nEq/L", "40 nEq/L (pH ~7.40)", "64 nEq/L", "14 nEq/L"], "answerIndex": 1, "rationale": "24 × 40 ÷ 24 = 40 nEq/L ≈ pH 7.40.", "sources": [{"citation": "Henderson Equation", "badge": "Textbook", "verified": true}]},
-        {"id": "biochem-abg-interp-q11", "type": "mcq", "testOnly": true, "prompt": "Which minimum **high-flow nasal oxygen (HFNO)** flow rate enters the **2024 Global ARDS** non-intubated category?", "options": ["5 L/min", "10 L/min", ">= 30 L/min", ">= 100 L/min"], "answerIndex": 2, "rationale": "2024 Global Definition expands Berlin to include non-intubated ARDS on HFNO >= 30 L/min or NIV/CPAP >= 5 cm H2O.", "sources": [{"citation": "New Global Definition of ARDS (AJRCCM 2024)", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "biochem-abg-interp-q12", "type": "mcq", "testOnly": true, "prompt": "Delta ratio of **2.6** (> 2) inside a HAGMA patient flags which concurrent disorder?", "options": ["Second NAGMA", "Pure lactic acidosis", "Type 1 RTA", "Concurrent metabolic alkalosis (or chronic resp. acidosis compensation)"], "answerIndex": 3, "rationale": "HCO3- remained higher than expected relative to the rise in AG.", "sources": [{"citation": "Delta Ratio Interpretation", "badge": "Textbook", "verified": true}]}
+        {
+          "id": "biochem-abg-interp-f01",
+          "type": "flashcard",
+          "front": "State Winter's formula AND albumin-corrected AG formula.",
+          "back": "**Winter's:** `Expected PaCO2 = (1.5 × HCO3-) + 8 ± 2 mmHg`\n**Corrected AG:** `Measured AG + 2.5 × (4.0 − Albumin g/dL)`.",
+          "sources": [
+            {
+              "citation": "Classic Acid-Base Equations",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-f02",
+          "type": "flashcard",
+          "front": "What are the two key **non-ABG oxygenation/imaging updates** in the **2024 Global Definition of ARDS**?",
+          "back": "1. **`SpO2/FiO2 ≤ 315`** (valid ONLY when **`SpO2 ≤ 97%`**)\n2. **Lung ultrasound** bilateral B-lines and/or consolidation (alongside CXR/CT) + **HFNO ≥ 30 L/min**.",
+          "sources": [
+            {
+              "citation": "New Global Definition of ARDS (AJRCCM 2024)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-s01",
+          "type": "sequence",
+          "prompt": "Order the systematic 6-step ABG interpretation flow.",
+          "orderedItems": [
+            "Verify internal consistency ([H+] = 24 × PaCO2 / HCO3-)",
+            "Check pH & primary metabolic vs respiratory shift",
+            "Calculate Anion Gap and correct for albumin",
+            "Check compensation (e.g., Winter's formula)",
+            "Compute Delta ratio (if HAGMA) & oxygenation (P/F or S/F)"
+          ],
+          "sources": [
+            {
+              "citation": "Bedside ABG System",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-l01",
+          "type": "loadout",
+          "scenario": "Na 138, Cl 102, HCO3- 14, PaCO2 29, Albumin 2.0 g/dL, pH 7.28.",
+          "slots": [
+            {
+              "key": "ag",
+              "label": "Albumin-Corrected AG",
+              "options": [
+                "12",
+                "22",
+                "27"
+              ]
+            },
+            {
+              "key": "comp",
+              "label": "Respiratory Compensation (Winter's 27-31)",
+              "options": [
+                "Appropriate compensation",
+                "Concurrent resp. acidosis",
+                "Concurrent resp. alkalosis"
+              ]
+            },
+            {
+              "key": "cat",
+              "label": "Primary Metabolic Class",
+              "options": [
+                "Pure NAGMA",
+                "High-AG metabolic acidosis (HAGMA)",
+                "Metabolic alkalosis"
+              ]
+            }
+          ],
+          "answerMap": {
+            "ag": "27",
+            "comp": "Appropriate compensation",
+            "cat": "High-AG metabolic acidosis (HAGMA)"
+          },
+          "rationale": "Raw AG = 138-(102+14) = 22. Corrected = 22 + 2.5×(4-2) = 27. Winter's = 1.5×14+8 = 29±2 -> 29 fits!",
+          "sources": [
+            {
+              "citation": "Acid-Base Arithmetic",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "ABG shows pH 7.22, HCO3- 14 mEq/L, PaCO2 40 mmHg. By Winter's formula, interpret the PaCO2.",
+          "options": [
+            "Expected full compensation",
+            "Concurrent respiratory acidosis (failure to hyperventilate)",
+            "Concurrent respiratory alkalosis",
+            "Metabolic alkalosis"
+          ],
+          "answerIndex": 1,
+          "rationale": "Winter's = (1.5×14)+8 = 29 ± 2 (27-31 mmHg). Measured 40 > 31 -> concurrent respiratory acidosis.",
+          "sources": [
+            {
+              "citation": "Winter's Formula",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Na 136, Cl 104, HCO3- 20 mEq/L, albumin 2.0 g/dL. What is the **albumin-corrected** anion gap?",
+          "options": [
+            "12 mEq/L",
+            "14 mEq/L",
+            "17 mEq/L (high AG)",
+            "22 mEq/L"
+          ],
+          "answerIndex": 2,
+          "rationale": "Raw AG = 136-(104+20) = 12. Add 2.5×(4.0-2.0) = +5 -> 17 mEq/L.",
+          "sources": [
+            {
+              "citation": "Figge Albumin Correction",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which large-volume fluid commonly drives **hyperchloremic non-anion-gap metabolic acidosis (NAGMA)**?",
+          "options": [
+            "0.9% normal saline",
+            "5% albumin",
+            "Packed RBCs only",
+            "Balanced Ringer's lactate"
+          ],
+          "answerIndex": 0,
+          "rationale": "High chloride load in 0.9% NS contributes to hyperchloremic NAGMA at large volumes.",
+          "sources": [
+            {
+              "citation": "Critical Care Fluid Physiology",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Under the **2024 Global Definition of ARDS**, when is the `SpO2/FiO2` ratio (`<= 315`) valid for identifying hypoxemia?",
+          "options": [
+            "Any SpO2 including 100%",
+            "Only when SpO2 is >= 99%",
+            "Only on invasive ventilation",
+            "Only when SpO2 is <= 97% (with reliable waveform; avoid if metHb/COHb suspected)"
+          ],
+          "answerIndex": 3,
+          "rationale": "Above 97%, the oxyhemoglobin dissociation curve flattens, invalidating S/F surrogates.",
+          "sources": [
+            {
+              "citation": "New Global Definition of ARDS (AJRCCM 2024)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In HAGMA, a **Delta ratio (ΔAG / ΔHCO3-)** of **0.5** (baseline AG 12, HCO3- 24) indicates:",
+          "options": [
+            "Concurrent non-AG metabolic acidosis (NAGMA)",
+            "Pure HAGMA",
+            "Concurrent metabolic alkalosis",
+            "Automatic lab swap"
+          ],
+          "answerIndex": 0,
+          "rationale": "HCO3- fell twice as much as AG rose -> additional NAGMA process present.",
+          "sources": [
+            {
+              "citation": "Delta Ratio Interpretation",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Classic acid-base/electrolyte pattern after prolonged vomiting in **gastric outlet obstruction**?",
+          "options": [
+            "Hyperkalemic hyperchloremic acidosis",
+            "Hypochloremic hypokalemic metabolic alkalosis",
+            "Pure respiratory acidosis",
+            "Hyperkalemic NAGMA"
+          ],
+          "answerIndex": 1,
+          "rationale": "Gastric HCl loss + volume contraction activating RAAS with renal K+/H+ wasting.",
+          "sources": [
+            {
+              "citation": "Surgical Biochemistry",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "High-output pancreatic or small-bowel ileostomy fistula typically produces which acid-base shift?",
+          "options": [
+            "Metabolic alkalosis",
+            "Respiratory alkalosis",
+            "Non-anion-gap metabolic acidosis (NAGMA)",
+            "High-AG ketoacidosis"
+          ],
+          "answerIndex": 2,
+          "rationale": "Bicarbonate-rich lower GI fluid losses deplete serum HCO3-.",
+          "sources": [
+            {
+              "citation": "Surgical Physiology",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Patient on FiO2 0.50 has PaO2 75 mmHg. Calculate **P/F ratio**.",
+          "options": [
+            "37.5",
+            "75",
+            "300",
+            "150"
+          ],
+          "answerIndex": 3,
+          "rationale": "75 / 0.50 = 150 mmHg (moderate hypoxemia band).",
+          "sources": [
+            {
+              "citation": "Oxygenation Index Math",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "ABG reads pH 7.40, PaCO2 24 mmHg, HCO3- 14 mEq/L, AG 24. Most accurate interpretation of the **normal pH**?",
+          "options": [
+            "Mixed disorder (e.g., HAGMA + concurrent respiratory alkalosis)",
+            "Completely normal ABG",
+            "Laboratory error automatically",
+            "Mild isolated anxiety"
+          ],
+          "answerIndex": 0,
+          "rationale": "Physiologic compensation rarely returns pH squarely to 7.40 alongside markedly abnormal PaCO2 & HCO3-.",
+          "sources": [
+            {
+              "citation": "Acid-Base Rules",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Henderson check (`[H+] = 24 × PaCO2 / HCO3-`) for `PaCO2 40` and `HCO3- 24`?",
+          "options": [
+            "24 nEq/L",
+            "40 nEq/L (pH ~7.40)",
+            "64 nEq/L",
+            "14 nEq/L"
+          ],
+          "answerIndex": 1,
+          "rationale": "24 × 40 ÷ 24 = 40 nEq/L ≈ pH 7.40.",
+          "sources": [
+            {
+              "citation": "Henderson Equation",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which minimum **high-flow nasal oxygen (HFNO)** flow rate enters the **2024 Global ARDS** non-intubated category?",
+          "options": [
+            "5 L/min",
+            "10 L/min",
+            ">= 30 L/min",
+            ">= 100 L/min"
+          ],
+          "answerIndex": 2,
+          "rationale": "2024 Global Definition expands Berlin to include non-intubated ARDS on HFNO >= 30 L/min or NIV/CPAP >= 5 cm H2O.",
+          "sources": [
+            {
+              "citation": "New Global Definition of ARDS (AJRCCM 2024)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-abg-interp-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Delta ratio of **2.6** (> 2) inside a HAGMA patient flags which concurrent disorder?",
+          "options": [
+            "Second NAGMA",
+            "Pure lactic acidosis",
+            "Type 1 RTA",
+            "Concurrent metabolic alkalosis (or chronic resp. acidosis compensation)"
+          ],
+          "answerIndex": 3,
+          "rationale": "HCO3- remained higher than expected relative to the rise in AG.",
+          "sources": [
+            {
+              "citation": "Delta Ratio Interpretation",
+              "badge": "Textbook",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["biochem-abg-interp-q01","biochem-abg-interp-q02","biochem-abg-interp-q03","biochem-abg-interp-q04","biochem-abg-interp-q05","biochem-abg-interp-q06","biochem-abg-interp-q07","biochem-abg-interp-q08","biochem-abg-interp-q09","biochem-abg-interp-q10","biochem-abg-interp-q11","biochem-abg-interp-q12"],
+      "testPoolIds": [
+        "biochem-abg-interp-q01",
+        "biochem-abg-interp-q02",
+        "biochem-abg-interp-q03",
+        "biochem-abg-interp-q04",
+        "biochem-abg-interp-q05",
+        "biochem-abg-interp-q06",
+        "biochem-abg-interp-q07",
+        "biochem-abg-interp-q08",
+        "biochem-abg-interp-q09",
+        "biochem-abg-interp-q10",
+        "biochem-abg-interp-q11",
+        "biochem-abg-interp-q12"
+      ],
       "phrases": [],
-      "cheatCard": {"quickRefs": ["Winter's: 1.5(HCO3) + 8 ± 2 | Corr AG = AG + 2.5×(4.0 − Alb)", "Global ARDS 2024: P/F<=300 or S/F<=315 (SpO2<=97%), HFNO>=30 L/min, US B-lines"]}
+      "cheatCard": {
+        "quickRefs": [
+          "Winter's: 1.5(HCO3) + 8 ± 2 | Corr AG = AG + 2.5×(4.0 − Alb)",
+          "Global ARDS 2024: P/F<=300 or S/F<=315 (SpO2<=97%), HFNO>=30 L/min, US B-lines"
+        ]
+      }
     },
     {
       "id": "biochem-electrolytes-acute",
@@ -373,7 +1839,9 @@
       "subject": "Biochemistry",
       "wing": "Tier 1",
       "priority": "P1",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 25,
       "briefing": [
         {
@@ -382,23 +1850,71 @@
           "body": "UKKA severity bands: mild **`5.5-5.9`**, moderate **`6.0-6.4`**, severe **`≥ 6.5 mmol/L`**. StatPearls ECG progression: `5.5-6.5` peaked T → `6.5-7.5` flat/lost P → `7-8` wide QRS → `8-10` sine wave/asystole *(patients can skip stages!)*. **Note:** ILCOR (March 2025) found low-certainty evidence for IV calcium; UKKA July 2026 downgraded evidence grading while retaining IV calcium as a critical emergency step.",
           "svgId": "svg-hyperk-ecg",
           "table": {
-            "headers": ["Pillar / Drug", "Verified Reference Dose (Confirm Local SOP)", "Key Caveat"],
+            "headers": [
+              "Pillar / Drug",
+              "Verified Reference Dose (Confirm Local SOP)",
+              "Key Caveat"
+            ],
             "rows": [
-              ["1. IV 10% Calcium Gluconate (peripheral preferred)", "**UKKA/MHRA:** single `30 mL` over 5-10 min *(vs many US/India SOPs starting at `10 mL` and repeating)*", "`10 mL` gluconate = **93 mg** elemental Ca vs `10 mL` CaCl2 = **272 mg**; CaCl2 is vesicant (central/critical line)"],
-              ["2. IV Regular Insulin + Glucose", "`10 U` regular insulin + `25 g` dextrose (or `500 mL` 10% glucose); **renal insufficiency: `5 U` option**", "Similar K+ drop with **less hypoglycemia** at 5 U in renal disease; check serial BG (esp. pre-tx <7 mmol/L!)"],
-              ["2b. Neb Salbutamol", "`10 mg` nebulized (INSAKA protocol; some SOPs 10-20 mg)", "Adjunctive shift; watch tachycardia / CAD"],
-              ["3. Eliminate K+", "Loop diuretic (if urine output), newer binders, **urgent dialysis**", "**SPS (Kayexalate) FDA warning:** avoid in **no BM post-surgery**, bowel obstruction, ischemic colitis, prior bowel resection, or with **sorbitol** (fatal intestinal necrosis)!"]
+              [
+                "1. IV 10% Calcium Gluconate (peripheral preferred)",
+                "**UKKA/MHRA:** single `30 mL` over 5-10 min *(vs many US/India SOPs starting at `10 mL` and repeating)*",
+                "`10 mL` gluconate = **93 mg** elemental Ca vs `10 mL` CaCl2 = **272 mg**; CaCl2 is vesicant (central/critical line)"
+              ],
+              [
+                "2. IV Regular Insulin + Glucose",
+                "`10 U` regular insulin + `25 g` dextrose (or `500 mL` 10% glucose); **renal insufficiency: `5 U` option**",
+                "Similar K+ drop with **less hypoglycemia** at 5 U in renal disease; check serial BG (esp. pre-tx <7 mmol/L!)"
+              ],
+              [
+                "2b. Neb Salbutamol",
+                "`10 mg` nebulized (INSAKA protocol; some SOPs 10-20 mg)",
+                "Adjunctive shift; watch tachycardia / CAD"
+              ],
+              [
+                "3. Eliminate K+",
+                "Loop diuretic (if urine output), newer binders, **urgent dialysis**",
+                "**SPS (Kayexalate) FDA warning:** avoid in **no BM post-surgery**, bowel obstruction, ischemic colitis, prior bowel resection, or with **sorbitol** (fatal intestinal necrosis)!"
+              ]
             ]
           },
           "checklist": {
-            "steps": ["**Rule out pseudohyperkalemia:** syringe hemolysis, prolonged tourniquet, fist-pumping, severe leukocytosis/thrombocytosis — do NOT delay treatment if ECG changes exist", "**Severe hypokalemia KCl (StatPearls Nov 2026):** `2.5-3.0 mEq/L` -> `10-20 mEq/hr` (max `20 mEq/hr`; routine ward **peripheral** protocols commonly cap near `~10 mEq/hr` unless central line + telemetry!). **Never IV push KCl.**", "**Always check & replete Magnesium (`Mg2+`)** in refractory hypokalemia or symptomatic hypocalcemia (low Mg2+ impairs PTH & promotes renal K+ wasting)"]
+            "steps": [
+              "**Rule out pseudohyperkalemia:** syringe hemolysis, prolonged tourniquet, fist-pumping, severe leukocytosis/thrombocytosis — do NOT delay treatment if ECG changes exist",
+              "**Severe hypokalemia KCl (StatPearls Nov 2026):** `2.5-3.0 mEq/L` -> `10-20 mEq/hr` (max `20 mEq/hr`; routine ward **peripheral** protocols commonly cap near `~10 mEq/hr` unless central line + telemetry!). **Never IV push KCl.**",
+              "**Always check & replete Magnesium (`Mg2+`)** in refractory hypokalemia or symptomatic hypocalcemia (low Mg2+ impairs PTH & promotes renal K+ wasting)"
+            ]
           },
-          "qualifiers": ["Calcium gluconate volume (10 mL vs 30 mL) and insulin dose (5 U vs 10 U) differ between UKKA/MHRA and US/local Indian hospital protocols — confirm hospital SOP."],
+          "qualifiers": [
+            "Calcium gluconate volume (10 mL vs 30 mL) and insulin dose (5 U vs 10 U) differ between UKKA/MHRA and US/local Indian hospital protocols — confirm hospital SOP."
+          ],
           "seniorTrap": "Ordering **SPS (Kayexalate)** on a post-laparotomy patient who has not yet passed stool violates FDA label warnings due to fatal colonic ulceration/necrosis risk.",
           "sources": [
-            {"citation": "UKKA Hyperkalaemia Guideline (Updated July 2026; ILCOR Mar 2025)", "badge": "Guideline / Law", "verified": true},
-            {"citation": "StatPearls: Hyperkalemia (Dec 2025) / Ca Gluconate / Potassium (Nov 2026)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "FDA Kayexalate (SPS) Label & Pharmacotherapy 2017 (PubMed 28976587)", "badge": "Guideline / Law", "verified": true}
+            {
+              "citation": "UKKA Hyperkalaemia Guideline (Updated July 2026; ILCOR Mar 2025)",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "StatPearls: Hyperkalemia (Dec 2025) / Ca Gluconate / Potassium (Nov 2026)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "FDA Kayexalate (SPS) Label & Pharmacotherapy 2017 (PubMed 28976587)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ],
+          "media": [
+            {
+              "src": "./images/hyperkalemia_ecg.webp",
+              "alt": "12-lead ECG demonstrating hyperkalemia with tall, peaked T waves",
+              "sourceName": "Wikimedia Commons (Dr. Michael-Joseph F. Agbayani and Dr. Eddieson Gonzales (Manila, Philippines))",
+              "license": "CC BY 4.0",
+              "attributionUrl": "https://commons.wikimedia.org/wiki/File:Hyperkalemia_ECG.jpg",
+              "preserveUncropped": true
+            }
           ]
         },
         {
@@ -406,19 +1922,44 @@
           "title": "Acute Sodium (`Na+`) & Ionized/Corrected Calcium (`Ca2+`)",
           "body": "**Hyperglycemia pseudohyponatremia:** Katz **`+1.6 × ([Glu−100]/100)`**; Hillier **`+2.4`** is more accurate when glucose **`> ~400 mg/dL`**.\n**Payne albumin-corrected Ca:** `Measured Ca + 0.8 × (4.0 − Albumin g/dL)` — prefer **ionized Ca (`iCa`)** in shock/massive transfusion; hypocalcemic crisis symptoms typically appear around **`iCa ≤ 2.8 mg/dL (0.7 mmol/L)`**.",
           "table": {
-            "headers": ["Scenario", "Threshold / Target (PMC10332848 / Guidelines)"],
+            "headers": [
+              "Scenario",
+              "Threshold / Target (PMC10332848 / Guidelines)"
+            ],
             "rows": [
-              ["Seizures / coma (US bolus)", "**3% NaCl `100 mL` IV over 10 min** (up to ×3; goal **+4-6 mEq/L in 1st hr**)"],
-              ["Severe symptoms (European bolus)", "**3% NaCl `150 mL` IV over 20 min** (×2, repeat as needed; goal **+5 mEq/L in 1st hr**)"],
-              ["High-risk ODS ceiling", "High risk: **`Na ≤ 105`**, **hypokalemia**, **AUD**, **malnutrition**, **advanced liver disease** -> goal **`4-6 mEq/L/day`**, strict cap **`6-8 mEq/L/24 hr`**; **rescue triggered at ≥ 8 mEq/L rise**"],
-              ["Symptomatic acute hypocalcemia", "Seizures, tetany, laryngospasm, QT prolongation -> emergent IV calcium gluconate + check **Mg2+**"]
+              [
+                "Seizures / coma (US bolus)",
+                "**3% NaCl `100 mL` IV over 10 min** (up to ×3; goal **+4-6 mEq/L in 1st hr**)"
+              ],
+              [
+                "Severe symptoms (European bolus)",
+                "**3% NaCl `150 mL` IV over 20 min** (×2, repeat as needed; goal **+5 mEq/L in 1st hr**)"
+              ],
+              [
+                "High-risk ODS ceiling",
+                "High risk: **`Na ≤ 105`**, **hypokalemia**, **AUD**, **malnutrition**, **advanced liver disease** -> goal **`4-6 mEq/L/day`**, strict cap **`6-8 mEq/L/24 hr`**; **rescue triggered at ≥ 8 mEq/L rise**"
+              ],
+              [
+                "Symptomatic acute hypocalcemia",
+                "Seizures, tetany, laryngospasm, QT prolongation -> emergent IV calcium gluconate + check **Mg2+**"
+              ]
             ]
           },
-          "qualifiers": ["Monitor serum Na serially (e.g., q2-4 hr) and urine output for rapid auto-correction/water diuresis; confirm hospital ICU desmopressin-clamp rescue SOP."],
+          "qualifiers": [
+            "Monitor serum Na serially (e.g., q2-4 hr) and urine output for rapid auto-correction/water diuresis; confirm hospital ICU desmopressin-clamp rescue SOP."
+          ],
           "seniorTrap": "In a malnourished patient with chronic `Na 108` and mild confusion, fixing sodium past **`≥ 8 mEq/L`** in 24 hr risks **Osmotic Demyelination Syndrome (ODS)**.",
           "sources": [
-            {"citation": "Hypertonic Saline & ODS Review (PMC10332848)", "badge": "Peer-Reviewed Study", "verified": true},
-            {"citation": "Katz/Hillier (Yashoda) & StatPearls Calcium Gluconate (NBK557463)", "badge": "Peer-Reviewed Study", "verified": true}
+            {
+              "citation": "Hypertonic Saline & ODS Review (PMC10332848)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            },
+            {
+              "citation": "Katz/Hillier (Yashoda) & StatPearls Calcium Gluconate (NBK557463)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
           ]
         }
       ],
@@ -431,10 +1972,32 @@
             "n1": {
               "vitals": "HR 48 | BP 88/54 | Anuric AKI | Serum K+ 6.9 mEq/L",
               "prompt": "ECG shows flattened P waves, wide QRS (148 ms), and tall peaked T waves.",
-              "meters": {"stability": 40, "trust": 50, "clockMin": 0},
+              "meters": {
+                "stability": 40,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
-                {"label": "Hold therapy and order repeat venipuncture to exclude hemolysis first", "nextNode": "n1_fail", "delta": {"stability": -40, "trust": -35, "clockMin": 20}, "hint": "Wide QRS + peaked T + anuric AKI demands immediate therapy — never stall for redraw."},
-                {"label": "IV 10% calcium gluconate NOW on monitor + insulin (consider 5 U renal dose)/dextrose + urgent dialysis", "nextNode": "n2", "delta": {"stability": 30, "trust": 25, "clockMin": 4}, "hint": "Cardiac stabilization first, intracellular shift second, dialysis removal in anuria."}
+                {
+                  "label": "Hold therapy and order repeat venipuncture to exclude hemolysis first",
+                  "nextNode": "n1_fail",
+                  "delta": {
+                    "stability": -40,
+                    "trust": -35,
+                    "clockMin": 20
+                  },
+                  "hint": "Wide QRS + peaked T + anuric AKI demands immediate therapy — never stall for redraw."
+                },
+                {
+                  "label": "IV 10% calcium gluconate NOW on monitor + insulin (consider 5 U renal dose)/dextrose + urgent dialysis",
+                  "nextNode": "n2",
+                  "delta": {
+                    "stability": 30,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Cardiac stabilization first, intracellular shift second, dialysis removal in anuria."
+                }
               ]
             },
             "n1_fail": {
@@ -446,8 +2009,26 @@
               "vitals": "QRS narrows; dialysis alerted; serial BG ordered",
               "prompt": "Next bed: 8 hr post-total thyroidectomy patient develops perioral tingling, carpopedal spasm, and faint stridor.",
               "choices": [
-                {"label": "Emergent IV calcium gluconate + check ionized Ca/Mg2+ + urgent neck hematoma/airway check", "nextNode": "n3", "delta": {"stability": 25, "trust": 25, "clockMin": 4}, "hint": "Hypocalcemic laryngospasm + exclude tension neck hematoma simultaneously."},
-                {"label": "Give oral calcium tablet and recheck at morning rounds", "nextNode": "n3_fail", "delta": {"stability": -35, "trust": -30, "clockMin": 10}, "hint": "Stridor + tetany demands urgent IV calcium + airway readiness."}
+                {
+                  "label": "Emergent IV calcium gluconate + check ionized Ca/Mg2+ + urgent neck hematoma/airway check",
+                  "nextNode": "n3",
+                  "delta": {
+                    "stability": 25,
+                    "trust": 25,
+                    "clockMin": 4
+                  },
+                  "hint": "Hypocalcemic laryngospasm + exclude tension neck hematoma simultaneously."
+                },
+                {
+                  "label": "Give oral calcium tablet and recheck at morning rounds",
+                  "nextNode": "n3_fail",
+                  "delta": {
+                    "stability": -35,
+                    "trust": -30,
+                    "clockMin": 10
+                  },
+                  "hint": "Stridor + tetany demands urgent IV calcium + airway readiness."
+                }
               ]
             },
             "n3_fail": {
@@ -461,33 +2042,399 @@
               "debrief": "Wide QRS hyperK -> IV Ca gluconate + insulin/dex + dialysis. Post-thyroidectomy stridor -> IV Ca + Mg2+ + neck hematoma check."
             }
           },
-          "sources": [{"citation": "UKKA July 2026 / StatPearls Ca Gluconate", "badge": "Guideline / Law", "verified": true}]
+          "sources": [
+            {
+              "citation": "UKKA July 2026 / StatPearls Ca Gluconate",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
-        {"id": "biochem-electrolytes-acute-f01", "type": "flashcard", "front": "Compare elemental calcium in `10 mL` of **10% Calcium Gluconate** vs `10 mL` of **10% Calcium Chloride**.", "back": "`10 mL` 10% Ca Gluconate = **93 mg** elemental Ca.\n`10 mL` 10% Ca Chloride = **272 mg** elemental Ca (~3× — why UKKA uses **`30 mL`** gluconate ≈ **`10 mL`** chloride!).", "sources": [{"citation": "StatPearls: Calcium Gluconate (NBK557463)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-f02", "type": "flashcard", "front": "State Katz vs Hillier hyperglycemia Na+ correction factors.", "back": "**Katz:** `+1.6 mEq/L` per `100 mg/dL` glucose above 100.\n**Hillier:** **`+2.4 mEq/L`** per `100 mg/dL` (more accurate when glucose **`> ~400 mg/dL`**).", "sources": [{"citation": "Katz & Hillier Equations", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-s01", "type": "sequence", "prompt": "Order emergency steps for **K+ 6.8 mmol/L with widened QRS** in anuric AKI.", "orderedItems": ["Monitor & give IV 10% calcium gluconate (10 vs 30 mL per SOP)", "Shift K+ inside: IV regular insulin (5-10 U) + dextrose + serial BG", "Add nebulized salbutamol (10 mg) if safe", "Arrange urgent hemodialysis to remove total-body K+", "Repeat ECG, K+, and blood glucose closely"], "sources": [{"citation": "UKKA July 2026 / StatPearls", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-l01", "type": "loadout", "scenario": "Anuric CKD patient, K+ 7.0 mmol/L, QRS 152 ms, peripheral IV only.", "slots": [{"key": "ca", "label": "Preferred Peripheral Salt", "options": ["10% Calcium gluconate", "10% Calcium chloride bolus", "Oral resin only"]}, {"key": "ins", "label": "Renal-Safe Insulin Option (w/ Dextrose + BG)", "options": ["5 U regular insulin IV + dextrose", "100 U NPH SC", "Oral metformin"]}, {"key": "elim", "label": "Definitive Elimination (Anuric)", "options": ["SPS + sorbitol post-op", "Urgent hemodialysis", "5% dextrose drip"]}], "answerMap": {"ca": "10% Calcium gluconate", "ins": "5 U regular insulin IV + dextrose", "elim": "Urgent hemodialysis"}, "rationale": "Gluconate spares veins vs vesicant CaCl2; 5 U insulin lowers hypoglycemia risk in renal insufficiency; anuria requires dialysis.", "sources": [{"citation": "UKKA 2026 / Pharmacotherapy 2017 / StatPearls", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q01", "type": "mcq", "testOnly": false, "prompt": "How much **elemental calcium** is contained in a single `10 mL` ampule of **10% calcium gluconate** (vs `272 mg` in `10 mL` of 10% calcium chloride)?", "options": ["93 mg", "272 mg", "500 mg", "15 mg"], "answerIndex": 0, "rationale": "CaCl2 contains nearly 3x more elemental Ca — which explains why UKKA/MHRA specifies 30 mL of 10% calcium gluconate for a single emergency dose.", "sources": [{"citation": "StatPearls NBK557463 & UKKA July 2026", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q02", "type": "mcq", "testOnly": false, "prompt": "Which electrolyte deficiency causes **hypocalcemia** via both impaired PTH secretion and PTH resistance (and worsens hypokalemia)?", "options": ["Hypernatremia", "Hypomagnesemia", "Hyperphosphatemia", "Hyperchloremia"], "answerIndex": 1, "rationale": "Always check and replace Mg2+ during calcium repletion or refractory hypokalemia.", "sources": [{"citation": "StatPearls NBK557463", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q03", "type": "mcq", "testOnly": false, "prompt": "Calculate **Katz** corrected Na+ for Measured Na `128 mEq/L` and Glucose `600 mg/dL` (1.6 factor).", "options": ["120 mEq/L", "128 mEq/L", "136 mEq/L", "144 mEq/L"], "answerIndex": 2, "rationale": "(600-100)/100 = 5; 5 × 1.6 = +8 -> 136 mEq/L (note: Hillier 2.4 factor yields 140 mEq/L at glucose >400).", "sources": [{"citation": "Katz / Hillier Na Correction", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q04", "type": "mcq", "testOnly": true, "prompt": "What did the 2017 *Pharmacotherapy* renal-insufficiency study find comparing **5 U vs 10 U** regular IV insulin in hyperkalemia?", "options": ["5 U had zero effect on K+", "10 U eliminated hypoglycemia", "5 U doubled K+ levels", "5 U lowered K+ to the same extent as 10 U with lower hypoglycemia rates"], "answerIndex": 3, "rationale": "Impaired renal clearance prolongs insulin action — serial capillary glucose checks remain critical.", "sources": [{"citation": "Pharmacotherapy 2017 (PubMed 28976587)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q05", "type": "mcq", "testOnly": true, "prompt": "In patients at **high risk of ODS** (Na `<= 105`, AUD, malnutrition, liver disease, hypokalemia), what **24-hr rise** triggers rescue re-lowering per PMC10332848?", "options": [">= 8 mEq/L in any 24-hr period", ">= 2 mEq/L", ">= 20 mEq/L", ">= 30 mEq/L"], "answerIndex": 0, "rationale": "High-risk daily target is 4-6 mEq/L/day (strict upper ceiling 6-8 mEq/L/24 hr).", "sources": [{"citation": "PMC10332848 Hyponatremia Review", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q06", "type": "mcq", "testOnly": true, "prompt": "Which **FDA label** warning makes **sodium polystyrene sulfonate (SPS/Kayexalate)** unsafe in early post-op bowel-surgery patients?", "options": ["Acute renal stones", "Intestinal ischemia, ulceration, necrosis, and perforation (especially with sorbitol or absent post-op BM)", "Pulmonary fibrosis", "Severe hypernatremia within 5 min"], "answerIndex": 1, "rationale": "FDA label warns: avoid in patients without post-surgery BM, bowel obstruction, ischemic colitis, prior bowel resection, or concomitant sorbitol.", "sources": [{"citation": "FDA Kayexalate (SPS) Label", "badge": "Guideline / Law", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q07", "type": "mcq", "testOnly": true, "prompt": "Around which **ionized calcium (`iCa`)** concentration do classic **hypocalcemic crisis** symptoms typically appear?", "options": ["4.5 mg/dL", "3.8 mg/dL", "2.8 mg/dL (0.7 mmol/L)", "5.2 mg/dL"], "answerIndex": 2, "rationale": "Circumoral paresthesias, tetany, laryngospasm, seizures, and QT prolongation escalate sharply near iCa ~0.7 mmol/L.", "sources": [{"citation": "StatPearls NBK557463", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q08", "type": "mcq", "testOnly": true, "prompt": "Payne corrected total calcium for Measured Ca `7.6 mg/dL` and Albumin `2.0 g/dL`?", "options": ["6.0 mg/dL", "7.6 mg/dL", "8.4 mg/dL", "9.2 mg/dL"], "answerIndex": 3, "rationale": "7.6 + 0.8 × (4.0 − 2.0) = 9.2 mg/dL (prefer ionized Ca in critical illness/acidosis).", "sources": [{"citation": "Payne Equation", "badge": "Textbook", "verified": false}]},
-        {"id": "biochem-electrolytes-acute-q09", "type": "mcq", "testOnly": true, "prompt": "Why does **pseudohyperkalemia** commonly appear on ward venous draws without true hyperkalemia?", "options": ["Syringe hemolysis, prolonged tourniquet, fist-pumping, or marked leukocytosis/thrombocytosis", "Running blood sample too fast", "Patient drinking cold water", "Using blue-top citrate tube only"], "answerIndex": 0, "rationale": "Always interpret alongside ECG and clinical kidney/tissue risk.", "sources": [{"citation": "StatPearls: Hyperkalemia (Dec 2025)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q10", "type": "mcq", "testOnly": true, "prompt": "What **3% hypertonic saline** bolus dose is used for **seizures/coma** in US consensus protocols (PMC10332848)?", "options": ["1,000 mL over 5 min", "100 mL IV over 10 min (up to ×3; goal +4-6 mEq/L in 1st hr)", "10 mL oral", "500 mL over 24 hr"], "answerIndex": 1, "rationale": "European guideline uses 150 mL IV over 20 min (×2, goal +5 mEq/L in 1st hr).", "sources": [{"citation": "PMC10332848 Hyponatremia Review", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q11", "type": "mcq", "testOnly": true, "prompt": "StatPearls maximum infusion rate noted for **severe hypokalemia (`2.5-3.0 mEq/L`)** (never IV push; confirm central/telemetry SOP)?", "options": ["60 mEq/min push", "80 mEq/hr", "10-20 mEq/hr (max 20 mEq/hr)", "1 mEq/day"], "answerIndex": 2, "rationale": "Routine ward peripheral lines commonly stay near <=10 mEq/hr diluted unless central access + telemetry per local SOP.", "sources": [{"citation": "StatPearls: Potassium (Nov 2026; NBK539791)", "badge": "Peer-Reviewed Study", "verified": true}]},
-        {"id": "biochem-electrolytes-acute-q12", "type": "mcq", "testOnly": true, "prompt": "UKKA (July 2026) classification threshold for **SEVERE** adult hyperkalemia?", "options": [">= 4.5 mmol/L", ">= 5.0 mmol/L", ">= 5.5 mmol/L", ">= 6.5 mmol/L"], "answerIndex": 3, "rationale": "UKKA 2026 bands: mild 5.5-5.9, moderate 6.0-6.4, severe >= 6.5 mmol/L.", "sources": [{"citation": "UKKA Hyperkalaemia Guideline (July 2026)", "badge": "Guideline / Law", "verified": true}]}
+        {
+          "id": "biochem-electrolytes-acute-f01",
+          "type": "flashcard",
+          "front": "Compare elemental calcium in `10 mL` of **10% Calcium Gluconate** vs `10 mL` of **10% Calcium Chloride**.",
+          "back": "`10 mL` 10% Ca Gluconate = **93 mg** elemental Ca.\n`10 mL` 10% Ca Chloride = **272 mg** elemental Ca (~3× — why UKKA uses **`30 mL`** gluconate ≈ **`10 mL`** chloride!).",
+          "sources": [
+            {
+              "citation": "StatPearls: Calcium Gluconate (NBK557463)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-f02",
+          "type": "flashcard",
+          "front": "State Katz vs Hillier hyperglycemia Na+ correction factors.",
+          "back": "**Katz:** `+1.6 mEq/L` per `100 mg/dL` glucose above 100.\n**Hillier:** **`+2.4 mEq/L`** per `100 mg/dL` (more accurate when glucose **`> ~400 mg/dL`**).",
+          "sources": [
+            {
+              "citation": "Katz & Hillier Equations",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-s01",
+          "type": "sequence",
+          "prompt": "Order emergency steps for **K+ 6.8 mmol/L with widened QRS** in anuric AKI.",
+          "orderedItems": [
+            "Monitor & give IV 10% calcium gluconate (10 vs 30 mL per SOP)",
+            "Shift K+ inside: IV regular insulin (5-10 U) + dextrose + serial BG",
+            "Add nebulized salbutamol (10 mg) if safe",
+            "Arrange urgent hemodialysis to remove total-body K+",
+            "Repeat ECG, K+, and blood glucose closely"
+          ],
+          "sources": [
+            {
+              "citation": "UKKA July 2026 / StatPearls",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-l01",
+          "type": "loadout",
+          "scenario": "Anuric CKD patient, K+ 7.0 mmol/L, QRS 152 ms, peripheral IV only.",
+          "slots": [
+            {
+              "key": "ca",
+              "label": "Preferred Peripheral Salt",
+              "options": [
+                "10% Calcium gluconate",
+                "10% Calcium chloride bolus",
+                "Oral resin only"
+              ]
+            },
+            {
+              "key": "ins",
+              "label": "Renal-Safe Insulin Option (w/ Dextrose + BG)",
+              "options": [
+                "5 U regular insulin IV + dextrose",
+                "100 U NPH SC",
+                "Oral metformin"
+              ]
+            },
+            {
+              "key": "elim",
+              "label": "Definitive Elimination (Anuric)",
+              "options": [
+                "SPS + sorbitol post-op",
+                "Urgent hemodialysis",
+                "5% dextrose drip"
+              ]
+            }
+          ],
+          "answerMap": {
+            "ca": "10% Calcium gluconate",
+            "ins": "5 U regular insulin IV + dextrose",
+            "elim": "Urgent hemodialysis"
+          },
+          "rationale": "Gluconate spares veins vs vesicant CaCl2; 5 U insulin lowers hypoglycemia risk in renal insufficiency; anuria requires dialysis.",
+          "sources": [
+            {
+              "citation": "UKKA 2026 / Pharmacotherapy 2017 / StatPearls",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q01",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "How much **elemental calcium** is contained in a single `10 mL` ampule of **10% calcium gluconate** (vs `272 mg` in `10 mL` of 10% calcium chloride)?",
+          "options": [
+            "93 mg",
+            "272 mg",
+            "500 mg",
+            "15 mg"
+          ],
+          "answerIndex": 0,
+          "rationale": "CaCl2 contains nearly 3x more elemental Ca — which explains why UKKA/MHRA specifies 30 mL of 10% calcium gluconate for a single emergency dose.",
+          "sources": [
+            {
+              "citation": "StatPearls NBK557463 & UKKA July 2026",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q02",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Which electrolyte deficiency causes **hypocalcemia** via both impaired PTH secretion and PTH resistance (and worsens hypokalemia)?",
+          "options": [
+            "Hypernatremia",
+            "Hypomagnesemia",
+            "Hyperphosphatemia",
+            "Hyperchloremia"
+          ],
+          "answerIndex": 1,
+          "rationale": "Always check and replace Mg2+ during calcium repletion or refractory hypokalemia.",
+          "sources": [
+            {
+              "citation": "StatPearls NBK557463",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q03",
+          "type": "mcq",
+          "testOnly": false,
+          "prompt": "Calculate **Katz** corrected Na+ for Measured Na `128 mEq/L` and Glucose `600 mg/dL` (1.6 factor).",
+          "options": [
+            "120 mEq/L",
+            "128 mEq/L",
+            "136 mEq/L",
+            "144 mEq/L"
+          ],
+          "answerIndex": 2,
+          "rationale": "(600-100)/100 = 5; 5 × 1.6 = +8 -> 136 mEq/L (note: Hillier 2.4 factor yields 140 mEq/L at glucose >400).",
+          "sources": [
+            {
+              "citation": "Katz / Hillier Na Correction",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q04",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What did the 2017 *Pharmacotherapy* renal-insufficiency study find comparing **5 U vs 10 U** regular IV insulin in hyperkalemia?",
+          "options": [
+            "5 U had zero effect on K+",
+            "10 U eliminated hypoglycemia",
+            "5 U doubled K+ levels",
+            "5 U lowered K+ to the same extent as 10 U with lower hypoglycemia rates"
+          ],
+          "answerIndex": 3,
+          "rationale": "Impaired renal clearance prolongs insulin action — serial capillary glucose checks remain critical.",
+          "sources": [
+            {
+              "citation": "Pharmacotherapy 2017 (PubMed 28976587)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q05",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "In patients at **high risk of ODS** (Na `<= 105`, AUD, malnutrition, liver disease, hypokalemia), what **24-hr rise** triggers rescue re-lowering per PMC10332848?",
+          "options": [
+            ">= 8 mEq/L in any 24-hr period",
+            ">= 2 mEq/L",
+            ">= 20 mEq/L",
+            ">= 30 mEq/L"
+          ],
+          "answerIndex": 0,
+          "rationale": "High-risk daily target is 4-6 mEq/L/day (strict upper ceiling 6-8 mEq/L/24 hr).",
+          "sources": [
+            {
+              "citation": "PMC10332848 Hyponatremia Review",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q06",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Which **FDA label** warning makes **sodium polystyrene sulfonate (SPS/Kayexalate)** unsafe in early post-op bowel-surgery patients?",
+          "options": [
+            "Acute renal stones",
+            "Intestinal ischemia, ulceration, necrosis, and perforation (especially with sorbitol or absent post-op BM)",
+            "Pulmonary fibrosis",
+            "Severe hypernatremia within 5 min"
+          ],
+          "answerIndex": 1,
+          "rationale": "FDA label warns: avoid in patients without post-surgery BM, bowel obstruction, ischemic colitis, prior bowel resection, or concomitant sorbitol.",
+          "sources": [
+            {
+              "citation": "FDA Kayexalate (SPS) Label",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q07",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Around which **ionized calcium (`iCa`)** concentration do classic **hypocalcemic crisis** symptoms typically appear?",
+          "options": [
+            "4.5 mg/dL",
+            "3.8 mg/dL",
+            "2.8 mg/dL (0.7 mmol/L)",
+            "5.2 mg/dL"
+          ],
+          "answerIndex": 2,
+          "rationale": "Circumoral paresthesias, tetany, laryngospasm, seizures, and QT prolongation escalate sharply near iCa ~0.7 mmol/L.",
+          "sources": [
+            {
+              "citation": "StatPearls NBK557463",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q08",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Payne corrected total calcium for Measured Ca `7.6 mg/dL` and Albumin `2.0 g/dL`?",
+          "options": [
+            "6.0 mg/dL",
+            "7.6 mg/dL",
+            "8.4 mg/dL",
+            "9.2 mg/dL"
+          ],
+          "answerIndex": 3,
+          "rationale": "7.6 + 0.8 × (4.0 − 2.0) = 9.2 mg/dL (prefer ionized Ca in critical illness/acidosis).",
+          "sources": [
+            {
+              "citation": "Payne Equation",
+              "badge": "Textbook",
+              "verified": false
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q09",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "Why does **pseudohyperkalemia** commonly appear on ward venous draws without true hyperkalemia?",
+          "options": [
+            "Syringe hemolysis, prolonged tourniquet, fist-pumping, or marked leukocytosis/thrombocytosis",
+            "Running blood sample too fast",
+            "Patient drinking cold water",
+            "Using blue-top citrate tube only"
+          ],
+          "answerIndex": 0,
+          "rationale": "Always interpret alongside ECG and clinical kidney/tissue risk.",
+          "sources": [
+            {
+              "citation": "StatPearls: Hyperkalemia (Dec 2025)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q10",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "What **3% hypertonic saline** bolus dose is used for **seizures/coma** in US consensus protocols (PMC10332848)?",
+          "options": [
+            "1,000 mL over 5 min",
+            "100 mL IV over 10 min (up to ×3; goal +4-6 mEq/L in 1st hr)",
+            "10 mL oral",
+            "500 mL over 24 hr"
+          ],
+          "answerIndex": 1,
+          "rationale": "European guideline uses 150 mL IV over 20 min (×2, goal +5 mEq/L in 1st hr).",
+          "sources": [
+            {
+              "citation": "PMC10332848 Hyponatremia Review",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q11",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "StatPearls maximum infusion rate noted for **severe hypokalemia (`2.5-3.0 mEq/L`)** (never IV push; confirm central/telemetry SOP)?",
+          "options": [
+            "60 mEq/min push",
+            "80 mEq/hr",
+            "10-20 mEq/hr (max 20 mEq/hr)",
+            "1 mEq/day"
+          ],
+          "answerIndex": 2,
+          "rationale": "Routine ward peripheral lines commonly stay near <=10 mEq/hr diluted unless central access + telemetry per local SOP.",
+          "sources": [
+            {
+              "citation": "StatPearls: Potassium (Nov 2026; NBK539791)",
+              "badge": "Peer-Reviewed Study",
+              "verified": true
+            }
+          ]
+        },
+        {
+          "id": "biochem-electrolytes-acute-q12",
+          "type": "mcq",
+          "testOnly": true,
+          "prompt": "UKKA (July 2026) classification threshold for **SEVERE** adult hyperkalemia?",
+          "options": [
+            ">= 4.5 mmol/L",
+            ">= 5.0 mmol/L",
+            ">= 5.5 mmol/L",
+            ">= 6.5 mmol/L"
+          ],
+          "answerIndex": 3,
+          "rationale": "UKKA 2026 bands: mild 5.5-5.9, moderate 6.0-6.4, severe >= 6.5 mmol/L.",
+          "sources": [
+            {
+              "citation": "UKKA Hyperkalaemia Guideline (July 2026)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
+        }
       ],
-      "testPoolIds": ["biochem-electrolytes-acute-q01","biochem-electrolytes-acute-q02","biochem-electrolytes-acute-q03","biochem-electrolytes-acute-q04","biochem-electrolytes-acute-q05","biochem-electrolytes-acute-q06","biochem-electrolytes-acute-q07","biochem-electrolytes-acute-q08","biochem-electrolytes-acute-q09","biochem-electrolytes-acute-q10","biochem-electrolytes-acute-q11","biochem-electrolytes-acute-q12"],
+      "testPoolIds": [
+        "biochem-electrolytes-acute-q01",
+        "biochem-electrolytes-acute-q02",
+        "biochem-electrolytes-acute-q03",
+        "biochem-electrolytes-acute-q04",
+        "biochem-electrolytes-acute-q05",
+        "biochem-electrolytes-acute-q06",
+        "biochem-electrolytes-acute-q07",
+        "biochem-electrolytes-acute-q08",
+        "biochem-electrolytes-acute-q09",
+        "biochem-electrolytes-acute-q10",
+        "biochem-electrolytes-acute-q11",
+        "biochem-electrolytes-acute-q12"
+      ],
       "phrases": [
-        {"intent": "Ask about tingling/numbness (hypocalcemia)", "lang": "Assamese", "native": "হাত-ভৰি বা মুখৰ কাষত জিমজিমাইছে নেকি?", "romanized": "Hat-bhori ba mukhor kaxot jimjimaise neki?", "en": "Do you feel tingling in your hands, feet, or around your mouth?", "region": "AS"},
-        {"intent": "Ask about palpitations / weakness", "lang": "Bengali", "native": "খুব দুর্বল লাগছে বা বুক ধড়ফড় করছে?", "romanized": "Khub durbol lagchhe ba buk dhorphor korchhe?", "en": "Are you feeling very weak or is your heart racing?", "region": "WB"}
+        {
+          "intent": "Ask about tingling/numbness (hypocalcemia)",
+          "lang": "Assamese",
+          "native": "হাত-ভৰি বা মুখৰ কাষত জিমজিমাইছে নেকি?",
+          "romanized": "Hat-bhori ba mukhor kaxot jimjimaise neki?",
+          "en": "Do you feel tingling in your hands, feet, or around your mouth?",
+          "region": "AS"
+        },
+        {
+          "intent": "Ask about palpitations / weakness",
+          "lang": "Bengali",
+          "native": "খুব দুর্বল লাগছে বা বুক ধড়ফড় করছে?",
+          "romanized": "Khub durbol lagchhe ba buk dhorphor korchhe?",
+          "en": "Are you feeling very weak or is your heart racing?",
+          "region": "WB"
+        }
       ],
-      "cheatCard": {"quickRefs": ["HyperK 2026: 10 mL vs 30 mL 10% Ca gluconate (SOP) | 5 U insulin renal | Avoid SPS post-op!", "Hyponatremia ODS rescue at >=8 mEq/L/24 hr | 3% NaCl 100 mL/10 min (US) or 150 mL/20 min (EU)"]}
+      "cheatCard": {
+        "quickRefs": [
+          "HyperK 2026: 10 mL vs 30 mL 10% Ca gluconate (SOP) | 5 U insulin renal | Avoid SPS post-op!",
+          "Hyponatremia ODS rescue at >=8 mEq/L/24 hr | 3% NaCl 100 mL/10 min (US) or 150 mL/20 min (EU)"
+        ]
+      }
     }
   ]
 }
