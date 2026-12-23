@@ -1,5 +1,5 @@
 {
-  "registryVersion": "1.0.0",
+  "registryVersion": "1.1.0",
   "packs": [
     {
       "packId": "pack1a_skills_lab",
@@ -24,6 +24,30 @@
       "path": "./packs/pack1c_safety_mlc_regional.json",
       "expectedModules": 5,
       "summary": "BMW bins & PEP, MLC / BNS-BNSS-BSA 2023 + IPC pairs, 6-state acute red flags & language cues."
+    },
+    {
+      "packId": "pack2a_gs_emergencies",
+      "title": "P2a · Acute Abdomen & GI Emergencies",
+      "priority": "P2",
+      "path": "./packs/pack2a_gs_emergencies.json",
+      "expectedModules": 4,
+      "summary": "Appendicitis (AIR/Alvarado), ASBO/WSC & sigmoid volvulus (WSES 2023), PPU Boey & UGIB, TG18 biliary & ACG 2024 pancreatitis."
+    },
+    {
+      "packId": "pack2b_peri_op_ot_ward",
+      "title": "P2b · OT, Post-Op, Imaging & Infection",
+      "priority": "P2",
+      "path": "./packs/pack2b_peri_op_ot_ward.json",
+      "expectedModules": 4,
+      "summary": "Post-op complications/ERAS, anesthesia pre-op/airway, surgical antibiotic prophylaxis/SSI, acute abdomen radiology."
+    },
+    {
+      "packId": "pack2c_surgical_crossovers",
+      "title": "P2c · High-Yield Ward Crossovers",
+      "priority": "P2",
+      "path": "./packs/pack2c_surgical_crossovers.json",
+      "expectedModules": 4,
+      "summary": "OBG surgical abdomen, ENT airway/deep neck, Ortho compartment/open fractures, delirium/withdrawal/transfusion."
     }
   ]
 }
