@@ -1,1 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JR1 Night Duty — Icon Generator</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b1117; color: #e6edf3; padding: 24px; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+    .card { background: #131b24; border: 1px solid #263445; border-radius: 14px; padding: 14px; text-align: center; }
+    canvas { width: 128px; height: 128px; border-radius: 16px; background: #0f1720; border: 1px solid #2b3a4b; }
+    button { background: #14b8a6; color: #06211e; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    button.sec { background: #1e293b; color: #e6edf3; border: 1px solid #334155; }
+    p { color: #9fb0c2; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>JR1 Night Duty — PWA Icon Maker</h1>
+    <p>Generates the 3 PNG icons Chrome needs for Android home-screen install. Put the downloaded files inside your <code>icons/</code> folder.</p>
+    <button id="dlAll">Download All 3 Icons</button>
+    <div class="grid">
+      <div class="card">
+        <canvas id="c192" width="192" height="192"></canvas>
+        <div><strong>icon-192.png</strong></div>
+        <button class="sec" onclick="dl('c192','icon-192.png')">Download</button>
+      </div>
+      <div class="card">
+        <canvas id="c512" width="512" height="512"></canvas>
+        <div><strong>icon-512.png</strong></div>
+        <button class="sec" onclick="dl('c512','icon-512.png')">Download</button>
+      </div>
+      <div class="card">
+        <canvas id="cmask" width="512" height="512"></canvas>
+        <div><strong>icon-512-maskable.png</strong></div>
+        <button class="sec" onclick="dl('cmask','icon-512-maskable.png')">Download</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function drawIcon(canvas, maskable) {
+      const ctx = canvas.getContext('2d');
+      const s = canvas.width;
+      const cx = s / 2;
+      const cy = s / 2;
+      const pad = maskable ? s * 0.2 : s * 0.08;
 
+      ctx.fillStyle = '#0f1720';
+      ctx.fillRect(0, 0, s, s);
+
+      const g = ctx.createRadialGradient(cx, cy * 0.7, s * 0.05, cx, cy, s * 0.65);
+      g.addColorStop(0, '#183440');
+      g.addColorStop(1, '#0b1117');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, s, s);
+
+      // Subtle outer border frame
+      if (!maskable) {
+        ctx.strokeStyle = '#1e3a48';
+        ctx.lineWidth = s * 0.02;
+        const r = s * 0.16;
+        const x = s * 0.04, y = s * 0.04, w = s * 0.92, h = s * 0.92;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.stroke();
+      }
+
+      // Teal medical cross
+      const box = s - pad * 2;
+      const arm = box * 0.22;
+      const len = box * 0.62;
+      ctx.fillStyle = '#14b8a6';
+      ctx.beginPath();
+      ctx.roundRect(cx - arm / 2, cy - len / 2 - box * 0.07, arm, len, arm * 0.22);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(cx - len / 2, cy - arm / 2 - box * 0.07, len, arm, arm * 0.22);
+      ctx.fill();
+
+      // ECG pulse cut-through
+      ctx.strokeStyle = '#0b1117';
+      ctx.lineWidth = Math.max(4, s * 0.03);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - len * 0.45, cy - box * 0.07);
+      ctx.lineTo(cx - len * 0.18, cy - box * 0.07);
+      ctx.lineTo(cx - len * 0.09, cy - box * 0.22);
+      ctx.lineTo(cx + len * 0.03, cy + box * 0.11);
+      ctx.lineTo(cx + len * 0.13, cy - box * 0.07);
+      ctx.lineTo(cx + len * 0.45, cy - box * 0.07);
+      ctx.stroke();
+
+      // Crisp JR1 label
+      ctx.fillStyle = '#e6edf3';
+      ctx.font = `800 ${Math.round(box * 0.2)}px system-ui, -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('JR1', cx, cy + box * 0.34);
+    }
+
+    function dl(id, filename) {
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = document.getElementById(id).toDataURL('image/png');
+      a.click();
+    }
+
+    drawIcon(document.getElementById('c192'), false);
+    drawIcon(document.getElementById('c512'), false);
+    drawIcon(document.getElementById('cmask'), true);
+
+    document.getElementById('dlAll').onclick = () => {
+      dl('c192', 'icon-192.png');
+      setTimeout(() => dl('c512', 'icon-512.png'), 250);
+      setTimeout(() => dl('cmask', 'icon-512-maskable.png'), 500);
+    };
+  </script>
+</body>
+</html>
