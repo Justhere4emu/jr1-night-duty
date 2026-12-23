@@ -2422,7 +2422,105 @@
       registerSW();
     }
 
-    boot();
+   /* ==== Android Back-Button & History Router ==== */
+const _origOpenModal = openModal;
+const _origCloseModal = closeModal;
+const _origOpenDiscuss = openDiscuss;
+const _origCloseDiscuss = closeDiscuss;
+const _origRender = render;
+let _ignorePop = false;
+let _ignoreTimer = null;
+let _inPop = false;
+
+function _clearIgnore() {
+  _ignorePop = false;
+  clearTimeout(_ignoreTimer);
+}
+function _scheduleBack(delta) {
+  _ignorePop = true;
+  clearTimeout(_ignoreTimer);
+  _ignoreTimer = setTimeout(() => { _ignorePop = false; }, 300);
+  history.go(-delta);
+}
+function _hasOverlay() {
+  return !document.getElementById('modalBackdrop').classList.contains('hidden') ||
+         !document.getElementById('discussBackdrop').classList.contains('hidden');
+}
+function _wantDepth() {
+  if (App.view === 'home') return 0;
+  if (App.view === 'redtag' && App.redTagSession) return 2;
+  if (App.view === 'module' && App.testSession && !App.testSession.finished) return 2;
+  return 1;
+}
+
+openModal = function (html) {
+  const wasHidden = document.getElementById('modalBackdrop').classList.contains('hidden');
+  _origOpenModal(html);
+  if (wasHidden && !_inPop && history.state?.jr1 !== 'overlay') {
+    history.pushState({ jr1: 'overlay', kind: 'modal' }, '');
+  }
+};
+closeModal = function () {
+  const wasVisible = !document.getElementById('modalBackdrop').classList.contains('hidden');
+  _origCloseModal();
+  if (wasVisible && !_inPop && history.state?.jr1 === 'overlay') _scheduleBack(1);
+};
+openDiscuss = function (ctx, label) {
+  const wasHidden = document.getElementById('discussBackdrop').classList.contains('hidden');
+  _origOpenDiscuss(ctx, label);
+  if (wasHidden && !_inPop && history.state?.jr1 !== 'overlay') {
+    history.pushState({ jr1: 'overlay', kind: 'discuss' }, '');
+  }
+};
+closeDiscuss = function () {
+  const wasVisible = !document.getElementById('discussBackdrop').classList.contains('hidden');
+  _origCloseDiscuss();
+  if (wasVisible && !_inPop && history.state?.jr1 === 'overlay') _scheduleBack(1);
+};
+render = function () {
+  _origRender();
+  if (_inPop || _ignorePop || _hasOverlay()) return;
+  const cur = history.state;
+  if (cur?.jr1 === 'overlay') return;
+  const want = _wantDepth();
+  const curDepth = typeof cur?.depth === 'number' ? cur.depth : 0;
+  if (want > curDepth) {
+    history.pushState({ jr1: want === 2 ? 'session' : 'view', depth: want, view: App.view }, '');
+  } else if (want < curDepth) {
+    _scheduleBack(curDepth - want);
+  } else if (want > 0) {
+    history.replaceState({ jr1: want === 2 ? 'session' : 'view', depth: want, view: App.view }, '');
+  }
+};
+
+window.addEventListener('popstate', () => {
+  if (_ignorePop) { _clearIgnore(); return; }
+  _inPop = true;
+  try {
+    if (!document.getElementById('modalBackdrop').classList.contains('hidden')) {
+      _origCloseModal(); return;
+    }
+    if (!document.getElementById('discussBackdrop').classList.contains('hidden')) {
+      _origCloseDiscuss(); return;
+    }
+    if (App.view === 'redtag' && App.redTagSession) {
+      App.redTagSession = null; _origRender(); return;
+    }
+    if (App.view === 'module' && App.testSession && !App.testSession.finished) {
+      stopTestTimer(); App.testSession = null; _origRender(); return;
+    }
+    if (App.view !== 'home') {
+      stopTestTimer(); App.view = 'home'; App.activeModuleId = null;
+      App.testSession = null; App.redTagSession = null; _origRender();
+    }
+  } finally {
+    _inPop = false;
+  }
+});
+
+history.replaceState({ jr1: 'home', depth: 0 }, '');
+boot();
+
   })();
   </script>
 </body>
