@@ -270,6 +270,16 @@
     .chat-msg { padding: 9px 11px; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px; white-space: pre-wrap; word-break: break-word; }
     .chat-msg.user { background: var(--accent-soft); border: 1px solid rgba(20,184,166,0.3); margin-left: 18px; }
     .chat-msg.ai { background: var(--bg-card); border: 1px solid var(--border); margin-right: 12px; }
+    .chat-loading { display: flex; align-items: center; gap: 8px; color: var(--text-dim); }
+    .spinner {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid rgba(157, 176, 196, 0.35);
+      border-top-color: var(--accent);
+      animation: jr1-spin 0.7s linear infinite;
+      display: inline-block; flex-shrink: 0;
+    }
+    .btn-primary .spinner { border-color: rgba(4, 33, 30, 0.25); border-top-color: var(--accent-ink); }
+    @keyframes jr1-spin { to { transform: rotate(360deg); } }
 
     /* Toast */
     #toast {
@@ -3115,6 +3125,12 @@
     async function fetchGeminiModels() {
       const key = document.getElementById('apiKeyInput').value.trim() || localStorage.getItem(API_KEY_STORAGE) || '';
       if (!key) { toast('Paste your Google AI Studio API key first.'); return; }
+      const btn = document.getElementById('fetchModelsBtn');
+      const prevHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Fetching...';
+      }
       toast('Fetching available models...');
       try {
         const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
@@ -3138,6 +3154,11 @@
         render();
       } catch {
         toast('Network/CORS error fetching models. Use HTTPS PWA or Copy Prompt.');
+      } finally {
+        if (btn && document.body.contains(btn)) {
+          btn.disabled = false;
+          btn.innerHTML = prevHtml || 'Fetch Models';
+        }
       }
     }
 
@@ -3152,10 +3173,19 @@
 
       const log = document.getElementById('chatLog');
       log.innerHTML += `<div class="chat-msg user">${esc(q)}</div>`;
+      const loadingEl = document.createElement('div');
+      loadingEl.className = 'chat-msg ai chat-loading';
+      loadingEl.setAttribute('role', 'status');
+      loadingEl.setAttribute('aria-live', 'polite');
+      loadingEl.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Thinking… checking this card</span>';
+      log.appendChild(loadingEl);
+      log.scrollTop = log.scrollHeight;
+
       document.getElementById('chatInput').value = '';
       App.lastDiscussQuestion = q;
       const sendBtn = document.getElementById('chatSendBtn');
       sendBtn.disabled = true;
+      sendBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Thinking...';
 
       const contents = [];
       if (!App.chatHistory.length) {
@@ -3171,6 +3201,7 @@
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify({ contents })
         });
+        loadingEl.remove();
         if (!res.ok) {
           let errMsg = `HTTP ${res.status}. `;
           if (res.status === 429) errMsg += 'Free-tier quota/rate limit hit — use Copy Prompt or retry shortly.';
@@ -3194,9 +3225,12 @@
           }
         }
       } catch {
+        loadingEl.remove();
         log.innerHTML += `<div class="chat-msg ai">Offline or CORS blocked. Use Copy Grounded Prompt above.</div>`;
       } finally {
+        loadingEl.remove();
         sendBtn.disabled = false;
+        sendBtn.textContent = 'Send Grounded Question';
         log.scrollTop = log.scrollHeight;
       }
     }
