@@ -1,5 +1,5 @@
 /* JR1 Night Duty Service Worker — Relative Paths Only */
-const SHELL_CACHE = 'jr1-shell-v1.0.10';
+const SHELL_CACHE = 'jr1-shell-v1.0.11';
 const PACK_CACHE = 'jr1-packs-v1.0.1';
 
 const SHELL_ASSETS = [
