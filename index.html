@@ -11,6 +11,7 @@
   <style>
     /* ==== Theme Tokens (Swap this block to reskin the entire app) ==== */
     :root {
+      color-scheme: dark;
       --bg: #0b1117;
       --bg-elev: #111923;
       --bg-card: #15202d;
@@ -819,8 +820,10 @@
     }
 
     function openModal(html) {
-      document.getElementById('modalBox').innerHTML = html;
+      const box = document.getElementById('modalBox');
+      box.innerHTML = html;
       document.getElementById('modalBackdrop').classList.remove('hidden');
+      box.scrollTop = 0;
     }
     function closeModal() {
       document.getElementById('modalBackdrop').classList.add('hidden');
@@ -1129,7 +1132,7 @@
         { title: 'Case Stabilized', req: 'Clear 1 interactive case', earned: gs.caseDone >= 1 },
         { title: 'Exam Cleared', req: 'Pass 1 Clearance Test (80%+)', earned: gs.modsCleared >= 1 },
         { title: 'Clean Shift', req: 'Clear 5+ modules', earned: gs.modsCleared >= 5 },
-        { title: 'Zero Queue', req: '0 due Red-Tags after drills', earned: gs.totalAttempts > 0 && gs.dueRedTags === 0 },
+        { title: 'Zero Queue', req: '0 due Red-Tags after drills', earned: gs.drillMastered > 0 && gs.dueRedTags === 0 },
         { title: '3-Day Streak', req: 'Study 3 days in a row', earned: gs.streakDays >= 3 },
         { title: '7-Day Ironman', req: 'Study 7 days in a row', earned: gs.streakDays >= 7 },
         { title: 'Prep Explorer', req: 'Touch a P4–P6 JR1 Prep module', earned: gs.prepTouched >= 1 }
@@ -2822,14 +2825,14 @@
       if (localRec.cleared || remoteRec.cleared) merged.cleared = true;
       if (localRec.testPassed || remoteRec.testPassed) merged.testPassed = true;
 
-      // Monotonic maxima (except never resurrect a stale streak after a newer miss)
-      const newerIsMissReset = rt !== lt && newer.redTagged && !newer.mastered && (newer.correctStreak || 0) === 0;
+      // Monotonic maxima (except follow newer streak when the newer record is an active Red-Tag)
+      const newerReopenedRedTag = rt !== lt && newer.redTagged && !newer.mastered;
       if (localRec.attempts !== undefined || remoteRec.attempts !== undefined) {
         merged.attempts = Math.max(localRec.attempts || 0, remoteRec.attempts || 0);
       }
       if (localRec.correctStreak !== undefined || remoteRec.correctStreak !== undefined) {
-        merged.correctStreak = newerIsMissReset
-          ? 0
+        merged.correctStreak = newerReopenedRedTag
+          ? (newer.correctStreak || 0)
           : Math.max(localRec.correctStreak || 0, remoteRec.correctStreak || 0);
       }
       if (localRec.bestStability !== undefined || remoteRec.bestStability !== undefined) {
@@ -3929,6 +3932,12 @@
         if (e.target.id === 'abbrBackdrop') closeAbbr();
       });
       document.getElementById('abbrSearch').addEventListener('input', renderAbbrList);
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!document.getElementById('modalBackdrop').classList.contains('hidden')) { closeModal(); return; }
+        if (!document.getElementById('discussBackdrop').classList.contains('hidden')) { closeDiscuss(); return; }
+        if (!document.getElementById('abbrBackdrop').classList.contains('hidden')) { closeAbbr(); return; }
+      });
       document.getElementById('parkQuickBtn').onclick = () => {
         openModal(`<h3>Quick Park Tangent</h3>
           <div class="field"><label>Log it and get back to the shift</label><input id="qParkIn" type="text" placeholder="Question to look up later..." /></div>
