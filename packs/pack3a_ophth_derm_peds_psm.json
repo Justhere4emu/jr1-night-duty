@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3a_ophth_derm_peds_psm",
-  "packVersion": "1.0.9",
+  "packVersion": "1.0.10",
   "title": "P3a · Ophth, Derm, Peds & IC/EBM",
   "priority": "P3",
   "svgLibrary": {
@@ -668,7 +668,8 @@
             {
               "citation": "Wound & Dermatology Textbooks (Marjolin's / ABCDE)",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ],
           "media": [
@@ -736,7 +737,8 @@
             {
               "citation": "Dermatology / Plastic Surgery Standard Texts",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ],
           "media": [
@@ -867,7 +869,8 @@
             {
               "citation": "Surgical Scar Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -899,7 +902,8 @@
             {
               "citation": "PMC7121137 / Burn Care Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1009,7 +1013,8 @@
             {
               "citation": "Bailey & Love's Skin/Ulcers",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1051,7 +1056,8 @@
             {
               "citation": "PMC7121137 / Burn Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1072,7 +1078,8 @@
             {
               "citation": "Plastic Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1093,7 +1100,8 @@
             {
               "citation": "Dermatologic Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1114,7 +1122,8 @@
             {
               "citation": "Skin Oncology Screening Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1135,7 +1144,8 @@
             {
               "citation": "PMC8573799 / Wound Care Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1156,7 +1166,8 @@
             {
               "citation": "Post-Op Wound Dermatology",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1198,7 +1209,8 @@
             {
               "citation": "Vascular Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -1545,7 +1557,8 @@
             {
               "citation": "Pediatric Surgery Principles / HPS Ultrasound",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1587,7 +1600,8 @@
             {
               "citation": "Pediatric Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1951,7 +1965,8 @@
             {
               "citation": "Park's PSM / Standard Epidemiology & Biostatistics",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -2184,7 +2199,8 @@
             {
               "citation": "Infection Control Principles",
               "badge": "Guideline / Law",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2310,7 +2326,8 @@
             {
               "citation": "Biostatistics Basics",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2352,7 +2369,8 @@
             {
               "citation": "Park's PSM / EBM Basics",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2373,7 +2391,8 @@
             {
               "citation": "Biostatistics / Screening Biases",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1c_safety_mlc_regional",
-  "packVersion": "1.0.3",
+  "packVersion": "1.0.4",
   "title": "P1c · Safety, MLC & Regional Red Flags",
   "priority": "P1",
   "svgLibrary": {
@@ -1078,7 +1078,8 @@
             {
               "citation": "FMT Evidence Handling Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1213,7 +1214,8 @@
             {
               "citation": "Bailey & Love's Enteric Fever Perforation",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1241,7 +1243,8 @@
             {
               "citation": "NCVBDC Kala-azar / JE Supportive Care Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -1580,7 +1583,8 @@
             {
               "citation": "Bailey & Love's Enteric Perforation",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1664,7 +1668,8 @@
             {
               "citation": "Tropical Surgery / NCVBDC Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2164,7 +2169,8 @@
             {
               "citation": "Snakebite Clinical Care Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2713,7 +2719,8 @@
             {
               "citation": "SCD Surgical Complications",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2797,7 +2804,8 @@
             {
               "citation": "PMC5937979 / Surgical Hematology",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2818,7 +2826,8 @@
             {
               "citation": "Tropical Surgery / Malaria Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },

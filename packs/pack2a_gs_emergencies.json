@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2a_gs_emergencies",
-  "packVersion": "1.0.2",
+  "packVersion": "1.0.3",
   "title": "P2a · Acute Abdomen & GI Emergencies",
   "priority": "P2",
   "svgLibrary": {
@@ -1045,7 +1045,8 @@
             {
               "citation": "Bailey & Love's Intestinal Obstruction",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },

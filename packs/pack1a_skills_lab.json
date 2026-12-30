@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1a_skills_lab",
-  "packVersion": "1.0.5",
+  "packVersion": "1.0.6",
   "title": "P1a · Day-1 Skills Lab",
   "priority": "P1",
   "svgLibrary": {
@@ -119,7 +119,8 @@
             {
               "citation": "Bailey & Love's 28e / ATLS Resuscitation Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ],
           "media": [
@@ -181,7 +182,8 @@
             {
               "citation": "Harrison's 22e / ICU Bedside Procedure Standards",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -278,7 +280,8 @@
             {
               "citation": "ATLS Resuscitation & Bedside Line Safety",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -325,7 +328,8 @@
             {
               "citation": "Bedside Procedure Standard",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -394,7 +398,8 @@
             {
               "citation": "ATLS Resuscitation Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -457,7 +462,8 @@
             {
               "citation": "Bailey & Love's Short Practice of Surgery",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -727,7 +733,8 @@
             {
               "citation": "SRB's / Bailey & Love's Surgical Ward Care",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -875,7 +882,8 @@
             {
               "citation": "ATLS / Urology Trauma Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -890,7 +898,8 @@
             {
               "citation": "ATLS Trauma Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -922,7 +931,8 @@
             {
               "citation": "Standard Urologic Procedure",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -969,7 +979,8 @@
             {
               "citation": "Urologic Ward Standard",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1340,7 +1351,8 @@
             {
               "citation": "ATLS Trauma Thoracic Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1388,7 +1400,8 @@
             {
               "citation": "BTS Pleural Procedures / ATLS Thoracic Trauma Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ],
           "media": [
@@ -1495,7 +1508,8 @@
             {
               "citation": "ATLS Thoracic Trauma Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -1542,7 +1556,8 @@
             {
               "citation": "BTS / ATLS",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1589,7 +1604,8 @@
             {
               "citation": "ATLS / Trauma Practice",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1652,7 +1668,8 @@
             {
               "citation": "BTS Pleural Guidelines",
               "badge": "Guideline / Law",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1937,7 +1954,8 @@
             {
               "citation": "Bailey & Love's 28e Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1987,7 +2005,8 @@
             {
               "citation": "Bailey & Love's / Trauma Wound Management",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -2074,7 +2093,8 @@
             {
               "citation": "Emergency General Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -2121,7 +2141,8 @@
             {
               "citation": "Minor Surgical Procedure Standard",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2168,7 +2189,8 @@
             {
               "citation": "Trauma Wound Care",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2294,7 +2316,8 @@
             {
               "citation": "Trauma Debridement Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2420,7 +2443,8 @@
             {
               "citation": "Orthopedic/General Trauma Care",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -2568,7 +2592,8 @@
             {
               "citation": "Bailey & Love's / Basic Surgical Skills",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -2702,7 +2727,8 @@
             {
               "citation": "Basic Surgical Skills",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2749,7 +2775,8 @@
             {
               "citation": "Plastic/General Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2896,7 +2923,8 @@
             {
               "citation": "Minor Surgery Textbook",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -3300,7 +3328,8 @@
             {
               "citation": "Operative General Surgery Standards",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }

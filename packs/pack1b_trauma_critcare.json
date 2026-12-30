@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1b_trauma_critcare",
-  "packVersion": "1.0.4",
+  "packVersion": "1.0.5",
   "title": "P1b · Trauma, Shock & ABG",
   "priority": "P1",
   "svgLibrary": {
@@ -72,7 +72,8 @@
             {
               "citation": "Bailey & Love's 28e / Sabiston 22e Trauma Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ],
           "media": [
@@ -416,7 +417,8 @@
             {
               "citation": "ATLS Trauma Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -727,7 +729,8 @@
             {
               "citation": "Sabiston 22e / Bailey & Love's 28e Shock Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1018,7 +1021,8 @@
             {
               "citation": "Trauma Shock Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1186,7 +1190,8 @@
             {
               "citation": "Harrison's / Critical Care Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1207,7 +1212,8 @@
             {
               "citation": "ATLS Geriatric Trauma",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1357,7 +1363,8 @@
             {
               "citation": "Henderson / Winter's Acid-Base Physiology",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ],
           "media": [
@@ -1404,7 +1411,8 @@
             {
               "citation": "Clinical Acid-Base Textbook Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -1461,7 +1469,8 @@
             {
               "citation": "Acid-Base Bedside Interpretation",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -1618,7 +1627,8 @@
             {
               "citation": "Critical Care Fluid Physiology",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1681,7 +1691,8 @@
             {
               "citation": "Surgical Biochemistry",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1702,7 +1713,8 @@
             {
               "citation": "Surgical Physiology",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1882,7 +1894,7 @@
           "checklist": {
             "steps": [
               "**Rule out pseudohyperkalemia:** syringe hemolysis, prolonged tourniquet, fist-pumping, severe leukocytosis/thrombocytosis — do NOT delay treatment if ECG changes exist",
-              "**Severe hypokalemia KCl (StatPearls Nov 2026):** `2.5-3.0 mEq/L` -> `10-20 mEq/hr` (max `20 mEq/hr`; routine ward **peripheral** protocols commonly cap near `~10 mEq/hr` unless central line + telemetry!). **Never IV push KCl.**",
+              "**Severe hypokalemia KCl (StatPearls Nov 2026):** `2.5-3.0 mEq/L` → `10-20 mEq/hr` (max `20 mEq/hr`; routine ward **peripheral** protocols commonly cap near `~10 mEq/hr` unless central line + telemetry!). **Never IV push KCl.**",
               "**Always check & replete Magnesium (`Mg2+`)** in refractory hypokalemia or symptomatic hypocalcemia (low Mg2+ impairs PTH & promotes renal K+ wasting)"
             ]
           },
@@ -2317,7 +2329,8 @@
             {
               "citation": "Payne Equation",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },

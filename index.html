@@ -64,8 +64,11 @@
     .rank-pill {
       font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
       background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(20,184,166,0.35);
-      white-space: nowrap;
+      white-space: nowrap; cursor: pointer; transition: transform 0.08s ease, border-color 0.15s ease;
+      font-family: inherit; line-height: 1.4;
     }
+    .rank-pill:hover { border-color: var(--accent); }
+    .rank-pill:active { transform: scale(0.95); }
     .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-btn {
       background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-dim);
@@ -140,7 +143,7 @@
       background: rgba(15, 23, 32, 0.75);
       border: 1px solid var(--border-soft);
       border-radius: 5px;
-      padding: 0 4px;
+      padding: 0 3px;
       overflow-wrap: anywhere;
     }
     h1, h2, h3, h4 { margin: 0 0 6px; line-height: 1.25; }
@@ -236,6 +239,15 @@
     /* SVG & Media */
     .svg-box { background: #0d151e; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; margin: 10px 0; text-align: center; }
     .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    @media (min-width: 768px) {
+      .svg-box svg { max-height: 360px; width: auto; }
+    }
+    @media (max-width: 640px) {
+      .chip-row, .tabs {
+        -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+      }
+    }
     .media-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; margin: 8px 0; }
     .media-card img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 6px; }
     .media-card img.uncropped { object-fit: contain; background: #0a0f14; }
@@ -243,7 +255,7 @@
     /* Meters (Cases) */
     .meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .meter { background: var(--bg-elev); border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px; }
-    .meter-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-bottom: 4px; font-weight: 700; }
+    .meter-top { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--text-dim); margin-bottom: 4px; font-weight: 700; }
 
     /* Options & Drills */
     .opt-btn {
@@ -295,7 +307,36 @@
     .drawer-head { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .drawer-body { padding: 14px; overflow-y: auto; flex: 1; }
     .center-modal { justify-content: center; align-items: center; padding: 16px; }
-    .modal-box { width: min(440px, 100%); background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .modal-box { width: min(460px, 100%); max-height: 85dvh; overflow-y: auto; background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .rank-hero { background: linear-gradient(145deg, #122531 0%, #15202d 70%); border: 1px solid #284556; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .rank-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 10px 0 12px; }
+    .rank-stat { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 10px; }
+    .rank-stat-val { font-family: var(--mono); font-size: 15px; font-weight: 800; color: var(--text); }
+    .rank-stat-lbl { font-size: 11px; color: var(--text-muted); }
+    .rank-row {
+      display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px;
+      border-radius: 10px; border: 1px solid var(--border-soft); background: var(--bg-card);
+      margin-bottom: 7px;
+    }
+    .rank-row.current { border-color: var(--accent); background: var(--accent-soft); }
+    .rank-row.unlocked { border-color: rgba(16,185,129,0.4); }
+    .rank-row.locked { opacity: 0.68; }
+    .rank-lvl {
+      font-family: var(--mono); font-size: 11px; font-weight: 800;
+      min-width: 44px; text-align: center; padding: 3px 6px; border-radius: 8px;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-dim); flex-shrink: 0;
+    }
+    .rank-row.current .rank-lvl { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .rank-row.unlocked .rank-lvl { background: var(--green-soft); color: var(--green); border-color: rgba(16,185,129,0.45); }
+    .rank-badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px; }
+    .rank-badge {
+      border: 1px solid var(--border-soft); background: var(--bg-card); border-radius: 9px;
+      padding: 7px 9px; font-size: 12px; opacity: 0.58;
+    }
+    .rank-badge.earned { opacity: 1; border-color: rgba(245,158,11,0.45); background: var(--amber-soft); }
+    .rank-badge-title { font-weight: 700; color: var(--text); }
+    .rank-badge.earned .rank-badge-title { color: var(--amber); }
+    .rank-badge-req { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
     .chat-msg { padding: 9px 11px; border-radius: 10px; margin-bottom: 8px; font-size: 13.5px; white-space: pre-wrap; word-break: break-word; }
     .chat-msg.user { background: var(--accent-soft); border: 1px solid rgba(20,184,166,0.3); margin-left: 18px; }
     .chat-msg.ai { background: var(--bg-card); border: 1px solid var(--border); margin-right: 12px; }
@@ -344,7 +385,7 @@
     <div class="brand">
       <div class="brand-dot">JR1</div>
       <div class="brand-title">Night Duty</div>
-      <span id="rankPill" class="rank-pill">Intern</span>
+      <button type="button" id="rankPill" class="rank-pill" title="View ranks, requirements &amp; badges" aria-label="View ranks, requirements and badges">Intern</button>
     </div>
     <div class="top-actions">
       <button id="cloudStatusBtn" class="cloud-dot-btn hidden" title="Cloud Sync status — tap for Settings" aria-label="Cloud Sync status"><span id="cloudStatusDot" class="cloud-dot"></span></button>
@@ -1015,10 +1056,138 @@
       return computeDeckReadiness(allModules());
     }
 
+    const RANK_TIERS = [
+      { level: 1, name: 'Intern', minPct: 0, perk: 'Day-1 scrubs — handed the casualty pager. Master lines, ABG & bedside safety.' },
+      { level: 2, name: 'Ward Runner', minPct: 20, perk: 'Labs, notes & basic ward orders clicking into place.' },
+      { level: 3, name: 'Casualty Rookie', minPct: 40, perk: 'Holding steady in triage — core P1–P3 emergencies under control.' },
+      { level: 4, name: 'Night Duty Regular', minPct: 60, perk: 'Acute abdomen, cross-cover & post-op calls no longer rattle you.' },
+      { level: 5, name: 'Sharp JR1', minPct: 80, perk: 'Rounds-ready — Senior Reg trusts your 3 AM calls.' },
+      { level: 6, name: 'Chief Duty Star', minPct: 95, perk: 'Near-total mastery across Night Duty (P1–P3) & JR1 Prep (P4–P6).' }
+    ];
+
+    function getRankInfo(pct) {
+      let curIdx = 0;
+      for (let i = 0; i < RANK_TIERS.length; i++) {
+        if (pct >= RANK_TIERS[i].minPct) curIdx = i;
+      }
+      return {
+        cur: RANK_TIERS[curIdx],
+        next: RANK_TIERS[curIdx + 1] || null,
+        curIdx
+      };
+    }
+
     function getRank(pct) {
-      if (pct >= 80) return 'Sharp JR1';
-      if (pct >= 40) return 'Casualty Rookie';
-      return 'Intern';
+      return getRankInfo(pct).cur.name;
+    }
+
+    function computeGameStats() {
+      const mods = allModules();
+      let briefRead = 0, briefTotal = 0;
+      let caseDone = 0, caseTotal = 0;
+      let drillMastered = 0, drillTotal = 0;
+      let modsCleared = 0;
+      let prepTouched = 0;
+      let totalAttempts = 0;
+
+      for (const m of mods) {
+        const st = getModuleStats(m);
+        briefRead += st.bRead;
+        briefTotal += st.bTotal;
+        caseDone += st.cDone;
+        caseTotal += st.cTotal;
+        drillMastered += st.dDone;
+        drillTotal += st.dTotal;
+        if (st.testPassed) modsCleared++;
+        if (isPrepPriority(m.priority || m._packPriority) && st.touched) prepTouched++;
+      }
+      for (const rec of Object.values(App.state.progress || {})) {
+        totalAttempts += rec?.attempts || 0;
+      }
+      const dueRedTags = getRedTagItems().filter((x) => x.due).length;
+      const streakDays = App.state.streak?.days || 0;
+      return {
+        overallPct: computeOverallReadiness(),
+        briefRead, briefTotal,
+        caseDone, caseTotal,
+        drillMastered, drillTotal,
+        modsCleared, modsTotal: mods.length,
+        prepTouched, totalAttempts, dueRedTags, streakDays
+      };
+    }
+
+    function openRankModal() {
+      const gs = computeGameStats();
+      const { cur, next, curIdx } = getRankInfo(gs.overallPct);
+      const barPct = next
+        ? Math.max(0, Math.min(100, Math.round(((gs.overallPct - cur.minPct) / (next.minPct - cur.minPct)) * 100)))
+        : 100;
+      const toGo = next ? Math.max(0, next.minPct - gs.overallPct) : 0;
+
+      const badges = [
+        { title: 'First Read', req: 'Read 1 briefing card', earned: gs.briefRead >= 1 },
+        { title: 'Case Stabilized', req: 'Clear 1 interactive case', earned: gs.caseDone >= 1 },
+        { title: 'Exam Cleared', req: 'Pass 1 Clearance Test (80%+)', earned: gs.modsCleared >= 1 },
+        { title: 'Clean Shift', req: 'Clear 5+ modules', earned: gs.modsCleared >= 5 },
+        { title: 'Zero Queue', req: '0 due Red-Tags after drills', earned: gs.totalAttempts > 0 && gs.dueRedTags === 0 },
+        { title: '3-Day Streak', req: 'Study 3 days in a row', earned: gs.streakDays >= 3 },
+        { title: '7-Day Ironman', req: 'Study 7 days in a row', earned: gs.streakDays >= 7 },
+        { title: 'Prep Explorer', req: 'Touch a P4–P6 JR1 Prep module', earned: gs.prepTouched >= 1 }
+      ];
+      const earnedCount = badges.filter((b) => b.earned).length;
+
+      const rowsHtml = RANK_TIERS.map((t, i) => {
+        const isCurrent = i === curIdx;
+        const isUnlocked = i < curIdx;
+        const cls = isCurrent ? 'current' : (isUnlocked ? 'unlocked' : 'locked');
+        const status = isCurrent ? 'CURRENT' : (isUnlocked ? 'UNLOCKED' : `Need ${t.minPct}%`);
+        return `<div class="rank-row ${cls}">
+          <span class="rank-lvl">LVL ${t.level}</span>
+          <div style="flex:1;min-width:0">
+            <div class="row between" style="gap:6px">
+              <strong style="font-size:13.5px">${esc(t.name)}</strong>
+              <span class="tiny mono" style="font-weight:700;color:${isCurrent ? 'var(--accent)' : isUnlocked ? 'var(--green)' : 'var(--text-muted)'}">${esc(status)}</span>
+            </div>
+            <div class="tiny" style="margin-top:2px">Requirement: <strong>${t.minPct}%</strong> overall readiness · ${esc(t.perk)}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const badgesHtml = badges.map((b) => `
+        <div class="rank-badge ${b.earned ? 'earned' : ''}">
+          <div class="rank-badge-title">${b.earned ? '★ ' : ''}${esc(b.title)}</div>
+          <div class="rank-badge-req">${esc(b.req)}</div>
+        </div>`).join('');
+
+      openModal(`
+        <div class="row between mb-2" style="align-items:center">
+          <h3 style="margin:0">Duty Ranks &amp; Milestones</h3>
+          <button class="icon-btn" id="closeRankModalBtn" aria-label="Close">Close</button>
+        </div>
+        <div class="rank-hero">
+          <div class="row between" style="align-items:center;gap:8px">
+            <div>
+              <div class="tiny">CURRENT RANK · LEVEL ${cur.level} / ${RANK_TIERS.length}</div>
+              <div style="font-size:20px;font-weight:800;color:var(--accent)">${esc(cur.name)}</div>
+            </div>
+            <span class="pill ok mono" style="font-size:13px">${gs.overallPct}%</span>
+          </div>
+          <div class="tiny mt-1">${next ? `<strong>${toGo}% more</strong> overall readiness to reach <strong>${esc(next.name)}</strong> (${next.minPct}%)` : 'Max rank achieved! Keep your Red-Tag board empty.'}</div>
+          <div class="bar mt-1 ${next ? '' : 'green'}"><i style="width:${barPct}%"></i></div>
+        </div>
+        <div class="rank-stats-grid">
+          <div class="rank-stat"><div class="rank-stat-val">${gs.briefRead} / ${gs.briefTotal}</div><div class="rank-stat-lbl">Briefings Read</div></div>
+          <div class="rank-stat"><div class="rank-stat-val">${gs.caseDone} / ${gs.caseTotal}</div><div class="rank-stat-lbl">Cases Cleared</div></div>
+          <div class="rank-stat"><div class="rank-stat-val">${gs.drillMastered} / ${gs.drillTotal}</div><div class="rank-stat-lbl">Drills Practiced</div></div>
+          <div class="rank-stat"><div class="rank-stat-val">${gs.modsCleared} / ${gs.modsTotal}</div><div class="rank-stat-lbl">Modules Cleared</div></div>
+        </div>
+        <h4 style="margin:8px 0 6px">Rank Ladder</h4>
+        ${rowsHtml}
+        <h4 style="margin:12px 0 2px">Shift Badges (${earnedCount} / ${badges.length})</h4>
+        <div class="rank-badge-grid">${badgesHtml}</div>
+        <div class="tiny mt-2"><strong>How readiness grows:</strong> Each module scores Briefings read, Cases cleared, Drills practiced, and Clearance Test pass (&ge;80%). Missing a drill Red-Tags it until you answer it right twice in a row.</div>
+      `);
+      document.getElementById('closeRankModalBtn').onclick = closeModal;
     }
 
     function isBackupDue() {
@@ -1098,7 +1267,7 @@
       if (!Array.isArray(sources) || !sources.length) return '';
       return `<div class="row mt-1" style="gap:5px">${sources.map((s) => {
         const badge = s.badge ? ` · ${esc(s.badge)}` : '';
-        const flag = s.verified === false ? ' (unverified)' : '';
+        const flag = s.verified === false ? ' (unverified — confirm against hospital SOP)' : '';
         return `<span class="pill src">${esc(s.citation)}${badge}${flag}</span>`;
       }).join('')}</div>`;
     }
@@ -1279,12 +1448,12 @@
             : 'Import pack1a_skills_lab.json or upload it to ./packs/ to light up your shift deck.');
 
       const heroHtml = `<section class="card hero-card">
-        <div class="row between">
-          <div>
+        <div class="row between" style="align-items:flex-start">
+          <div style="flex:1;min-width:0">
             <h2>${heroTitle}</h2>
             <div class="sr-line">${heroSub}</div>
           </div>
-          <span class="pill ok">${mods.length} module${mods.length === 1 ? '' : 's'}</span>
+          <span class="pill ok" style="flex-shrink:0">${mods.length} module${mods.length === 1 ? '' : 's'}</span>
         </div>
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-val">${pct}%</div><div class="kpi-lbl">${isPrep ? 'Prep Readiness' : 'JR1 Readiness'}</div></div>
@@ -1292,7 +1461,7 @@
           <div class="kpi"><div class="kpi-val">${App.state.streak.days || 0}d</div><div class="kpi-lbl">Streak</div></div>
         </div>
         ${targetBarHtml}
-        ${next ? `<button id="nextShiftBtn" class="btn btn-primary btn-full mt-2">${isPrep ? 'Next Prep' : 'Next Shift'}: ${esc(next.label)}</button>
+        ${next ? `<button id="nextShiftBtn" class="btn btn-primary btn-full mt-2">${esc(next.label)}</button>
                   <div class="tiny mt-1" style="text-align:center">${esc(next.sub)}</div>`
                : `<div class="row mt-2">
                     <button id="homeImportPackBtn" class="btn btn-primary btn-full">Import Pack JSON (.json)</button>
@@ -1708,6 +1877,12 @@
       return true;
     }
 
+    function formatLoadoutSummary(d, am, keys) {
+      const labelByKey = {};
+      for (const sl of (d.slots || [])) labelByKey[sl.key] = sl.label || sl.key;
+      return keys.map((k) => `${labelByKey[k] || k}: ${am[k]}`).join(' | ');
+    }
+
     function getDrillPool(mod) {
       const all = (mod.drills || []).filter((d) => !d.deprecated && !d.testOnly);
       if (App.drillFilter === 'all') return all;
@@ -1869,7 +2044,7 @@
         const ok = keys.length > 0 && wrong.length === 0;
         const res = recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: JSON.stringify(App.loadoutVals) });
         if (ok) AudioFX.hit(); else AudioFX.miss();
-        const ansSummary = keys.map((k) => `${k}: ${am[k]}`).join(' | ');
+        const ansSummary = formatLoadoutSummary(d, am, keys);
         App.drillFeedback = {
           id: d.id, ok,
           quip: ok ? pick(SENIOR_QUIPS.hit) : pick(SENIOR_QUIPS.miss),
@@ -2240,7 +2415,7 @@
           const keys = Object.keys(am);
           const wrong = keys.filter((k) => s.loadoutVals[k] !== am[k]);
           const ok = keys.length > 0 && wrong.length === 0;
-          const ansSummary = keys.map((k) => `${k}: ${am[k]}`).join(' | ');
+          const ansSummary = formatLoadoutSummary(d, am, keys);
           const cleanVals = {};
           keys.forEach((k) => { cleanVals[k] = s.loadoutVals[k]; });
           const msg = ok
@@ -2357,7 +2532,7 @@
           ${(App.packs.length ? App.packs.map((p) => {
             const pPri = p.priority || (p.modules?.[0]?.priority) || 'P1';
             const deckTag = isPrepPriority(pPri) ? 'JR1 Prep' : 'Night Duty';
-            return `<div class="row between" style="font-size:13px;gap:4px 10px"><span style="flex:1 1 200px;min-width:0"><strong>${esc(p.title || p.packId)}</strong> <span class="tiny mono">v${esc(p.packVersion)}</span></span><span class="pill ok" style="flex-shrink:0">${esc(deckTag)} · ${(p.modules || []).length} mod</span></div>`;
+            return `<div class="row between" style="font-size:13px;gap:4px 10px;align-items:flex-start"><span style="flex:1 1 200px;min-width:0"><strong>${esc(p.title || p.packId)}</strong><span class="tiny mono" style="display:block;margin-top:1px">v${esc(p.packVersion)}</span></span><span class="pill ok" style="flex-shrink:0">${esc(deckTag)} · ${(p.modules || []).length} mod</span></div>`;
           }).join('') : '<div class="muted">No packs installed in IndexedDB yet.</div>')}
         </div>
         <div class="row">
@@ -2647,12 +2822,15 @@
       if (localRec.cleared || remoteRec.cleared) merged.cleared = true;
       if (localRec.testPassed || remoteRec.testPassed) merged.testPassed = true;
 
-      // Monotonic maxima
+      // Monotonic maxima (except never resurrect a stale streak after a newer miss)
+      const newerIsMissReset = rt !== lt && newer.redTagged && !newer.mastered && (newer.correctStreak || 0) === 0;
       if (localRec.attempts !== undefined || remoteRec.attempts !== undefined) {
         merged.attempts = Math.max(localRec.attempts || 0, remoteRec.attempts || 0);
       }
       if (localRec.correctStreak !== undefined || remoteRec.correctStreak !== undefined) {
-        merged.correctStreak = Math.max(localRec.correctStreak || 0, remoteRec.correctStreak || 0);
+        merged.correctStreak = newerIsMissReset
+          ? 0
+          : Math.max(localRec.correctStreak || 0, remoteRec.correctStreak || 0);
       }
       if (localRec.bestStability !== undefined || remoteRec.bestStability !== undefined) {
         merged.bestStability = Math.max(localRec.bestStability || 0, remoteRec.bestStability || 0);
@@ -2740,8 +2918,8 @@
       }
 
       const mergedInstalled = {
-        ...(local.installedPacks || {}),
-        ...(remote.installedPacks || {})
+        ...(remote.installedPacks || {}),
+        ...(local.installedPacks || {})
       };
 
       return {
@@ -2810,6 +2988,21 @@
       }
     }
 
+    const CLOUD_PROTECTED_INPUTS = ['cloudTokenInput', 'cloudGistIdInput', 'apiKeyInput', 'modelManual', 'parkInput'];
+
+    function _stableSaveString(obj) {
+      const sortKeys = (v) => {
+        if (Array.isArray(v)) return v.map(sortKeys);
+        if (v && typeof v === 'object') {
+          const out = {};
+          for (const k of Object.keys(v).sort()) out[k] = sortKeys(v[k]);
+          return out;
+        }
+        return v;
+      };
+      return JSON.stringify(sortKeys(obj));
+    }
+
     async function syncCloudNow(isAuto = false) {
       const { token, gistId } = getCloudCreds();
       if (!token || !gistId) {
@@ -2862,36 +3055,45 @@
           merged.installedPacks = merged.installedPacks || {};
           merged.installedPacks[p.packId] = p.packVersion;
         }
+        const prevLocalSnap = _stableSaveString(buildSavePayload(App.state.lastBackupAt));
         App.state = merged;
-        await persist({ skipCloud: true });
-
         const payload = buildSavePayload(App.state.lastBackupAt);
-        const patchRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
-          method: 'PATCH',
-          headers: cloudHeaders(token, true),
-          body: JSON.stringify({
-            files: {
-              [CLOUD_GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
-            }
-          })
-        });
-        if (!patchRes.ok) {
-          throw new Error(`PATCH HTTP ${patchRes.status}`);
+        const mergedSnap = _stableSaveString(payload);
+        const localChanged = mergedSnap !== prevLocalSnap;
+        const remoteMatches = !!remoteData && _stableSaveString(remoteData) === mergedSnap;
+
+        if (localChanged) {
+          await persist({ skipCloud: true });
+        }
+
+        if (!remoteMatches) {
+          const patchRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+            method: 'PATCH',
+            headers: cloudHeaders(token, true),
+            body: JSON.stringify({
+              files: {
+                [CLOUD_GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
+              }
+            })
+          });
+          if (!patchRes.ok) {
+            throw new Error(`PATCH HTTP ${patchRes.status}`);
+          }
         }
 
         CloudSync.lastSyncAt = nowIso();
         setCloudStatus('synced', '');
-        if (!isAuto) toast('Cloud sync complete.');
+        if (!isAuto) toast(remoteMatches ? 'Already up to date.' : 'Cloud sync complete.');
         const focusedId = document.activeElement?.id || '';
-        const editingInput = ['cloudTokenInput', 'cloudGistIdInput', 'apiKeyInput', 'modelManual'].includes(focusedId);
-        if (!editingInput && (App.view === 'home' || App.view === 'prep' || App.view === 'park' || App.view === 'settings' || (App.view === 'redtag' && !App.redTagSession))) {
+        const editingInput = CLOUD_PROTECTED_INPUTS.includes(focusedId);
+        if (localChanged && !editingInput && (App.view === 'home' || App.view === 'prep' || App.view === 'park' || App.view === 'settings' || (App.view === 'redtag' && !App.redTagSession))) {
           render();
         }
       } catch (err) {
         setCloudStatus('error', String(err?.message || err));
         if (!isAuto) toast('Cloud sync failed — check token, Gist ID, or network.');
         const focusedId = document.activeElement?.id || '';
-        if (App.view === 'settings' && !['cloudTokenInput', 'cloudGistIdInput'].includes(focusedId)) render();
+        if (App.view === 'settings' && !CLOUD_PROTECTED_INPUTS.includes(focusedId)) render();
       } finally {
         CloudSync.inFlight = false;
       }
@@ -2941,22 +3143,7 @@
       };
       document.getElementById('impMergeBtn').onclick = async () => {
         const incoming = mergeDefaults(data);
-        const mergedProg = { ...App.state.progress };
-        for (const [k, v] of Object.entries(incoming.progress)) {
-          const cur = mergedProg[k];
-          if (!cur) { mergedProg[k] = v; continue; }
-          mergedProg[k] = (v.attempts || 0) >= (cur.attempts || 0) || (v.read && !cur.read) || (v.testBestPct || 0) > (cur.testBestPct || 0)
-            ? { ...cur, ...v, read: cur.read || v.read, testPassed: cur.testPassed || v.testPassed, testBestPct: Math.max(cur.testBestPct || 0, v.testBestPct || 0) }
-            : cur;
-        }
-        const parkSet = new Set([...App.state.parkingLot, ...incoming.parkingLot].map((x) => typeof x === 'string' ? x : JSON.stringify(x)));
-        App.state = {
-          ...App.state,
-          progress: mergedProg,
-          parkingLot: [...parkSet],
-          streak: (incoming.streak.days || 0) > (App.state.streak.days || 0) ? incoming.streak : App.state.streak,
-          lastBackupAt: incoming.lastBackupAt || App.state.lastBackupAt
-        };
+        App.state = mergeCloudStates(App.state, incoming);
         await persist(); closeModal(); toast('Backup merged safely.'); render();
       };
     }
@@ -3729,7 +3916,12 @@
         App.state.settings.soundEnabled = !App.state.settings.soundEnabled;
         await persist();
       };
+      document.getElementById('rankPill').onclick = () => { AudioFX.tap(); openRankModal(); };
       document.getElementById('cloudStatusBtn').onclick = () => { AudioFX.tap(); App.view = 'settings'; render(); };
+      window.addEventListener('online', () => {
+        const { token, gistId } = getCloudCreds();
+        if (token && gistId && isCloudAutoSyncEnabled()) syncCloudNow(true);
+      });
       document.getElementById('backupBadge').onclick = () => { App.view = 'settings'; render(); };
       document.getElementById('abbrQuickBtn').onclick = () => { AudioFX.tap(); openAbbr(); };
       document.getElementById('closeAbbrBtn').onclick = closeAbbr;

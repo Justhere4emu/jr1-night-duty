@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3c_pharma_med_crossovers",
-  "packVersion": "1.0.1",
+  "packVersion": "1.0.2",
   "title": "P3c · Pharma, Medicine, Final Slices & 6-State Phrases",
   "priority": "P3",
   "svgLibrary": {
@@ -114,7 +114,8 @@
             {
               "citation": "Katzung / Goodman & Gilman Perioperative Pharmacology",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -249,7 +250,8 @@
             {
               "citation": "StatPearls NBK537168 / MHAUS Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -296,7 +298,8 @@
             {
               "citation": "Perioperative Pharmacology Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -401,7 +404,8 @@
             {
               "citation": "Clinical Pharmacology Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -464,7 +468,8 @@
             {
               "citation": "Emergency Pharmacology",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -548,7 +553,8 @@
             {
               "citation": "Perioperative Vasopressor Pharmacology",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -628,7 +634,8 @@
             {
               "citation": "Harrison's 22e Acute Abdomen Medical Mimics",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -991,7 +998,8 @@
             {
               "citation": "Harrison's / Emergency Medicine Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1054,7 +1062,8 @@
             {
               "citation": "Harrison's / Emergency Medicine",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1520,7 +1529,8 @@
             {
               "citation": "Urology / Pelvic Surgery Post-Op Care",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1583,7 +1593,8 @@
             {
               "citation": "ENT Airway Emergencies",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1625,7 +1636,8 @@
             {
               "citation": "Clinical Toxicology Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1646,7 +1658,8 @@
             {
               "citation": "Bailey & Love's Neck Swellings",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1667,7 +1680,8 @@
             {
               "citation": "ENT / Neurology Cranial Nerve Exam",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -1770,7 +1784,8 @@
             {
               "citation": "Bailey & Love's Tropical Surgery / NCVBDC Endemic Guidelines",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1913,7 +1928,8 @@
             {
               "citation": "Tropical General Surgery & Regional Bedside Practice",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
@@ -1928,7 +1944,8 @@
             {
               "citation": "Bailey & Love's Abdominal TB",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -1960,7 +1977,8 @@
             {
               "citation": "Tropical General Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2007,7 +2025,8 @@
             {
               "citation": "Bailey & Love's Scrotal Surgery / NCVBDC",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2028,7 +2047,8 @@
             {
               "citation": "Bailey & Love's Abdominal TB",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2070,7 +2090,8 @@
             {
               "citation": "Tropical General Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2091,7 +2112,8 @@
             {
               "citation": "Tropical Surgery / Filariasis",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2112,7 +2134,8 @@
             {
               "citation": "GI Surgical Oncology / Tropical Surgery",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2154,7 +2177,8 @@
             {
               "citation": "Tropical Surgery / Leprosy Care",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2175,7 +2199,8 @@
             {
               "citation": "Bailey & Love's Lymphatic Surgery",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2196,7 +2221,8 @@
             {
               "citation": "Sickle Cell Orthopedic Complications",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2217,7 +2243,8 @@
             {
               "citation": "Bailey & Love's Scrotal Surgery",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         },
@@ -2259,7 +2286,8 @@
             {
               "citation": "Tropical GI Surgery Principles",
               "badge": "Textbook",
-              "verified": false
+              "verified": false,
+              "qualifier": "confirm against hospital SOP"
             }
           ]
         }
