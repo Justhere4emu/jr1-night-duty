@@ -75,6 +75,20 @@
     }
     .icon-btn:active { transform: scale(0.96); }
     .icon-btn.warn { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+    .cloud-dot-btn {
+      width: 22px; height: 22px; padding: 0; border-radius: 99px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .cloud-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); display: block; }
+    .cloud-dot.synced { background: var(--green); box-shadow: 0 0 6px rgba(16,185,129,0.55); }
+    .cloud-dot.syncing { background: var(--blue); animation: jr1-pulse 1s ease-in-out infinite; }
+    .cloud-dot.offline { background: var(--amber); }
+    .cloud-dot.error { background: var(--red); }
+    @keyframes jr1-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    .pill.err { color: var(--red); background: var(--red-soft); border-color: rgba(239,68,68,0.35); }
+    .pill.syncing { color: var(--blue); background: var(--blue-soft); border-color: rgba(56,189,248,0.35); }
 
     /* Container */
     main { max-width: 960px; margin: 0 auto; padding: 14px; }
@@ -333,6 +347,7 @@
       <span id="rankPill" class="rank-pill">Intern</span>
     </div>
     <div class="top-actions">
+      <button id="cloudStatusBtn" class="cloud-dot-btn hidden" title="Cloud Sync status — tap for Settings" aria-label="Cloud Sync status"><span id="cloudStatusDot" class="cloud-dot"></span></button>
       <button id="backupBadge" class="icon-btn warn hidden" title="Backup due (7+ days since last export)">Backup!</button>
       <button id="abbrQuickBtn" class="icon-btn" title="Abbreviations &amp; full-form legend">Abbr</button>
       <button id="parkQuickBtn" class="icon-btn" title="Parking Lot quick log">Park</button>
@@ -429,6 +444,11 @@
     const DB_NAME = 'jr1_night_duty_db';
     const DB_VER = 1;
     const API_KEY_STORAGE = 'jr1_local_api_key'; // NEVER exported to jr1_save.json
+    const CLOUD_TOKEN_STORAGE = 'jr1_nd_cloud_token'; // NEVER exported or committed
+    const CLOUD_GIST_ID_STORAGE = 'jr1_nd_cloud_gist_id'; // NEVER exported or committed
+    const CLOUD_AUTO_SYNC_STORAGE = 'jr1_nd_cloud_auto_sync'; // 'true' | 'false' (default 'true')
+    const CLOUD_GIST_FILENAME = 'jr1_night_duty_save.json';
+    const CLOUD_DEBOUNCE_MS = 5000;
     const FALLBACK_STATE_KEY = 'jr1_fallback_state';
     const FALLBACK_PACKS_KEY = 'jr1_fallback_packs';
     const DAY_MS = 86400000;
@@ -841,9 +861,10 @@
     /* ================================================================
        7. PROGRESS, STREAK, RED-TAG & READINESS LOGIC
     ================================================================ */
-    async function persist() {
+    async function persist(opts = {}) {
       await DB.saveState(App.state);
       updateChrome();
+      if (!opts.skipCloud) scheduleCloudPush();
     }
 
     function touchActivity(moduleId, moduleCleared = false) {
@@ -1059,6 +1080,7 @@
       }
 
       document.getElementById('backupBadge').classList.toggle('hidden', !isBackupDue());
+      updateCloudIndicator();
       const sBtn = document.getElementById('soundToggleBtn');
       sBtn.textContent = App.state.settings.soundEnabled ? 'SFX' : 'MUTE';
       sBtn.classList.toggle('warn', !App.state.settings.soundEnabled);
@@ -2308,6 +2330,9 @@
     function renderSettings(root) {
       const s = App.state.settings;
       const savedKey = localStorage.getItem(API_KEY_STORAGE) || '';
+      const savedCloudToken = localStorage.getItem(CLOUD_TOKEN_STORAGE) || '';
+      const savedCloudGistId = localStorage.getItem(CLOUD_GIST_ID_STORAGE) || '';
+      const cloudAutoOn = isCloudAutoSyncEnabled();
       const lastBak = App.state.lastBackupAt ? new Date(App.state.lastBackupAt).toLocaleString() : 'Never';
       const persistLabel = App.persisted === true ? 'Granted (browser will try not to evict)' : (App.persisted === false ? 'Best-effort (install PWA over HTTPS)' : 'Checking...');
 
@@ -2338,6 +2363,35 @@
         <div class="row">
           <button class="btn btn-primary btn-sm" id="setImportPackBtn">Import Pack JSON</button>
           <button class="btn btn-sm" id="setRescanBtn">Rescan ./packs/</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row between mb-1">
+          <h3 style="margin:0">Auto Cloud Sync (PC &harr; Phone on Start)</h3>
+          <span id="cloudStatusPill" class="pill ${cloudPillClass()}">${esc(cloudPillLabel())}</span>
+        </div>
+        <div class="tiny mb-2">
+          Syncs progress privately across devices using a <strong>Secret GitHub Gist</strong> (<code>${CLOUD_GIST_FILENAME}</code>, <code>public: false</code>). Free, zero backend. Tokens stay strictly in <code>localStorage</code> and are <strong>never</strong> committed or exported in <code>jr1_save.json</code>.<br>
+          <div class="mt-1"><strong>Setup (3 steps):</strong><br>
+          1. On GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens (<strong>Classic</strong>) &rarr; tick <strong>ONLY <code>gist</code></strong>.<br>
+          2. On PC: paste the token below and tap <strong>Create Private Cloud Save</strong>.<br>
+          3. On phone: paste the <strong>same Token + Secret Gist ID</strong> and tap <strong>Save &amp; Connect</strong>.</div>
+        </div>
+        ${cloudMetaNote()}
+        <div class="field">
+          <label>GitHub Token (<code>gist</code> scope only)</label>
+          <input type="password" id="cloudTokenInput" value="${esc(savedCloudToken)}" placeholder="ghp_... or github_pat_..." autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>Secret Gist ID</label>
+          <input type="text" id="cloudGistIdInput" value="${esc(savedCloudGistId)}" placeholder="Created automatically or paste existing Gist ID" autocomplete="off" />
+        </div>
+        <label class="switch mb-2"><input type="checkbox" id="cloudAutoSyncChk" ${cloudAutoOn ? 'checked' : ''} /> Auto-sync on start</label>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" id="cloudCreateBtn">Create Private Cloud Save</button>
+          <button class="btn btn-sm" id="cloudSaveBtn">Save &amp; Connect</button>
+          <button class="btn btn-sm" id="cloudSyncNowBtn">Sync Now</button>
         </div>
       </section>
 
@@ -2392,6 +2446,36 @@
       document.getElementById('exportSaveBtn').onclick = exportSaveJson;
       document.getElementById('importSaveBtn').onclick = triggerSaveImportPicker;
 
+      document.getElementById('cloudAutoSyncChk').onchange = (e) => {
+        localStorage.setItem(CLOUD_AUTO_SYNC_STORAGE, e.target.checked ? 'true' : 'false');
+        toast(e.target.checked ? 'Auto-sync enabled.' : 'Auto-sync paused (manual Sync Now still works).');
+      };
+      document.getElementById('cloudCreateBtn').onclick = async () => {
+        const tok = document.getElementById('cloudTokenInput').value.trim();
+        await createPrivateCloudSave(tok);
+      };
+      document.getElementById('cloudSaveBtn').onclick = async () => {
+        const tok = document.getElementById('cloudTokenInput').value.trim();
+        const gid = document.getElementById('cloudGistIdInput').value.trim();
+        if (!tok) { localStorage.removeItem(CLOUD_TOKEN_STORAGE); } else { localStorage.setItem(CLOUD_TOKEN_STORAGE, tok); }
+        if (!gid) { localStorage.removeItem(CLOUD_GIST_ID_STORAGE); } else { localStorage.setItem(CLOUD_GIST_ID_STORAGE, gid); }
+        updateCloudIndicator();
+        if (tok && gid) {
+          toast('Cloud credentials saved locally. Syncing…');
+          await syncCloudNow(false);
+        } else {
+          setCloudStatus('idle', '');
+          toast('Cloud sync disconnected locally.');
+        }
+      };
+      document.getElementById('cloudSyncNowBtn').onclick = async () => {
+        const tok = document.getElementById('cloudTokenInput').value.trim();
+        const gid = document.getElementById('cloudGistIdInput').value.trim();
+        if (tok) localStorage.setItem(CLOUD_TOKEN_STORAGE, tok);
+        if (gid) localStorage.setItem(CLOUD_GIST_ID_STORAGE, gid);
+        await syncCloudNow(false);
+      };
+
       document.getElementById('saveKeyBtn').onclick = () => {
         const val = document.getElementById('apiKeyInput').value.trim();
         if (val) { localStorage.setItem(API_KEY_STORAGE, val); toast('API key saved locally (excluded from backups).'); }
@@ -2435,7 +2519,7 @@
     }
 
     function buildSavePayload(backupTs) {
-      const installedPacks = {};
+      const installedPacks = { ...(App.state.installedPacks || {}) };
       for (const p of App.packs) installedPacks[p.packId] = p.packVersion;
       return {
         saveSchemaVersion: '1.0',
@@ -2449,6 +2533,378 @@
         parkingLot: App.state.parkingLot,
         settings: App.state.settings
       };
+    }
+
+    /* ================================================================
+       10b. PRIVATE CLOUD AUTO-SYNC (SECRET GITHUB GIST — ZERO BACKEND)
+       Credentials stay strictly in localStorage; NEVER exported/committed.
+    ================================================================ */
+    const CloudSync = {
+      status: 'idle', // 'idle' | 'syncing' | 'synced' | 'offline' | 'error'
+      lastSyncAt: null,
+      error: '',
+      inFlight: false,
+      debounceTimer: null
+    };
+
+    function isCloudAutoSyncEnabled() {
+      return localStorage.getItem(CLOUD_AUTO_SYNC_STORAGE) !== 'false';
+    }
+
+    function getCloudCreds() {
+      return {
+        token: (localStorage.getItem(CLOUD_TOKEN_STORAGE) || '').trim(),
+        gistId: (localStorage.getItem(CLOUD_GIST_ID_STORAGE) || '').trim()
+      };
+    }
+
+    function cloudPillClass() {
+      if (CloudSync.status === 'synced') return 'ok';
+      if (CloudSync.status === 'syncing') return 'syncing';
+      if (CloudSync.status === 'offline') return 'warn';
+      if (CloudSync.status === 'error') return 'err';
+      return '';
+    }
+
+    function cloudPillLabel() {
+      const { token, gistId } = getCloudCreds();
+      if (CloudSync.status === 'syncing') return 'Syncing…';
+      if (CloudSync.status === 'synced') return 'Synced';
+      if (CloudSync.status === 'offline') return 'Offline';
+      if (CloudSync.status === 'error') return 'Error';
+      return (token && gistId) ? 'Ready' : 'Not Connected';
+    }
+
+    function cloudMetaNote() {
+      if (CloudSync.status === 'error' && CloudSync.error) {
+        return `<div class="callout danger" style="margin:0 0 10px;padding:7px 10px;font-size:12.5px"><strong>Sync error:</strong> ${esc(CloudSync.error)}</div>`;
+      }
+      if (CloudSync.lastSyncAt) {
+        return `<div class="tiny mb-2">Last cloud sync: <strong>${esc(new Date(CloudSync.lastSyncAt).toLocaleString())}</strong></div>`;
+      }
+      return '';
+    }
+
+    function updateCloudIndicator() {
+      const btn = document.getElementById('cloudStatusBtn');
+      const dot = document.getElementById('cloudStatusDot');
+      const pill = document.getElementById('cloudStatusPill');
+      const { token, gistId } = getCloudCreds();
+      const configured = !!(token && gistId);
+      if (btn && dot) {
+        btn.classList.toggle('hidden', !configured);
+        dot.className = 'cloud-dot' + (CloudSync.status !== 'idle' ? ` ${CloudSync.status}` : '');
+        const tip = CloudSync.status === 'error' && CloudSync.error
+          ? `Cloud Sync Error: ${CloudSync.error}`
+          : `Cloud Sync: ${cloudPillLabel()}${CloudSync.lastSyncAt ? ' · ' + new Date(CloudSync.lastSyncAt).toLocaleTimeString() : ''}`;
+        btn.title = tip;
+      }
+      if (pill) {
+        pill.className = `pill ${cloudPillClass()}`.trim();
+        pill.textContent = cloudPillLabel();
+      }
+    }
+
+    function setCloudStatus(status, errMsg = '') {
+      CloudSync.status = status;
+      CloudSync.error = errMsg;
+      updateCloudIndicator();
+    }
+
+    function _parseTs(iso) {
+      if (!iso || typeof iso !== 'string') return 0;
+      const t = Date.parse(iso);
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    function _latestIso(a, b) {
+      const ta = _parseTs(a), tb = _parseTs(b);
+      if (!ta && !tb) return a || b || null;
+      return tb > ta ? b : a;
+    }
+
+    function _earliestIso(a, b) {
+      const ta = _parseTs(a), tb = _parseTs(b);
+      if (!ta) return b || null;
+      if (!tb) return a || null;
+      return tb < ta ? b : a;
+    }
+
+    function _mergeProgressRecord(localRec, remoteRec) {
+      if (!localRec) return { ...remoteRec };
+      if (!remoteRec) return { ...localRec };
+
+      const lt = _parseTs(localRec.lastAttemptAt);
+      const rt = _parseTs(remoteRec.lastAttemptAt);
+      const remoteNewer = rt > lt;
+      const older = remoteNewer ? localRec : remoteRec;
+      const newer = remoteNewer ? remoteRec : localRec;
+      const merged = { ...older, ...newer };
+
+      // Union completion booleans
+      if (localRec.read || remoteRec.read) merged.read = true;
+      if (localRec.completed || remoteRec.completed) merged.completed = true;
+      if (localRec.cleared || remoteRec.cleared) merged.cleared = true;
+      if (localRec.testPassed || remoteRec.testPassed) merged.testPassed = true;
+
+      // Monotonic maxima
+      if (localRec.attempts !== undefined || remoteRec.attempts !== undefined) {
+        merged.attempts = Math.max(localRec.attempts || 0, remoteRec.attempts || 0);
+      }
+      if (localRec.correctStreak !== undefined || remoteRec.correctStreak !== undefined) {
+        merged.correctStreak = Math.max(localRec.correctStreak || 0, remoteRec.correctStreak || 0);
+      }
+      if (localRec.bestStability !== undefined || remoteRec.bestStability !== undefined) {
+        merged.bestStability = Math.max(localRec.bestStability || 0, remoteRec.bestStability || 0);
+      }
+      if (localRec.bestTrust !== undefined || remoteRec.bestTrust !== undefined) {
+        merged.bestTrust = Math.max(localRec.bestTrust || 0, remoteRec.bestTrust || 0);
+      }
+      if (localRec.testBestPct !== undefined || remoteRec.testBestPct !== undefined) {
+        merged.testBestPct = Math.max(localRec.testBestPct || 0, remoteRec.testBestPct || 0);
+      }
+
+      // Latest timestamps
+      const lastAttempt = _latestIso(localRec.lastAttemptAt, remoteRec.lastAttemptAt);
+      if (lastAttempt) merged.lastAttemptAt = lastAttempt;
+      const readAt = _latestIso(localRec.readAt, remoteRec.readAt);
+      if (readAt) merged.readAt = readAt;
+
+      // Never leave contradictory mastered: true && redTagged: true
+      if (merged.mastered && merged.redTagged) {
+        if (rt !== lt) {
+          if (newer.mastered) {
+            merged.mastered = true;
+            merged.redTagged = false;
+          } else {
+            merged.redTagged = true;
+            merged.mastered = false;
+          }
+        } else {
+          merged.mastered = true;
+          merged.redTagged = false;
+        }
+      }
+
+      return merged;
+    }
+
+    function mergeCloudStates(localState, remoteState) {
+      const local = mergeDefaults(localState);
+      const remote = mergeDefaults(remoteState);
+
+      const mergedProgress = { ...local.progress };
+      for (const [id, rRec] of Object.entries(remote.progress || {})) {
+        mergedProgress[id] = _mergeProgressRecord(local.progress[id], rRec);
+      }
+
+      const mergedDaily = {};
+      const allDays = new Set([...Object.keys(local.dailyLog || {}), ...Object.keys(remote.dailyLog || {})]);
+      for (const day of allDays) {
+        const ld = local.dailyLog?.[day] || {};
+        const rd = remote.dailyLog?.[day] || {};
+        mergedDaily[day] = {
+          actions: Math.max(ld.actions || 0, rd.actions || 0),
+          modulesTouched: [...new Set([...(ld.modulesTouched || []), ...(rd.modulesTouched || [])])],
+          modulesCleared: [...new Set([...(ld.modulesCleared || []), ...(rd.modulesCleared || [])])]
+        };
+      }
+
+      const ls = local.streak || { days: 0, lastActiveDate: null };
+      const rs = remote.streak || { days: 0, lastActiveDate: null };
+      const lDate = String(ls.lastActiveDate || '');
+      const rDate = String(rs.lastActiveDate || '');
+      let mergedStreak;
+      if (rDate > lDate) {
+        mergedStreak = { lastActiveDate: rs.lastActiveDate, days: rs.days || 0 };
+      } else if (lDate > rDate) {
+        mergedStreak = { lastActiveDate: ls.lastActiveDate, days: ls.days || 0 };
+      } else {
+        mergedStreak = {
+          lastActiveDate: ls.lastActiveDate || rs.lastActiveDate || null,
+          days: Math.max(ls.days || 0, rs.days || 0)
+        };
+      }
+
+      const parkSeen = new Set();
+      const mergedPark = [];
+      for (const item of [...(local.parkingLot || []), ...(remote.parkingLot || [])]) {
+        if (item === null || item === undefined) continue;
+        const key = (typeof item === 'object' && item.id !== undefined)
+          ? `id:${String(item.id)}`
+          : (typeof item === 'string' ? `str:${item}` : `json:${JSON.stringify(item)}`);
+        if (!parkSeen.has(key)) {
+          parkSeen.add(key);
+          mergedPark.push(item);
+        }
+      }
+
+      const mergedInstalled = {
+        ...(local.installedPacks || {}),
+        ...(remote.installedPacks || {})
+      };
+
+      return {
+        ...local,
+        saveSchemaVersion: '1.0',
+        firstActivityAt: _earliestIso(local.firstActivityAt, remote.firstActivityAt),
+        lastActivityAt: _latestIso(local.lastActivityAt, remote.lastActivityAt),
+        lastBackupAt: _latestIso(local.lastBackupAt, remote.lastBackupAt),
+        installedPacks: mergedInstalled,
+        progress: mergedProgress,
+        streak: mergedStreak,
+        dailyLog: mergedDaily,
+        parkingLot: mergedPark,
+        settings: { ...(remote.settings || {}), ...(local.settings || {}) }
+      };
+    }
+
+    function cloudHeaders(token, includeJson = false) {
+      const h = {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': `Bearer ${token}`,
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+      if (includeJson) h['Content-Type'] = 'application/json';
+      return h;
+    }
+
+    async function createPrivateCloudSave(tokenOverride) {
+      const token = (tokenOverride || localStorage.getItem(CLOUD_TOKEN_STORAGE) || '').trim();
+      if (!token) { toast('Paste your GitHub token (gist scope only) first.'); return; }
+      if (!navigator.onLine) {
+        setCloudStatus('offline', '');
+        toast('Offline — reconnect to create a private cloud save.');
+        return;
+      }
+      localStorage.setItem(CLOUD_TOKEN_STORAGE, token);
+      setCloudStatus('syncing', '');
+      try {
+        const payload = buildSavePayload(App.state.lastBackupAt);
+        const res = await fetch('https://api.github.com/gists', {
+          method: 'POST',
+          headers: cloudHeaders(token, true),
+          body: JSON.stringify({
+            description: 'JR1 Night Duty — Private Progress Save (API keys excluded)',
+            public: false,
+            files: {
+              [CLOUD_GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
+            }
+          })
+        });
+        if (!res.ok) {
+          const txt = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status}${txt ? ': ' + txt.slice(0, 120) : ''}`);
+        }
+        const data = await res.json();
+        if (!data?.id) throw new Error('GitHub did not return a Gist ID.');
+        localStorage.setItem(CLOUD_GIST_ID_STORAGE, data.id);
+        CloudSync.lastSyncAt = nowIso();
+        setCloudStatus('synced', '');
+        toast('Private Secret Gist created & synced.');
+        if (App.view === 'settings') render();
+      } catch (err) {
+        setCloudStatus('error', String(err?.message || err));
+        toast('Could not create cloud save. Check token scope (gist).');
+        if (App.view === 'settings') render();
+      }
+    }
+
+    async function syncCloudNow(isAuto = false) {
+      const { token, gistId } = getCloudCreds();
+      if (!token || !gistId) {
+        if (!isAuto) toast('Enter your GitHub token and Secret Gist ID first.');
+        setCloudStatus('idle', '');
+        return;
+      }
+      if (isAuto && !isCloudAutoSyncEnabled()) return;
+      if (!navigator.onLine) {
+        setCloudStatus('offline', '');
+        if (!isAuto) toast('Offline — local save is safe; will sync when online.');
+        return;
+      }
+      if (CloudSync.inFlight) return;
+      CloudSync.inFlight = true;
+      setCloudStatus('syncing', '');
+
+      try {
+        const getRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+          method: 'GET',
+          headers: cloudHeaders(token, false),
+          cache: 'no-store'
+        });
+        if (!getRes.ok) {
+          throw new Error(`GET HTTP ${getRes.status}`);
+        }
+        const gist = await getRes.json();
+        const fileObj = gist?.files?.[CLOUD_GIST_FILENAME];
+        let remoteData = null;
+
+        if (fileObj) {
+          let rawText = fileObj.content || '';
+          if (fileObj.truncated && fileObj.raw_url) {
+            const rawRes = await fetch(fileObj.raw_url, { cache: 'no-store' });
+            if (!rawRes.ok) throw new Error(`RAW HTTP ${rawRes.status}`);
+            rawText = await rawRes.text();
+          }
+          if (rawText.trim()) {
+            const parsed = JSON.parse(rawText);
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid remote save JSON.');
+            remoteData = parsed;
+          }
+        }
+
+        const merged = remoteData ? mergeCloudStates(App.state, remoteData) : mergeDefaults({
+          ...App.state,
+          installedPacks: { ...(App.state.installedPacks || {}) }
+        });
+        for (const p of App.packs) {
+          merged.installedPacks = merged.installedPacks || {};
+          merged.installedPacks[p.packId] = p.packVersion;
+        }
+        App.state = merged;
+        await persist({ skipCloud: true });
+
+        const payload = buildSavePayload(App.state.lastBackupAt);
+        const patchRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+          method: 'PATCH',
+          headers: cloudHeaders(token, true),
+          body: JSON.stringify({
+            files: {
+              [CLOUD_GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
+            }
+          })
+        });
+        if (!patchRes.ok) {
+          throw new Error(`PATCH HTTP ${patchRes.status}`);
+        }
+
+        CloudSync.lastSyncAt = nowIso();
+        setCloudStatus('synced', '');
+        if (!isAuto) toast('Cloud sync complete.');
+        const focusedId = document.activeElement?.id || '';
+        const editingInput = ['cloudTokenInput', 'cloudGistIdInput', 'apiKeyInput', 'modelManual'].includes(focusedId);
+        if (!editingInput && (App.view === 'home' || App.view === 'prep' || App.view === 'park' || App.view === 'settings' || (App.view === 'redtag' && !App.redTagSession))) {
+          render();
+        }
+      } catch (err) {
+        setCloudStatus('error', String(err?.message || err));
+        if (!isAuto) toast('Cloud sync failed — check token, Gist ID, or network.');
+        const focusedId = document.activeElement?.id || '';
+        if (App.view === 'settings' && !['cloudTokenInput', 'cloudGistIdInput'].includes(focusedId)) render();
+      } finally {
+        CloudSync.inFlight = false;
+      }
+    }
+
+    function scheduleCloudPush() {
+      const { token, gistId } = getCloudCreds();
+      if (!token || !gistId || !isCloudAutoSyncEnabled()) return;
+      clearTimeout(CloudSync.debounceTimer);
+      CloudSync.debounceTimer = setTimeout(() => {
+        if (navigator.onLine) syncCloudNow(true);
+        else setCloudStatus('offline', '');
+      }, CLOUD_DEBOUNCE_MS);
     }
 
     function downloadBlob(blob, filename) {
@@ -3273,6 +3729,7 @@
         App.state.settings.soundEnabled = !App.state.settings.soundEnabled;
         await persist();
       };
+      document.getElementById('cloudStatusBtn').onclick = () => { AudioFX.tap(); App.view = 'settings'; render(); };
       document.getElementById('backupBadge').onclick = () => { App.view = 'settings'; render(); };
       document.getElementById('abbrQuickBtn').onclick = () => { AudioFX.tap(); openAbbr(); };
       document.getElementById('closeAbbrBtn').onclick = closeAbbr;
@@ -3351,6 +3808,8 @@
       await loadRegistryAndPacks();
       render();
       registerSW();
+      // Non-blocking background cloud sync after local boot finishes
+      syncCloudNow(true);
     }
 
    /* ==== Android Back-Button & History Router ==== */
