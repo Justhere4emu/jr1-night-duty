@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2c_surgical_crossovers",
-  "packVersion": "1.0.4",
+  "packVersion": "1.0.5",
   "title": "P2c · High-Yield Ward Crossovers",
   "priority": "P2",
   "svgLibrary": {
@@ -38,11 +38,11 @@
                 "Cervical motion tenderness + free fluid in pouch of Douglas + shock/syncope → **emergency surgery** (salpingectomy/salpingostomy) + cross-match."
               ],
               [
-                "Unruptured Ectopic — Methotrexate (ACOG 191)",
-                "**Single-dose `50 mg/m² IM`** (Day 1): check β-hCG **Day 4 & Day 7** — need **> 15% drop** D4→D7 (then weekly until non-pregnant); if `< 15%`, repeat `50 mg/m²` (surgery if fails 2 doses). *Even falling β-hCG can still rupture!*"
+                "Unruptured Ectopic — Methotrexate (ACOG 193)",
+                "**Single-dose `50 mg/m² IM`** (Day 1): check β-hCG **Day 4 & Day 7** — need **≥ 15% drop** D4→D7 (then weekly until non-pregnant); if `< 15%`, repeat `50 mg/m²` (surgery if fails 2 doses). *Even falling β-hCG can still rupture!*"
               ],
               [
-                "MTX Contraindications (ACOG 191)",
+                "MTX Contraindications (ACOG 193)",
                 "**Absolute:** IUP, hemodynamic instability, immunodeficiency, mod-severe anemia/leukopenia/thrombocytopenia, MTX allergy, active lung disease, active PUD, hepatic/renal dysfunction, breastfeeding. **Relative:** fetal cardiac activity, high baseline β-hCG, **> 4 cm** mass on TVS, refuses transfusion."
               ],
               [
@@ -61,7 +61,7 @@
           "seniorTrap": "Removing a **dark blue-black twisted ovary** routinely during emergency surgery is outdated — detorsion restores viability in the vast majority of ovaries even when ischemic-looking.",
           "sources": [
             {
-              "citation": "ACOG Practice Bulletin No. 191: Tubal Ectopic Pregnancy (Obstet Gynecol)",
+              "citation": "ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy (Obstet Gynecol)",
               "badge": "Guideline / Law",
               "verified": true
             },
@@ -99,7 +99,7 @@
               "**Positioning:** Manual **LUD** (pull/push uterus upward & to the left) at ≥20 wk; **avoid left lateral tilt during cardiac arrest** because tilt degrades chest-compression quality.",
               "**Airway & Breathing:** Use an **endotracheal tube 1 size smaller** (mucosal edema) + early aspiration precautions; insert **ICD 1–2 intercostal spaces higher** (gravid diaphragm elevation); target **SpO2 > 95%**. Late-pregnancy normal PaCO2 is ~27–32 mmHg — **PaCO2 40 mmHg signals impending respiratory failure**!",
               "**Imaging:** Do **NOT** withhold clinically indicated CT scans or X-rays — missing maternal injury endangers the fetus far more than diagnostic radiation.",
-              "**Rh(D)-Negative Trauma:** Give **anti-D immunoglobulin** to all Rh-negative pregnant patients with abdominal trauma or vaginal bleeding (quantify fetomaternal hemorrhage with **Kleihauer-Betke** for extra dosing).",
+              "**Rh(D)-Negative Trauma:** Give **anti-D immunoglobulin** to all **unsensitized** Rh(D)-negative pregnant patients with abdominal trauma or vaginal bleeding (quantify fetomaternal hemorrhage with **Kleihauer-Betke** for extra dosing).",
               "**Perimortem Cesarean / Resuscitative Hysterotomy (PMCD):** If maternal ROSC is not achieved within **4 minutes of CPR** (fundal height ≥ umbilicus / ≥20–24 wk), perform **at the site of arrest** immediately (aiming delivery by ~5 min; do NOT waste minutes moving to OT)."
             ]
           },
@@ -222,11 +222,11 @@
         {
           "id": "obg-surgical-abdomen-f01",
           "type": "flashcard",
-          "front": "State the **ACOG 191 single-dose methotrexate (`50 mg/m² IM`)** Day 4 → Day 7 success rule.",
-          "back": "Measure β-hCG on **Day 4** and **Day 7** post-MTX: expect a **> 15% decrease** between Day 4 and Day 7 (then monitor weekly until non-pregnant). If **< 15% drop**, give a repeat `50 mg/m² IM` dose.",
+          "front": "State the **ACOG 193 single-dose methotrexate (`50 mg/m² IM`)** Day 4 → Day 7 success rule.",
+          "back": "Measure β-hCG on **Day 4** and **Day 7** post-MTX: expect a **≥ 15% decrease** between Day 4 and Day 7 (then monitor weekly until non-pregnant). If **< 15% drop**, give a repeat `50 mg/m² IM` dose.",
           "sources": [
             {
-              "citation": "ACOG Practice Bulletin No. 191",
+              "citation": "ACOG Practice Bulletin No. 193",
               "badge": "Guideline / Law",
               "verified": true
             }
@@ -389,7 +389,7 @@
           "rationale": ">4 cm mass, high initial β-hCG, embryonic cardiac activity, and refusal of transfusion are relative contraindications.",
           "sources": [
             {
-              "citation": "ACOG Practice Bulletin No. 191",
+              "citation": "ACOG Practice Bulletin No. 193",
               "badge": "Guideline / Law",
               "verified": true
             }
@@ -407,10 +407,10 @@
             "Only after 6 months"
           ],
           "answerIndex": 0,
-          "rationale": "ACOG 191 explicitly warns that rupture can occur even with decreasing or very low β-hCG levels.",
+          "rationale": "ACOG 193 explicitly warns that rupture can occur even with decreasing or very low β-hCG levels.",
           "sources": [
             {
-              "citation": "ACOG Practice Bulletin No. 191",
+              "citation": "ACOG Practice Bulletin No. 193",
               "badge": "Guideline / Law",
               "verified": true
             }
@@ -546,7 +546,7 @@
           "id": "obg-surgical-abdomen-q12",
           "type": "mcq",
           "testOnly": true,
-          "prompt": "In ACOG 191, which transvaginal ultrasound ectopic mass size is a **relative contraindication** to methotrexate therapy?",
+          "prompt": "In ACOG 193, which transvaginal ultrasound ectopic mass size is a **relative contraindication** to methotrexate therapy?",
           "options": [
             "> 0.5 cm",
             "> 1.0 cm",
@@ -557,7 +557,7 @@
           "rationale": "Mass >4 cm, fetal cardiac activity, high baseline β-hCG, and refusal of blood transfusion are relative contraindications.",
           "sources": [
             {
-              "citation": "ACOG Practice Bulletin No. 191",
+              "citation": "ACOG Practice Bulletin No. 193",
               "badge": "Guideline / Law",
               "verified": true
             }
@@ -598,7 +598,7 @@
       ],
       "cheatCard": {
         "quickRefs": [
-          "β-hCG mandatory in all RLQ pain F | MTX 50 mg/m² IM -> need >15% drop D4->D7",
+          "β-hCG mandatory in all RLQ pain F | MTX 50 mg/m² IM -> need ≥15% drop D4->D7",
           "≥20 wk trauma: Manual LUD + 1 size smaller ETT + ICD 1-2 ICS higher + Anti-D + 4-min PMCD"
         ]
       }
@@ -657,7 +657,7 @@
             "rows": [
               [
                 "Esophageal Button Battery (ESGE / NASPGHAN)",
-                "**Emergent endoscopic removal (`within 2–6 hr` per ESGE)**! X-ray shows **double-halo / rim** (AP) & **step-off** (lateral). Pre-removal mitigation if `<12 hr`: **honey** (`10 mL` q10min × up to 6 doses, **age ≥ 1 yr ONLY**) or **sucralfate** (`1 g/10 mL` q10min × 3)."
+                "**Emergent endoscopic removal (`ideally <2 hr (max 2–6 hr)` per ESGE)**! X-ray shows **double-halo / rim** (AP) & **step-off** (lateral). Pre-removal mitigation if `<12 hr`: **honey** (`10 mL` q10min × up to 6 doses, **age ≥ 1 yr ONLY**) or **sucralfate** (`1 g/10 mL` q10min × 3)."
               ],
               [
                 "Ludwig's Angina",
@@ -717,7 +717,7 @@
               },
               "choices": [
                 {
-                  "label": "Activate EMERGENT endoscopy/ENT retrieval NOW (within 2–6 hr) + give honey 10 mL q10min while prepping OT (age ≥1 yr)",
+                  "label": "Activate EMERGENT endoscopy/ENT retrieval NOW (ideally <2 hr (max 2–6 hr)) + give honey 10 mL q10min while prepping OT (age ≥1 yr, only if able to swallow safely w/o perf/aspiration)",
                   "nextNode": "n2",
                   "delta": {
                     "stability": 25,
@@ -741,7 +741,7 @@
             "n1_fail": {
               "prompt": "Severe esophageal perforation & mediastinitis occur! Never wait on an esophageal button battery.",
               "endState": "failed",
-              "debrief": "Esophageal button battery = emergent retrieval (within 2–6 hr); give honey (≥1 yr) / sucralfate while mobilizing."
+              "debrief": "Esophageal button battery = emergent retrieval (ideally <2 hr (max 2–6 hr)); give honey (≥1 yr) / sucralfate while mobilizing."
             },
             "n2": {
               "vitals": "44M | Odontogenic floor-of-mouth brawny swelling | Tongue elevated | Stridor",
@@ -1170,7 +1170,7 @@
       "cheatCard": {
         "quickRefs": [
           "Epistaxis: Pinch soft alae 5–15m | Topical TXA 500–1000 mg | No bilateral septal cautery",
-          "Esophageal battery: Emergent scope 2–6 hr + honey (≥1y) / sucralfate | Ludwig's = upright + awake airway"
+          "Esophageal battery: Emergent scope <2 hr (max 2–6 hr) + honey (≥1y) / sucralfate | Ludwig's = upright + awake airway"
         ]
       }
     },

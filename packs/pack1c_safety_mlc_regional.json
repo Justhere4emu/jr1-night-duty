@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1c_safety_mlc_regional",
-  "packVersion": "1.0.4",
+  "packVersion": "1.0.5",
   "title": "P1c · Safety, MLC & Regional Red Flags",
   "priority": "P1",
   "svgLibrary": {
@@ -41,7 +41,7 @@
               ],
               [
                 "Red",
-                "Contaminated recyclable plastics: tubing, IV sets/bottles, catheters, urine bags, **syringes WITHOUT needles** (and fixed-needle syringes after hub/needle separation where rules specify), vacutainers, gloves",
+                "Contaminated recyclable plastics: tubing, IV sets/bottles, catheters, urine bags, **syringes WITHOUT needles** (fixed-needle syringes go intact into White unless cut via approved needle-tip cutter/burner — never manually detach), vacutainers, gloves",
                 "Autoclave/microwave/hydroclave -> shred/mutilate -> recycle"
               ],
               [
@@ -1252,7 +1252,7 @@
       "cases": [
         {
           "id": "reg-up-br-wb-acute-c01",
-          "title": "Late-Night Casualty — Three Gangetic Belt Calls",
+          "title": "Late-Night Casualty — Two Gangetic Belt Calls",
           "startNode": "n1",
           "nodes": {
             "n1": {
@@ -1713,8 +1713,8 @@
         {
           "intent": "Ask about yellow eyes / jaundice (WB)",
           "lang": "Bengali",
-          "native": "চোখ হলুদ হয়েছে বা প্রস্রাব লালচে হচ্ছে?",
-          "romanized": "Chokh holud hoyechhe ba prosrab lalche hochchhe?",
+          "native": "চোখ হলুদ হয়েছে বা প্রস্রাব গাঢ় হলুদ / চা-পাতার মতো হচ্ছে?",
+          "romanized": "Chokh holud hoyechhe ba prosrab garho holud / cha-patar moto hochchhe?",
           "en": "Have your eyes turned yellow or your urine dark?",
           "region": "WB"
         },
@@ -1852,7 +1852,7 @@
               },
               "choices": [
                 {
-                  "label": "Check pulses/coag first, loosen tight tourniquet safely, immobilize, run serial 20WBCT + INR/platelets & supportive care (call 15400 guidance)",
+                  "label": "Check pulses/coag first, secure IV access & resuscitation readiness before releasing tight tourniquet safely, immobilize, run serial 20WBCT + INR/platelets & supportive care (call 15400 guidance)",
                   "nextNode": "n2",
                   "delta": {
                     "stability": 20,

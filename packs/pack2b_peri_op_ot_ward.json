@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2b_peri_op_ot_ward",
-  "packVersion": "1.0.2",
+  "packVersion": "1.0.3",
   "title": "P2b · OT, Post-Op, Imaging & Infection",
   "priority": "P2",
   "svgLibrary": {
@@ -638,11 +638,11 @@
             "rows": [
               [
                 "ASA I / II / III",
-                "I: Healthy non-smoker | II: Mild disease / BMI 30–40 / **normal pregnancy** | III: Severe w/ functional limit (term infant <6 wk, preeclampsia)"
+                "I: Healthy non-smoker | II: Mild disease / BMI 30–40 / **normal pregnancy** | III: Severe w/ functional limit (term infant <6 wk, preeclampsia w/ severe features)"
               ],
               [
                 "ASA IV / V / VI",
-                "IV: **Constant threat to life** (uterine rupture, AFE) | V: **Not expected to survive w/o op** (ruptured AAA, massive ICH) | VI: Brain-dead organ donor"
+                "IV: **Constant threat to life** (preeclampsia w/ severe features + HELLP, peripartum cardiomyopathy EF <40%, sepsis/DIC) | V: **Not expected to survive w/o op** (uterine rupture, catastrophic AFE, ruptured AAA, massive ICH) | VI: Brain-dead organ donor"
               ],
               [
                 "Fasting (2-4-6-8 hr)",
@@ -1065,7 +1065,7 @@
           "id": "anes-preop-airway-q08",
           "type": "mcq",
           "testOnly": true,
-          "prompt": "Which **ASA class** describes a patient with severe systemic disease that is a **constant threat to life** (e.g., uterine rupture, AFE)?",
+          "prompt": "Which **ASA class** describes a patient with severe systemic disease that is a **constant threat to life** (e.g., preeclampsia with HELLP syndrome, peripartum cardiomyopathy EF <40%, sepsis/DIC)?",
           "options": [
             "ASA I",
             "ASA II",
@@ -1111,7 +1111,7 @@
           "options": [
             "Dipstick urine ketones alone",
             "Lipase",
-            "Capillary blood ketones (treat grey zone 0.6–1.5 mmol/L)",
+            "Capillary blood ketones (flag grey zone 0.6–1.5 mmol/L for VBG/pH & hydration; >1.5 high euDKA risk; confirm local SOP)",
             "Stool occult blood"
           ],
           "answerIndex": 2,
@@ -2094,7 +2094,7 @@
               "label": "IV Contrast Decision (eGFR 52)",
               "options": [
                 "Withhold forever",
-                "Proceed — Group/ACR says no prep needed >=45",
+                "Proceed — ACR-NKF says no prep needed ≥45",
                 "Immediate dialysis required"
               ]
             },
@@ -2110,7 +2110,7 @@
           ],
           "answerMap": {
             "freeair": "Erect CXR (~1 mL gas detectable)",
-            "ct": "Proceed — Group/ACR says no prep needed >=45",
+            "ct": "Proceed — ACR-NKF says no prep needed ≥45",
             "sbo": "Central valvulae conniventes, >3 cm"
           },
           "rationale": "Erect CXR detects ~1 mL; ACR-NKF needs no prep at eGFR ≥45; SBO dilates central loops >3 cm.",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3c_pharma_med_crossovers",
-  "packVersion": "1.0.3",
+  "packVersion": "1.0.4",
   "title": "P3c · Pharma, Medicine, Final Slices & 6-State Phrases",
   "priority": "P3",
   "svgLibrary": {
@@ -37,11 +37,11 @@
               [
                 "Succinylcholine (Depolarizing)",
                 "Sustained depolarization → fasciculations; hydrolyzed by plasma pseudocholinesterase",
-                "**CONTRAINDICATED:** **burns**, **crush injuries**, **spinal cord injury / denervation**, **rhabdomyolysis**, hyperkalemic CKD, and personal/family **malignant hyperthermia** (`RYR1`/`CACNA1S` → treat w/ **IV dantrolene**)."
+                "**CONTRAINDICATED:** **subacute/major burns (>24–48 hr)**, **crush injuries (>24–48 hr)**, **spinal cord injury / denervation (>24–48 hr)**, **rhabdomyolysis**, hyperkalemic CKD, and personal/family **malignant hyperthermia** (`RYR1`/`CACNA1S` → treat w/ **IV dantrolene**)."
               ],
               [
                 "Rocuronium / Vecuronium (Aminosteroid)",
-                "Non-depolarizing competitive antagonists; RSI rocuronium `0.6–1.2 mg/kg`",
+                "Non-depolarizing competitive antagonists; standard intubating dose `0.6 mg/kg`, **RSI dose `1.0–1.2 mg/kg` IV**",
                 "Reversed rapidly & directly by **Sugammadex** (encapsulates steroidal NMBAs) OR **Neostigmine + Glycopyrrolate**."
               ],
               [
@@ -85,7 +85,7 @@
             "rows": [
               [
                 "Stress-Dose Hydrocortisone (PMC6598572)",
-                "**Minor surgery** (hernia, hand): `25 mg` IV at induction. **Moderate** (hysterectomy, colectomy): usual steroid + `25 mg` at induction + `100 mg/day` × 24 hr. **Major** (trauma/delayed oral): usual + `25 mg` at induction + `100 mg/day` × 2–3 days."
+                "**Minor surgery** (hernia, hand): `25 mg` IV at induction. **Moderate** (hysterectomy, moderate laparoscopic): usual steroid + `25 mg` at induction + `100 mg/day` × 24 hr. **Major** (open colectomy/laparotomy/trauma/delayed oral): usual + `25 mg` at induction + `100 mg/day` × 2–3 days."
               ],
               [
                 "Steroid Equivalency",
@@ -651,7 +651,7 @@
             "rows": [
               [
                 "Thyroid Storm — Step 1 & 2",
-                "**1. Beta-blocker:** Propranolol `40–80 mg` q4–6h (also blocks peripheral T4→T3). **2. Thionamide FIRST:** **PTU `500–1,000 mg` load**, then `250 mg` q4h (favored acutely because PTU blocks peripheral T4→T3 conversion; switch to methimazole later) OR methimazole `20 mg` q4–6h."
+                "**1. Beta-blocker:** Propranolol `40–80 mg` q4–6h (also blocks peripheral T4→T3; avoid aggressive non-selective beta-blockade in severe CHF/bronchospasm — consider ICU-titrated esmolol). **2. Thionamide FIRST:** **PTU `500–1,000 mg` load**, then `250 mg` q4h (favored acutely because PTU blocks peripheral T4→T3 conversion; switch to methimazole later) OR methimazole `20 mg` q4–6h."
               ],
               [
                 "Thyroid Storm — Step 3 & 4",
@@ -816,7 +816,7 @@
           "prompt": "Order the **pharmacologic management sequence** for acute **thyroid storm (BWPS ≥ 45)**.",
           "orderedItems": [
             "IV fluids, O2, active cooling & paracetamol (AVOID aspirin)",
-            "Start Beta-blocker (e.g., propranolol 40–80 mg q4–6h)",
+            "Start Beta-blocker (e.g., propranolol 40–80 mg q4–6h; caution in CHF/bronchospasm)",
             "Administer Thionamide load (PTU 500–1,000 mg favored acutely, or methimazole)",
             "Wait 1 full hour, then give SSKI (5 drops q6h) or Lugol's iodine",
             "Add Hydrocortisone 100 mg IV q8h & treat precipitating infection/trigger"
@@ -1071,7 +1071,7 @@
           "id": "med-surgical-crossovers-q10",
           "type": "mcq",
           "testOnly": true,
-          "prompt": "Which **PERC rule** criterion (8 criteria total) allows excluding PE **without even a D-dimer** in a low-probability outpatient?",
+          "prompt": "Which complete set of 8 **PERC rule** criteria allows excluding PE **without even a D-dimer** in a low-probability outpatient?",
           "options": [
             "Age > 75 yr",
             "Age < 50 yr, HR < 100, SpO2 ≥ 95%, no hemoptysis, no estrogen, no prior VTE, no leg swelling, no recent surgery/trauma",
@@ -1213,7 +1213,7 @@
             "rows": [
               [
                 "Dislodged Tracheostomy (`< 7 days` vs Mature)",
-                "**Fresh `< 7 days` (immature tract):** **DO NOT blindly shove tube back into neck** (creates fatal false pretracheal passage!) → cover stoma, bag-valve-mask from above, **intubate orotracheally from above** + call ENT! **Mature tract (`> 7–10 days`):** gentle reinsertion w/ obturator or suction catheter guide."
+                "**Fresh `< 7 days` (immature tract):** **DO NOT blindly shove tube back into neck** (creates fatal false pretracheal passage!) → cover stoma, bag-valve-mask from above, **intubate orotracheally from above** + call ENT! *(Confirm tracheostomy vs **total laryngectomy end-stoma** — laryngectomy CANNOT be intubated from above; ventilate/intubate stoma directly!)* **Mature tract (`> 7–10 days`):** gentle reinsertion w/ obturator or suction catheter guide."
               ],
               [
                 "Tracheoinnominate Fistula (TIF)",
@@ -1230,7 +1230,7 @@
             ]
           },
           "qualifiers": [
-            "Heavy metals (zinc/mercuric chloride) are a rare exception where activated charcoal is considered; otherwise charcoal is unhelpful and obscures endoscopy in caustic ingestion."
+            "Heavy metals (zinc/mercuric chloride) are a rarely cited NBK557442 exception, though charcoal binds metals poorly and coats mucosa before EGD; otherwise charcoal is unhelpful and obscures endoscopy in caustic ingestion."
           ],
           "seniorTrap": "Forcing a dislodged **Day-2 tracheostomy tube** blindly into a fresh neck stoma dissects into the anterior mediastinum while the patient suffocates — **intubate orally from above** instead.",
           "sources": [
@@ -1762,7 +1762,7 @@
               [
                 "Lymphatic Filariasis (BR, JH, UP, WB, CG)",
                 "Chronic **hydrocele**, **chylocele** (milky fluid), scrotal/lower-limb lymphedema (*Wuchereria bancrofti*)",
-                "Exclude active microfilaremia / treat w/ DEC + albendazole per NCVBDC SOP; Jaboulay/Lord hydrocelectomy; limb elevation, compression & skin/antifungal hygiene for lymphedema."
+                "Exclude active microfilaremia (night blood smear / FTS) / DEC + albendazole per NCVBDC MDA/SOP (does NOT reverse established hydrocele/lymphedema); Jaboulay/Lord hydrocelectomy; limb elevation, compression & skin/antifungal hygiene for lymphedema."
               ],
               [
                 "Leprosy Trophic Ulcers (JH, CG, BR, UP, WB)",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1b_trauma_critcare",
-  "packVersion": "1.0.5",
+  "packVersion": "1.0.6",
   "title": "P1b · Trauma, Shock & ABG",
   "priority": "P1",
   "svgLibrary": {
@@ -1424,7 +1424,7 @@
           "startNode": "n1",
           "nodes": {
             "n1": {
-              "vitals": "RR 12 (opioids) | pH 7.22 | PaCO2 40 | HCO3- 14 | Na 136 | Cl 104 | Alb 2.0",
+              "vitals": "RR 12 (opioids) | pH 7.16 | PaCO2 40 | HCO3- 14 | Na 136 | Cl 110 | Alb 2.0",
               "prompt": "Day-2 bowel-resection patient is drowsy on PCA morphine. Junior glances at uncorrected AG (12) and PaCO2 (40), calls it 'simple mild acidosis'.",
               "meters": {
                 "stability": 50,
@@ -1572,7 +1572,7 @@
           "id": "biochem-abg-interp-q01",
           "type": "mcq",
           "testOnly": false,
-          "prompt": "ABG shows pH 7.22, HCO3- 14 mEq/L, PaCO2 40 mmHg. By Winter's formula, interpret the PaCO2.",
+          "prompt": "ABG shows pH 7.16, HCO3- 14 mEq/L, PaCO2 40 mmHg. By Winter's formula, interpret the PaCO2.",
           "options": [
             "Expected full compensation",
             "Concurrent respiratory acidosis (failure to hyperventilate)",
@@ -1876,7 +1876,7 @@
               ],
               [
                 "2. IV Regular Insulin + Glucose",
-                "`10 U` regular insulin + `25 g` dextrose (or `500 mL` 10% glucose); **renal insufficiency: `5 U` option**",
+                "`10 U` regular insulin + `25 g` dextrose (`250 mL` 10% glucose, `125 mL` 20%, or `50 mL` 50%; add follow-on `10% glucose 50 mL/hr × 5 hr` if pre-tx BG <7.0 mmol/L per UKKA, or `50 g` = `500 mL` 10% per some hypoglycemia-prevention SOPs); **renal insufficiency: `5 U` option**",
                 "Similar K+ drop with **less hypoglycemia** at 5 U in renal disease; check serial BG (esp. pre-tx <7 mmol/L!)"
               ],
               [
@@ -1894,7 +1894,7 @@
           "checklist": {
             "steps": [
               "**Rule out pseudohyperkalemia:** syringe hemolysis, prolonged tourniquet, fist-pumping, severe leukocytosis/thrombocytosis — do NOT delay treatment if ECG changes exist",
-              "**Severe hypokalemia KCl (StatPearls Nov 2026):** `2.5-3.0 mEq/L` → `10-20 mEq/hr` (max `20 mEq/hr`; routine ward **peripheral** protocols commonly cap near `~10 mEq/hr` unless central line + telemetry!). **Never IV push KCl.**",
+              "**Moderate-to-severe hypokalemia KCl (StatPearls Nov 2026):** moderate `2.5-3.0 mEq/L` (severe `<2.5 mEq/L`) → `10-20 mEq/hr` (max `20 mEq/hr`; routine ward **peripheral** protocols commonly cap near `~10 mEq/hr` unless central line + telemetry!). **Never IV push KCl.**",
               "**Always check & replete Magnesium (`Mg2+`)** in refractory hypokalemia or symptomatic hypocalcemia (low Mg2+ impairs PTH & promotes renal K+ wasting)"
             ]
           },
@@ -2380,7 +2380,7 @@
           "id": "biochem-electrolytes-acute-q11",
           "type": "mcq",
           "testOnly": true,
-          "prompt": "StatPearls maximum infusion rate noted for **severe hypokalemia (`2.5-3.0 mEq/L`)** (never IV push; confirm central/telemetry SOP)?",
+          "prompt": "StatPearls maximum infusion rate noted for **moderate hypokalemia (`2.5-3.0 mEq/L`; severe `<2.5 mEq/L`)** (never IV push; confirm central/telemetry SOP)?",
           "options": [
             "60 mEq/min push",
             "80 mEq/hr",

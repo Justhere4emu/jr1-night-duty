@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1a_skills_lab",
-  "packVersion": "1.0.6",
+  "packVersion": "1.0.7",
   "title": "P1a · Day-1 Skills Lab",
   "priority": "P1",
   "svgLibrary": {
@@ -160,7 +160,7 @@
               "Enter bevel-up at 30-45° directed proximally against blood flow",
               "Allow pulsatile self-fill (~1-2 mL); avoid hard plunger suction",
               "Withdraw, apply firm direct pressure >= 5 min (10-15 min if coagulopathic/anticoagulated)",
-              "Expel air bubbles immediately, cap, analyze promptly (typically within 15-30 min at room temp per lab SOP)"
+              "Expel air bubbles immediately & cap syringe (one-handed or via assistant) while applying direct pressure; analyze promptly (typically within 15-30 min at room temp per lab SOP)"
             ],
             "complications": [
               "Hematoma",
@@ -321,8 +321,8 @@
             "Confirm non-fistula limb & bedside perfusion screen",
             "Palpate radial artery lateral to FCR tendon",
             "Enter bevel-up at 30-45° with dry-heparin syringe",
-            "Hold firm direct pressure >= 5 min post-withdrawal",
-            "Expel air bubbles immediately, cap, analyze promptly"
+            "Expel air bubbles immediately & cap syringe (one-handed or via assistant) while holding firm direct pressure >= 5 min post-withdrawal",
+            "Maintain firm direct pressure >= 5 min post-withdrawal, label, and analyze promptly"
           ],
           "sources": [
             {
@@ -710,7 +710,7 @@
               "Lubricate with 2% lignocaine jelly; advance gently straight posteriorly along nasal floor (not upward!)",
               "At nasopharynx (~12-15 cm), flex chin slightly to chest and ask patient to swallow water if alert",
               "Stop immediately if coughing, choking, voice change, or desaturation",
-              "Confirm position before ANY feed/flush/drug: **1st line = CE-marked pH strip (`1 to 5.5` / `< 5.5` per NHS)**; **2nd line = X-ray** if aspirate cannot be obtained, pH is elevated, or exact gastric position must be confirmed (radio-opaque tube along full length: check midline below diaphragm & not bisecting carina/bronchi)",
+              "Confirm position before ANY feed/flush/drug: **1st line = CE-marked pH strip (`1 to 5.5` / `≤ 5.5` per NHS)**; **2nd line = X-ray** if aspirate cannot be obtained, pH is elevated, or exact gastric position must be confirmed (radio-opaque tube along full length: check midline below diaphragm & not bisecting carina/bronchi)",
               "Tape securely without pressure necrosis on ala nasi; document cm mark at nostril every shift"
             ],
             "complications": [
@@ -1035,10 +1035,10 @@
             "Epigastric air-insufflation auscultation",
             "Absence of coughing",
             "Visual check of tube curl",
-            "Aspirate pH test using CE-marked strips (safe range 1 to 5.5 / < 5.5)"
+            "Aspirate pH test using CE-marked strips (safe range 1 to 5.5 / ≤ 5.5)"
           ],
           "answerIndex": 3,
-          "rationale": "NHS guidance designates aspirate pH in the safe range (1 to 5.5 / < 5.5) first-line to exclude respiratory placement; X-ray is required when safe-range aspirate cannot be obtained or optimum gastric position must be confirmed.",
+          "rationale": "NHS guidance designates aspirate pH in the safe range (1 to 5.5 / ≤ 5.5) first-line to exclude respiratory placement; X-ray is required when safe-range aspirate cannot be obtained or optimum gastric position must be confirmed.",
           "sources": [
             {
               "citation": "NHS England / NPSA NG Placement Resource Set",
@@ -1281,7 +1281,7 @@
       "cheatCard": {
         "quickRefs": [
           "Fr ÷ 3 = outer diameter (mm)",
-          "NG feeding check: pH 1-5.5 / < 5.5 first-line; X-ray if no/high pH",
+          "NG feeding check: pH 1-5.5 (≤ 5.5) first-line; X-ray if no/high pH",
           "Confirm hospital SOP for TWOC & post-Foley alpha-blocker"
         ]
       }
@@ -1993,7 +1993,7 @@
             ]
           },
           "qualifiers": [
-            "Animal bites (IDSA 2014): primary closure NOT recommended except facial wounds (copious irrigation, cautious debridement, preemptive antibiotics). Give tetanus toxoid if none within 10 yr (Tdap preferred over Td if not previously given); verify rabies/TIG against current MoHFW & hospital SOP."
+            "Animal bites (IDSA 2014): primary closure NOT recommended except facial wounds (copious irrigation, cautious debridement, preemptive antibiotics). Clean minor wounds: booster if ≥10 yr; dirty/contaminated/animal-bite wounds (CDC/ACIP wound rule): booster if ≥5 yr since last dose (Tdap/Td per MoHFW SOP) plus TIG if <3 primary doses or unknown history; verify rabies/TIG against current MoHFW & hospital SOP."
           ],
           "seniorTrap": "Primary suturing of a non-facial dog bite, crush injury, or stool/soil-contaminated leg wound converts it into a closed abscess or necrotizing infection.",
           "sources": [

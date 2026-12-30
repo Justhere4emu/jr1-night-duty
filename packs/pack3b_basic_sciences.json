@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3b_basic_sciences",
-  "packVersion": "1.0.1",
+  "packVersion": "1.0.2",
   "title": "P3b · Basic Surgical Sciences",
   "priority": "P3",
   "svgLibrary": {
@@ -55,7 +55,7 @@
               ],
               [
                 "**LY30** (ML / CL)",
-                "**0%–8%** (RapidTEG ≥3%–7.5%)",
+                "**0%–8%** *(abnormal hyperfibrinolysis cutoff: kaolin >7.5%–8%; RapidTEG trauma threshold ≥3%)*",
                 "Clot lysis 30 min after MA (**hyperfibrinolysis**)",
                 "**Tranexamic acid (`1 g` IV)**"
               ]
@@ -214,7 +214,7 @@
         {
           "id": "phys-surgical-homeostasis-f02",
           "type": "flashcard",
-          "front": "List the **6 triggers** that shift the **oxyhemoglobin dissociation curve to the RIGHT** (unloading O₂ to tissues).",
+          "front": "List the **5 bedside triggers (CADET)** that shift the **oxyhemoglobin dissociation curve to the RIGHT** (unloading O₂ to tissues).",
           "back": "**CADET, face Right:** ↑ **C**O₂ · **A**cidosis (↓ pH) · ↑ 2,3-**D**PG · **E**xercise · ↑ **T**emperature *(plus fetal-to-adult HbA shift)*.",
           "sources": [
             {
@@ -596,7 +596,7 @@
             "rows": [
               [
                 "Refeeding Prevention (ASPEN / NICE)",
-                "**Thiamine `100 mg` BEFORE dextrose/feeding** (NICE: ≥30 min prior & BID × 7–10 d); start calories low & advance slowly; replace **PO4³⁻, K⁺, Mg²⁺** concurrently; restrict excess Na⁺/fluid; check lytes daily."
+                "**ASPEN:** Thiamine `100 mg` (IV/PO) before dextrose/feeding, then `100 mg/day` × 5–7 d; **NICE CG32:** `200–300 mg/day` PO (or IV B-complex equiv.) before & × 10 d; start calories low & advance slowly; replace **PO4³⁻, K⁺, Mg²⁺** concurrently; restrict excess Na⁺/fluid; check lytes daily."
               ],
               [
                 "KDIGO AKI Stage 1",
@@ -1003,7 +1003,7 @@
           "options": [
             "1 mg oral once",
             "10 mg weekly",
-            "100 mg before dextrose/feeding (NICE: ≥30 min prior & BID × 7–10 days)",
+            "ASPEN: 100 mg/day × 5–7 d; NICE CG32: 200–300 mg/day PO (or IV equiv.) × 10 d before dextrose/feeding",
             "2,000 mg IV push"
           ],
           "answerIndex": 2,

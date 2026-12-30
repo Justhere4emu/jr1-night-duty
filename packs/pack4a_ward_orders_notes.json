@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack4a_ward_orders_notes",
-  "packVersion": "1.1.0",
+  "packVersion": "1.1.1",
   "title": "P4a · Ward Orders, Handover, Consent, MCCD & Blood Checks",
   "priority": "P4",
   "modules": [
@@ -11,7 +11,9 @@
       "subject": "Ward Operations",
       "wing": "JR1 Prep",
       "priority": "P4",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 10,
       "briefing": [
         {
@@ -19,13 +21,37 @@
           "title": "Structured Clinical Escalation & Handover (ISBAR)",
           "body": "Communication breakdowns are a leading root cause of preventable ward errors. **ISBAR** replaces rambling stories with a predictable five-step brief when escalating a deteriorating patient or handing over a shift, followed by **read-back** to close the loop.",
           "table": {
-            "headers": ["Step", "What to Say", "Bedside Example"],
+            "headers": [
+              "Step",
+              "What to Say",
+              "Bedside Example"
+            ],
             "rows": [
-              ["**I — Identify**", "Your name, role, location + patient name/bed/ID", "Dr. Rao, JR1 Surg Ward 2 — Bed 4, Mr. Verma (IP 14820)"],
-              ["**S — Situation**", "Concise statement of what is happening right now", "Sudden tachypnea and SpO2 drop from 98% to 88% on room air"],
-              ["**B — Background**", "Admission diagnosis, surgery/day, key PMH & baseline vitals", "POD 1 open laparotomy, known COPD, baseline BP 124/78"],
-              ["**A — Assessment**", "Objective vitals, exam findings & clinical impression", "RR 30, BP 92/60, reduced right breath sounds — suspect pneumothorax/effusion"],
-              ["**R — Recommendation**", "Exact action/urgency needed + ask for read-back", "Please review at bedside now; confirm if we should prepare portable CXR/ICD"]
+              [
+                "**I — Identify**",
+                "Your name, role, location + patient name/bed/ID",
+                "Dr. Rao, JR1 Surg Ward 2 — Bed 4, Mr. Verma (IP 14820)"
+              ],
+              [
+                "**S — Situation**",
+                "Concise statement of what is happening right now",
+                "Sudden tachypnea and SpO2 drop from 98% to 88% on room air"
+              ],
+              [
+                "**B — Background**",
+                "Admission diagnosis, surgery/day, key PMH & baseline vitals",
+                "POD 1 open laparotomy, known COPD, baseline BP 124/78"
+              ],
+              [
+                "**A — Assessment**",
+                "Objective vitals, exam findings & clinical impression",
+                "RR 30, BP 92/60, reduced right breath sounds — suspect pneumothorax/effusion"
+              ],
+              [
+                "**R — Recommendation**",
+                "Exact action/urgency needed + ask for read-back",
+                "Please review at bedside now; confirm if we should prepare portable CXR/ICD"
+              ]
             ]
           },
           "checklist": {
@@ -38,10 +64,21 @@
             ]
           },
           "seniorTrap": "Never call a senior at 3 AM with only 'Sir, Bed 4 looks sick.' Bring current vitals, trend, urine output, and what you need them to do.",
-          "qualifiers": ["Use for shift handover, inter-ward transfers, and acute deterioration calls", "Confirm local hospital rapid-response escalation numbers/SOP"],
+          "qualifiers": [
+            "Use for shift handover, inter-ward transfers, and acute deterioration calls",
+            "Confirm local hospital rapid-response escalation numbers/SOP"
+          ],
           "sources": [
-            { "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true },
-            { "citation": "AHRQ SBAR Communication Tool", "badge": "Guideline / Law", "verified": true }
+            {
+              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
+              "badge": "Guideline / Law",
+              "verified": true
+            },
+            {
+              "citation": "AHRQ SBAR Communication Tool",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -50,42 +87,68 @@
           "id": "prep-ward-handover-isbar-c01",
           "title": "3 AM Escalation Call — Post-Op Desaturation",
           "startNode": "n1",
-          "sources": [{ "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true }],
+          "sources": [
+            {
+              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ],
           "nodes": {
             "n1": {
               "prompt": "Bed 7 (POD 2 exploratory laparotomy) drops SpO2 to 89% on room air, HR 118, BP 96/62, RR 28. You need to call your Senior Registrar.",
               "vitals": "SpO2 89% RA | HR 118 | BP 96/62 | RR 28",
-              "meters": { "stability": 60, "trust": 50, "clockMin": 0 },
+              "meters": {
+                "stability": 60,
+                "trust": 50,
+                "clockMin": 0
+              },
               "choices": [
                 {
                   "label": "Open with ISBAR: identify self/patient, state acute desaturation, give POD 2 context + full vitals, request urgent bedside review.",
-                  "delta": { "stability": 15, "trust": 25, "clockMin": 2 },
+                  "delta": {
+                    "stability": 15,
+                    "trust": 25,
+                    "clockMin": 2
+                  },
                   "hint": "Clean, actionable escalation lets the Senior Reg prepare immediately.",
                   "nextNode": "n2"
                 },
                 {
                   "label": "Say 'Bed 7 is not looking good, come see' and hang up before giving vitals.",
-                  "delta": { "stability": -20, "trust": -25, "clockMin": 8 },
+                  "delta": {
+                    "stability": -20,
+                    "trust": -25,
+                    "clockMin": 8
+                  },
                   "hint": "Missing Situation, Background, Assessment, and vitals delays help.",
-                  "nextNode": "n2"
+                  "nextNode": "end_fail"
                 }
               ]
             },
             "n2": {
-              "prompt": "Senior Reg orders high-flow O2 to target SpO2 per COPD status and requests an ABG and portable CXR while walking down.",
+              "prompt": "Senior Reg orders high-flow O2 (target SpO2 94–98%, or 88–92% if known COPD) and requests an ABG and portable CXR while walking down.",
               "vitals": "SpO2 94% on O2 | HR 112 | BP 98/64",
               "choices": [
                 {
                   "label": "Read back the exact orders (O2 target, ABG, portable CXR), start immediately, and confirm bedside arrival.",
-                  "delta": { "stability": 20, "trust": 20, "clockMin": 4 },
+                  "delta": {
+                    "stability": 20,
+                    "trust": 20,
+                    "clockMin": 4
+                  },
                   "hint": "Read-back closes the loop and catches misheard orders.",
                   "nextNode": "end_ok"
                 },
                 {
                   "label": "Say 'Okay sir' without repeating orders and wait to draw ABG after CXR arrives.",
-                  "delta": { "stability": -10, "trust": -15, "clockMin": 12 },
+                  "delta": {
+                    "stability": -10,
+                    "trust": -15,
+                    "clockMin": 12
+                  },
                   "hint": "Skipping read-back risks errors and delays urgent blood gas assessment.",
-                  "nextNode": "end_ok"
+                  "nextNode": "end_fail"
                 }
               ]
             },
@@ -93,6 +156,11 @@
               "endState": "cleared",
               "prompt": "Senior Reg arrives, reviews the ABG/CXR, and takes over escalation.",
               "debrief": "Strong ISBAR + read-back shaves critical minutes off acute ward escalations."
+            },
+            "end_fail": {
+              "endState": "failed",
+              "prompt": "Escalation delayed: missing vitals, skipped read-back, or delayed ABG put a deteriorating POD 2 patient at risk.",
+              "debrief": "Always open with ISBAR (full vitals + context) and read back urgent orders before executing."
             }
           }
         }
@@ -110,14 +178,26 @@
             "Recommendation (specific action & timeframe + read-back)"
           ],
           "rationale": "ISBAR puts identity and acute threat upfront, then grounds the ask in context and vitals.",
-          "sources": [{ "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-ward-handover-isbar-f01",
           "type": "flashcard",
           "front": "What closes the loop after receiving verbal emergency orders during an ISBAR call?",
           "back": "**Read-back:** Repeat the exact drug, dose, route, test, or target back to the ordering clinician and confirm understanding before acting.",
-          "sources": [{ "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-ward-handover-isbar-q01",
@@ -131,7 +211,13 @@
           ],
           "answerIndex": 1,
           "rationale": "Situation states the exact acute issue prompting the call right now; history belongs in Background.",
-          "sources": [{ "citation": "AHRQ SBAR Communication Tool", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "AHRQ SBAR Communication Tool",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-ward-handover-isbar-q02",
@@ -145,10 +231,19 @@
           ],
           "answerIndex": 2,
           "rationale": "Assessment combines current objective findings with your working clinical impression.",
-          "sources": [{ "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "WHO Patient Safety — SBAR/ISBAR Handover Framework",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
-      "testPoolIds": ["prep-ward-handover-isbar-q01", "prep-ward-handover-isbar-q02"],
+      "testPoolIds": [
+        "prep-ward-handover-isbar-q01",
+        "prep-ward-handover-isbar-q02"
+      ],
       "cheatCard": {
         "quickRefs": [
           "ISBAR: Identify -> Situation -> Background -> Assessment -> Recommendation + Read-back.",
@@ -162,7 +257,9 @@
       "subject": "Medicolegal & Ward Docs",
       "wing": "JR1 Prep",
       "priority": "P4",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 12,
       "briefing": [
         {
@@ -182,24 +279,62 @@
             ]
           },
           "seniorTrap": "Performing a different or broader elective surgery without consent is treated as **assault/battery** even if done skillfully and with good outcome.",
-          "qualifiers": ["Adults with capacity consent for themselves; exceptions: minors, legal incapacity, or unconscious life-threatening emergency (BNS Sec 30)", "Confirm hospital consent form SOP"],
-          "sources": [{ "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1", "badge": "Guideline / Law", "verified": true }]
+          "qualifiers": [
+            "Adults with capacity consent for themselves; exceptions: minors, legal incapacity, or unconscious life-threatening emergency (BNS Sec 30)",
+            "Confirm hospital consent form SOP"
+          ],
+          "sources": [
+            {
+              "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-consent-mccd-b02",
           "title": "MCCD Death Certification — Form 4 vs Form 4A (RBD Act 1969)",
           "body": "Under **Section 10 of the Registration of Births and Deaths (RBD) Act, 1969**, the attending doctor issues the **Medical Certificate of Cause of Death (MCCD)** free of charge. Never write modes of dying (`cardiac arrest`, `cardiorespiratory arrest`, `heart failure` alone) as the sole underlying cause of death.",
           "table": {
-            "headers": ["Form", "Where Death Occurred", "Issued By / Submitted"],
+            "headers": [
+              "Form",
+              "Where Death Occurred",
+              "Issued By / Submitted"
+            ],
             "rows": [
-              ["**Form 4**", "Institutional (hospital, nursing home, clinic)", "Attending medical officer; hospital forwards to Registrar & gives copy to family"],
-              ["**Form 4A**", "Non-institutional / domiciliary (home)", "Treating practitioner; handed to relative to submit with Form 2 (Death Report)"],
-              ["**Part I (a→b→c)**", "Fatal chain of events", "Immediate cause (top) due to antecedent/underlying cause (lowest completed line)"],
-              ["**Part II**", "Other significant conditions", "Contributing comorbidities not directly in the Part I fatal sequence"]
+              [
+                "**Form 4**",
+                "Institutional (hospital, nursing home, clinic)",
+                "Attending medical officer; hospital forwards to Registrar & gives copy to family"
+              ],
+              [
+                "**Form 4A**",
+                "Non-institutional / domiciliary (home)",
+                "Treating practitioner; handed to relative to submit with Form 2 (Death Report)"
+              ],
+              [
+                "**Part I (a→b→c)**",
+                "Fatal chain of events",
+                "Immediate cause (top) due to antecedent/underlying cause (lowest completed line)"
+              ],
+              [
+                "**Part II**",
+                "Other significant conditions",
+                "Contributing comorbidities not directly in the Part I fatal sequence"
+              ]
             ]
           },
-          "qualifiers": ["Pregnancy status must be checked for females of childbearing age", "MLC/unnatural deaths follow police/post-mortem workflow — confirm hospital SOP"],
-          "sources": [{ "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)", "badge": "Guideline / Law", "verified": true }]
+          "qualifiers": [
+            "Pregnancy status must be checked for females of childbearing age",
+            "MLC/unnatural deaths follow police/post-mortem workflow — confirm hospital SOP"
+          ],
+          "sources": [
+            {
+              "citation": "RBD Act 1969 (amended 2023) Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
       "drills": [
@@ -208,7 +343,13 @@
           "type": "flashcard",
           "front": "Difference between **Form 4** and **Form 4A** under India's RBD Act 1969?",
           "back": "**Form 4:** Institutional deaths (hospital/nursing home).\n**Form 4A:** Non-institutional / domiciliary deaths (home), given to the family to submit with Form 2.",
-          "sources": [{ "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "RBD Act 1969 (amended 2023) Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-consent-mccd-q01",
@@ -222,7 +363,13 @@
           ],
           "answerIndex": 1,
           "rationale": "Per Samira Kohli (2008), exceeding specific consent for a competent adult in a non-emergency constitutes battery/unauthorized invasion.",
-          "sources": [{ "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-consent-mccd-q02",
@@ -236,7 +383,13 @@
           ],
           "answerIndex": 2,
           "rationale": "Institutional deaths use Form 4. Part I ends with the underlying cause that initiated the fatal chain; cardiac/cardiorespiratory arrest is only a mode of dying.",
-          "sources": [{ "citation": "RBD Act 1969 Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "RBD Act 1969 (amended 2023) Sec 10 / ORGI MCCD Guidelines (Form 4 & 4A)",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-consent-mccd-q03",
@@ -250,10 +403,20 @@
           ],
           "answerIndex": 2,
           "rationale": "The Supreme Court specifically clarified doctors must disclose substantial/material risks, not remote theoretical possibilities.",
-          "sources": [{ "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "Samira Kohli v. Dr. Prabha Manchanda (2008) 2 SCC 1",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
-      "testPoolIds": ["prep-consent-mccd-q01", "prep-consent-mccd-q02", "prep-consent-mccd-q03"],
+      "testPoolIds": [
+        "prep-consent-mccd-q01",
+        "prep-consent-mccd-q02",
+        "prep-consent-mccd-q03"
+      ],
       "cheatCard": {
         "quickRefs": [
           "Samira Kohli: Capacity + Voluntariness + Adequate Info (nature, alternatives, material risks, refusal risk).",
@@ -267,7 +430,9 @@
       "subject": "Ward Operations & Transfusion",
       "wing": "JR1 Prep",
       "priority": "P4",
-      "regionTags": ["INDIA"],
+      "regionTags": [
+        "INDIA"
+      ],
       "estMinutes": 10,
       "briefing": [
         {
@@ -275,10 +440,25 @@
           "title": "Two-Person Bedside Check & Universal RBC vs Plasma Rules",
           "body": "Most fatal **acute hemolytic transfusion reactions (AHTR)** are caused by **clerical / bedside ID errors** — wrong blood to wrong patient. Always perform an independent **two-person bedside check** cross-matching patient wristband (≥3 identifiers: full name, DOB, hospital ID), compatibility form, and blood bag label (**donation number, component, ABO/Rh, expiry date**) before hanging a single drop.",
           "table": {
-            "headers": ["Component", "Universal Donor", "Universal Recipient", "Why?"],
+            "headers": [
+              "Component",
+              "Universal Donor",
+              "Universal Recipient",
+              "Why?"
+            ],
             "rows": [
-              ["**Red Blood Cells (RBCs)**", "**O Negative (O−)** (O+ emergency for Rh+)", "**AB Positive (AB+)**", "RBCs carry **antigens** (A, B, RhD); O− carries none"],
-              ["**Plasma (FFP)**", "**AB Plasma**", "**Group O** (safe with A/B/AB/O plasma rules — AB plasma fits all!)", "Plasma carries **antibodies** (anti-A, anti-B); AB plasma carries none"]
+              [
+                "**Red Blood Cells (RBCs)**",
+                "**O Negative (O−)** (O+ acceptable in extreme emergency for adult males / post-menopausal females >50 yr per SOP; females ≤50 yr & children strictly O−)",
+                "**AB Positive (AB+)**",
+                "RBCs carry **antigens** (A, B, RhD); O− carries none"
+              ],
+              [
+                "**Plasma (FFP)**",
+                "**AB Plasma**",
+                "**Group O** (RBCs lack A/B antigens, so donor anti-A/anti-B in A, B, AB, or O plasma cannot hemolyze them)",
+                "Plasma carries **antibodies** (anti-A, anti-B); AB plasma carries none"
+              ]
             ]
           },
           "checklist": {
@@ -290,9 +470,15 @@
             ]
           },
           "seniorTrap": "**Plasma rules are the exact REVERSE of RBC rules!** Never hang **Group O plasma** for an **AB patient** — Group O plasma holds anti-A and anti-B antibodies.",
-          "qualifiers": ["Confirm exact monitoring intervals (e.g. baseline, 15 min, hourly) against local blood bank SOP"],
+          "qualifiers": [
+            "Confirm exact monitoring intervals (e.g. baseline, 15 min, hourly) against local blood bank SOP"
+          ],
           "sources": [
-            { "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }
+            {
+              "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
           ]
         }
       ],
@@ -301,22 +487,40 @@
           "id": "prep-blood-transfusion-orders-c01",
           "title": "Pre-Transfusion Check — Catching the Clerical Trap",
           "startNode": "n1",
-          "sources": [{ "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }],
+          "sources": [
+            {
+              "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ],
           "nodes": {
             "n1": {
               "prompt": "A nurse brings 1 unit of PRBC labeled for 'R. Sharma, IP 22014'. Your patient in Bed 9 is 'R. Sharma, IP 22041'. He is Hb 6.2 g/dL, BP 102/68, stable.",
               "vitals": "Hb 6.2 | BP 102/68 | HR 96",
-              "meters": { "stability": 75, "trust": 60, "clockMin": 0 },
+              "meters": {
+                "stability": 75,
+                "trust": 60,
+                "clockMin": 0
+              },
               "choices": [
                 {
                   "label": "STOP immediately — do not spike the bag. Quarantine unit, notify blood bank, and re-verify both patients' wristbands and orders.",
-                  "delta": { "stability": 15, "trust": 30, "clockMin": 3 },
+                  "delta": {
+                    "stability": 15,
+                    "trust": 30,
+                    "clockMin": 3
+                  },
                   "hint": "Catching a 1-digit IP mismatch prevents a potentially fatal AHTR.",
                   "nextNode": "end_ok"
                 },
                 {
                   "label": "Hang it anyway because the names match and he's waiting.",
-                  "delta": { "stability": -60, "trust": -60, "clockMin": 5 },
+                  "delta": {
+                    "stability": -60,
+                    "trust": -60,
+                    "clockMin": 5
+                  },
                   "hint": "Same-name patients are a classic lethal wrong-blood-in-tube / bedside error.",
                   "nextNode": "end_fail"
                 }
@@ -341,12 +545,39 @@
           "type": "loadout",
           "scenario": "Emergency massive bleed before cross-match is back — pick the **universal** donor products:",
           "slots": [
-            { "key": "rbc", "label": "Universal RBC (unknown blood group)", "options": ["O Negative", "AB Positive", "AB Negative", "A Positive"] },
-            { "key": "ffp", "label": "Universal Plasma (FFP)", "options": ["O Negative", "AB Plasma", "A Plasma", "B Plasma"] }
+            {
+              "key": "rbc",
+              "label": "Universal RBC (unknown blood group)",
+              "options": [
+                "O Negative",
+                "AB Positive",
+                "AB Negative",
+                "A Positive"
+              ]
+            },
+            {
+              "key": "ffp",
+              "label": "Universal Plasma (FFP)",
+              "options": [
+                "O Negative",
+                "AB Plasma",
+                "A Plasma",
+                "B Plasma"
+              ]
+            }
           ],
-          "answerMap": { "rbc": "O Negative", "ffp": "AB Plasma" },
+          "answerMap": {
+            "rbc": "O Negative",
+            "ffp": "AB Plasma"
+          },
           "rationale": "O− red cells lack A, B, and RhD antigens; AB plasma lacks anti-A and anti-B antibodies.",
-          "sources": [{ "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-blood-transfusion-orders-q01",
@@ -360,7 +591,13 @@
           ],
           "answerIndex": 1,
           "rationale": "Plasma carries antibodies; AB individuals produce neither anti-A nor anti-B, so AB plasma will not hemolyze recipient RBCs of any ABO group.",
-          "sources": [{ "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         },
         {
           "id": "prep-blood-transfusion-orders-q02",
@@ -374,10 +611,19 @@
           ],
           "answerIndex": 1,
           "rationale": "Two-person independent verification of wristband (≥3 identifiers), compatibility report, and bag label prevents fatal clerical AHTR.",
-          "sources": [{ "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards", "badge": "Guideline / Law", "verified": true }]
+          "sources": [
+            {
+              "citation": "NHS / WHO Blood Transfusion Bedside Check & ABO Compatibility Standards",
+              "badge": "Guideline / Law",
+              "verified": true
+            }
+          ]
         }
       ],
-      "testPoolIds": ["prep-blood-transfusion-orders-q01", "prep-blood-transfusion-orders-q02"],
+      "testPoolIds": [
+        "prep-blood-transfusion-orders-q01",
+        "prep-blood-transfusion-orders-q02"
+      ],
       "cheatCard": {
         "quickRefs": [
           "Universal RBC = O− | Universal Plasma = AB.",
