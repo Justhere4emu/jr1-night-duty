@@ -42,13 +42,13 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5; }
-    body { padding-top: var(--top-h); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px); min-height: 100dvh; }
+    body { padding-top: var(--top-h); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px); min-height: 100dvh; }
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     a { color: var(--blue); }
 
     /* Top Bar */
     .topbar {
-      position: fixed; top: 0; left: 0; right: 0; height: var(--top-h); z-index: 40;
+      position: fixed; top: 0; left: 0; right: 0; max-width: 100%; height: var(--top-h); z-index: 40;
       background: rgba(11, 17, 23, 0.92); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
       display: flex; align-items: center; justify-content: space-between;
@@ -106,6 +106,7 @@
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
+      min-width: 0; overflow-wrap: break-word;
     }
     .card.tight { padding: 12px; }
     .hero-card {
@@ -120,6 +121,14 @@
     .muted { color: var(--text-dim); font-size: 13px; }
     .tiny { color: var(--text-muted); font-size: 12px; }
     .mono { font-family: var(--mono); }
+    code.mono {
+      font-size: 0.92em;
+      background: rgba(15, 23, 32, 0.75);
+      border: 1px solid var(--border-soft);
+      border-radius: 5px;
+      padding: 0 4px;
+      overflow-wrap: anywhere;
+    }
     h1, h2, h3, h4 { margin: 0 0 6px; line-height: 1.25; }
     h2 { font-size: 19px; } h3 { font-size: 16px; } h4 { font-size: 14px; }
 
@@ -154,7 +163,13 @@
     .pill.p6 { color: #94a3b8; background: rgba(148,163,184,0.14); border-color: rgba(148,163,184,0.35); }
     .pill.ok { color: var(--green); background: var(--green-soft); border-color: rgba(16,185,129,0.35); }
     .pill.warn { color: var(--amber); background: var(--amber-soft); border-color: rgba(245,158,11,0.35); }
-    .pill.src { color: #b7e4df; background: rgba(20,184,166,0.1); border-color: rgba(20,184,166,0.3); }
+    .pill.src {
+      color: #b7e4df; background: rgba(20,184,166,0.1); border-color: rgba(20,184,166,0.3);
+      white-space: normal; max-width: 100%; overflow-wrap: anywhere; border-radius: 10px; line-height: 1.3; padding: 3px 8px;
+    }
+    .pill.wrap {
+      white-space: normal; max-width: 100%; overflow-wrap: anywhere; border-radius: 10px; line-height: 1.35; padding: 4px 9px;
+    }
 
     /* Filter Chips */
     .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
@@ -479,11 +494,17 @@
     }
 
     function formatLiteMarkdown(raw) {
-      return esc(raw)
-        .replace(/`([^`]+)`/g, '<code class="mono">$1</code>')
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      const codes = [];
+      let out = esc(raw).replace(/`([^`]+)`/g, (_, c) => {
+        const idx = codes.push(c) - 1;
+        return `\u0000CODE${idx}\u0000`;
+      });
+      out = out
+        .replace(/\*\*((?:(?!\*\*)[^\n])+)\*\*/g, '<strong>$1</strong>')
         .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
-        .replace(/\n/g, '<br>');
+        .replace(/\n/g, '<br>')
+        .replace(/\u0000CODE(\d+)\u0000/g, (_, i) => `<code class="mono">${codes[Number(i)]}</code>`);
+      return out;
     }
 
     function sanitizeSvg(svgText) {
@@ -1083,7 +1104,7 @@
         checklistHtml = secs.filter(([, arr]) => Array.isArray(arr) && arr.length).map(([label, arr, tag]) => `
           <div class="check-sec">
             <div class="tiny" style="font-weight:700;color:var(--accent)">${esc(label)}</div>
-            <${tag}>${arr.map((it) => `<li>${esc(it)}</li>`).join('')}</${tag}>
+            <${tag}>${arr.map((it) => `<li>${formatLiteMarkdown(it)}</li>`).join('')}</${tag}>
           </div>`).join('');
       }
 
@@ -1099,7 +1120,7 @@
 
       return `<article class="card">
         <div class="row between">
-          <h3>${esc(b.title)}</h3>
+          <h3>${formatLiteMarkdown(b.title)}</h3>
           <span class="pill ${isRead ? 'ok' : ''}">${isRead ? 'Read' : 'Unread'}</span>
         </div>
         <div class="mt-1">${formatLiteMarkdown(b.body || '')}</div>
@@ -1107,8 +1128,8 @@
         ${tableHtml}
         ${checklistHtml}
         ${mediaHtml}
-        ${b.seniorTrap ? `<div class="callout"><strong>Senior Reg Trap:</strong> ${esc(b.seniorTrap)}</div>` : ''}
-        ${(b.qualifiers && b.qualifiers.length) ? `<div class="tiny mt-1"><strong>Qualifiers:</strong> ${esc(b.qualifiers.join(' · '))}</div>` : ''}
+        ${b.seniorTrap ? `<div class="callout"><strong>Senior Reg Trap:</strong> ${formatLiteMarkdown(b.seniorTrap)}</div>` : ''}
+        ${(b.qualifiers && b.qualifiers.length) ? `<div class="tiny mt-1"><strong>Qualifiers:</strong> ${formatLiteMarkdown(b.qualifiers.join(' · '))}</div>` : ''}
         ${renderSources(b.sources)}
         <div class="row mt-2">
           <button class="btn ${isRead ? 'btn-green' : 'btn-primary'} btn-sm" data-mark-read="${esc(b.id)}">${isRead ? 'Read ✓' : 'Mark Read'}</button>
@@ -1496,12 +1517,12 @@
         </div>
       </div>`;
 
-      const vitalsHtml = node.vitals ? `<div class="pill mono mb-2">${esc(node.vitals)}</div>` : '';
-      const hintHtml = cs.lastHint ? `<div class="callout ${cs.lastHint.good ? 'ok' : ''}"><strong>Teaching Hint:</strong> ${esc(cs.lastHint.text)}</div>` : '';
+      const vitalsHtml = node.vitals ? `<div class="pill mono wrap mb-2">${esc(node.vitals)}</div>` : '';
+      const hintHtml = cs.lastHint ? `<div class="callout ${cs.lastHint.good ? 'ok' : ''}"><strong>Teaching Hint:</strong> ${formatLiteMarkdown(cs.lastHint.text)}</div>` : '';
 
       const endHtml = node.endState ? `
         <div class="callout ${node.endState === 'cleared' ? 'ok' : 'danger'}">
-          <strong>Case ${esc(node.endState.toUpperCase())}:</strong> ${esc(node.debrief || (node.endState === 'cleared' ? 'Patient stabilized. Log it and move to drills.' : 'Restart and catch where management drifted.'))}
+          <strong>Case ${esc(node.endState.toUpperCase())}:</strong> ${formatLiteMarkdown(node.debrief || (node.endState === 'cleared' ? 'Patient stabilized. Log it and move to drills.' : 'Restart and catch where management drifted.'))}
         </div>
         <div class="row mt-2">
           <button class="btn btn-sm" id="restartCaseBtn">Replay Case</button>
@@ -1512,7 +1533,7 @@
           ${(node.choices || []).map((ch, i) => `
             <button class="opt-btn" data-case-choice="${i}">
               <span class="opt-key">${String.fromCharCode(65 + i)}</span>
-              <span>${esc(ch.label)}</span>
+              <span>${formatLiteMarkdown(ch.label)}</span>
             </button>`).join('')}
         </div>
         <div class="row mt-2">
@@ -1527,7 +1548,7 @@
         </div>
         ${meterHtml}
         ${vitalsHtml}
-        <p style="margin:6px 0">${esc(node.prompt)}</p>
+        <p style="margin:6px 0">${formatLiteMarkdown(node.prompt)}</p>
         ${hintHtml}
         ${endHtml}
         ${renderSources(node.sources || activeCase.sources)}
@@ -1609,12 +1630,12 @@
 
     function renderSequenceInteractive(d, orderArr, locked, checkBtnId, attrName = 'data-seq-move') {
       const expected = Array.isArray(d.orderedItems) ? d.orderedItems : [];
-      return `<p><strong>${esc(d.prompt)}</strong></p>
+      return `<p><strong>${formatLiteMarkdown(d.prompt)}</strong></p>
         <div class="tiny mb-1">${locked ? 'Order checked — review the feedback below.' : 'Tap Up/Down to set the exact order.'}</div>
         <div class="col">${orderArr.map((it, i) => {
           const cls = locked ? (it === expected[i] ? 'correct' : 'wrong') : '';
           return `<div class="seq-item ${cls}">
-            <span><strong class="mono">${i + 1}.</strong> ${esc(it)}</span>
+            <span><strong class="mono">${i + 1}.</strong> ${formatLiteMarkdown(it)}</span>
             <div class="row" style="gap:4px;flex-shrink:0">
               <button class="icon-btn" ${attrName}="${i}:-1" ${locked || i === 0 ? 'disabled' : ''}>&uarr;</button>
               <button class="icon-btn" ${attrName}="${i}:1" ${locked || i === orderArr.length - 1 ? 'disabled' : ''}>&darr;</button>
@@ -1628,7 +1649,7 @@
     function renderLoadoutInteractive(d, vals, locked, checkBtnId, attrName = 'data-loadout-slot') {
       const slots = Array.isArray(d.slots) ? d.slots : [];
       const am = d.answerMap || {};
-      return `<p><strong>${esc(d.scenario || d.prompt || 'Select the right loadout:')}</strong></p>
+      return `<p><strong>${formatLiteMarkdown(d.scenario || d.prompt || 'Select the right loadout:')}</strong></p>
         <div class="col">${slots.map((sl) => {
           const picked = vals[sl.key] || '';
           const expected = am[sl.key];
@@ -1641,7 +1662,7 @@
                 : `<div class="slot-feedback bad">Expected: ${esc(expected)}</div>`)
             : '';
           return `<div class="field ${fieldCls}" style="margin-bottom:4px">
-            <label>${esc(sl.label)}</label>
+            <label>${formatLiteMarkdown(sl.label)}</label>
             <select ${attrName}="${esc(sl.key)}" ${locked ? 'disabled' : ''}>
               <option value="">-- Select --</option>
               ${(sl.options || []).map((o) => `<option value="${esc(o)}" ${picked === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
@@ -1708,7 +1729,7 @@
         body = renderLoadoutInteractive(d, App.loadoutVals, !!fb, 'loadoutCheckBtn', 'data-loadout-slot');
       } else {
         // MCQ
-        body = `<p><strong>${esc(d.prompt)}</strong></p>
+        body = `<p><strong>${formatLiteMarkdown(d.prompt)}</strong></p>
         <div class="col">${(d.options || []).map((op, i) => {
           let cls = '';
           if (fb) {
@@ -1716,7 +1737,7 @@
             else if (i === fb.picked && i !== d.answerIndex) cls = 'wrong';
           }
           return `<button class="opt-btn ${cls}" data-dmcq="${i}" ${fb ? 'disabled' : ''}>
-            <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${esc(op)}</span>
+            <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${formatLiteMarkdown(op)}</span>
           </button>`;
         }).join('')}</div>`;
       }
@@ -1725,7 +1746,7 @@
         <div class="callout ${fb.ok ? (fb.earlyNote ? 'info' : 'ok') : 'danger'} mt-2">
           <strong>${esc(fb.quip || (fb.ok ? 'Clean call.' : 'Missed.'))}</strong>
           ${fb.earlyNote ? `<div class="mt-1"><strong>${esc(fb.earlyNote)}</strong></div>` : ''}
-          ${fb.msg ? `<div class="mt-1">${esc(fb.msg)}</div>` : ''}
+          ${fb.msg ? `<div class="mt-1">${formatLiteMarkdown(fb.msg)}</div>` : ''}
         </div>` : '';
 
       return filterBar + `<div class="card">
@@ -1735,7 +1756,7 @@
         </div>
         ${body}
         ${fbHtml}
-        ${(d.qualifiers && d.qualifiers.length) ? `<div class="tiny mt-1"><strong>Qualifiers:</strong> ${esc(d.qualifiers.join(' · '))}</div>` : ''}
+        ${(d.qualifiers && d.qualifiers.length) ? `<div class="tiny mt-1"><strong>Qualifiers:</strong> ${formatLiteMarkdown(d.qualifiers.join(' · '))}</div>` : ''}
         ${renderSources(d.sources)}
         <div class="row between mt-2">
           <button class="btn btn-sm" id="drillPrevBtn">&larr; Prev</button>
@@ -1919,13 +1940,13 @@
           const a = sess.answers[i] || {};
           return `<div class="card tight">
             <div class="row between mb-1">
-              <strong style="font-size:13.5px">Q${i + 1}. ${esc(q.prompt)}</strong>
+              <strong style="font-size:13.5px">Q${i + 1}. ${formatLiteMarkdown(q.prompt)}</strong>
               <span class="pill ${a.ok ? 'ok' : 'p1'}">${a.ok ? 'Right' : (a.timedOut ? 'Timeout' : 'Missed')}</span>
             </div>
-            <div class="tiny">Your answer: <strong>${esc(a.timedOut ? '(Time expired)' : (q.options?.[a.picked] ?? '—'))}</strong></div>
-            <div class="tiny" style="color:var(--green)">Correct: <strong>${esc(q.options?.[q.answerIndex] ?? '')}</strong></div>
+            <div class="tiny">Your answer: <strong>${a.timedOut ? '(Time expired)' : formatLiteMarkdown(q.options?.[a.picked] ?? '—')}</strong></div>
+            <div class="tiny" style="color:var(--green)">Correct: <strong>${formatLiteMarkdown(q.options?.[q.answerIndex] ?? '')}</strong></div>
             ${a.earlyNote ? `<div class="tiny" style="color:var(--blue)"><strong>${esc(a.earlyNote)}</strong></div>` : ''}
-            <div class="muted mt-1">${esc(q.rationale || '')}</div>
+            <div class="muted mt-1">${formatLiteMarkdown(q.rationale || '')}</div>
             ${renderSources(q.sources)}
             <button class="btn btn-sm mt-1" data-discuss-test="${i}">Discuss Q${i + 1}</button>
           </div>`;
@@ -1940,10 +1961,10 @@
           ${timerTxt}
         </div>
         <div class="bar mb-2"><i style="width:${((sess.idx) / sess.questions.length) * 100}%"></i></div>
-        <p style="font-size:15px"><strong>${esc(q.prompt)}</strong></p>
+        <p style="font-size:15px"><strong>${formatLiteMarkdown(q.prompt)}</strong></p>
         <div class="col">${(q.options || []).map((op, i) => `
           <button class="opt-btn" data-tchoice="${i}">
-            <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${esc(op)}</span>
+            <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${formatLiteMarkdown(op)}</span>
           </button>`).join('')}
         </div>
         <div class="row between mt-2">
@@ -2076,7 +2097,7 @@
             <button class="btn btn-green" style="flex:1" id="rtHit">Got It</button>
           </div>` : `<button class="btn btn-primary btn-full mt-2" id="rtReveal">Reveal</button>`}`;
         } else if (d.type === 'mcq') {
-          inner = `<p><strong>${esc(d.prompt)}</strong></p>
+          inner = `<p><strong>${formatLiteMarkdown(d.prompt)}</strong></p>
           <div class="col">${(d.options || []).map((op, i) => {
             let cls = '';
             if (fb) {
@@ -2084,7 +2105,7 @@
               else if (i === fb.picked) cls = 'wrong';
             }
             return `<button class="opt-btn ${cls}" data-rtmcq="${i}" ${fb ? 'disabled' : ''}>
-              <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${esc(op)}</span>
+              <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${formatLiteMarkdown(op)}</span>
             </button>`;
           }).join('')}</div>`;
         } else if (d.type === 'sequence') {
@@ -2118,7 +2139,7 @@
           ${fb ? `<div class="callout ${fb.ok ? (fb.earlyNote ? 'info' : 'ok') : 'danger'} mt-2">
             <strong>${esc(fbHeading)}</strong>
             ${fb.earlyNote ? `<div class="mt-1">${esc(fb.earlyNote)}</div>` : ''}
-            ${fb.msg ? `<div class="mt-1">${esc(fb.msg)}</div>` : ''}
+            ${fb.msg ? `<div class="mt-1">${formatLiteMarkdown(fb.msg)}</div>` : ''}
           </div>
           <div class="row mt-2">
             <button class="btn btn-primary btn-sm" id="rtNextBtn">${s.idx + 1 < s.items.length ? 'Next Red-Tag →' : 'Finish Review'}</button>
@@ -2311,7 +2332,7 @@
           ${(App.packs.length ? App.packs.map((p) => {
             const pPri = p.priority || (p.modules?.[0]?.priority) || 'P1';
             const deckTag = isPrepPriority(pPri) ? 'JR1 Prep' : 'Night Duty';
-            return `<div class="row between" style="font-size:13px"><span><strong>${esc(p.title || p.packId)}</strong> <span class="tiny mono">v${esc(p.packVersion)}</span></span><span class="pill ok">${esc(deckTag)} · ${(p.modules || []).length} mod</span></div>`;
+            return `<div class="row between" style="font-size:13px;gap:4px 10px"><span style="flex:1 1 200px;min-width:0"><strong>${esc(p.title || p.packId)}</strong> <span class="tiny mono">v${esc(p.packVersion)}</span></span><span class="pill ok" style="flex-shrink:0">${esc(deckTag)} · ${(p.modules || []).length} mod</span></div>`;
           }).join('') : '<div class="muted">No packs installed in IndexedDB yet.</div>')}
         </div>
         <div class="row">
