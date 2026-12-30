@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3c_pharma_med_crossovers",
-  "packVersion": "1.0.2",
+  "packVersion": "1.0.3",
   "title": "P3c · Pharma, Medicine, Final Slices & 6-State Phrases",
   "priority": "P3",
   "svgLibrary": {
@@ -2280,7 +2280,7 @@
             "Wide colectomy is illegal",
             "Stricturoplasty cures colon cancer"
           ],
-          "answerIndex": 3,
+          "answerIndex": 0,
           "rationale": "Avoids short-bowel morbidity in benign infectious strictures.",
           "sources": [
             {
