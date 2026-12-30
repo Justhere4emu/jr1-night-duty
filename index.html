@@ -79,6 +79,16 @@
     }
     .icon-btn:active { transform: scale(0.96); }
     .icon-btn.warn { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+    @media (max-width: 480px) {
+      .topbar { padding: 0 10px; gap: 6px; }
+      .brand { gap: 6px; }
+      .brand-dot { width: 26px; height: 26px; font-size: 11px; }
+      .brand-title { font-size: 13.5px; }
+      .rank-pill { font-size: 10.5px; padding: 2px 6px; }
+      .top-actions { gap: 4px; }
+      .icon-btn { height: 32px; min-width: 30px; padding: 0 6px; font-size: 11px; }
+      .cloud-dot-btn { width: 20px; height: 20px; }
+    }
     .cloud-dot-btn {
       width: 22px; height: 22px; padding: 0; border-radius: 99px;
       background: var(--bg-elev); border: 1px solid var(--border);
@@ -379,6 +389,15 @@
     }
     .abbr-body { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
     .abbr-note { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .calc-result {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid rgba(20,184,166,0.35);
+      font-size: 13px; line-height: 1.45;
+    }
+    .calc-result strong.big { font-family: var(--mono); font-size: 16px; color: var(--accent); }
+    .calc-check { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; padding: 5px 0; cursor: pointer; }
+    .calc-check input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -391,6 +410,7 @@
     <div class="top-actions">
       <button id="cloudStatusBtn" class="cloud-dot-btn hidden" title="Cloud Sync status — tap for Settings" aria-label="Cloud Sync status"><span id="cloudStatusDot" class="cloud-dot"></span></button>
       <button id="backupBadge" class="icon-btn warn hidden" title="Backup due (7+ days since last export)">Backup!</button>
+      <button id="calcQuickBtn" class="icon-btn" title="Offline bedside calculators &amp; scores">Calc</button>
       <button id="abbrQuickBtn" class="icon-btn" title="Abbreviations &amp; full-form legend">Abbr</button>
       <button id="parkQuickBtn" class="icon-btn" title="Parking Lot quick log">Park</button>
       <button id="soundToggleBtn" class="icon-btn" title="Toggle sound">SFX</button>
@@ -445,6 +465,23 @@
           <textarea id="chatInput" placeholder="Ask specifically about this card's line, dose, landmark, or trap..."></textarea>
         </div>
         <button id="chatSendBtn" class="btn btn-primary btn-full btn-sm">Send Grounded Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bedside Calculators Drawer (100% Offline) -->
+  <div id="calcBackdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-label="Bedside Calculators">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <strong>Bedside Calculators</strong>
+          <div class="tiny">Offline reference — confirm every dose against hospital SOP</div>
+        </div>
+        <button id="closeCalcBtn" class="icon-btn">Close</button>
+      </div>
+      <div class="drawer-body">
+        <div class="chip-row mb-2" id="calcTabs"></div>
+        <div id="calcBody"></div>
       </div>
     </div>
   </div>
@@ -3774,6 +3811,205 @@
       document.getElementById('abbrBackdrop').classList.add('hidden');
     }
 
+    /* ================================================================
+       11C. OFFLINE BEDSIDE CALCULATORS & CLINICAL SCORES
+    ================================================================ */
+    const CALC_TABS = [
+      ['burns', 'Burns'],
+      ['abg', 'AG / Na⁺'],
+      ['fluids', '4-2-1'],
+      ['scores', 'Scores']
+    ];
+    let activeCalcTab = 'burns';
+
+    function renderCalcDrawer() {
+      document.getElementById('calcTabs').innerHTML = CALC_TABS.map(([id, label]) =>
+        `<button class="chip ${activeCalcTab === id ? 'active' : ''}" data-calc-tab="${id}">${esc(label)}</button>`
+      ).join('');
+      document.querySelectorAll('[data-calc-tab]').forEach((b) => b.onclick = () => {
+        activeCalcTab = b.dataset.calcTab;
+        renderCalcDrawer();
+      });
+
+      const body = document.getElementById('calcBody');
+      if (activeCalcTab === 'burns') {
+        body.innerHTML = `<div class="card tight">
+          <h4>ATLS / ABA Burns (2 / 3 / 4 mL/kg/%TBSA)</h4>
+          <div class="field"><label>Burn Type</label>
+            <select id="cbType">
+              <option value="2">Adult Thermal (≥14 yr) — 2 mL/kg/%TBSA</option>
+              <option value="3">Pediatric Thermal (&lt;14 yr) — 3 mL/kg/%TBSA</option>
+              <option value="4">Electrical (all ages) — 4 mL/kg/%TBSA</option>
+            </select>
+          </div>
+          <div class="calc-grid">
+            <div class="field"><label>Weight (kg)</label><input id="cbWt" type="number" min="1" step="0.5" value="70" /></div>
+            <div class="field"><label>%TBSA (2°/3° only)</label><input id="cbTbsa" type="number" min="1" max="100" step="0.5" value="30" /></div>
+          </div>
+          <div class="field"><label>Hours Since Burn Injury</label><input id="cbHrs" type="number" min="0" max="24" step="0.5" value="0" /></div>
+          <div id="cbOut" class="calc-result"></div>
+        </div>`;
+        const calc = () => {
+          const f = parseFloat(document.getElementById('cbType').value) || 2;
+          const wt = Math.max(0, parseFloat(document.getElementById('cbWt').value) || 0);
+          const tbsa = Math.max(0, Math.min(100, parseFloat(document.getElementById('cbTbsa').value) || 0));
+          const hrs = Math.max(0, parseFloat(document.getElementById('cbHrs').value) || 0);
+          const total = Math.round(f * wt * tbsa);
+          const half = Math.round(total / 2);
+          const rem = Math.max(0, 8 - hrs);
+          const rateNow = rem > 0 ? Math.round(half / rem) : Math.round(half / 16);
+          const rate16 = Math.round(half / 16);
+          const uopLow = f === 4 ? (wt * 1.0).toFixed(1) : (wt < 30 ? (wt * 1.0).toFixed(1) : (wt * 0.5).toFixed(1));
+          const uopHi = f === 4 ? (wt * 1.5).toFixed(1) : (wt < 30 ? (wt * 1.1).toFixed(1) : (wt * 1.0).toFixed(1));
+          document.getElementById('cbOut').innerHTML = `
+            <div>24h LR Total: <strong class="big">${total.toLocaleString()} mL</strong></div>
+            <div>1st 8h Half: <strong>${half.toLocaleString()} mL</strong> (${rem > 0 ? `${rem.toFixed(1)} hr left → <strong>${rateNow} mL/hr</strong> right now` : 'past 8 hr from injury — reassess/titrate to UOP'})</div>
+            <div>Next 16h Half: <strong>${half.toLocaleString()} mL</strong> → <strong>${rate16} mL/hr</strong></div>
+            <div class="tiny mt-1">UOP target: <strong>${uopLow}–${uopHi} mL/hr</strong>${wt < 30 ? ' · Add <strong>D5 maintenance</strong> fluid (&lt;30 kg)!' : ''}${f === 4 ? ' · Watch myoglobinuria/dark urine.' : ''}</div>`;
+        };
+        ['cbType', 'cbWt', 'cbTbsa', 'cbHrs'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+        calc();
+      } else if (activeCalcTab === 'abg') {
+        body.innerHTML = `<div class="card tight">
+          <h4>AG, Albumin-Corrected AG, Winter's &amp; Corrected Na⁺</h4>
+          <div class="calc-grid">
+            <div class="field"><label>Na⁺ (mEq/L)</label><input id="caNa" type="number" step="0.5" value="136" /></div>
+            <div class="field"><label>Cl⁻ (mEq/L)</label><input id="caCl" type="number" step="0.5" value="110" /></div>
+            <div class="field"><label>HCO₃⁻ (mEq/L)</label><input id="caHco" type="number" step="0.5" value="14" /></div>
+            <div class="field"><label>Albumin (g/dL)</label><input id="caAlb" type="number" step="0.1" value="2.0" /></div>
+            <div class="field"><label>PaCO₂ (mmHg, opt)</label><input id="caPco" type="number" step="0.5" value="40" /></div>
+            <div class="field"><label>Glucose (mg/dL, opt)</label><input id="caGlu" type="number" step="1" value="100" /></div>
+          </div>
+          <div id="caOut" class="calc-result"></div>
+        </div>`;
+        const calc = () => {
+          const na = parseFloat(document.getElementById('caNa').value) || 0;
+          const cl = parseFloat(document.getElementById('caCl').value) || 0;
+          const hco = parseFloat(document.getElementById('caHco').value) || 0;
+          const alb = parseFloat(document.getElementById('caAlb').value);
+          const pco = parseFloat(document.getElementById('caPco').value);
+          const glu = parseFloat(document.getElementById('caGlu').value);
+          const ag = na - (cl + hco);
+          const albEff = Number.isFinite(alb) ? alb : 4.0;
+          const cAg = ag + 2.5 * (4.0 - albEff);
+          const wLow = 1.5 * hco + 8 - 2;
+          const wHi = 1.5 * hco + 8 + 2;
+          let wNote = '';
+          if (Number.isFinite(pco)) {
+            if (pco > wHi) wNote = ' → <strong>Concurrent resp. acidosis</strong>';
+            else if (pco < wLow) wNote = ' → <strong>Concurrent resp. alkalosis</strong>';
+            else wNote = ' → Appropriate compensation';
+          }
+          const gDelta = Number.isFinite(glu) && glu > 100 ? (glu - 100) / 100 : 0;
+          const cNa16 = na + 1.6 * gDelta;
+          const cNa24 = na + 2.4 * gDelta;
+          document.getElementById('caOut').innerHTML = `
+            <div>Anion Gap: <strong>${ag.toFixed(1)}</strong> · Albumin-Corrected AG: <strong class="big">${cAg.toFixed(1)}</strong></div>
+            <div>Winter's expected PaCO₂: <strong>${wLow.toFixed(1)}–${wHi.toFixed(1)} mmHg</strong>${wNote}</div>
+            <div>Corrected Na⁺: <strong>${cNa16.toFixed(1)}</strong> <span class="tiny">(Katz 1.6)</span>${glu > 400 ? ` · <strong>${cNa24.toFixed(1)}</strong> <span class="tiny">(Hillier 2.4 for &gt;400)</span>` : ''}</div>
+            <div class="tiny mt-1">Normal AG ≈ 8–12 mEq/L. Albumin correction uses Figge (+2.5 per 1 g/dL below 4.0).</div>`;
+        };
+        ['caNa', 'caCl', 'caHco', 'caAlb', 'caPco', 'caGlu'].forEach((id) => document.getElementById(id).addEventListener('input', calc));
+        calc();
+      } else if (activeCalcTab === 'fluids') {
+        body.innerHTML = `<div class="card tight">
+          <h4>Pediatric 4-2-1 Maintenance Fluids (Holliday-Segar)</h4>
+          <div class="field"><label>Child Weight (kg)</label><input id="cfWt" type="number" min="1" step="0.5" value="16" /></div>
+          <div id="cfOut" class="calc-result"></div>
+        </div>`;
+        const calc = () => {
+          const wt = Math.max(0, parseFloat(document.getElementById('cfWt').value) || 0);
+          let hr = 0;
+          if (wt <= 10) hr = wt * 4;
+          else if (wt <= 20) hr = 40 + (wt - 10) * 2;
+          else hr = 60 + (wt - 20) * 1;
+          document.getElementById('cfOut').innerHTML = `
+            <div>Hourly Rate: <strong class="big">${hr.toFixed(1)} mL/hr</strong></div>
+            <div>24-Hour Total: <strong>${Math.round(hr * 24).toLocaleString()} mL/day</strong></div>
+            <div class="tiny mt-1">Rule: 4 mL/kg (first 10 kg) + 2 mL/kg (next 10 kg) + 1 mL/kg (&gt;20 kg).<br><strong>Caution:</strong> Neonates, renal/cardiac failure &amp; SIADH need restricted rates; use isotonic dextrose maintenance per pediatric SOP.</div>`;
+        };
+        document.getElementById('cfWt').addEventListener('input', calc);
+        calc();
+      } else {
+        body.innerHTML = `
+          <div class="card tight">
+            <h4>Boey Score (PPU, 0–3)</h4>
+            <label class="calc-check"><input type="checkbox" class="cs-boey" value="1" /> Pre-op shock (classic SBP &lt;90 mmHg)</label>
+            <label class="calc-check"><input type="checkbox" class="cs-boey" value="1" /> Delay &gt;24 hr since perforation</label>
+            <label class="calc-check"><input type="checkbox" class="cs-boey" value="1" /> Severe medical comorbidity</label>
+            <div id="csBoeyOut" class="calc-result"></div>
+          </div>
+          <div class="card tight">
+            <h4>TWIST Score (Testicular Torsion, 0–7)</h4>
+            <label class="calc-check"><input type="checkbox" class="cs-tw" value="2" /> Testicular swelling (+2)</label>
+            <label class="calc-check"><input type="checkbox" class="cs-tw" value="2" /> Hard testis (+2)</label>
+            <label class="calc-check"><input type="checkbox" class="cs-tw" value="1" /> Absent cremasteric reflex (+1)</label>
+            <label class="calc-check"><input type="checkbox" class="cs-tw" value="1" /> Nausea / vomiting (+1)</label>
+            <label class="calc-check"><input type="checkbox" class="cs-tw" value="1" /> High-riding testis (+1)</label>
+            <div id="csTwOut" class="calc-result"></div>
+          </div>
+          <div class="card tight">
+            <h4>AIR Score (Appendicitis, 0–12)</h4>
+            <label class="calc-check"><input type="checkbox" class="cs-air" value="1" /> Vomiting (+1)</label>
+            <label class="calc-check"><input type="checkbox" class="cs-air" value="1" /> RIF pain (+1)</label>
+            <div class="calc-grid">
+              <div class="field"><label>Rebound / Guarding</label><select id="csAirReb"><option value="0">None (0)</option><option value="1">Light (+1)</option><option value="2">Medium (+2)</option><option value="3">Strong (+3)</option></select></div>
+              <div class="field"><label>Temp ≥38.5°C</label><select id="csAirTmp"><option value="0">No (0)</option><option value="1">Yes (+1)</option></select></div>
+              <div class="field"><label>PMN %</label><select id="csAirPmn"><option value="0">&lt;70% (0)</option><option value="1">70–84% (+1)</option><option value="2">≥85% (+2)</option></select></div>
+              <div class="field"><label>WBC (×10³/µL)</label><select id="csAirWbc"><option value="0">&lt;10 (0)</option><option value="1">10–14.9 (+1)</option><option value="2">≥15 (+2)</option></select></div>
+            </div>
+            <div class="field"><label>CRP (mg/L)</label><select id="csAirCrp"><option value="0">&lt;10 (0)</option><option value="1">10–49 (+1)</option><option value="2">≥50 (+2)</option></select></div>
+            <div id="csAirOut" class="calc-result"></div>
+          </div>
+          <div class="card tight">
+            <h4>Child-Pugh Score (Cirrhosis, 5–15)</h4>
+            <div class="calc-grid">
+              <div class="field"><label>Bilirubin (mg/dL)</label><select id="csCpBil"><option value="1">&lt;2 (1)</option><option value="2">2–3 (2)</option><option value="3">&gt;3 (3)</option></select></div>
+              <div class="field"><label>Albumin (g/dL)</label><select id="csCpAlb"><option value="1">&gt;3.5 (1)</option><option value="2">2.8–3.5 (2)</option><option value="3">&lt;2.8 (3)</option></select></div>
+              <div class="field"><label>INR</label><select id="csCpInr"><option value="1">&lt;1.7 (1)</option><option value="2">1.7–2.3 (2)</option><option value="3">&gt;2.3 (3)</option></select></div>
+              <div class="field"><label>Ascites</label><select id="csCpAsc"><option value="1">None (1)</option><option value="2">Mild / Mod (2)</option><option value="3">Severe / Refrac (3)</option></select></div>
+            </div>
+            <div class="field"><label>Encephalopathy</label><select id="csCpEnc"><option value="1">None (1)</option><option value="2">Grade 1–2 (2)</option><option value="3">Grade 3–4 (3)</option></select></div>
+            <div id="csCpOut" class="calc-result"></div>
+          </div>
+          <div class="card tight">
+            <h4>Lee's RCRI (Peri-Op Cardiac Risk, 0–6)</h4>
+            <label class="calc-check"><input type="checkbox" class="cs-rcri" value="1" /> High-risk surgery (intraperitoneal/intrathoracic/vascular)</label>
+            <label class="calc-check"><input type="checkbox" class="cs-rcri" value="1" /> Ischemic heart disease</label>
+            <label class="calc-check"><input type="checkbox" class="cs-rcri" value="1" /> Congestive heart failure</label>
+            <label class="calc-check"><input type="checkbox" class="cs-rcri" value="1" /> Cerebrovascular disease</label>
+            <label class="calc-check"><input type="checkbox" class="cs-rcri" value="1" /> Insulin-dependent diabetes</label>
+            <label class="calc-check"><input type="checkbox" class="cs-rcri" value="1" /> Pre-op Serum Cr &gt;2.0 mg/dL</label>
+            <div id="csRcriOut" class="calc-result"></div>
+          </div>`;
+        const calcAll = () => {
+          const boey = [...document.querySelectorAll('.cs-boey:checked')].reduce((a, e) => a + Number(e.value), 0);
+          document.getElementById('csBoeyOut').innerHTML = `Boey: <strong class="big">${boey} / 3</strong> · ${boey === 0 ? 'Lowest risk' : boey === 3 ? 'Very high mortality risk — ICU/senior review' : 'Elevated mortality risk'}`;
+          const tw = [...document.querySelectorAll('.cs-tw:checked')].reduce((a, e) => a + Number(e.value), 0);
+          document.getElementById('csTwOut').innerHTML = `TWIST: <strong class="big">${tw} / 7</strong> · ${tw <= 2 ? 'Low risk' : tw <= 4 ? 'Intermediate — urgent Doppler US' : '<strong>HIGH — emergent scrotal exploration!</strong>'}`;
+          const air = [...document.querySelectorAll('.cs-air:checked')].reduce((a, e) => a + Number(e.value), 0)
+            + ['csAirReb', 'csAirTmp', 'csAirPmn', 'csAirWbc', 'csAirCrp'].reduce((a, id) => a + Number(document.getElementById(id).value), 0);
+          document.getElementById('csAirOut').innerHTML = `AIR: <strong class="big">${air} / 12</strong> · ${air <= 4 ? 'Low probability' : air <= 8 ? 'Indeterminate — imaging / active obs' : '<strong>High probability — surgical review</strong>'}`;
+          const cp = ['csCpBil', 'csCpAlb', 'csCpInr', 'csCpAsc', 'csCpEnc'].reduce((a, id) => a + Number(document.getElementById(id).value), 0);
+          const cls = cp <= 6 ? 'A' : (cp <= 9 ? 'B' : 'C');
+          document.getElementById('csCpOut').innerHTML = `Child-Pugh: <strong class="big">${cp} (Class ${cls})</strong> · ${cls === 'A' ? '5–6 well-compensated' : cls === 'B' ? '7–9 moderate dysfunction' : '10–15 severe / decompensated'}`;
+          const rcri = [...document.querySelectorAll('.cs-rcri:checked')].reduce((a, e) => a + Number(e.value), 0);
+          document.getElementById('csRcriOut').innerHTML = `RCRI: <strong class="big">${rcri} / 6</strong> · ${rcri === 0 ? 'Low (~3.9% MACE)' : rcri === 1 ? 'Intermediate (~6.0%)' : rcri === 2 ? 'Elevated (~10.1%)' : 'High (~15%+) — cardiology / peri-op review'}`;
+        };
+        body.querySelectorAll('input, select').forEach((el) => el.addEventListener('change', calcAll));
+        calcAll();
+      }
+    }
+
+    function openCalc() {
+      renderCalcDrawer();
+      document.getElementById('calcBackdrop').classList.remove('hidden');
+    }
+
+    function closeCalc() {
+      document.getElementById('calcBackdrop').classList.add('hidden');
+    }
+
     async function copyText(str) {
       try {
         await navigator.clipboard.writeText(str);
@@ -3926,6 +4162,11 @@
         if (token && gistId && isCloudAutoSyncEnabled()) syncCloudNow(true);
       });
       document.getElementById('backupBadge').onclick = () => { App.view = 'settings'; render(); };
+      document.getElementById('calcQuickBtn').onclick = () => { AudioFX.tap(); openCalc(); };
+      document.getElementById('closeCalcBtn').onclick = closeCalc;
+      document.getElementById('calcBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'calcBackdrop') closeCalc();
+      });
       document.getElementById('abbrQuickBtn').onclick = () => { AudioFX.tap(); openAbbr(); };
       document.getElementById('closeAbbrBtn').onclick = closeAbbr;
       document.getElementById('abbrBackdrop').addEventListener('click', (e) => {
@@ -3936,6 +4177,7 @@
         if (e.key !== 'Escape') return;
         if (!document.getElementById('modalBackdrop').classList.contains('hidden')) { closeModal(); return; }
         if (!document.getElementById('discussBackdrop').classList.contains('hidden')) { closeDiscuss(); return; }
+        if (!document.getElementById('calcBackdrop').classList.contains('hidden')) { closeCalc(); return; }
         if (!document.getElementById('abbrBackdrop').classList.contains('hidden')) { closeAbbr(); return; }
       });
       document.getElementById('parkQuickBtn').onclick = () => {
@@ -4020,6 +4262,8 @@ const _origOpenDiscuss = openDiscuss;
 const _origCloseDiscuss = closeDiscuss;
 const _origOpenAbbr = openAbbr;
 const _origCloseAbbr = closeAbbr;
+const _origOpenCalc = openCalc;
+const _origCloseCalc = closeCalc;
 const _origRender = render;
 let _ignorePop = false;
 let _ignoreTimer = null;
@@ -4038,6 +4282,7 @@ function _scheduleBack(delta) {
 function _hasOverlay() {
   return !document.getElementById('modalBackdrop').classList.contains('hidden') ||
          !document.getElementById('discussBackdrop').classList.contains('hidden') ||
+         !document.getElementById('calcBackdrop').classList.contains('hidden') ||
          !document.getElementById('abbrBackdrop').classList.contains('hidden');
 }
 function _wantDepth() {
@@ -4083,6 +4328,18 @@ closeAbbr = function () {
   _origCloseAbbr();
   if (wasVisible && !_inPop && history.state?.jr1 === 'overlay') _scheduleBack(1);
 };
+openCalc = function () {
+  const wasHidden = document.getElementById('calcBackdrop').classList.contains('hidden');
+  _origOpenCalc();
+  if (wasHidden && !_inPop && history.state?.jr1 !== 'overlay') {
+    history.pushState({ jr1: 'overlay', kind: 'calc' }, '');
+  }
+};
+closeCalc = function () {
+  const wasVisible = !document.getElementById('calcBackdrop').classList.contains('hidden');
+  _origCloseCalc();
+  if (wasVisible && !_inPop && history.state?.jr1 === 'overlay') _scheduleBack(1);
+};
 render = function () {
   _origRender();
   if (_inPop || _ignorePop || _hasOverlay()) return;
@@ -4108,6 +4365,9 @@ window.addEventListener('popstate', () => {
     }
     if (!document.getElementById('discussBackdrop').classList.contains('hidden')) {
       _origCloseDiscuss(); return;
+    }
+    if (!document.getElementById('calcBackdrop').classList.contains('hidden')) {
+      _origCloseCalc(); return;
     }
     if (!document.getElementById('abbrBackdrop').classList.contains('hidden')) {
       _origCloseAbbr(); return;

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1a_skills_lab",
-  "packVersion": "1.0.7",
+  "packVersion": "1.0.8",
   "title": "P1a · Day-1 Skills Lab",
   "priority": "P1",
   "svgLibrary": {
@@ -2667,7 +2667,7 @@
             },
             "n3_warn": {
               "prompt": "Edges turn white and one knot slips on Day 1. Retie properly with square alternating throws.",
-              "endState": "cleared",
+              "endState": "failed",
               "debrief": "Approximate gently; use alternating square throws (5-6+ for monofilament)."
             },
             "n3": {

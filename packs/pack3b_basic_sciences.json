@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3b_basic_sciences",
-  "packVersion": "1.0.2",
+  "packVersion": "1.0.3",
   "title": "P3b · Basic Surgical Sciences",
   "priority": "P3",
   "svgLibrary": {
@@ -179,7 +179,7 @@
             },
             "n3_warn": {
               "prompt": "Sodium drops to 124 mEq/L with nausea — switch to isotonic maintenance and check volume status.",
-              "endState": "cleared",
+              "endState": "failed",
               "debrief": "TEG: K/α -> Cryo, LY30 -> TXA | Post-op ADH oliguria: never flood hypotonic D5W."
             },
             "n3": {
@@ -758,7 +758,7 @@
             },
             "n3_warn": {
               "prompt": "Nephrology notes 2.3× baseline = Stage 2 and FEUrea <35% confirms volume-responsive prerenal AKI despite diuretics.",
-              "endState": "cleared",
+              "endState": "failed",
               "debrief": "KDIGO 2.0–2.9× = Stage 2 | On diuretics, trust FEUrea (<35% prerenal) over FENa."
             },
             "n3": {
@@ -1312,7 +1312,7 @@
             },
             "n3_warn": {
               "prompt": "Senior stops the tacker before hitting external iliac vein and lateral femoral cutaneous nerve.",
-              "endState": "cleared",
+              "endState": "failed",
               "debrief": "Doom = external iliac vessels | Pain = LFCN/genitofemoral | Corona mortis = aberrant obturator."
             },
             "n3": {
@@ -1886,7 +1886,7 @@
             },
             "n3_warn": {
               "prompt": "Pathology calls OT — never put frozen section tissue in formalin.",
-              "endState": "cleared",
+              "endState": "failed",
               "debrief": "FES = supportive O2 + early fracture fixation | Frozen section = FRESH unfixed tissue."
             },
             "n3": {
