@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack3a_ophth_derm_peds_psm",
-  "packVersion": "1.0.8",
+  "packVersion": "1.0.9",
   "title": "P3a · Ophth, Derm, Peds & IC/EBM",
   "priority": "P3",
   "svgLibrary": {
@@ -119,9 +119,9 @@
             {
               "src": "./images/blowout_ct.webp",
               "alt": "Coronal CT scan demonstrating a left orbital floor blowout fracture with teardrop herniation into the maxillary sinus",
-              "sourceName": "Core EM (verify original image credit/license)",
-              "license": "Confirm original image license",
-              "attributionUrl": "https://coreem.net/core/orbital-blow-out-fractures/",
+              "sourceName": "Dr Roberto Schubert, Radiopaedia.org (via Core EM)",
+              "license": "CC BY-NC-SA 3.0",
+              "attributionUrl": "https://radiopaedia.org/cases/orbital-blowout-fracture-1",
               "preserveUncropped": true
             }
           ]

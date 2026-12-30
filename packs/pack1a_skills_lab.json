@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1a_skills_lab",
-  "packVersion": "1.0.4",
+  "packVersion": "1.0.5",
   "title": "P1a · Day-1 Skills Lab",
   "priority": "P1",
   "svgLibrary": {
@@ -1263,7 +1263,8 @@
           "romanized": "Peshab bilkul bund hai / boond-boond aa raha hai",
           "en": "Blocked or dribbling overflow urine — palpate bladder for retention before giving diuretics.",
           "cue": "Common rural casualty phrase",
-          "region": "INDIA"
+          "region": "INDIA",
+          "native": "पेशाब बिल्कुल बंद है / बूंद-बूंद आ रहा है"
         }
       ],
       "cheatCard": {

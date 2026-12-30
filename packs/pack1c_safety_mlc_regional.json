@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1c_safety_mlc_regional",
-  "packVersion": "1.0.2",
+  "packVersion": "1.0.3",
   "title": "P1c · Safety, MLC & Regional Red Flags",
   "priority": "P1",
   "svgLibrary": {
@@ -1727,7 +1727,8 @@
           "romanized": "Chamki aa raha hai / bachcha ekdum thanda pad gaya",
           "en": "Seizure + lethargy/hypoglycemia cue in Bihar/UP — check POC blood glucose instantly.",
           "cue": "Regional rural patient-speak",
-          "region": "BR"
+          "region": "BR",
+          "native": "चमकी आ रहा है / बच्चा एकदम ठंडा पड़ गया"
         }
       ],
       "cheatCard": {
@@ -2864,7 +2865,8 @@
           "romanized": "Ghar ma sickle cell / khoon ke kami wala card hawe ka?",
           "en": "Does anyone in the family have a sickle cell / blood-deficiency card (NSCAEM screening card)?",
           "cue": "Regional screening check — confirm status via HPLC",
-          "region": "CG"
+          "region": "CG",
+          "native": "घर मा सिकल सेल / खून के कमी वाला कार्ड हवे का?"
         },
         {
           "intent": "Ask about periodic shivering fever / spleen pain (JH)",
@@ -2872,7 +2874,8 @@
           "romanized": "Jada dekar bukhar aa raha hai / baayi taraf pet mein gaanth ya dard hai?",
           "en": "Fever with rigors or left upper abdomen mass/pain? Think malaria/splenomegaly/Kala-azar.",
           "cue": "Common rural casualty phrase",
-          "region": "JH"
+          "region": "JH",
+          "native": "जाड़ा देकर बुखार आ रहा है / बाईं तरफ पेट में गांठ या दर्द है?"
         }
       ],
       "cheatCard": {

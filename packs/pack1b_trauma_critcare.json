@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack1b_trauma_critcare",
-  "packVersion": "1.0.3",
+  "packVersion": "1.0.4",
   "title": "P1b · Trauma, Shock & ABG",
   "priority": "P1",
   "svgLibrary": {
@@ -1270,7 +1270,8 @@
           "romanized": "Aankhon ke aage andhera chha gaya / ghabrahat ho rahi hai",
           "en": "Presyncope / impending shock cue — recheck BP, HR, cap refill, and bleed source.",
           "cue": "Common casualty phrase",
-          "region": "INDIA"
+          "region": "INDIA",
+          "native": "आंखों के आगे अंधेरा छा गया / घबराहट हो रही है"
         }
       ],
       "cheatCard": {

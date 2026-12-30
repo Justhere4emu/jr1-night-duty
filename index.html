@@ -230,6 +230,13 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--bg-elev); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px;
     }
+    .seq-item.correct { background: var(--green-soft); border-color: var(--green); }
+    .seq-item.wrong { background: var(--red-soft); border-color: var(--red); }
+    .field.slot-correct select { border-color: var(--green); background: var(--green-soft); }
+    .field.slot-wrong select { border-color: var(--red); background: var(--red-soft); }
+    .slot-feedback { font-size: 12px; font-weight: 600; margin-top: 2px; }
+    .slot-feedback.ok { color: var(--green); }
+    .slot-feedback.bad { color: var(--red); }
     .flash-face {
       min-height: 120px; display: flex; flex-direction: column; justify-content: center;
       background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -279,6 +286,18 @@
     .check-sec ul, .check-sec ol { margin: 4px 0 0 18px; padding: 0; font-size: 13.5px; }
     .check-sec li { margin-bottom: 4px; }
     .sr-line { font-size: 12.5px; color: var(--text-dim); font-style: italic; }
+    .abbr-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 8px 10px; background: var(--bg-card); border: 1px solid var(--border-soft);
+      border-radius: 10px; margin-bottom: 6px;
+    }
+    .abbr-key {
+      font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(20,184,166,0.3);
+      border-radius: 6px; padding: 2px 7px; min-width: 66px; text-align: center; flex-shrink: 0;
+    }
+    .abbr-body { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; }
+    .abbr-note { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -290,6 +309,7 @@
     </div>
     <div class="top-actions">
       <button id="backupBadge" class="icon-btn warn hidden" title="Backup due (7+ days since last export)">Backup!</button>
+      <button id="abbrQuickBtn" class="icon-btn" title="Abbreviations &amp; full-form legend">Abbr</button>
       <button id="parkQuickBtn" class="icon-btn" title="Parking Lot quick log">Park</button>
       <button id="soundToggleBtn" class="icon-btn" title="Toggle sound">SFX</button>
     </div>
@@ -343,6 +363,26 @@
           <textarea id="chatInput" placeholder="Ask specifically about this card's line, dose, landmark, or trap..."></textarea>
         </div>
         <button id="chatSendBtn" class="btn btn-primary btn-full btn-sm">Send Grounded Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Abbreviations Legend Drawer -->
+  <div id="abbrBackdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-label="Abbreviations Legend">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <strong>Abbreviations Legend</strong>
+          <div class="tiny" id="abbrCountSub">Search short forms used across P1–P6</div>
+        </div>
+        <button id="closeAbbrBtn" class="icon-btn">Close</button>
+      </div>
+      <div class="drawer-body">
+        <div class="field" style="margin-bottom:8px">
+          <input id="abbrSearch" type="text" placeholder="Search e.g. BNS, ABG, ERAS, UFH, TBI, TG18..." autocomplete="off" />
+        </div>
+        <div id="abbrChips" class="chip-row mb-2"></div>
+        <div id="abbrList"></div>
       </div>
     </div>
   </div>
@@ -798,13 +838,23 @@
 
     function recordDrillResult(itemId, isCorrect, meta = {}, options = {}) {
       // Practice mode leaves Red-Tag interval untouched
-      if (options.practiceOnly) return;
+      if (options.practiceOnly) {
+        return {
+          practiceOnly: true,
+          earlyRedTagHit: false,
+          cleared: false,
+          nextReviewAt: null,
+          correctStreak: App.state.progress[itemId]?.correctStreak || 0
+        };
+      }
 
       const prev = App.state.progress[itemId] || {
         attempts: 0, correctStreak: 0, redTagged: false, nextReviewAt: null, mastered: false
       };
       const now = Date.now();
       const rec = { ...prev, attempts: (prev.attempts || 0) + 1, lastAttemptAt: nowIso() };
+      let earlyRedTagHit = false;
+      let cleared = false;
 
       if (isCorrect) {
         if (prev.redTagged) {
@@ -815,10 +865,13 @@
               rec.redTagged = false;
               rec.mastered = true;
               rec.nextReviewAt = new Date(now + 7 * DAY_MS).toISOString();
+              cleared = true;
             } else {
               rec.redTagged = true;
               rec.nextReviewAt = new Date(now + 3 * DAY_MS).toISOString();
             }
+          } else {
+            earlyRedTagHit = true;
           }
         } else {
           rec.correctStreak = (prev.correctStreak || 0) + 1;
@@ -835,6 +888,19 @@
 
       App.state.progress[itemId] = rec;
       touchActivity(meta.moduleId || null, false);
+      return {
+        practiceOnly: false,
+        earlyRedTagHit,
+        cleared,
+        nextReviewAt: rec.nextReviewAt || null,
+        correctStreak: rec.correctStreak || 0
+      };
+    }
+
+    function formatEarlyHitNote(res) {
+      if (!res || !res.earlyRedTagHit) return '';
+      const dueStr = res.nextReviewAt ? new Date(res.nextReviewAt).toLocaleDateString() : 'later';
+      return `Correct — not due yet, streak unchanged (${res.correctStreak}/2); review due on ${dueStr}.`;
     }
 
     function getRedTagItems() {
@@ -1509,6 +1575,85 @@
     }
 
     /* ---- Stage 3: Active Recall Drills ---- */
+    function resetDrillItemState() {
+      App.drillReveal = false;
+      App.drillFeedback = null;
+      App.seqOrder = [];
+      App.loadoutVals = {};
+    }
+
+    function makeShuffledSequence(d) {
+      const target = Array.isArray(d.orderedItems) ? d.orderedItems : [];
+      const copy = [...target];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      if (copy.length > 1 && copy.every((v, i) => v === target[i])) {
+        [copy[0], copy[1]] = [copy[1], copy[0]];
+      }
+      copy._id = d.id;
+      return copy;
+    }
+
+    function renderSequenceInteractive(d, orderArr, locked, checkBtnId, attrName = 'data-seq-move') {
+      const expected = Array.isArray(d.orderedItems) ? d.orderedItems : [];
+      return `<p><strong>${esc(d.prompt)}</strong></p>
+        <div class="tiny mb-1">${locked ? 'Order checked — review the feedback below.' : 'Tap Up/Down to set the exact order.'}</div>
+        <div class="col">${orderArr.map((it, i) => {
+          const cls = locked ? (it === expected[i] ? 'correct' : 'wrong') : '';
+          return `<div class="seq-item ${cls}">
+            <span><strong class="mono">${i + 1}.</strong> ${esc(it)}</span>
+            <div class="row" style="gap:4px;flex-shrink:0">
+              <button class="icon-btn" ${attrName}="${i}:-1" ${locked || i === 0 ? 'disabled' : ''}>&uarr;</button>
+              <button class="icon-btn" ${attrName}="${i}:1" ${locked || i === orderArr.length - 1 ? 'disabled' : ''}>&darr;</button>
+            </div>
+          </div>`;
+        }).join('')}
+        </div>
+        <button class="btn btn-primary btn-full mt-2" id="${esc(checkBtnId)}" ${locked ? 'disabled' : ''}>Check Order</button>`;
+    }
+
+    function renderLoadoutInteractive(d, vals, locked, checkBtnId, attrName = 'data-loadout-slot') {
+      const slots = Array.isArray(d.slots) ? d.slots : [];
+      const am = d.answerMap || {};
+      return `<p><strong>${esc(d.scenario || d.prompt || 'Select the right loadout:')}</strong></p>
+        <div class="col">${slots.map((sl) => {
+          const picked = vals[sl.key] || '';
+          const expected = am[sl.key];
+          const hasExpect = expected !== undefined;
+          const isRight = hasExpect && picked === expected;
+          const fieldCls = locked && hasExpect ? (isRight ? 'slot-correct' : 'slot-wrong') : '';
+          const slotNote = locked && hasExpect
+            ? (isRight
+                ? `<div class="slot-feedback ok">Correct</div>`
+                : `<div class="slot-feedback bad">Expected: ${esc(expected)}</div>`)
+            : '';
+          return `<div class="field ${fieldCls}" style="margin-bottom:4px">
+            <label>${esc(sl.label)}</label>
+            <select ${attrName}="${esc(sl.key)}" ${locked ? 'disabled' : ''}>
+              <option value="">-- Select --</option>
+              ${(sl.options || []).map((o) => `<option value="${esc(o)}" ${picked === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
+            </select>
+            ${slotNote}
+          </div>`;
+        }).join('')}
+        </div>
+        <button class="btn btn-primary btn-full mt-2" id="${esc(checkBtnId)}" ${locked ? 'disabled' : ''}>Verify Loadout</button>`;
+    }
+
+    function validateLoadoutComplete(d, vals) {
+      const slots = Array.isArray(d.slots) ? d.slots : [];
+      const am = d.answerMap || {};
+      const requiredKeys = [...new Set([...slots.map((sl) => sl.key), ...Object.keys(am)])];
+      const missing = requiredKeys.filter((k) => !vals[k]);
+      if (missing.length) {
+        toast('Please select an option for every slot before verifying.');
+        return false;
+      }
+      return true;
+    }
+
     function getDrillPool(mod) {
       const all = (mod.drills || []).filter((d) => !d.deprecated && !d.testOnly);
       if (App.drillFilter === 'all') return all;
@@ -1530,6 +1675,7 @@
       if (!d) return filterBar + '<div class="card muted">No items of this drill type.</div>';
 
       const rec = App.state.progress[d.id];
+      const fb = App.drillFeedback && App.drillFeedback.id === d.id ? App.drillFeedback : null;
       const statusPill = rec?.redTagged ? '<span class="pill p1">Red-Tagged</span>' : rec?.mastered ? '<span class="pill ok">Mastered</span>' : '<span class="pill">' + esc(d.type) + '</span>';
 
       let body = '';
@@ -1544,44 +1690,13 @@
         </div>` : `<button class="btn btn-primary btn-full mt-2" id="fcRevealBtn">Reveal Answer</button>`}`;
       } else if (d.type === 'sequence') {
         if (!App.seqOrder.length || App.seqOrder._id !== d.id) {
-          const copy = [...(d.orderedItems || [])];
-          // deterministic shuffle avoiding already-sorted order when len > 1
-          for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-          }
-          if (copy.length > 1 && copy.every((v, i) => v === d.orderedItems[i])) [copy[0], copy[1]] = [copy[1], copy[0]];
-          App.seqOrder = copy;
-          App.seqOrder._id = d.id;
+          App.seqOrder = makeShuffledSequence(d);
         }
-        body = `<p><strong>${esc(d.prompt)}</strong></p>
-        <div class="tiny mb-1">Tap Up/Down to set the exact order.</div>
-        <div class="col">${App.seqOrder.map((it, i) => `
-          <div class="seq-item">
-            <span><strong class="mono">${i + 1}.</strong> ${esc(it)}</span>
-            <div class="row" style="gap:4px;flex-shrink:0">
-              <button class="icon-btn" data-seq-move="${i}:-1" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
-              <button class="icon-btn" data-seq-move="${i}:1" ${i === App.seqOrder.length - 1 ? 'disabled' : ''}>&darr;</button>
-            </div>
-          </div>`).join('')}
-        </div>
-        <button class="btn btn-primary btn-full mt-2" id="seqCheckBtn">Check Order</button>`;
+        body = renderSequenceInteractive(d, App.seqOrder, !!fb, 'seqCheckBtn', 'data-seq-move');
       } else if (d.type === 'loadout') {
-        const slots = d.slots || [];
-        body = `<p><strong>${esc(d.scenario || d.prompt || 'Select the right loadout:')}</strong></p>
-        <div class="col">${slots.map((sl) => `
-          <div class="field" style="margin-bottom:4px">
-            <label>${esc(sl.label)}</label>
-            <select data-loadout-slot="${esc(sl.key)}">
-              <option value="">-- Select --</option>
-              ${(sl.options || []).map((o) => `<option value="${esc(o)}" ${App.loadoutVals[sl.key] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}
-            </select>
-          </div>`).join('')}
-        </div>
-        <button class="btn btn-primary btn-full mt-2" id="loadoutCheckBtn">Verify Loadout</button>`;
+        body = renderLoadoutInteractive(d, App.loadoutVals, !!fb, 'loadoutCheckBtn', 'data-loadout-slot');
       } else {
         // MCQ
-        const fb = App.drillFeedback && App.drillFeedback.id === d.id ? App.drillFeedback : null;
         body = `<p><strong>${esc(d.prompt)}</strong></p>
         <div class="col">${(d.options || []).map((op, i) => {
           let cls = '';
@@ -1595,10 +1710,11 @@
         }).join('')}</div>`;
       }
 
-      const fbHtml = App.drillFeedback && App.drillFeedback.id === d.id ? `
-        <div class="callout ${App.drillFeedback.ok ? 'ok' : 'danger'} mt-2">
-          <strong>${App.drillFeedback.ok ? pick(SENIOR_QUIPS.hit) : pick(SENIOR_QUIPS.miss)}</strong>
-          ${App.drillFeedback.msg ? `<div class="mt-1">${esc(App.drillFeedback.msg)}</div>` : ''}
+      const fbHtml = fb ? `
+        <div class="callout ${fb.ok ? (fb.earlyNote ? 'info' : 'ok') : 'danger'} mt-2">
+          <strong>${esc(fb.quip || (fb.ok ? 'Clean call.' : 'Missed.'))}</strong>
+          ${fb.earlyNote ? `<div class="mt-1"><strong>${esc(fb.earlyNote)}</strong></div>` : ''}
+          ${fb.msg ? `<div class="mt-1">${esc(fb.msg)}</div>` : ''}
         </div>` : '';
 
       return filterBar + `<div class="card">
@@ -1616,7 +1732,7 @@
           <button class="btn btn-sm" id="drillNextBtn">Next &rarr;</button>
         </div>
       </div>
-      <button class="btn btn-amber btn-full" id="dToTest">Ready for Clearance Test (12 Qs, 80% pass) &rarr;</button>`;
+      <button class="btn btn-amber btn-full" id="dToTest">Ready for Clearance Test (MCQ, 80% pass) &rarr;</button>`;
     }
 
     function bindDrillEvents(root, mod) {
@@ -1624,16 +1740,16 @@
       const d = pool[App.drillIdx];
 
       root.querySelectorAll('[data-dfilter]').forEach((b) => b.onclick = () => {
-        App.drillFilter = b.dataset.dfilter; App.drillIdx = 0; App.drillReveal = false; App.drillFeedback = null; App.loadoutVals = {}; render();
+        App.drillFilter = b.dataset.dfilter; App.drillIdx = 0; resetDrillItemState(); render();
       });
       document.getElementById('dToTest')?.addEventListener('click', () => { App.activeTab = 'test'; render(); window.scrollTo({ top: 0 }); });
       if (!d) return;
 
       document.getElementById('drillPrevBtn')?.addEventListener('click', () => {
-        App.drillIdx = (App.drillIdx - 1 + pool.length) % pool.length; App.drillReveal = false; App.drillFeedback = null; App.loadoutVals = {}; render();
+        App.drillIdx = (App.drillIdx - 1 + pool.length) % pool.length; resetDrillItemState(); render();
       });
       document.getElementById('drillNextBtn')?.addEventListener('click', () => {
-        App.drillIdx = (App.drillIdx + 1) % pool.length; App.drillReveal = false; App.drillFeedback = null; App.loadoutVals = {}; render();
+        App.drillIdx = (App.drillIdx + 1) % pool.length; resetDrillItemState(); render();
       });
       document.getElementById('drillDiscussBtn')?.addEventListener('click', () => openDiscussForDrill(mod, d, App.drillFeedback?.picked));
 
@@ -1641,17 +1757,27 @@
       document.getElementById('flashFlipBox')?.addEventListener('click', () => { App.drillReveal = !App.drillReveal; render(); });
       document.getElementById('fcRevealBtn')?.addEventListener('click', () => { App.drillReveal = true; render(); });
       document.getElementById('fcHitBtn')?.addEventListener('click', async () => {
-        recordDrillResult(d.id, true, { moduleId: mod.id }); AudioFX.hit(); await persist();
-        App.drillIdx = (App.drillIdx + 1) % pool.length; App.drillReveal = false; render();
+        const res = recordDrillResult(d.id, true, { moduleId: mod.id });
+        AudioFX.hit();
+        await persist();
+        if (res.earlyRedTagHit) toast(formatEarlyHitNote(res));
+        App.drillIdx = (App.drillIdx + 1) % pool.length;
+        resetDrillItemState();
+        render();
       });
       document.getElementById('fcMissBtn')?.addEventListener('click', async () => {
-        recordDrillResult(d.id, false, { moduleId: mod.id }); AudioFX.miss(); await persist();
+        recordDrillResult(d.id, false, { moduleId: mod.id });
+        AudioFX.miss();
+        await persist();
         toast('Sent to Red-Tag Queue (Day 1 → 3 → 7)');
-        App.drillIdx = (App.drillIdx + 1) % pool.length; App.drillReveal = false; render();
+        App.drillIdx = (App.drillIdx + 1) % pool.length;
+        resetDrillItemState();
+        render();
       });
 
       // Sequence
       root.querySelectorAll('[data-seq-move]').forEach((b) => b.onclick = () => {
+        if (App.drillFeedback && App.drillFeedback.id === d.id) return;
         const [idxS, dirS] = b.dataset.seqMove.split(':');
         const idx = parseInt(idxS, 10), dir = parseInt(dirS, 10);
         const swap = idx + dir;
@@ -1662,36 +1788,56 @@
         AudioFX.tap(); render();
       });
       document.getElementById('seqCheckBtn')?.addEventListener('click', async () => {
+        if (App.drillFeedback && App.drillFeedback.id === d.id) return;
         const ok = App.seqOrder.every((v, i) => v === d.orderedItems[i]);
-        recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: App.seqOrder.join(' → ') });
+        const res = recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: App.seqOrder.join(' → ') });
         if (ok) AudioFX.hit(); else AudioFX.miss();
-        App.drillFeedback = { id: d.id, ok, msg: ok ? (d.rationale || 'Correct order.') : `Correct order: ${d.orderedItems.join(' → ')}` };
+        App.drillFeedback = {
+          id: d.id, ok,
+          quip: ok ? pick(SENIOR_QUIPS.hit) : pick(SENIOR_QUIPS.miss),
+          earlyNote: formatEarlyHitNote(res),
+          msg: ok ? (d.rationale || 'Correct order.') : `Correct order: ${d.orderedItems.join(' → ')}${d.rationale ? '. ' + d.rationale : ''}`
+        };
         await persist(); render();
       });
 
       // Loadout
       root.querySelectorAll('[data-loadout-slot]').forEach((sel) => sel.onchange = () => {
+        if (App.drillFeedback && App.drillFeedback.id === d.id) return;
         App.loadoutVals[sel.dataset.loadoutSlot] = sel.value;
       });
       document.getElementById('loadoutCheckBtn')?.addEventListener('click', async () => {
+        if (App.drillFeedback && App.drillFeedback.id === d.id) return;
+        if (!validateLoadoutComplete(d, App.loadoutVals)) return;
         const am = d.answerMap || {};
         const keys = Object.keys(am);
         const wrong = keys.filter((k) => App.loadoutVals[k] !== am[k]);
         const ok = keys.length > 0 && wrong.length === 0;
-        recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: JSON.stringify(App.loadoutVals) });
+        const res = recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: JSON.stringify(App.loadoutVals) });
         if (ok) AudioFX.hit(); else AudioFX.miss();
         const ansSummary = keys.map((k) => `${k}: ${am[k]}`).join(' | ');
-        App.drillFeedback = { id: d.id, ok, msg: ok ? (d.rationale || 'Exact kit.') : `Correct loadout — ${ansSummary}. ${d.rationale || ''}` };
+        App.drillFeedback = {
+          id: d.id, ok,
+          quip: ok ? pick(SENIOR_QUIPS.hit) : pick(SENIOR_QUIPS.miss),
+          earlyNote: formatEarlyHitNote(res),
+          msg: ok ? (d.rationale || 'Exact kit.') : `Correct loadout — ${ansSummary}. ${d.rationale || ''}`
+        };
         await persist(); render();
       });
 
       // MCQ
       root.querySelectorAll('[data-dmcq]').forEach((b) => b.onclick = async () => {
+        if (App.drillFeedback && App.drillFeedback.id === d.id) return;
         const picked = parseInt(b.dataset.dmcq, 10);
         const ok = picked === d.answerIndex;
-        recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: d.options?.[picked] });
+        const res = recordDrillResult(d.id, ok, { moduleId: mod.id, wrongAnswer: d.options?.[picked] });
         if (ok) AudioFX.hit(); else AudioFX.miss();
-        App.drillFeedback = { id: d.id, ok, picked, msg: d.rationale || '' };
+        App.drillFeedback = {
+          id: d.id, ok, picked,
+          quip: ok ? pick(SENIOR_QUIPS.hit) : pick(SENIOR_QUIPS.miss),
+          earlyNote: formatEarlyHitNote(res),
+          msg: d.rationale || ''
+        };
         await persist(); render();
       });
     }
@@ -1702,6 +1848,7 @@
     }
 
     function getTestPool(mod) {
+      // Clearance Tests are intentionally MCQ-only for uniform objective scoring.
       const drillsById = new Map((mod.drills || []).filter((d) => !d.deprecated).map((d) => [d.id, d]));
       const ids = Array.isArray(mod.testPoolIds) ? mod.testPoolIds : [];
       const resolved = ids.map((id) => drillsById.get(id)).filter((x) => x && x.type === 'mcq');
@@ -1709,16 +1856,27 @@
       return (mod.drills || []).filter((d) => !d.deprecated && d.type === 'mcq');
     }
 
+    function getSkippedTestItems(mod) {
+      const drillsById = new Map((mod.drills || []).filter((d) => !d.deprecated).map((d) => [d.id, d]));
+      const ids = Array.isArray(mod.testPoolIds) ? mod.testPoolIds : [];
+      return ids.filter((id) => {
+        const item = drillsById.get(id);
+        return item && item.type !== 'mcq';
+      });
+    }
+
     function renderTestHtml(mod) {
       const pool = getTestPool(mod);
       if (!pool.length) return '<div class="card muted">No MCQ items available for Clearance Test.</div>';
+      const skipped = getSkippedTestItems(mod);
 
       const sess = App.testSession && App.testSession.modId === mod.id ? App.testSession : null;
       if (!sess) {
         const st = getModuleStats(mod);
         return `<div class="card">
           <h3>Clearance Test — ${esc(mod.title || mod.id)}</h3>
-          <p class="muted">${pool.length} clinical-vignette question${pool.length > 1 ? 's' : ''}. Pass threshold: <strong>${PASS_PCT}%</strong>. Missed questions enter your Red-Tag Queue automatically.</p>
+          <p class="muted">${pool.length} multiple-choice clinical-vignette question${pool.length > 1 ? 's' : ''} (MCQ only; practice flashcards, sequences, and loadouts in Stage 3 Drills). Pass threshold: <strong>${PASS_PCT}%</strong>. Missed questions enter your Red-Tag Queue automatically.</p>
+          ${skipped.length ? `<div class="callout">Note: ${skipped.length} non-MCQ item${skipped.length > 1 ? 's' : ''} listed in <code>testPoolIds</code> (${esc(skipped.join(', '))}) ${skipped.length > 1 ? 'are' : 'is'} skipped in MCQ-only Clearance Tests — practice ${skipped.length > 1 ? 'them' : 'it'} in Drills.</div>` : ''}
           ${!st.briefingComplete ? '<div class="callout info">Skip-to-Quiz note: Briefing is still marked unread. You can still take the test — unread status stays flagged on the card.</div>' : ''}
           <label class="switch mt-1 mb-2">
             <input type="checkbox" id="testTimerChk" ${App.state.settings.timerEnabled ? 'checked' : ''} />
@@ -1755,6 +1913,7 @@
             </div>
             <div class="tiny">Your answer: <strong>${esc(a.timedOut ? '(Time expired)' : (q.options?.[a.picked] ?? '—'))}</strong></div>
             <div class="tiny" style="color:var(--green)">Correct: <strong>${esc(q.options?.[q.answerIndex] ?? '')}</strong></div>
+            ${a.earlyNote ? `<div class="tiny" style="color:var(--blue)"><strong>${esc(a.earlyNote)}</strong></div>` : ''}
             <div class="muted mt-1">${esc(q.rationale || '')}</div>
             ${renderSources(q.sources)}
             <button class="btn btn-sm mt-1" data-discuss-test="${i}">Discuss Q${i + 1}</button>
@@ -1808,8 +1967,8 @@
       const sess = App.testSession;
       const q = sess.questions[sess.idx];
       const ok = !timedOut && picked === q.answerIndex;
-      sess.answers.push({ id: q.id, picked, ok, timedOut });
-      recordDrillResult(q.id, ok, { moduleId: mod.id, wrongAnswer: timedOut ? 'Timed out' : q.options?.[picked] });
+      const res = recordDrillResult(q.id, ok, { moduleId: mod.id, wrongAnswer: timedOut ? 'Timed out' : q.options?.[picked] });
+      sess.answers.push({ id: q.id, picked, ok, timedOut, earlyNote: formatEarlyHitNote(res) });
       if (ok) AudioFX.hit(); else AudioFX.miss();
 
       if (sess.idx + 1 >= sess.questions.length) {
@@ -1891,6 +2050,10 @@
         if (!cur) { App.redTagSession = null; renderRedTag(root); return; }
         const d = cur.drill;
         const fb = s.feedback;
+        const latestRec = App.state.progress[cur.id] || cur.rec;
+        if (!Array.isArray(s.seqOrder)) s.seqOrder = [];
+        if (!s.loadoutVals || typeof s.loadoutVals !== 'object') s.loadoutVals = {};
+
         let inner = '';
         if (d.type === 'flashcard') {
           inner = `<div class="flash-face" id="rtFlipBox">
@@ -1913,18 +2076,23 @@
               <span class="opt-key">${String.fromCharCode(65 + i)}</span><span>${esc(op)}</span>
             </button>`;
           }).join('')}</div>`;
-        } else {
-          // Sequence or loadout concise recall
-          const target = d.type === 'sequence' ? (d.orderedItems || []).join(' → ') : Object.entries(d.answerMap || {}).map(([k, v]) => `${k}: ${v}`).join(' | ');
-          inner = `<div class="flash-face" id="rtFlipBox">
-            <div class="tiny mb-1">${s.reveal ? 'EXPECTED ANSWER' : esc(d.type.toUpperCase() + ' RECALL (tap to reveal)')}</div>
-            <div>${esc(s.reveal ? target : (d.prompt || d.scenario || ''))}</div>
-          </div>
-          ${s.reveal ? `<div class="row mt-2">
-            <button class="btn btn-red" style="flex:1" id="rtMiss">Missed</button>
-            <button class="btn btn-green" style="flex:1" id="rtHit">Recalled Correctly</button>
-          </div>` : `<button class="btn btn-primary btn-full mt-2" id="rtReveal">Reveal</button>`}`;
+        } else if (d.type === 'sequence') {
+          if (!s.seqOrder.length || s.seqOrder._id !== d.id) {
+            s.seqOrder = makeShuffledSequence(d);
+          }
+          inner = renderSequenceInteractive(d, s.seqOrder, !!fb, 'rtSeqCheckBtn', 'data-rtseq-move');
+        } else if (d.type === 'loadout') {
+          if (s.loadoutVals._id !== d.id) {
+            s.loadoutVals = { _id: d.id };
+          }
+          inner = renderLoadoutInteractive(d, s.loadoutVals, !!fb, 'rtLoadoutCheckBtn', 'data-rtloadout-slot');
         }
+
+        const fbHeading = fb
+          ? (fb.ok
+              ? (fb.earlyNote ? 'Hit (early review — interval unchanged).' : (fb.cleared ? 'Cleared! Moved to Day 7 review.' : (s.practiceOnly ? 'Hit (practice — interval unchanged).' : 'Hit.')))
+              : (s.practiceOnly ? 'Missed (practice — interval unchanged).' : 'Missed — reset to Day 1.'))
+          : '';
 
         root.innerHTML = `<div class="row between mb-1">
           <button class="btn btn-sm" id="rtExitBtn">&larr; Back to Queue</button>
@@ -1933,12 +2101,13 @@
         <div class="card">
           <div class="row between mb-1">
             <span class="tiny">${s.idx + 1} / ${s.items.length} · ${esc(cur.mod.title || cur.mod.id)}</span>
-            <span class="tiny mono">Streak ${cur.rec.correctStreak || 0}/2</span>
+            <span class="tiny mono">Streak ${latestRec.correctStreak || 0}/2</span>
           </div>
           ${inner}
-          ${fb ? `<div class="callout ${fb.ok ? 'ok' : 'danger'} mt-2">
-            <strong>${fb.ok ? 'Hit.' : 'Missed — reset to Day 1.'}</strong>
-            <div class="mt-1">${esc(d.rationale || '')}</div>
+          ${fb ? `<div class="callout ${fb.ok ? (fb.earlyNote ? 'info' : 'ok') : 'danger'} mt-2">
+            <strong>${esc(fbHeading)}</strong>
+            ${fb.earlyNote ? `<div class="mt-1">${esc(fb.earlyNote)}</div>` : ''}
+            ${fb.msg ? `<div class="mt-1">${esc(fb.msg)}</div>` : ''}
           </div>
           <div class="row mt-2">
             <button class="btn btn-primary btn-sm" id="rtNextBtn">${s.idx + 1 < s.items.length ? 'Next Red-Tag →' : 'Finish Review'}</button>
@@ -1949,22 +2118,82 @@
         document.getElementById('rtExitBtn').onclick = () => { App.redTagSession = null; render(); };
         document.getElementById('rtFlipBox')?.addEventListener('click', () => { s.reveal = !s.reveal; render(); });
         document.getElementById('rtReveal')?.addEventListener('click', () => { s.reveal = true; render(); });
-        const finishItem = async (ok, picked) => {
-          recordDrillResult(cur.id, ok, { moduleId: cur.mod.id, wrongAnswer: d.options?.[picked] }, { practiceOnly: s.practiceOnly });
+        const finishItem = async (ok, extra = {}) => {
+          if (s.feedback) return;
+          const res = recordDrillResult(
+            cur.id,
+            ok,
+            { moduleId: cur.mod.id, wrongAnswer: extra.wrongAnswer },
+            { practiceOnly: s.practiceOnly }
+          );
           if (ok) AudioFX.hit(); else AudioFX.miss();
           await persist();
-          if (d.type === 'mcq') { s.feedback = { ok, picked }; render(); }
-          else { advanceRT(); }
+          const earlyNote = formatEarlyHitNote(res);
+          if (d.type === 'flashcard') {
+            if (earlyNote) toast(earlyNote);
+            advanceRT();
+          } else {
+            s.feedback = {
+              ok,
+              picked: extra.picked,
+              cleared: !!res.cleared,
+              earlyNote,
+              msg: extra.msg !== undefined ? extra.msg : (d.rationale || '')
+            };
+            render();
+          }
         };
         const advanceRT = () => {
-          s.reveal = false; s.feedback = null;
+          s.reveal = false; s.feedback = null; s.seqOrder = []; s.loadoutVals = {};
           if (s.idx + 1 >= s.items.length) { App.redTagSession = null; toast('Red-Tag batch done.'); }
           else s.idx += 1;
           render();
         };
         document.getElementById('rtHit')?.addEventListener('click', () => finishItem(true));
         document.getElementById('rtMiss')?.addEventListener('click', () => finishItem(false));
-        root.querySelectorAll('[data-rtmcq]').forEach((b) => b.onclick = () => finishItem(parseInt(b.dataset.rtmcq, 10) === d.answerIndex, parseInt(b.dataset.rtmcq, 10)));
+        root.querySelectorAll('[data-rtmcq]').forEach((b) => b.onclick = () => {
+          const picked = parseInt(b.dataset.rtmcq, 10);
+          finishItem(picked === d.answerIndex, { picked, wrongAnswer: d.options?.[picked], msg: d.rationale || '' });
+        });
+        root.querySelectorAll('[data-rtseq-move]').forEach((b) => b.onclick = () => {
+          if (s.feedback) return;
+          const [idxS, dirS] = b.dataset.rtseqMove.split(':');
+          const idx = parseInt(idxS, 10), dir = parseInt(dirS, 10);
+          const swap = idx + dir;
+          if (swap < 0 || swap >= s.seqOrder.length) return;
+          const idTag = s.seqOrder._id;
+          [s.seqOrder[idx], s.seqOrder[swap]] = [s.seqOrder[swap], s.seqOrder[idx]];
+          s.seqOrder._id = idTag;
+          AudioFX.tap(); render();
+        });
+        document.getElementById('rtSeqCheckBtn')?.addEventListener('click', () => {
+          if (s.feedback) return;
+          const expected = d.orderedItems || [];
+          const ok = expected.length > 0 && s.seqOrder.every((v, i) => v === expected[i]);
+          const msg = ok
+            ? (d.rationale || 'Correct order.')
+            : `Correct order: ${expected.join(' → ')}${d.rationale ? '. ' + d.rationale : ''}`;
+          finishItem(ok, { wrongAnswer: s.seqOrder.join(' → '), msg });
+        });
+        root.querySelectorAll('[data-rtloadout-slot]').forEach((sel) => sel.onchange = () => {
+          if (s.feedback) return;
+          s.loadoutVals[sel.dataset.rtloadoutSlot] = sel.value;
+        });
+        document.getElementById('rtLoadoutCheckBtn')?.addEventListener('click', () => {
+          if (s.feedback) return;
+          if (!validateLoadoutComplete(d, s.loadoutVals)) return;
+          const am = d.answerMap || {};
+          const keys = Object.keys(am);
+          const wrong = keys.filter((k) => s.loadoutVals[k] !== am[k]);
+          const ok = keys.length > 0 && wrong.length === 0;
+          const ansSummary = keys.map((k) => `${k}: ${am[k]}`).join(' | ');
+          const cleanVals = {};
+          keys.forEach((k) => { cleanVals[k] = s.loadoutVals[k]; });
+          const msg = ok
+            ? (d.rationale || 'Exact kit.')
+            : `Correct loadout — ${ansSummary}.${d.rationale ? ' ' + d.rationale : ''}`;
+          finishItem(ok, { wrongAnswer: JSON.stringify(cleanVals), msg });
+        });
         document.getElementById('rtNextBtn')?.addEventListener('click', advanceRT);
         document.getElementById('rtDiscussBtn')?.addEventListener('click', () => openDiscussForDrill(cur.mod, d, fb?.picked));
         return;
@@ -1987,10 +2216,10 @@
       ${later.length ? `<h3 class="mt-2">Scheduled</h3>${later.map((it) => rtRow(it, false)).join('')}` : ''}`;
 
       document.getElementById('startDueRT')?.addEventListener('click', () => {
-        App.redTagSession = { items: due, idx: 0, reveal: false, feedback: null, practiceOnly: false }; render();
+        App.redTagSession = { items: due, idx: 0, reveal: false, feedback: null, practiceOnly: false, seqOrder: [], loadoutVals: {} }; render();
       });
       document.getElementById('practiceAllRT')?.addEventListener('click', () => {
-        App.redTagSession = { items: later, idx: 0, reveal: false, feedback: null, practiceOnly: true }; render();
+        App.redTagSession = { items: later, idx: 0, reveal: false, feedback: null, practiceOnly: true, seqOrder: [], loadoutVals: {} }; render();
       });
     }
 
@@ -2337,6 +2566,240 @@
       document.getElementById('discussBackdrop').classList.add('hidden');
     }
 
+    /* ================================================================
+       11B. ABBREVIATIONS & FULL-FORM LEGEND
+    ================================================================ */
+    const ABBR_CATS = ['All', 'Clinical', 'Labs/Rad', 'Surgery', 'Guidelines', 'Law/Regional'];
+    const ABBREVIATIONS = [
+      // Clinical & Trauma
+      ['AACG', 'Acute Angle-Closure Glaucoma', 'Clinical', 'Ophthalmology emergency'],
+      ['ACS', 'Acute Compartment Syndrome', 'Clinical', 'Surgical emergency — do not wait for pulselessness'],
+      ['AES', 'Acute Encephalitis Syndrome', 'Clinical', 'Chamki Bukhar (Bihar/UP pediatric alert)'],
+      ['AHTR', 'Acute Hemolytic Transfusion Reaction', 'Clinical', 'ABO incompatibility emergency'],
+      ['AKI', 'Acute Kidney Injury', 'Clinical', 'Staged by KDIGO criteria'],
+      ['ALI', 'Acute Limb Ischemia', 'Clinical', '6 Ps; staged by Rutherford I–III'],
+      ['ARDS', 'Acute Respiratory Distress Syndrome', 'Clinical', 'Non-cardiogenic bilateral pulmonary infiltrates'],
+      ['ASBO', 'Adhesive Small Bowel Obstruction', 'Clinical', 'Managed with WSC protocol when stable'],
+      ['BP', 'Blood Pressure', 'Clinical', ''],
+      ['CAM', 'Confusion Assessment Method', 'Clinical', 'Post-op delirium screening tool'],
+      ['CKD', 'Chronic Kidney Disease', 'Clinical', 'Adjust renally cleared drug doses'],
+      ['CPP', 'Cerebral Perfusion Pressure', 'Clinical', 'MAP − ICP (BTF target 60–70 mmHg)'],
+      ['CVS', 'Cardiovascular System', 'Clinical', ''],
+      ['DFU', 'Diabetic Foot Ulcer', 'Clinical', 'Neuropathic/ischemic ulceration'],
+      ['EDH', 'Epidural Hematoma', 'Clinical', 'Biconvex CT, stops at sutures'],
+      ['GBC', 'Gallbladder Cancer', 'Clinical', 'High incidence in Gangetic belt (UP/BR/WB/AS)'],
+      ['GCS', 'Glasgow Coma Scale', 'Clinical', 'Severe TBI = post-resus GCS 3–8'],
+      ['GI', 'Gastrointestinal', 'Clinical', ''],
+      ['HBV', 'Hepatitis B Virus', 'Clinical', 'NSI PEP depends on HBsAg/anti-HBs'],
+      ['HCV', 'Hepatitis C Virus', 'Clinical', 'NSI follow-up serology/RNA'],
+      ['HIV', 'Human Immunodeficiency Virus', 'Clinical', 'NSI PEP started ASAP within 72 hr'],
+      ['HR', 'Heart Rate', 'Clinical', ''],
+      ['ICP', 'Intracranial Pressure', 'Clinical', 'BTF 4e treat threshold >22 mmHg'],
+      ['IOP', 'Intraocular Pressure', 'Clinical', 'Elevated in AACG / retrobulbar hemorrhage'],
+      ['JE', 'Japanese Encephalitis', 'Clinical', 'Endemic acute encephalitis (UP/Assam)'],
+      ['JVP', 'Jugular Venous Pressure', 'Clinical', ''],
+      ['LAST', 'Local Anesthetic Systemic Toxicity', 'Clinical', 'Treated with 20% lipid emulsion'],
+      ['MAP', 'Mean Arterial Pressure', 'Clinical', 'Diastolic + 1/3 pulse pressure'],
+      ['NSI', 'Needle-Stick Injury', 'Clinical', 'Occupational sharps exposure'],
+      ['PE', 'Pulmonary Embolism', 'Clinical', 'Also Physical Exam in context'],
+      ['PKDL', 'Post-Kala-azar Dermal Leishmaniasis', 'Clinical', 'Eastern UP/Bihar endemic cue'],
+      ['PPU', 'Perforated Peptic Ulcer', 'Clinical', 'Surgical abdomen emergency'],
+      ['RA', 'Room Air', 'Clinical', '21% FiO2 (when documenting SpO2)'],
+      ['RR', 'Respiratory Rate', 'Clinical', ''],
+      ['RUQ', 'Right Upper Quadrant', 'Clinical', ''],
+      ['SCD', 'Sickle Cell Disease', 'Clinical', 'Chhattisgarh tribal screening alert'],
+      ['SDH', 'Subdural Hematoma', 'Clinical', 'Crescentic CT, crosses sutures'],
+      ['SI', 'Shock Index', 'Clinical', 'HR / SBP (≥0.9–1.0 raises occult shock concern)'],
+      ['SJS', 'Stevens-Johnson Syndrome', 'Clinical', 'Severe mucocutaneous drug reaction (<10% BSA)'],
+      ['SSI', 'Surgical Site Infection', 'Clinical', ''],
+      ['TACO', 'Transfusion-Associated Circulatory Overload', 'Clinical', 'Differentiate from TRALI'],
+      ['TB', 'Tuberculosis', 'Clinical', ''],
+      ['TBI', 'Traumatic Brain Injury', 'Clinical', ''],
+      ['TBSA', 'Total Body Surface Area', 'Clinical', 'Burn size (Rule of Nines / Lund-Browder)'],
+      ['TEN', 'Toxic Epidermal Necrolysis', 'Clinical', 'Severe mucocutaneous reaction (>30% BSA)'],
+      ['TRALI', 'Transfusion-Related Acute Lung Injury', 'Clinical', 'Non-cardiogenic edema ≤6 hr post-transfusion'],
+      ['UGIB', 'Upper Gastrointestinal Bleed', 'Clinical', ''],
+      ['UOP', 'Urine Output', 'Clinical', 'Key resuscitation endpoint'],
+      ['xABCDE', 'Exsanguinating hemorrhage + Airway, Breathing, Circulation, Disability, Exposure', 'Clinical', 'ATLS 11e primary survey'],
+
+      // Labs, ABG & Radiology
+      ['20WBCT', '20-Minute Whole Blood Clotting Test', 'Labs/Rad', 'Clean, dry glass tube — viper coagulopathy screen'],
+      ['ABG', 'Arterial Blood Gas', 'Labs/Rad', 'Radial draw in dry heparinized syringe'],
+      ['ABPI', 'Ankle-Brachial Pressure Index', 'Labs/Rad', 'Arterial vs venous ulcer cutoff'],
+      ['AG', 'Anion Gap', 'Labs/Rad', 'Na − (Cl + HCO3)'],
+      ['AP', 'Anteroposterior', 'Labs/Rad', 'X-ray projection'],
+      ['AXR', 'Abdominal X-Ray', 'Labs/Rad', ''],
+      ['BG', 'Blood Glucose / Blood Group', 'Labs/Rad', 'Depends on context (POC glucose vs ABO/Rh)'],
+      ['CO2', 'Carbon Dioxide', 'Labs/Rad', ''],
+      ['CT', 'Computed Tomography', 'Labs/Rad', ''],
+      ['CTPA', 'CT Pulmonary Angiography', 'Labs/Rad', 'Gold standard for suspected PE'],
+      ['CXR', 'Chest X-Ray', 'Labs/Rad', ''],
+      ['ECG', 'Electrocardiogram', 'Labs/Rad', ''],
+      ['HAGMA', 'High Anion Gap Metabolic Acidosis', 'Labs/Rad', ''],
+      ['HCO3', 'Bicarbonate', 'Labs/Rad', ''],
+      ['HPLC', 'High-Performance Liquid Chromatography', 'Labs/Rad', 'Confirms sickle cell disease / trait'],
+      ['INR', 'International Normalized Ratio', 'Labs/Rad', ''],
+      ['LFT', 'Liver Function Tests', 'Labs/Rad', ''],
+      ['LY30', 'Lysis at 30 Minutes', 'Labs/Rad', 'TEG parameter for hyperfibrinolysis'],
+      ['MA', 'Maximum Amplitude', 'Labs/Rad', 'TEG parameter for clot strength / platelets'],
+      ['O2', 'Oxygen', 'Labs/Rad', ''],
+      ['RFT', 'Renal Function Tests', 'Labs/Rad', ''],
+      ['ROTEM', 'Rotational Thromboelastometry', 'Labs/Rad', 'Viscoelastic coagulation assay'],
+      ['SpO2', 'Peripheral Oxygen Saturation', 'Labs/Rad', ''],
+      ['TBI (idx)', 'Toe-Brachial Index', 'Labs/Rad', 'Used when calcified vessels falsely elevate ABPI'],
+      ['TEG', 'Thromboelastography', 'Labs/Rad', 'Viscoelastic coagulation assay'],
+      ['US / USG', 'Ultrasound / Ultrasonography', 'Labs/Rad', ''],
+      ['WBC', 'White Blood Cell count', 'Labs/Rad', ''],
+      ['WSC', 'Water-Soluble Contrast', 'Labs/Rad', 'Gastrografin challenge in ASBO'],
+
+      // Surgery, Drugs & Ward Operations
+      ['ASV', 'Anti-Snake Venom', 'Surgery', ''],
+      ['ATT', 'Anti-Tetanus Toxoid', 'Surgery', 'Also Anti-Tubercular Therapy in TB context'],
+      ['CDT', 'Catheter-Directed Thrombolysis', 'Surgery', 'Option for Rutherford I/IIa ALI'],
+      ['CNB', 'Core Needle Biopsy', 'Surgery', 'Preferred over FNAC for solid breast masses'],
+      ['D5', '5% Dextrose in Water', 'Surgery', 'Pediatric burn maintenance add-on'],
+      ['ENT', 'Ear, Nose & Throat (Otorhinolaryngology)', 'Surgery', ''],
+      ['ERAS', 'Enhanced Recovery After Surgery', 'Surgery', ''],
+      ['FCR', 'Flexor Carpi Radialis', 'Surgery', 'Tendon landmark lateral to radial artery'],
+      ['FFP', 'Fresh Frozen Plasma', 'Surgery', 'Universal donor = AB plasma'],
+      ['FNAC', 'Fine-Needle Aspiration Cytology', 'Surgery', ''],
+      ['GLP-1', 'Glucagon-Like Peptide-1 Receptor Agonist', 'Surgery', 'Pre-op aspiration / drug-hold review'],
+      ['ICD', 'Intercostal Drain (Chest Tube)', 'Surgery', 'Triangle of safety insertion'],
+      ['ICU', 'Intensive Care Unit', 'Surgery', ''],
+      ['IM', 'Intramuscular', 'Surgery', ''],
+      ['ISBAR', 'Identify, Situation, Background, Assessment, Recommendation', 'Surgery', 'Clinical handover & escalation tool'],
+      ['IV', 'Intravenous', 'Surgery', ''],
+      ['JR1', 'Junior Resident Year 1', 'Surgery', ''],
+      ['LR', 'Lactated Ringer\'s (Ringer\'s Lactate)', 'Surgery', 'Balanced crystalloid'],
+      ['LUD', 'Left Uterine Displacement', 'Surgery', 'Trauma in pregnancy (≥20 wk)'],
+      ['NEX', 'Nose–Earlobe–Xiphoid', 'Surgery', 'External NG tube length estimate'],
+      ['NG', 'Nasogastric (Ryle\'s Tube)', 'Surgery', ''],
+      ['NPO', 'Nil Per Os (Nothing by Mouth)', 'Surgery', ''],
+      ['NS', 'Normal Saline (0.9% NaCl)', 'Surgery', ''],
+      ['OBG', 'Obstetrics & Gynecology', 'Surgery', ''],
+      ['OR / OT', 'Operating Room / Operating Theatre', 'Surgery', ''],
+      ['PDS', 'Polydioxanone Suture', 'Surgery', 'Absorbable monofilament suture'],
+      ['PEP', 'Post-Exposure Prophylaxis', 'Surgery', 'After occupational needle-stick injury'],
+      ['PIV', 'Peripheral Intravenous Cannula', 'Surgery', ''],
+      ['POD', 'Post-Operative Day', 'Surgery', ''],
+      ['PPI', 'Proton Pump Inhibitor', 'Surgery', ''],
+      ['PRBC', 'Packed Red Blood Cells', 'Surgery', 'Universal donor = O−'],
+      ['PTU', 'Propylthiouracil', 'Surgery', 'Thyroid storm antithyroid agent'],
+      ['RBC', 'Red Blood Cell(s)', 'Surgery', ''],
+      ['SGLT2i', 'Sodium-Glucose Cotransporter-2 Inhibitor', 'Surgery', 'Pre-op hold for euglycemic DKA risk'],
+      ['SOAP', 'Subjective, Objective, Assessment, Plan', 'Surgery', 'Daily ward round note format'],
+      ['SOP', 'Standard Operating Procedure', 'Surgery', 'Always verify local hospital SOP'],
+      ['TIG', 'Tetanus Immune Globulin', 'Surgery', 'Passive immunization for dirty wounds'],
+      ['TXA', 'Tranexamic Acid', 'Surgery', 'Antifibrinolytic (trauma, epistaxis)'],
+      ['UFH', 'Unfractionated Heparin', 'Surgery', 'Immediate anticoagulation in ALI'],
+      ['USP', 'United States Pharmacopeia', 'Surgery', 'Suture sizing standard (e.g. 2-0, 3-0)'],
+      ['UWS', 'Underwater Seal', 'Surgery', 'One-way chest tube drainage system'],
+
+      // Guidelines, Scores & Stats
+      ['AAO-HNS', 'American Academy of Otolaryngology–Head & Neck Surgery', 'Guidelines', 'Epistaxis guidelines'],
+      ['ABLS', 'Advanced Burn Life Support (ABA)', 'Guidelines', ''],
+      ['ACG', 'American College of Gastroenterology', 'Guidelines', 'Pancreatitis / UGIB guidelines'],
+      ['ACOG', 'American College of Obstetricians & Gynecologists', 'Guidelines', ''],
+      ['ACR', 'American College of Radiology', 'Guidelines', 'Contrast safety guidelines'],
+      ['AIR', 'Appendicitis Inflammatory Response Score', 'Guidelines', ''],
+      ['ARR', 'Absolute Risk Reduction', 'Guidelines', 'NNT = 1 / ARR'],
+      ['ASA', 'American Society of Anesthesiologists', 'Guidelines', 'Physical status class I–VI'],
+      ['ATLS', 'Advanced Trauma Life Support', 'Guidelines', '11th Ed. (2025)'],
+      ['AUS', 'Atypia of Undetermined Significance', 'Guidelines', 'Bethesda 2023 Category III'],
+      ['BTF', 'Brain Trauma Foundation', 'Guidelines', '4th Ed. severe TBI guidelines'],
+      ['BTS', 'British Thoracic Society', 'Guidelines', '2023 pleural disease / ICD guidelines'],
+      ['CDC', 'Centers for Disease Control & Prevention', 'Guidelines', ''],
+      ['CLSI', 'Clinical & Laboratory Standards Institute', 'Guidelines', 'C46-A2 blood gas pre-analytical rules'],
+      ['EAU', 'European Association of Urology', 'Guidelines', ''],
+      ['EBM', 'Evidence-Based Medicine', 'Guidelines', ''],
+      ['EHS', 'European Hernia Society', 'Guidelines', 'Groin hernia classification (P/R, L/M/F, 1–3)'],
+      ['ESGE', 'European Society of Gastrointestinal Endoscopy', 'Guidelines', ''],
+      ['ESVS', 'European Society for Vascular Surgery', 'Guidelines', '2020 acute limb ischemia guideline'],
+      ['FDA', 'U.S. Food and Drug Administration', 'Guidelines', ''],
+      ['KDIGO', 'Kidney Disease: Improving Global Outcomes', 'Guidelines', 'AKI staging criteria'],
+      ['LEMON', 'Look, Evaluate 3-3-2, Mallampati, Obstruction, Neck mobility', 'Guidelines', 'Difficult airway assessment'],
+      ['NHS', 'National Health Service (UK)', 'Guidelines', ''],
+      ['NICE', 'National Institute for Health & Care Excellence', 'Guidelines', 'NG12 cancer referral'],
+      ['NKF', 'National Kidney Foundation', 'Guidelines', ''],
+      ['NNT', 'Number Needed to Treat', 'Guidelines', 'NNT = 1 / ARR'],
+      ['RCRI', 'Revised Cardiac Risk Index', 'Guidelines', 'Peri-op cardiac risk'],
+      ['ROM', 'Risk of Malignancy', 'Guidelines', 'Bethesda thyroid cytopathology'],
+      ['SPIKES', 'Setting, Perception, Invitation, Knowledge, Emotions, Strategy/Summary', 'Guidelines', 'Breaking bad news protocol'],
+      ['SSC', 'Surviving Sepsis Campaign', 'Guidelines', ''],
+      ['TBSRTC', 'The Bethesda System for Reporting Thyroid Cytopathology', 'Guidelines', '3rd Ed. (2023)'],
+      ['TG18', 'Tokyo Guidelines 2018', 'Guidelines', 'Cholecystitis & cholangitis grading'],
+      ['TWIST', 'Testicular Workup for Ischemia & Suspected Torsion', 'Guidelines', 'Score 0–7'],
+      ['UKKA', 'UK Kidney Association', 'Guidelines', 'Hyperkalemia guideline'],
+      ['ULBT', 'Upper Lip Bite Test', 'Guidelines', 'Airway prediction test'],
+      ['WHO', 'World Health Organization', 'Guidelines', ''],
+      ['WSES', 'World Society of Emergency Surgery', 'Guidelines', ''],
+
+      // Indian Law, Safety & Regional
+      ['AS', 'Assam', 'Law/Regional', 'State filter tag'],
+      ['BMW', 'Biomedical Waste', 'Law/Regional', 'Color-coded segregation rules'],
+      ['BNS', 'Bharatiya Nyaya Sanhita (2023)', 'Law/Regional', 'Replaces IPC (e.g. BNS Sec 30 = IPC Sec 92)'],
+      ['BNSS', 'Bharatiya Nagarik Suraksha Sanhita (2023)', 'Law/Regional', 'Replaces CrPC'],
+      ['BR', 'Bihar', 'Law/Regional', 'State filter tag'],
+      ['BSA', 'Bharatiya Sakshya Adhiniyam (2023)', 'Law/Regional', 'Replaces IEA (e.g. BSA Sec 26(a) = IEA Sec 32(1))'],
+      ['CG', 'Chhattisgarh', 'Law/Regional', 'State filter tag'],
+      ['CrPC', 'Code of Criminal Procedure (legacy)', 'Law/Regional', 'Replaced by BNSS 2023'],
+      ['FMT', 'Forensic Medicine & Toxicology', 'Law/Regional', ''],
+      ['IASST', 'Institute of Advanced Study in Science and Technology', 'Law/Regional', 'Guwahati, Assam (NE snakebite context)'],
+      ['IEA', 'Indian Evidence Act (legacy)', 'Law/Regional', 'Replaced by BSA 2023'],
+      ['IPC', 'Indian Penal Code (legacy)', 'Law/Regional', 'Replaced by BNS 2023 (also Infection Prev & Control in PSM)'],
+      ['JH', 'Jharkhand', 'Law/Regional', 'State filter tag'],
+      ['MCCD', 'Medical Certificate of Cause of Death', 'Law/Regional', 'Form 4 (hospital) / Form 4A (home)'],
+      ['MLC', 'Medico-Legal Case', 'Law/Regional', ''],
+      ['MoHFW', 'Ministry of Health & Family Welfare (India)', 'Law/Regional', ''],
+      ['NCVBDC', 'National Center for Vector Borne Diseases Control', 'Law/Regional', 'India malaria/JE/Kala-azar'],
+      ['NSCAEM', 'National Sickle Cell Anaemia Elimination Mission', 'Law/Regional', 'Screening card check'],
+      ['ORGI', 'Office of the Registrar General of India', 'Law/Regional', 'Oversees MCCD / CRS'],
+      ['PSM', 'Preventive & Social Medicine (Community Medicine)', 'Law/Regional', ''],
+      ['RBD', 'Registration of Births and Deaths Act (1969)', 'Law/Regional', 'Sec 10 mandates MCCD'],
+      ['STG', 'Standard Treatment Guidelines', 'Law/Regional', ''],
+      ['UP', 'Uttar Pradesh', 'Law/Regional', 'State filter tag'],
+      ['WB', 'West Bengal', 'Law/Regional', 'State filter tag']
+    ].sort((a, b) => a[0].localeCompare(b[0]));
+
+    let activeAbbrCat = 'All';
+
+    function renderAbbrList() {
+      const q = (document.getElementById('abbrSearch')?.value || '').trim().toLowerCase();
+      const filtered = ABBREVIATIONS.filter(([code, full, cat, note]) => {
+        if (activeAbbrCat !== 'All' && cat !== activeAbbrCat) return false;
+        if (!q) return true;
+        return code.toLowerCase().includes(q) || full.toLowerCase().includes(q) || (note || '').toLowerCase().includes(q);
+      });
+      document.getElementById('abbrCountSub').textContent = `${filtered.length} / ${ABBREVIATIONS.length} short forms shown`;
+      document.getElementById('abbrChips').innerHTML = ABBR_CATS.map((c) =>
+        `<button class="chip ${activeAbbrCat === c ? 'active' : ''}" data-abbr-cat="${esc(c)}">${esc(c)}</button>`
+      ).join('');
+      document.querySelectorAll('[data-abbr-cat]').forEach((b) => b.onclick = () => {
+        activeAbbrCat = b.dataset.abbrCat;
+        renderAbbrList();
+      });
+      document.getElementById('abbrList').innerHTML = filtered.length
+        ? filtered.map(([code, full, cat, note]) => `
+          <div class="abbr-row">
+            <span class="abbr-key">${esc(code)}</span>
+            <div class="abbr-body">
+              <div><strong>${esc(full)}</strong> <span class="tiny">· ${esc(cat)}</span></div>
+              ${note ? `<div class="abbr-note">${esc(note)}</div>` : ''}
+            </div>
+          </div>`).join('')
+        : '<div class="muted">No matching abbreviation found.</div>';
+    }
+
+    function openAbbr() {
+      renderAbbrList();
+      document.getElementById('abbrBackdrop').classList.remove('hidden');
+      setTimeout(() => document.getElementById('abbrSearch')?.focus(), 40);
+    }
+
+    function closeAbbr() {
+      document.getElementById('abbrBackdrop').classList.add('hidden');
+    }
+
     async function copyText(str) {
       try {
         await navigator.clipboard.writeText(str);
@@ -2459,6 +2922,12 @@
         await persist();
       };
       document.getElementById('backupBadge').onclick = () => { App.view = 'settings'; render(); };
+      document.getElementById('abbrQuickBtn').onclick = () => { AudioFX.tap(); openAbbr(); };
+      document.getElementById('closeAbbrBtn').onclick = closeAbbr;
+      document.getElementById('abbrBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'abbrBackdrop') closeAbbr();
+      });
+      document.getElementById('abbrSearch').addEventListener('input', renderAbbrList);
       document.getElementById('parkQuickBtn').onclick = () => {
         openModal(`<h3>Quick Park Tangent</h3>
           <div class="field"><label>Log it and get back to the shift</label><input id="qParkIn" type="text" placeholder="Question to look up later..." /></div>
@@ -2537,6 +3006,8 @@ const _origOpenModal = openModal;
 const _origCloseModal = closeModal;
 const _origOpenDiscuss = openDiscuss;
 const _origCloseDiscuss = closeDiscuss;
+const _origOpenAbbr = openAbbr;
+const _origCloseAbbr = closeAbbr;
 const _origRender = render;
 let _ignorePop = false;
 let _ignoreTimer = null;
@@ -2554,7 +3025,8 @@ function _scheduleBack(delta) {
 }
 function _hasOverlay() {
   return !document.getElementById('modalBackdrop').classList.contains('hidden') ||
-         !document.getElementById('discussBackdrop').classList.contains('hidden');
+         !document.getElementById('discussBackdrop').classList.contains('hidden') ||
+         !document.getElementById('abbrBackdrop').classList.contains('hidden');
 }
 function _wantDepth() {
   if (App.view === 'home' || App.view === 'prep') return 0;
@@ -2587,6 +3059,18 @@ closeDiscuss = function () {
   _origCloseDiscuss();
   if (wasVisible && !_inPop && history.state?.jr1 === 'overlay') _scheduleBack(1);
 };
+openAbbr = function () {
+  const wasHidden = document.getElementById('abbrBackdrop').classList.contains('hidden');
+  _origOpenAbbr();
+  if (wasHidden && !_inPop && history.state?.jr1 !== 'overlay') {
+    history.pushState({ jr1: 'overlay', kind: 'abbr' }, '');
+  }
+};
+closeAbbr = function () {
+  const wasVisible = !document.getElementById('abbrBackdrop').classList.contains('hidden');
+  _origCloseAbbr();
+  if (wasVisible && !_inPop && history.state?.jr1 === 'overlay') _scheduleBack(1);
+};
 render = function () {
   _origRender();
   if (_inPop || _ignorePop || _hasOverlay()) return;
@@ -2612,6 +3096,9 @@ window.addEventListener('popstate', () => {
     }
     if (!document.getElementById('discussBackdrop').classList.contains('hidden')) {
       _origCloseDiscuss(); return;
+    }
+    if (!document.getElementById('abbrBackdrop').classList.contains('hidden')) {
+      _origCloseAbbr(); return;
     }
     if (App.view === 'redtag' && App.redTagSession) {
       App.redTagSession = null; _origRender(); return;
