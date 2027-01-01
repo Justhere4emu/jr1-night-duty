@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "packId": "pack2c_surgical_crossovers",
-  "packVersion": "1.0.5",
+  "packVersion": "1.0.6",
   "title": "P2c · High-Yield Ward Crossovers",
   "priority": "P2",
   "svgLibrary": {
@@ -378,7 +378,7 @@
           "id": "obg-surgical-abdomen-q04",
           "type": "mcq",
           "testOnly": true,
-          "prompt": "Which of the following is an **ABSOLUTE contraindication** to **methotrexate** therapy for ectopic pregnancy (ACOG Practice Bulletin 191)?",
+          "prompt": "Which of the following is an **ABSOLUTE contraindication** to **methotrexate** therapy for ectopic pregnancy (ACOG Practice Bulletin 193)?",
           "options": [
             "Ectopic mass 2.5 cm",
             "Initial β-hCG 2,200 mIU/mL",
@@ -657,7 +657,7 @@
             "rows": [
               [
                 "Esophageal Button Battery (ESGE / NASPGHAN)",
-                "**Emergent endoscopic removal (`ideally <2 hr (max 2–6 hr)` per ESGE)**! X-ray shows **double-halo / rim** (AP) & **step-off** (lateral). Pre-removal mitigation if `<12 hr`: **honey** (`10 mL` q10min × up to 6 doses, **age ≥ 1 yr ONLY**) or **sucralfate** (`1 g/10 mL` q10min × 3)."
+                "**Emergent endoscopic removal (`ideally <2 hr; max 2–6 hr` per ESGE)**! X-ray shows **double-halo / rim** (AP) & **step-off** (lateral). Pre-removal mitigation if `<12 hr`: **honey** (`10 mL` q10min × up to 6 doses, **age ≥ 1 yr ONLY**) or **sucralfate** (`1 g/10 mL` q10min × 3)."
               ],
               [
                 "Ludwig's Angina",
@@ -717,7 +717,7 @@
               },
               "choices": [
                 {
-                  "label": "Activate EMERGENT endoscopy/ENT retrieval NOW (ideally <2 hr (max 2–6 hr)) + give honey 10 mL q10min while prepping OT (age ≥1 yr, only if able to swallow safely w/o perf/aspiration)",
+                  "label": "Activate EMERGENT endoscopy/ENT retrieval NOW (ideally <2 hr; max 2–6 hr) + give honey 10 mL q10min while prepping OT (age ≥1 yr, only if able to swallow safely w/o perf/aspiration)",
                   "nextNode": "n2",
                   "delta": {
                     "stability": 25,
@@ -741,7 +741,7 @@
             "n1_fail": {
               "prompt": "Severe esophageal perforation & mediastinitis occur! Never wait on an esophageal button battery.",
               "endState": "failed",
-              "debrief": "Esophageal button battery = emergent retrieval (ideally <2 hr (max 2–6 hr)); give honey (≥1 yr) / sucralfate while mobilizing."
+              "debrief": "Esophageal button battery = emergent retrieval (ideally <2 hr; max 2–6 hr); give honey (≥1 yr) / sucralfate while mobilizing."
             },
             "n2": {
               "vitals": "44M | Odontogenic floor-of-mouth brawny swelling | Tongue elevated | Stridor",

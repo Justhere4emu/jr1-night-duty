@@ -1,6 +1,6 @@
 /* JR1 Night Duty Service Worker — Relative Paths Only */
-const SHELL_CACHE = 'jr1-shell-v1.0.20';
-const PACK_CACHE = 'jr1-packs-v1.0.5';
+const SHELL_CACHE = 'jr1-shell-v1.0.21';
+const PACK_CACHE = 'jr1-packs-v1.0.6';
 
 const SHELL_ASSETS = [
   './',
@@ -64,7 +64,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.open(PACK_CACHE).then((c) => c.match(req)).then((r) => r || caches.match(req)))
     );
     return;
   }
